@@ -50,12 +50,12 @@ export function HeaderClient({ availability }: HeaderClientProps) {
     <>
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/60">
         {isBannerVisible && (
-          <div className="border-b border-rose-800/40 bg-rose-950/50 text-rose-100 dark:bg-rose-950/50 dark:text-rose-100">
+          <div className="border-b border-accent/40 bg-accent/15 text-foreground">
             <div className="container flex items-center justify-between gap-3 py-3">
               <div className="flex flex-1 items-center justify-center gap-2.5">
                 <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-75" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-rose-400" />
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-75 motion-safe:animate-ping" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
                 </span>
                 <p className="text-center text-xs font-medium sm:text-sm">
                   <span className="font-bold">{availability.headline}</span>
@@ -67,7 +67,7 @@ export function HeaderClient({ availability }: HeaderClientProps) {
               <button
                 type="button"
                 onClick={() => setIsBannerVisible(false)}
-                className="shrink-0 rounded p-1 text-rose-400/60 transition-colors hover:text-rose-200"
+                className="shrink-0 rounded p-1 text-foreground transition-colors hover:bg-accent/15"
                 aria-label="Verfügbarkeitshinweis schließen"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -75,8 +75,8 @@ export function HeaderClient({ availability }: HeaderClientProps) {
             </div>
           </div>
         )}
-        <div className="container flex h-16 items-center">
-          <div className="flex flex-1 items-center gap-2">
+        <div className="container flex h-16 items-center max-[23rem]:px-4">
+          <div className="flex items-center gap-2 lg:flex-1">
             <Link href="/" className="flex items-center gap-2">
               <Image
                 src="/womenWithDogs.svg"
@@ -85,7 +85,9 @@ export function HeaderClient({ availability }: HeaderClientProps) {
                 height={40}
                 className="h-8 w-auto"
               />
-              <span className="font-gluten text-xl font-bold sm:text-2xl">PFOTENPFADFINDER</span>
+              <span className="font-gluten text-lg font-bold min-[23rem]:text-xl sm:text-2xl">
+                PFOTENPFADFINDER
+              </span>
             </Link>
           </div>
 

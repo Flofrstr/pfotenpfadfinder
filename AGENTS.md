@@ -69,7 +69,6 @@ public/           → Statische Assets (Bilder, SVGs)
 ## Gut zu wissen
 
 - Tailwind v4 wird über `postcss.config.mjs` und `app/globals.css` konfiguriert
-- `components.json` referenziert als shadcn-Artefakt eine nicht vorhandene `tailwind.config.ts`
 - Die Hero-Sektion besitzt spezielle mobile Viewport-Height-Logik für Browser-Adressleisten
 - Der Container ist in `globals.css` projektspezifisch definiert
 - `PawBackground` platziert dekorative SVG-Pfoten, was bei Layout-Änderungen berücksichtigt werden muss

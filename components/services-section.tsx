@@ -121,7 +121,7 @@ export function ServicesSection() {
                     aria-hidden="true"
                     className={cn(
                       'relative h-5 w-9 shrink-0 rounded-full',
-                      showHolidayPricing ? 'bg-accent' : 'bg-foreground/20',
+                      showHolidayPricing ? 'bg-accent' : 'bg-muted-foreground',
                     )}
                   >
                     <span

@@ -41,6 +41,12 @@ function MobileMenuDrawerContent({ isOpen, onClose }: MobileMenuDrawerProps) {
   useEffect(() => {
     if (!isOpen) return undefined
 
+    const desktop = window.matchMedia('(min-width: 64rem)')
+    const closeOnDesktop = () => {
+      if (desktop.matches) onClose(false)
+    }
+    closeOnDesktop()
+    desktop.addEventListener('change', closeOnDesktop)
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const focusFrame = requestAnimationFrame(() => closeButtonRef.current?.focus())
@@ -72,6 +78,7 @@ function MobileMenuDrawerContent({ isOpen, onClose }: MobileMenuDrawerProps) {
     document.addEventListener('keydown', handleKeyDown)
     return () => {
       cancelAnimationFrame(focusFrame)
+      desktop.removeEventListener('change', closeOnDesktop)
       document.removeEventListener('keydown', handleKeyDown)
       document.body.style.overflow = previousOverflow
     }
@@ -101,10 +108,10 @@ function MobileMenuDrawerContent({ isOpen, onClose }: MobileMenuDrawerProps) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="fixed top-0 right-0 z-50 h-full w-full bg-background shadow-xl lg:hidden"
+            className="fixed top-0 right-0 z-50 h-dvh w-full bg-background shadow-xl lg:hidden"
           >
             <div className="flex h-full flex-col">
-              <div className="flex h-16 items-center border-b px-4">
+              <div className="flex h-16 shrink-0 items-center border-b px-4">
                 <div className="flex flex-1 items-center gap-2">
                   <Image
                     src="/womenWithDogs.svg"
@@ -113,7 +120,10 @@ function MobileMenuDrawerContent({ isOpen, onClose }: MobileMenuDrawerProps) {
                     height={40}
                     className="h-8 w-auto"
                   />
-                  <span id="mobile-navigation-title" className="font-gluten text-xl font-bold">
+                  <span
+                    id="mobile-navigation-title"
+                    className="font-gluten text-lg font-bold min-[23rem]:text-xl"
+                  >
                     PFOTENPFADFINDER
                   </span>
                 </div>
@@ -128,7 +138,7 @@ function MobileMenuDrawerContent({ isOpen, onClose }: MobileMenuDrawerProps) {
                 </button>
               </div>
 
-              <div className="flex flex-1 flex-col px-6 py-8">
+              <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-6 py-8">
                 <div className="flex flex-col gap-3">
                   <span className="text-sm text-muted-foreground">Design</span>
                   <div className="flex gap-3" role="group" aria-label="Farbschema auswählen">

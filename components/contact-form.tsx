@@ -107,7 +107,7 @@ export function ContactForm() {
             <label htmlFor={field.name} className="text-sm font-semibold">
               {field.label}{' '}
               {'optionalLabel' in field && (
-                <span className="font-normal text-foreground/40">{field.optionalLabel}</span>
+                <span className="font-normal text-muted-foreground">{field.optionalLabel}</span>
               )}
             </label>
             {field.type === 'textarea' ? (
@@ -118,7 +118,7 @@ export function ContactForm() {
                 autoComplete={field.autoComplete}
                 maxLength={field.maxLength}
                 required={field.required}
-                className="min-h-[150px] resize-none border-accent/20 placeholder:text-foreground/40 focus:border-accent"
+                className="min-h-[150px] resize-y border-input focus:border-accent"
               />
             ) : (
               <Input
@@ -129,7 +129,7 @@ export function ContactForm() {
                 autoComplete={field.autoComplete}
                 maxLength={field.maxLength}
                 required={field.required}
-                className="h-12 border-accent/20 placeholder:text-foreground/40 focus:border-accent"
+                className="h-12 focus:border-accent"
               />
             )}
           </div>
@@ -138,7 +138,7 @@ export function ContactForm() {
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="h-12 w-full bg-accent font-semibold text-background transition-all hover:bg-accent/90 disabled:opacity-50"
+          className="h-12 w-full bg-accent font-semibold text-accent-foreground hover:bg-accent/90"
         >
           <Send className="mr-2 h-4 w-4" aria-hidden="true" />
           {isSubmitting ? 'Wird gesendet...' : 'Nachricht senden'}

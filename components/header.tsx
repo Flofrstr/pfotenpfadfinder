@@ -4,7 +4,7 @@ import { SITE_DATA } from '@/lib/site-data'
 
 export function Header() {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
       <HeaderClient availability={SITE_DATA.availability} />
     </ThemeProvider>
   )

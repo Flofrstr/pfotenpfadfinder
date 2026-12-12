@@ -86,8 +86,8 @@
     --secondary: 24 33% 90%;
     --secondary-foreground: 32 67% 16%;
     --muted: 24 33% 90%;
-    --muted-foreground: 32 67% 40%;
-    --accent: 329 27% 60%;
+    --muted-foreground: 32 67% 32%;
+    --accent: 329 27% 40%;
     --accent-foreground: 24 33% 94%;
     --service-accent: 316 38% 70%;
     --service-accent-foreground: 32 67% 16%;
@@ -96,7 +96,7 @@
     --destructive-foreground: 24 33% 94%;
     --border: 32 67% 85%;
     --input: 32 67% 85%;
-    --ring: 329 27% 60%;
+    --ring: var(--accent);
     --radius: 0.5rem;
   }
 
@@ -114,13 +114,12 @@
     --secondary-foreground: 24 33% 94%;
     --muted: 32 67% 15%;
     --muted-foreground: 24 33% 70%;
-    --accent: 329 27% 60%;
-    --accent-foreground: 24 33% 94%;
+    --accent: 329 27% 65%;
+    --accent-foreground: 32 67% 10%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 24 33% 94%;
     --border: 32 67% 20%;
     --input: 32 67% 20%;
-    --ring: 329 27% 60%;
   }
 
   body {
@@ -140,7 +139,7 @@
     @apply border-border;
   }
   html {
-    @apply scroll-smooth;
+    @apply motion-safe:scroll-smooth;
   }
   body {
     @apply bg-background text-foreground;

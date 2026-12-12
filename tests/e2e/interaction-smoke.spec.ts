@@ -28,6 +28,17 @@ test('der Sprunglink führt Tastaturnutzer direkt zum Hauptinhalt', async ({ pag
   assertNoBrowserErrors()
 })
 
+test('auf schmalen Displays hat der Menübutton Platz neben dem Schriftzug', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  const wordmark = page.getByRole('banner').getByText('PFOTENPFADFINDER', { exact: true })
+  const menuButton = page.getByRole('button', { name: 'Mobiles Menü öffnen' })
+  const rightEdge = await wordmark.evaluate(element => element.getBoundingClientRect().right)
+  const leftEdge = await menuButton.evaluate(element => element.getBoundingClientRect().left)
+  expect(rightEdge).toBeLessThan(leftEdge)
+})
+
 test('das mobile Menü ist per Tastatur ein vollständiger Dialog', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const assertNoBrowserErrors = monitorBrowserErrors(page)
@@ -58,7 +69,40 @@ test('das mobile Menü ist per Tastatur ein vollständiger Dialog', async ({ pag
   await expect
     .poll(() => page.evaluate(() => getComputedStyle(document.body).overflow))
     .not.toBe('hidden')
+
+  await menuButton.click()
+  await expect(dialog).toBeVisible()
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await expect(menuButton).toHaveAttribute('aria-expanded', 'false')
+  await expect
+    .poll(() => page.evaluate(() => getComputedStyle(document.body).overflow))
+    .not.toBe('hidden')
   assertNoBrowserErrors()
+})
+
+test('das Design-Menü zeigt die Auswahl und speichert sie nach Tastaturbedienung', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+  await page.goto('/')
+  const toggle = page.getByRole('button', { name: 'Theme wechseln' })
+  const light = page.getByRole('menuitemradio', { name: 'Hell' })
+  const dark = page.getByRole('menuitemradio', { name: 'Dunkel' })
+
+  await expect(toggle).toBeEnabled()
+  await toggle.press('Enter')
+  await expect(light).toBeChecked()
+  await expect(light).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await expect(dark).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(toggle).toBeFocused()
+  await expect(page.locator('html')).toHaveClass(/\bdark\b/)
+
+  await page.reload()
+  await expect(toggle).toBeEnabled()
+  await toggle.press('Enter')
+  await expect(dark).toBeChecked()
 })
 
 test('Preisübersicht, Rechner und Carousel sind verständlich bedienbar', async ({ page }) => {

@@ -3,7 +3,7 @@
 export const GOOGLE_REVIEWS = {
   url: 'https://share.google/IdpmZT9Pni0uuhe1r',
   rating: 5,
-  reviewCount: 16,
+  reviewCount: 18,
   checkedAt: '2026-10-03',
   excerpts: [
     {

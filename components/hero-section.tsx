@@ -31,7 +31,7 @@ export function HeroSection() {
       <div className="relative z-10 container px-6 py-16 md:px-6 md:py-24 lg:py-32">
         <div className="mx-auto max-w-3xl space-y-6 text-center">
           <div className="inline-block">
-            <span className="inline-block rounded-full bg-accent px-4 py-2 text-xs font-semibold tracking-wider text-background uppercase shadow-lg sm:text-sm">
+            <span className="inline-block rounded-full bg-accent px-4 py-2 text-xs font-semibold tracking-wider text-accent-foreground uppercase shadow-lg sm:text-sm">
               Glückliche Pfoten, sorglose Stunden
             </span>
           </div>
@@ -48,7 +48,7 @@ export function HeroSection() {
             <Button
               asChild
               size="lg"
-              className="w-full bg-accent text-background hover:bg-accent/90 sm:w-auto"
+              className="w-full bg-accent text-accent-foreground hover:bg-accent/90 sm:w-auto"
             >
               <Link href="#kontakt">Jetzt Kontakt aufnehmen</Link>
             </Button>

@@ -4,7 +4,7 @@ Technische Basis der Pfotenpfadfinder-Website auf Next.js 16, React 19 und Tailw
 
 ## Tech Stack
 
-- **Runtime:** Node.js 24 (at least 24.15.0) with npm 12.2.2
+- **Runtime:** Node.js 24 (at least 24.15.0) with npm 12.2.3
 - **Framework:** Next.js 16 mit React 19
 - **Styling:** Tailwind CSS
 - **UI Components:** Radix UI
@@ -13,7 +13,7 @@ Technische Basis der Pfotenpfadfinder-Website auf Next.js 16, React 19 und Tailw
 
 ## Getting Started
 
-Use the Node.js 24 release selected by `.nvmrc` and npm 12.2.2, matching CI and Netlify. Install dependencies with compatibility checks enabled:
+Use the Node.js 24 release selected by `.nvmrc` and npm 12.2.3, matching CI and Netlify. Install dependencies with compatibility checks enabled:
 
 ```bash
 npm ci --strict-peer-deps --engine-strict
