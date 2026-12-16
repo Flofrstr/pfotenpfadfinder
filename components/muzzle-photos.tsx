@@ -43,6 +43,7 @@ function PhotoField({ field }: PhotoFieldProps) {
   const [preview, setPreview] = useState('')
   const [error, setError] = useState('')
   const [pending, setPending] = useState(false)
+  const [missing, setMissing] = useState(false)
   const id = 'maulkorbberatung-' + field.name
 
   useEffect(
@@ -65,6 +66,7 @@ function PhotoField({ field }: PhotoFieldProps) {
 
   async function selectPhoto(input: HTMLInputElement) {
     const file = input.files?.[0]
+    setMissing(false)
     setError('')
     setPreview('')
     if (!file) {
@@ -100,14 +102,18 @@ function PhotoField({ field }: PhotoFieldProps) {
       <input
         ref={ref}
         type="file"
+        required={field.required}
+        onInvalid={() => {
+          if (!pending && !error) setMissing(true)
+        }}
         id={id}
         className="peer sr-only"
         aria-label={field.label}
         name={field.name}
         autoComplete={field.autoComplete}
         accept={formats.join(',')}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? id + '-error' : id + '-angle'}
+        aria-invalid={Boolean(error || missing)}
+        aria-describedby={error || missing ? id + '-error' : id + '-angle'}
         onChange={event => void selectPhoto(event.currentTarget)}
       />
       <label
@@ -155,9 +161,9 @@ function PhotoField({ field }: PhotoFieldProps) {
           <X className="size-5" aria-hidden="true" />
         </button>
       )}
-      {error && (
+      {(error || missing) && (
         <p id={id + '-error'} className="mt-2 text-sm text-destructive" role="alert">
-          {error}
+          {error || 'Bitte füge dieses Foto hinzu.'}
         </p>
       )}
     </div>
@@ -171,11 +177,11 @@ interface MuzzlePhotosProps {
 export function MuzzlePhotos({ disabled }: MuzzlePhotosProps) {
   return (
     <fieldset disabled={disabled} className="@container mt-2 min-w-0 border-t pt-5 sm:col-span-2">
-      <legend className="sr-only">Fotos deines Hundes (optional)</legend>
+      <legend className="sr-only">Fotos deines Hundes (Pflichtfelder)</legend>
       <h3 className="font-gluten text-2xl font-semibold">Fotos deines Hundes</h3>
       <p className="mt-2 text-sm leading-relaxed">
-        Fotos sind freiwillig und helfen mir bei der Einschätzung. Zeig mir bei Tageslicht den
-        ganzen Kopf deines Hundes. Achte darauf, dass Nase und Ohren gut zu sehen sind.
+        Für die Beratung brauche ich alle drei Fotos. Zeig mir bei Tageslicht den ganzen Kopf deines
+        Hundes. Achte darauf, dass Nase und Ohren gut zu sehen sind.
       </p>
       <div className="my-4 grid gap-2 @min-[27rem]:grid-cols-3 @min-[27rem]:gap-3">
         {views.map(field => (
@@ -183,7 +189,7 @@ export function MuzzlePhotos({ disabled }: MuzzlePhotosProps) {
         ))}
       </div>
       <p className="text-xs leading-relaxed text-muted-foreground">
-        JPG, PNG oder WebP. Bitte ohne Personen im Bild. Du kannst mir Maße und Fotos auch per{' '}
+        JPG, PNG oder WebP. Bitte ohne Personen im Bild. Bei Fragen zum Messen erreichst du mich per{' '}
         <a
           href={'https://wa.me/' + SITE_DATA.contact.phone.slice(1)}
           target="_blank"
@@ -191,8 +197,8 @@ export function MuzzlePhotos({ disabled }: MuzzlePhotosProps) {
           className="font-semibold text-fern underline underline-offset-2"
         >
           WhatsApp
-        </a>{' '}
-        schicken.
+        </a>
+        .
       </p>
     </fieldset>
   )

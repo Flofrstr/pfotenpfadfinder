@@ -117,6 +117,24 @@ test('in der lokalen Vorschau verlässt keine Nachricht das Formular', async ({ 
   await muzzle.getByLabel('E-Mail', { exact: true }).fill('muster@example.org')
   await muzzle.getByLabel(/Wofür braucht ihr/).fill('Bahnfahrt')
   await muzzle.getByLabel('Nachricht', { exact: true }).fill('Erster Korb')
+  const validate = muzzle.getByRole('button', { name: 'Nachricht senden' })
+  await validate.click()
+  await expect(muzzle.getByRole('status')).toHaveCount(0)
+  const measurements = muzzle.locator('input[name][inputmode=decimal]')
+  await expect(measurements).toHaveCount(4)
+  for (const field of await measurements.all()) {
+    await expect(field).toHaveAttribute('required', '')
+    await field.fill('12,5')
+  }
+  await validate.click()
+  await expect(muzzle.getByRole('status')).toHaveCount(0)
+  const photos = muzzle.locator('input[type=file]')
+  await expect(photos).toHaveCount(3)
+  for (const photo of await photos.all()) {
+    await expect(photo).toHaveAttribute('required', '')
+    await photo.setInputFiles('public/messanleitung/kopfbreite.png')
+  }
+  await expect(muzzle.getByRole('button', { name: /Foto entfernen/ })).toHaveCount(3)
   const adviceData = await activePayload()
   expect(adviceData).toMatchObject({
     'form-name': 'maulkorbberatung',
@@ -403,7 +421,7 @@ test('Maulkorbberatung zeigt das aktuelle Angebot und die einzelnen Preise', asy
   await page.goto('/')
   await expect(page.getByRole('button', { name: 'Theme wechseln' })).toBeEnabled()
   const service = page.getByRole('region', { name: 'Maulkorbberatung' })
-  await expect(service).toContainText('Individuelle Beratung für 35 €')
+  await expect(service).toContainText('Individuelle Beratung ab 35 €')
   await service.getByRole('link', { name: 'Zur Beratung und Preisliste' }).click()
   await expect(page).toHaveURL(/\/maulkorbberatung$/)
   // Next can briefly retain the previous head during client-side navigation.
@@ -432,7 +450,14 @@ test('Maulkorbberatung zeigt das aktuelle Angebot und die einzelnen Preise', asy
     'Kehlriemen',
     'Fressschutz',
   ])
-  await expect(prices.locator('dd')).toHaveText(['35 €', 'ab 35 €', '15 €', '20 €', '10 €', '20 €'])
+  await expect(prices.locator('dd')).toHaveText([
+    'ab 35 €',
+    'ab 35 €',
+    'ab 15 €',
+    'ab 20 €',
+    'ab 10 €',
+    'ab 20 €',
+  ])
   await expect(prices.getByRole('link', { name: 'Termin anfragen' })).toHaveAttribute(
     'href',
     '#kontakt',
@@ -481,6 +506,24 @@ test('Passform und Beratungsfragen sind auch auf dem Handy und per Tastatur erre
     await summary.press('Space')
     await expect(faq.locator('details[open]')).toHaveCount(0)
   }
+})
+
+test('Der Himmel folgt der Berliner Uhrzeit und die Wiese wechselt mit der Jahreszeit', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.clock.install({ time: new Date('2026-08-31T21:59:20Z') })
+  await page.goto('/')
+  const field = page.locator('.picnic')
+  await expect(field.locator('[data-season=summer]')).toHaveCount(2)
+  await expect(field.locator('.sky-toggle')).toHaveAttribute('data-sky', 'night')
+  await page.clock.fastForward(61_000)
+  await expect(field.locator('[data-season=autumn]')).toHaveCount(2)
+  await page.clock.fastForward(12 * 60 * 60 * 1000)
+  await expect(field.locator('.sky-toggle')).toHaveAttribute('data-sky', 'day')
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await page.locator('header').getByRole('switch').click()
+  await expect(field.locator('.sky-toggle')).toHaveAttribute('data-sky', 'day')
 })
 
 test('Sonne und Mond wechseln das Farbschema auf beiden Seiten auch per Tastatur', async ({

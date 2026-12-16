@@ -289,8 +289,9 @@ export function ContactForms({ initialForm, availability }: ContactFormsProps) {
             <div className="mb-5 flex items-start gap-3 rounded-md bg-grass p-3 text-sm">
               <Info aria-hidden="true" className="size-5 shrink-0 text-fern" />
               <p>
-                <strong className="block">Zur Anprobe</strong>Bring gern ein paar Lieblingsleckerlis
-                und euren bisherigen Maulkorb mit, falls ihr schon einen habt.
+                <strong className="block">Für deine Anfrage</strong>Halte die vier Maße und drei
+                Fotos deines Hundes bereit. Zur Anprobe bring gern ein paar Lieblingsleckerlis und
+                euren bisherigen Maulkorb mit, falls ihr schon einen habt.
               </p>
             </div>
           )}

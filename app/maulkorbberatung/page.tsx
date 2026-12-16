@@ -12,7 +12,7 @@ import { pageRobots } from '@/lib/deploy-preview'
 import { MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
 
 const title = 'Maulkorbberatung | Pfotenpfadfinder'
-const description = `Individuelle Maulkorbberatung in Gevelsberg für ${MUZZLE_PRICING.consultation} €. Michelle passt deinen Maulkorb an und bietet neue Maulkörbe ab ${MUZZLE_PRICING.muzzleFrom} € an.`
+const description = `Individuelle Maulkorbberatung in Gevelsberg ab ${MUZZLE_PRICING.consultation} €. Michelle passt deinen Maulkorb an und bietet neue Maulkörbe ab ${MUZZLE_PRICING.muzzleFrom} € an.`
 const url = SITE_DATA.url + '/maulkorbberatung'
 const images = [
   {
@@ -54,7 +54,7 @@ const questions = [
   ],
   [
     'Was hilft dir bei meiner Anfrage?',
-    'Schreib mir, wann dein Hund den Korb tragen soll und ob ihr schon einen ausprobiert habt. Sag mir auch gern, wenn dein Hund bei fremden Menschen Abstand braucht oder sich ungern am Kopf anfassen lässt. Für die Anprobe sind euer bisheriger Korb und ein paar Lieblingsleckerlis hilfreich.',
+    'Schreib mir, wann dein Hund den Korb tragen soll und ob ihr schon einen ausprobiert habt. Sag mir auch gern, wenn dein Hund bei fremden Menschen Abstand braucht oder sich ungern am Kopf anfassen lässt. Trage im Formular alle vier Maße ein und lade je ein Foto von vorne, von oben und von der Seite hoch. Für die Anprobe sind euer bisheriger Korb und ein paar Lieblingsleckerlis hilfreich.',
   ],
   [
     'Was bringen Polster und Riemen?',

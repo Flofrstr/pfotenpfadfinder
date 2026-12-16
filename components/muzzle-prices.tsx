@@ -21,7 +21,7 @@ export function MuzzlePrices() {
               <div className="flex items-baseline justify-between gap-4 border-b border-foreground/20 py-4">
                 <dt>Individuelle Beratung</dt>
                 <dd className="font-gluten text-2xl font-bold whitespace-nowrap text-fern sm:text-3xl">
-                  {consultation} €
+                  ab {consultation} €
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 border-b border-foreground/20 py-4">
@@ -44,7 +44,7 @@ export function MuzzlePrices() {
                     className="flex items-baseline justify-between gap-3 py-3 last:pb-0"
                   >
                     <dt>{name}</dt>
-                    <dd className="shrink-0 font-bold tabular-nums">{price} €</dd>
+                    <dd className="shrink-0 font-bold tabular-nums">ab {price} €</dd>
                   </div>
                 ))}
               </dl>

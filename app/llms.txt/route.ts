@@ -34,7 +34,7 @@ Die Anfahrt innerhalb des Servicegebiets kostet ${formatEuro(pricing.travelPerKi
 
 - Tagesbetreuung bis 12 Stunden: ${formatEuro(pricing.dayCare.firstDog)}, jeder weitere Hund ${formatEuro(pricing.dayCare.additionalDogs[0])}
 - Urlaubsbetreuung mit Übernachtung: ${formatEuro(pricing.overnight.firstDog)}, jeder weitere Hund ${formatEuro(pricing.overnight.additionalDogs[0])}
-- Kennenlernen mit Gassirunde: ${formatEuro(pricing.meetAndGreet.firstDog)}
+- Kennenlernen mit Gassirunde: ${formatEuro(pricing.meetAndGreet.firstDog)}. Terminbestätigung nach Zahlungseingang.
 - Probetag: ab ${formatEuro(pricing.trialDay.firstDog)}
 - Probeübernachtung: ab ${formatEuro(pricing.trialOvernight.firstDog)}
 - An Feiertagen gilt der Faktor ${pricing.holidayMultiplier.toLocaleString('de-DE')}.
@@ -42,9 +42,11 @@ Die Anfahrt innerhalb des Servicegebiets kostet ${formatEuro(pricing.travelPerKi
 
 ## Maulkorbberatung in Gevelsberg
 
-- Individuelle Beratung: ${formatEuro(MUZZLE_PRICING.consultation)}
+- Individuelle Beratung: ab ${formatEuro(MUZZLE_PRICING.consultation)}
 - Hochwertiger Maulkorb: ab ${formatEuro(MUZZLE_PRICING.muzzleFrom)}
-${MUZZLE_PRICING.adjustments.map(({ name, price }) => `- ${name}: ${formatEuro(price)}`).join('\n')}
+${MUZZLE_PRICING.adjustments.map(({ name, price }) => `- ${name}: ab ${formatEuro(price)}`).join('\n')}
+
+Für die Anfrage zur Maulkorbberatung sind Schnauzenlänge, Schnauzenbreite, Kopfbreite und Schnauzenumfang in Zentimetern sowie je ein Foto von vorne, von oben und von der Seite erforderlich.
 
 ## Voraussetzungen für die Hundebetreuung
 

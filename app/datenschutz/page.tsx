@@ -719,9 +719,9 @@ export default function Datenschutz() {
               weitergegeben.
             </p>
             <p className="mb-4 leading-relaxed text-foreground/70">
-              Bei einer Anfrage zur Maulkorbberatung können Sie freiwillig Maße und Fotos Ihres
-              Hundes ergänzen. Auch diese Angaben werden beim Absenden an Netlify übermittelt. Bitte
-              wählen Sie Fotos ohne erkennbare Personen aus.
+              Für eine Anfrage über das Formular zur Maulkorbberatung sind vier Maße und drei Fotos
+              Ihres Hundes erforderlich. Auch diese Angaben werden beim Absenden an Netlify
+              übermittelt. Bitte wählen Sie Fotos ohne erkennbare Personen aus.
             </p>
 
             <p className="mb-12 leading-relaxed text-foreground/70">

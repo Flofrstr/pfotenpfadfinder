@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { InkTexture, ScoutHead } from '@/components/brand'
+import { ScoutBackpack, InkTexture, ScoutHead } from '@/components/brand'
 import { Eye, Nose } from '@/components/dog-features'
 
 // The red merle at the very bottom right of the panorama, looking up.
@@ -128,28 +128,7 @@ function ScoutWithPack() {
         strokeWidth="2.25"
       />
       <g transform="rotate(13 228 173)" strokeWidth="3.4">
-        <path
-          className="fill-olive"
-          d="M246 134C269 133 270 184 250 198L241 196Q264 165 236 140Z"
-        />
-        <path
-          className="fill-paper"
-          d="M199 149C192 153 193 197 196 205Q198 211 210 211L237 210Q246 210 246 196L246 151L229 143Z"
-        />
-        <path
-          d="M201 156Q198 191 203 207M208 210l-1-34M217 186h21v18h-21q-4-2 0-18Z"
-          strokeWidth="2.5"
-        />
-        <path d="M200 148Q195 171 207 174Q230 178 245 170L246 148Z" className="fill-olive" />
-        <path d="M219 166L227 166L227 181L219 181Z" className="fill-sand" strokeWidth="2.4" />
-        <path
-          className="fill-paper"
-          d="M199 149Q189 138 202 132L237 131C249 129 250 151 237 151Z"
-        />
-        <path
-          d="M204 132c-9 5-6 19 0 18s6-14 0-13q-4 4 0 6M217 132q6 8 1 17M230 132q5 7 2 18M203 157l9-2m-9 7 9-3M220 199l6-9 4 5 2-2 3 6Z"
-          strokeWidth="2.4"
-        />
+        <ScoutBackpack />
       </g>
       <g transform="translate(213 27) scale(1.26)" strokeWidth="2.7">
         <ScoutHead />

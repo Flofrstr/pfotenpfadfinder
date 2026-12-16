@@ -38,7 +38,13 @@ export const LOCAL_BUSINESS_STRUCTURED_DATA = {
       '@type': 'Offer',
       url: service.url,
       ...(service.id === 'maulkorbberatung'
-        ? { price: MUZZLE_PRICING.consultation, priceCurrency: SITE_DATA.pricing.currency }
+        ? {
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: MUZZLE_PRICING.consultation,
+              priceCurrency: SITE_DATA.pricing.currency,
+            },
+          }
         : {}),
       itemOffered: {
         '@type': 'Service',

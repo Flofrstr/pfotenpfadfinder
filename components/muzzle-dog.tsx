@@ -115,7 +115,7 @@ export function MuzzleDrawing({ panting = false }: { panting?: boolean }) {
       {/* The straps and open wires sit in front of the muzzle. */}
       <g>
         <path
-          d="M120 111L144 119Q132 234 260 219L272 236Q108 263 120 111Z"
+          d="M120 111L144 119Q137 215 248 192L257 207Q111 239 120 111Z"
           className="fill-sage"
           strokeWidth="4.2"
         />
@@ -130,7 +130,7 @@ export function MuzzleDrawing({ panting = false }: { panting?: boolean }) {
           strokeWidth="2.7"
           fillRule="evenodd"
         />
-        <path d="M171 141l13 6M162 210l16 9m7 3 8 3" strokeWidth="2.7" />
+        <path d="M171 141l13 6M163 193l15 5m8 2 7 1" strokeWidth="2.7" />
         <path
           d="M129 130Q89 104 94 22Q95 0 124 17Q152 28 184 69L188 62L195 83L202 81Q207 105 183 120"
           className="fill-sand"
@@ -160,41 +160,49 @@ export function MuzzleDrawing({ panting = false }: { panting?: boolean }) {
           className="stroke-paper"
           strokeWidth="2.6"
         />
+        {/* Open cheek bars and the wire basket share one contour in both poses. */}
         <path
-          d="M218 158L280 160L298 187L224 187L209 173Z M224 187L256 226L283 220"
-          strokeWidth="3.9"
-        />
-        <path
-          d="M288 160L308 133L374 127Q392 126 394 144L399 222L391 252Q386 267 368 273Q341 280 314 270L283 256L256 226L243 160Z"
-          strokeWidth="5.9"
-        />
-        <path
-          d="M288 160L308 133L374 127Q392 126 394 144L399 222L391 252Q386 267 368 273Q341 280 314 270L283 256L256 226L243 160Z"
-          className="stroke-paper"
-          strokeWidth="1.32"
-        />
-        <path
-          d="M276 160L283 212L298 262M309 134L329 274M345 130L364 274M377 129L390 253M289 160L394 153M284 187Q346 189 397 183M283 220Q351 223 399 216M275 246Q337 256 394 246"
+          d="M210 155Q245 167 274 165L303 129M212 173L253 199L278 196M244 164L253 199L278 166"
           strokeWidth="3.6"
         />
         <path
-          d="M305 128Q315 119 330 129L336 163L313 165Q310 141 305 128Z"
+          d="M253 198C259 223 280 266 305 277Q341 290 383 276Q399 270 402 253C411 222 414 183 410 151Q409 135 398 133Q362 125 303 129"
+          strokeWidth="5.6"
+        />
+        <path
+          d="M253 198C259 223 280 266 305 277Q341 290 383 276Q399 270 402 253C411 222 414 183 410 151Q409 135 398 133Q362 125 303 129"
+          className="stroke-coat-shade"
+          strokeWidth="1.45"
+        />
+        <path
+          d="M273 165Q338 173 411 162M253 199Q323 215 412 198M265 228Q324 249 407 232M328 127Q316 178 316 225Q316 260 327 282M371 129C361 159 358 248 361 281M400 135C392 161 389 253 380 276M288 264Q337 276 399 262"
+          strokeWidth="3.5"
+        />
+        <path d="M287 264Q286 214 305 130" strokeWidth="4" />
+        <path
           className="fill-sage"
-          strokeWidth="3.6"
+          strokeWidth="3.7"
+          d="M299 125Q312 119 332 127L322 173Q305 176 284 165Z"
         />
-        <circle cx="324" cy="152" r="4.2" className="fill-honey" strokeWidth="2.4" />
+        <path
+          className="fill-taupe"
+          strokeWidth="2.5"
+          d="M300 124Q316 119 333 126L331 135Q314 130 297 133Z"
+        />
+        <path
+          d="M314 133L305 169M376 131Q388 131 398 134M375 164l17-1M360 209v13M289 228l-1 6"
+          className="stroke-paper"
+          strokeWidth="1.6"
+        />
+        <circle cx="296" cy="158" r="4.3" className="fill-honey" strokeWidth="2.2" />
+        <circle cx="315" cy="161" r="4.3" className="fill-honey" strokeWidth="2.2" />
         <path
           d="M200 141L226 153Q232 162 218 176L190 161Z"
           className="fill-sage"
           strokeWidth="3.7"
         />
         <circle cx="212" cy="160" r="5" className="fill-honey" strokeWidth="2.4" />
-        <circle cx="257" cy="228" r="4.5" className="fill-honey" strokeWidth="2.4" />
-        <path
-          d="M347 143l3 25M335 157l41-3M320 217l1 7M354 203l1 13"
-          className="stroke-paper"
-          strokeWidth="1.3"
-        />
+        <circle cx="253" cy="199" r="4.5" className="fill-honey" strokeWidth="2.4" />
       </g>
     </g>
   )

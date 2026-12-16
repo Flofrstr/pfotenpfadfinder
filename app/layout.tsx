@@ -2,6 +2,7 @@ import type React from 'react'
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import { ThemeProvider } from '@/components/theme-provider'
+import { SceneClock } from '@/components/scene-clock'
 import './globals.css'
 import { Footer } from '@/components/footer'
 import { PreviewSwitch } from '@/components/preview-switch'
@@ -63,10 +64,12 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <PreviewSwitch />
-          <Header />
-          {children}
-          <Footer />
+          <SceneClock>
+            <PreviewSwitch />
+            <Header />
+            {children}
+            <Footer />
+          </SceneClock>
         </ThemeProvider>
       </body>
     </html>

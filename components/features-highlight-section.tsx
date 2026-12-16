@@ -22,7 +22,7 @@ export function FeaturesHighlightSection() {
       icon: Home,
       title: 'Wie Zuhause',
       description:
-        'Auf die Couch? Ins Bett? Was dein Hund zuhause darf, darf er auch bei mir. Keine neuen Regeln – dein Liebling soll sich genauso wohlfühlen wie daheim.',
+        'Auf die Couch? Ins Bett? Was dein Hund zuhause darf, darf er auch bei mir. So fällt ihm das Einleben leichter.',
     },
     {
       icon: ShieldCheck,
@@ -40,7 +40,7 @@ export function FeaturesHighlightSection() {
       icon: Settings,
       title: 'Individuelle Betreuung',
       description:
-        'Maximal 2-3 Hunde gleichzeitig. Auf Wunsch auch exklusive Einzelbetreuung für deinen Liebling.',
+        'Ich betreue höchstens zwei bis drei Hunde gleichzeitig. Auf Wunsch hat dein Hund mich ganz für sich.',
     },
     {
       icon: Handshake,
@@ -52,7 +52,7 @@ export function FeaturesHighlightSection() {
       icon: Bell,
       title: 'Regelmäßige Updates',
       description:
-        'Du erhältst Foto-Updates per WhatsApp, so weißt du immer, wie es deinem Liebling geht.',
+        'Ich schicke dir Fotos per WhatsApp. So siehst du, wie es deinem Vierbeiner geht.',
     },
   ]
 

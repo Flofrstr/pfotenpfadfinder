@@ -67,7 +67,7 @@
     "placeholder": "z. B. 8,5",
     "autoComplete": "off",
     "maxLength": 6,
-    "required": false
+    "required": true
   },
   {
     "form": "maulkorbberatung",
@@ -78,7 +78,7 @@
     "placeholder": "z. B. 6",
     "autoComplete": "off",
     "maxLength": 6,
-    "required": false
+    "required": true
   },
   {
     "form": "maulkorbberatung",
@@ -89,7 +89,7 @@
     "placeholder": "z. B. 12",
     "autoComplete": "off",
     "maxLength": 6,
-    "required": false
+    "required": true
   },
   {
     "form": "maulkorbberatung",
@@ -100,7 +100,7 @@
     "placeholder": "z. B. 22,5",
     "autoComplete": "off",
     "maxLength": 6,
-    "required": false
+    "required": true
   },
   {
     "form": "maulkorbberatung",
@@ -108,7 +108,7 @@
     "label": "Von vorne",
     "type": "file",
     "autoComplete": "off",
-    "required": false
+    "required": true
   },
   {
     "form": "maulkorbberatung",
@@ -116,7 +116,7 @@
     "label": "Von oben",
     "type": "file",
     "autoComplete": "off",
-    "required": false
+    "required": true
   },
   {
     "form": "maulkorbberatung",
@@ -124,6 +124,6 @@
     "label": "Von der Seite",
     "type": "file",
     "autoComplete": "off",
-    "required": false
+    "required": true
   }
 ]

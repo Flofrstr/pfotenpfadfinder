@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { SITE_DATA } from '@/lib/site-data'
 
-const LAST_SIGNIFICANT_UPDATE = '2026-12-12'
+const LAST_SIGNIFICANT_UPDATE = '2026-12-16'
 
 const HOME_IMAGE_PATHS = [
   '/album/links.jpeg',

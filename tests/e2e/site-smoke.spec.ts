@@ -158,7 +158,7 @@ test.describe('agentenlesbares initiales HTML', () => {
       expect(priceText).toMatch(new RegExp(`(?:^|\\D)${amount}(?:[,.]00)?\\s*€`))
     }
 
-    expect(priceText).toMatch(/0,60\s*€\s*(?:pro Kilometer|\/\s*km)/i)
+    expect(priceText).toMatch(/1,60\s*€\s*(?:pro Kilometer|\/\s*km)/i)
     expect(priceText).toContain('Gevelsberg, Schwelm, Ennepetal, Hasslinghausen')
 
     for (const amount of new Set(requiredPrices)) {
@@ -243,7 +243,7 @@ test.describe('Crawler- und Agenten-Routen', () => {
       `${SITE_DATA.url}/impressum`,
       `${SITE_DATA.url}/datenschutz`,
     ])
-    expect(body.match(/<lastmod>2026-12-12<\/lastmod>/g)).toHaveLength(4)
+    expect(body.match(/<lastmod>2026-12-16<\/lastmod>/g)).toHaveLength(4)
     expect(body).not.toMatch(/<(?:changefreq|priority)>/i)
 
     const homepageImages = [...urlEntries[0].matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(
@@ -283,7 +283,7 @@ test.describe('Crawler- und Agenten-Routen', () => {
 
     expect(body).toMatch(/35,00\s*€/)
     expect(body).toMatch(/40,00\s*€/)
-    expect(body).toMatch(/0,60\s*€[^.]*Kilometer/i)
+    expect(body).toMatch(/1,60\s*€[^.]*Kilometer/i)
     expect(body).toContain(SITE_DATA.contact.email)
     expect(body).not.toContain('PetCareService')
   })

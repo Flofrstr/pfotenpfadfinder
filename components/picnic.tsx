@@ -1,3 +1,4 @@
+import { SeasonArt } from '@/components/season-art'
 import { useId } from 'react'
 import { InkTexture, ScoutLogoDrawing } from '@/components/brand'
 import { SkyToggle } from '@/components/sky-toggle'
@@ -7,34 +8,36 @@ interface MotifProps {
   className?: string
 }
 
-export function Daisies({ className }: MotifProps) {
+export function Daisies({ className, alternate = false }: MotifProps & { alternate?: boolean }) {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 132 95"
-      className={cn('text-ink', className)}
-      stroke="currentColor"
-      fill="none"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M54 88Q53 51 35 31M67 89Q68 67 85 51M19 85l-9-9m16 7-5-12m77 13 7-10m1 11 12-5" />
-      <path
-        className="fill-sage"
-        d="M52 78Q32 78 30 55Q50 62 52 78ZM51 66Q48 42 65 39Q65 55 51 66ZM70 83Q76 67 92 71Q85 85 70 83Z"
-      />
-      <path
-        className="fill-paper"
-        d="M22 18C17 3 35 0 37 16C44 2 58 16 45 24C65 24 59 44 43 34C49 51 31 54 30 37C22 53 7 39 22 31C4 33 4 14 22 18Z"
-      />
-      <circle cx="33" cy="27" r="7" className="fill-honey" />
-      <path
-        className="fill-paper"
-        d="M78 39C77 26 90 26 90 38C100 28 108 41 96 45C109 49 103 61 91 54C91 68 78 65 79 53C65 62 62 46 75 46Q61 34 78 39Z"
-      />
-      <circle cx="85" cy="46" r="5.6" className="fill-honey" />
-    </svg>
+    <SeasonArt className={className} landscape alternate={alternate}>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 132 95"
+        className={cn('text-ink', className)}
+        stroke="currentColor"
+        fill="none"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M54 88Q53 51 35 31M67 89Q68 67 85 51M19 85l-9-9m16 7-5-12m77 13 7-10m1 11 12-5" />
+        <path
+          className="fill-sage"
+          d="M52 78Q32 78 30 55Q50 62 52 78ZM51 66Q48 42 65 39Q65 55 51 66ZM70 83Q76 67 92 71Q85 85 70 83Z"
+        />
+        <path
+          className="fill-paper"
+          d="M22 18C17 3 35 0 37 16C44 2 58 16 45 24C65 24 59 44 43 34C49 51 31 54 30 37C22 53 7 39 22 31C4 33 4 14 22 18Z"
+        />
+        <circle cx="33" cy="27" r="7" className="fill-honey" />
+        <path
+          className="fill-paper"
+          d="M78 39C77 26 90 26 90 38C100 28 108 41 96 45C109 49 103 61 91 54C91 68 78 65 79 53C65 62 62 46 75 46Q61 34 78 39Z"
+        />
+        <circle cx="85" cy="46" r="5.6" className="fill-honey" />
+      </svg>
+    </SeasonArt>
   )
 }
 
@@ -124,6 +127,9 @@ function Breeze() {
         strokeWidth="2.5"
         strokeDasharray="3 9"
       />
+      <g className="picnic-flake" strokeWidth="3">
+        <path d="M32 17v50M10 29l44 25M54 29L10 54M24 24l8 6 8-6M24 59l8-6 8 6M13 39l9-3-1-9M43 55l-1-8 9-3M13 44l9 3-1 8M43 27l-1 9 9 3" />
+      </g>
       <g className="picnic-butterfly" strokeWidth="3">
         <path
           d="M33 48C-7 43 12 8 25 24Q34 31 33 42C42 5 80 37 42 51Q58 70 34 56Q11 69 33 48Z"
@@ -152,7 +158,7 @@ export function Picnic() {
         <svg
           aria-hidden="true"
           viewBox="0 0 100 48"
-          className="absolute top-[12%] left-[22%] hidden w-[9%] fill-sunshine sm:left-[27%] dark:block"
+          className="picnic-stars absolute top-[12%] left-[22%] hidden w-[9%] fill-sunshine sm:left-[27%]"
         >
           <path d="M19 11Q18 22 9 23Q18 24 19 35Q20 24 30 23Q20 22 19 11ZM82 1Q80 13 71 14Q80 15 82 26Q83 15 92 14Q83 12 82 1Z" />
           <circle cx="50" cy="39" r="3" />
@@ -161,7 +167,10 @@ export function Picnic() {
         <Breeze />
         <PicnicDog />
         <Daisies className="picnic-flowers absolute bottom-[5%] left-[2%] w-[17%] max-w-32 sm:left-[22%] sm:w-[9%]" />
-        <Daisies className="picnic-flowers absolute right-[2%] bottom-[8%] w-[14%] max-w-24 -scale-x-100 sm:right-[24%] sm:w-[7%]" />
+        <Daisies
+          alternate
+          className="picnic-flowers absolute right-[2%] bottom-[8%] w-[14%] max-w-24 -scale-x-100 sm:right-[24%] sm:w-[7%]"
+        />
       </div>
     </div>
   )

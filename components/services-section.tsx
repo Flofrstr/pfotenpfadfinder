@@ -226,6 +226,9 @@ export function ServicesSection() {
                           value={getTieredPrice(PRICING.meetAndGreet, numberOfDogs)}
                           perUnit="einmalig"
                         />
+                        <p className="rounded-sm bg-grass px-3 py-2 text-sm font-medium text-fern">
+                          Den Kennenlerntermin bestätige ich dir nach Zahlungseingang.
+                        </p>
                         <PriceItem
                           title="Probetag"
                           subtitle="Max. 12 Stunden"

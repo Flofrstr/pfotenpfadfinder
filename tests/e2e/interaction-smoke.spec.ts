@@ -130,19 +130,19 @@ test('Preisübersicht, Rechner und Carousel sind verständlich bedienbar', async
   await holidaySwitch.press('Space')
   await expect(holidaySwitch).toBeChecked()
   await expect(careCard.locator('data')).toHaveText(['52,5', '60'])
-  await expect(trialCard.locator('data')).toHaveText(['15', '20', '25'])
+  await expect(trialCard.locator('data')).toHaveText(['25', '45', '50'])
   await expect(careCard.getByText('+5€', { exact: true })).toBeVisible()
-  await expect(prices.getByText('0,60 €', { exact: true })).toBeVisible()
+  await expect(prices.getByText('1,60 €', { exact: true })).toBeVisible()
   await twoDogs.focus()
   await twoDogs.press('Enter')
   await expect(twoDogs).toHaveAttribute('aria-pressed', 'true')
   await expect(oneDog).toHaveAttribute('aria-pressed', 'false')
   await expect(careCard.locator('data')).toHaveText(['90', '105'])
-  await expect(trialCard.locator('data')).toHaveText(['15', '30', '40'])
+  await expect(trialCard.locator('data')).toHaveText(['25', '55', '65'])
   await holidaySwitch.press('Enter')
   await expect(holidaySwitch).not.toBeChecked()
   await expect(careCard.locator('data')).toHaveText(['60', '70'])
-  await expect(trialCard.locator('data')).toHaveText(['15', '30', '40'])
+  await expect(trialCard.locator('data')).toHaveText(['25', '55', '65'])
 
   await prices.getByRole('button', { name: 'Gesamtpreis berechnen' }).click()
   await expect(prices.getByRole('heading', { name: 'Preisrechner', exact: true })).toBeFocused()
@@ -157,7 +157,7 @@ test('Preisübersicht, Rechner und Carousel sind verständlich bedienbar', async
     'true',
   )
   await expect(careCard.locator('data')).toHaveText(['85', '100'])
-  await expect(trialCard.locator('data')).toHaveText(['15', '40', '50'])
+  await expect(trialCard.locator('data')).toHaveText(['25', '65', '75'])
 
   await expect(page.getByRole('button', { name: 'Vorheriges Testimonial' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Nächstes Testimonial' })).toBeVisible()
@@ -185,9 +185,9 @@ test('auf Mobilgeräten sind alle Preiskarten sichtbar und die Hundeauswahl bedi
     '150',
   ])
   await expect(prices.getByRole('region', { name: 'Kennenlernen' }).locator('data')).toHaveText([
-    '15',
-    '40',
-    '50',
+    '25',
+    '65',
+    '75',
   ])
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })

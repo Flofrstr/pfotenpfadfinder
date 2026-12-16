@@ -4,7 +4,7 @@ Technische Basis der Pfotenpfadfinder-Website auf Next.js 16, React 19 und Tailw
 
 ## Vorschau
 
-Mit `npm run vorschau` startet die lokale [Website](http://127.0.0.1:3237/). Im [Beratungsformular](http://127.0.0.1:3237/maulkorbberatung#kontakt) lassen sich vier Maße und drei optionale Fotos ergänzen.
+Mit `npm run vorschau` startet die lokale [Website](http://127.0.0.1:3237/). Das [Beratungsformular](http://127.0.0.1:3237/maulkorbberatung#kontakt) erfordert vier Maße und drei Fotos.
 
 Netlify baut für Pull Requests und Branch-Deploys eine Vorschau mit `NEXT_PUBLIC_DEPLOY_PREVIEW=true`. Sie fordert Suchmaschinen zum Ausschluss der Seiten auf. Beide Formulare prüfen die Eingaben lokal und versenden keine Daten. Der Build erzeugt in der Vorschau keine Netlify-Formulare. Die direkten Kontaktlinks bleiben aktiv. Der Link zur Vorschau ist öffentlich.
 

@@ -8,6 +8,6 @@ export const contentType = 'image/png'
 export default function Image() {
   return createSocialImage({
     heading: 'Maulkorb-\nberatung',
-    description: `Individuelle Beratung für ${MUZZLE_PRICING.consultation} €`,
+    description: `Individuelle Beratung ab ${MUZZLE_PRICING.consultation} €`,
   })
 }

@@ -77,12 +77,12 @@ export interface SiteData {
 
 export const PRICING = {
   currency: 'EUR',
-  travelPerKilometer: 0.6,
+  travelPerKilometer: 1.6,
   dayCare: { firstDog: 35, additionalDogs: [25, 25] },
   overnight: { firstDog: 40, additionalDogs: [30, 30] },
-  meetAndGreet: { firstDog: 15, additionalDogs: [0, 0] },
-  trialDay: { firstDog: 20, additionalDogs: [10, 10] },
-  trialOvernight: { firstDog: 25, additionalDogs: [15, 10] },
+  meetAndGreet: { firstDog: 25, additionalDogs: [0, 0] },
+  trialDay: { firstDog: 45, additionalDogs: [10, 10] },
+  trialOvernight: { firstDog: 50, additionalDogs: [15, 10] },
   holidayMultiplier: 1.5,
   neverAlonePerBillingUnit: 5,
 } as const satisfies PricingConfig
@@ -130,8 +130,7 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         question: 'Was kostet die Hundebetreuung?',
-        answer:
-          'Meine Preise für einen Hund:\n\n• Tagesbetreuung (max. 12 Std): 35 € pro Tag\n• Urlaubsbetreuung mit Übernachtung: 40 € pro Tag\n• Kennenlernen (ca. 60 Min inkl. Gassirunde): 15 €\n\nBei mehreren Hunden aus einem Haushalt reduziert sich der Preis pro weiteren Hund. Alle Details und die interaktive Preisübersicht findest du in der Services-Sektion.',
+        answer: `Meine Preise für einen Hund:\n\n• Tagesbetreuung (max. 12 Std): ${PRICING.dayCare.firstDog} € pro Tag\n• Urlaubsbetreuung mit Übernachtung: ${PRICING.overnight.firstDog} € pro Tag\n• Kennenlernen (ca. 60 Min inkl. Gassirunde): ${PRICING.meetAndGreet.firstDog} €\n• Probetag: ${PRICING.trialDay.firstDog} €\n• Probeübernachtung: ${PRICING.trialOvernight.firstDog} €\n• Fahrtkosten: ${PRICING.travelPerKilometer.toFixed(2).replace('.', ',')} € pro Kilometer\n\nBei mehreren Hunden aus einem Haushalt reduziert sich der Preis pro weiteren Hund. Alle Details und die interaktive Preisübersicht findest du in der Services-Sektion.`,
       },
       {
         question: 'Wie läuft die Buchung für Neukunden ab?',
@@ -169,8 +168,7 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         question: 'Kann ich dich und deinen Service vorher kennenlernen?',
-        answer:
-          'Ja, unbedingt! Ein persönliches Kennenlernen (ca. 60 Minuten inkl. gemeinsamer Gassirunde, 15 €) ist der erste Schritt. Dabei lernen wir uns und deinen Hund in Ruhe kennen, besprechen alle Details und schauen, ob die Chemie stimmt. Für die Hundebetreuung findet das Kennenlernen bei mir statt, damit dein Hund die Umgebung erleben kann, in der er zukünftig betreut wird. Natürlich bin ich flexibel und passe mich gerne euren Wünschen an. Wenn alles gut passt, kann anschließend ein Probetag (max. 12 Std.) stattfinden – und bei geplanter Urlaubsbetreuung auch eine Probeübernachtung.',
+        answer: `Ja, unbedingt! Ein persönliches Kennenlernen (ca. 60 Minuten inkl. gemeinsamer Gassirunde, ${PRICING.meetAndGreet.firstDog} €) ist der erste Schritt. Sobald die Zahlung eingegangen ist, bestätige ich dir den Termin. Dabei lernen wir uns und deinen Hund in Ruhe kennen, besprechen alle Details und schauen, ob die Chemie stimmt. Für die Hundebetreuung findet das Kennenlernen bei mir statt, damit dein Hund die Umgebung erleben kann, in der er zukünftig betreut wird. Natürlich bin ich flexibel und passe mich gerne euren Wünschen an. Wenn alles gut passt, kann anschließend ein Probetag (max. 12 Std.) stattfinden – und bei geplanter Urlaubsbetreuung auch eine Probeübernachtung.`,
       },
       {
         question: 'Wie sieht ein Tag bei der Tagesbetreuung aus?',

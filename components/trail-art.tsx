@@ -1,3 +1,4 @@
+import { SeasonArt } from '@/components/season-art'
 import { FetchDogs, PostDog } from '@/components/dog-illustrations'
 import { ScoutLogoDrawing } from '@/components/brand'
 import { cn } from '@/lib/utils'
@@ -115,14 +116,16 @@ export function DogDivider({ className, mail = false }: { className?: string; ma
 
 export function Daisy({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 100 100" aria-hidden="true" className={className}>
-      <g strokeWidth="2.8" className="stroke-ink">
-        <path
-          className="fill-paper"
-          d="M37 29C15 4 53-10 56 24C67-6 97 17 70 35C107 18 105 63 74 55C104 69 81 99 62 70C77 106 29 104 42 71C21 103-2 68 27 58C-7 64-2 24 31 40C5 23 25 7 37 29Z"
-        />
-        <circle className="fill-honey" cx="51" cy="49" r="15" />
-      </g>
-    </svg>
+    <SeasonArt className={className}>
+      <svg viewBox="0 0 100 100" aria-hidden="true" className={className}>
+        <g strokeWidth="2.8" className="stroke-ink">
+          <path
+            className="fill-paper"
+            d="M37 29C15 4 53-10 56 24C67-6 97 17 70 35C107 18 105 63 74 55C104 69 81 99 62 70C77 106 29 104 42 71C21 103-2 68 27 58C-7 64-2 24 31 40C5 23 25 7 37 29Z"
+          />
+          <circle className="fill-honey" cx="51" cy="49" r="15" />
+        </g>
+      </svg>
+    </SeasonArt>
   )
 }

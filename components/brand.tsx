@@ -1,3 +1,4 @@
+import { HatPin } from '@/components/season-art'
 import { useId } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -72,12 +73,14 @@ export function ScoutHatDrawing() {
       <path d="M10 47q6 3 15 2m4-.6 5-.8m4-.5 3-.4M75 48q13 4 21 1" strokeWidth="1.37" />
       <path d="M15 42l6-5M35 38q6 .1 18-2M87 41l5 4" className="stroke-paper" strokeWidth="1.35" />
       <g transform="translate(46 27)">
-        <path
-          d="M-3-4C-4-10 4-10 4-4C10-7 12 1 6 2C10 8 3 11 0 5C-3 11-10 8-6 2C-12 1-10-6-3-4Z"
-          className="fill-paper"
-          strokeWidth="1.85"
-        />
-        <circle cx="0.1" cy="0.45" r="2.85" className="fill-honey" strokeWidth="1.45" />
+        <HatPin>
+          <path
+            d="M-3-4C-4-10 4-10 4-4C10-7 12 1 6 2C10 8 3 11 0 5C-3 11-10 8-6 2C-12 1-10-6-3-4Z"
+            className="fill-paper"
+            strokeWidth="1.85"
+          />
+          <circle cx="0.1" cy="0.45" r="2.85" className="fill-honey" strokeWidth="1.45" />
+        </HatPin>
       </g>
     </g>
   )
@@ -92,6 +95,36 @@ function RestingPaw() {
         strokeWidth="2.7"
       />
       <path d="M7 13L7 6M16 13L16 7" strokeWidth="1.8" />
+    </>
+  )
+}
+
+export function ScoutBackpack() {
+  return (
+    <>
+      <path
+        className="fill-rosewood"
+        d="M246 134C269 133 270 184 250 198L241 196Q264 165 236 140Z"
+      />
+      <path
+        className="fill-ivory"
+        d="M199 149C192 153 193 197 196 205Q198 211 210 211L237 210Q246 210 246 196L246 151L229 143Z"
+      />
+      <path d="M201 156Q198 191 203 207M208 210l-1-34" strokeWidth="2.5" />
+      <path d="M200 148Q195 171 207 174Q230 178 245 170L246 148Z" className="fill-petal" />
+      <path className="fill-petal" d="M217 186h21v18h-21q-4-2 0-18Z" strokeWidth="2.4" />
+      <path className="fill-honey" d="M219 166L227 166L227 181L219 181Z" strokeWidth="2.4" />
+      <path
+        className="fill-coat-cream"
+        d="M199 149Q189 138 202 132L237 131C249 129 250 151 237 151Z"
+      />
+      <path d="M204 132c-9 5-6 19 0 18s6-14 0-13q-4 4 0 6M203 157l9-2m-9 7 9-3" strokeWidth="2.4" />
+      <path
+        d="M213 132Q218 141 214 150L219 150Q224 141 219 132ZM230 132Q235 141 231 150L236 150Q240 141 236 132Z"
+        className="fill-petal"
+        strokeWidth="1.95"
+      />
+      <path className="fill-coat-cream" d="M220 199l6-9 4 5 2-2 3 6Z" strokeWidth="1.65" />
     </>
   )
 }

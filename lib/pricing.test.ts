@@ -13,7 +13,7 @@ describe('getTieredPrice', () => {
   })
 
   it('berücksichtigt ungleiche Staffelpreise', () => {
-    expect(getTieredPrice(PRICING.trialOvernight, 3)).toBe(50)
+    expect(getTieredPrice(PRICING.trialOvernight, 3)).toBe(75)
   })
 
   it('weist nicht unterstützte Hundeanzahlen zurück', () => {

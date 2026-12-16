@@ -73,6 +73,9 @@
   --color-tongue: #dc8988;
   --color-muzzle-ink: #271d20;
   --color-poppy: #da6358;
+  --color-pine: #63846b;
+  --color-night-sky: #263445;
+  --color-winter-day: #e7f2ef;
   --radius-lg: 1rem;
   --radius-md: 0.75rem;
   --radius-sm: 0.5rem;
@@ -465,6 +468,32 @@ body:has(.panorama-hero) .site-header[data-scrolled='false'] {
     background: linear-gradient(var(--background), var(--sky) 62%);
   }
 }
+.picnic:has([data-sky='night']) {
+  --sky: var(--color-night-sky);
+  background: linear-gradient(var(--sky) 25%, color-mix(in srgb, var(--sky) 72%, var(--ridge)) 66%);
+}
+.picnic:has([data-sky='night']) .picnic-stars {
+  display: block;
+}
+.picnic:has([data-sky='night']) .picnic-stars + svg {
+  color: var(--paper);
+}
+.picnic:has([data-sky='day']) {
+  --sky: var(--color-winter-day);
+}
+.dark .picnic:has([data-sky='day']) {
+  background: linear-gradient(var(--sky) 12%, color-mix(in srgb, var(--sky) 52%, var(--ridge)) 70%);
+}
+.picnic:has([data-sky='day']) .picnic-stars + svg {
+  color: var(--ink);
+}
+.picnic-flake,
+.picnic:has([data-season='winter']) .picnic-butterfly {
+  display: none;
+}
+.picnic:has([data-season='winter']) .picnic-flake {
+  display: inline;
+}
 .tape-check {
   background-color: var(--paper);
   background-image:
@@ -496,6 +525,7 @@ body:has(.panorama-hero) .site-header[data-scrolled='false'] {
     animation: tail-wag 440ms ease-in-out 2;
   }
 }
+.picnic:has([data-sky='night']) .picnic-dog,
 .dark .picnic-dog,
 .dark .picnic-flowers {
   filter: drop-shadow(1px 0 var(--ivory)) drop-shadow(-1px 0 var(--ivory))

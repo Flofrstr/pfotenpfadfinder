@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react'
-import { InkTexture, ScoutHead, ScoutLogoDrawing } from '@/components/brand'
+import { ScoutBackpack, InkTexture, ScoutHead, ScoutLogoDrawing } from '@/components/brand'
 import { Eye, Nose } from '@/components/dog-features'
 import { cn } from '@/lib/utils'
 
@@ -52,28 +52,7 @@ export function TrailScout({ className }: DrawingProps) {
         strokeWidth="2.6"
       />
       <g transform="translate(-59 -43) rotate(-8 228 173)" strokeWidth="3.3">
-        <path
-          className="fill-olive"
-          d="M246 134C269 133 270 184 250 198L241 196Q264 165 236 140Z"
-        />
-        <path
-          className="fill-paper"
-          d="M199 149C192 153 193 197 196 205Q198 211 210 211L237 210Q246 210 246 196L246 151L229 143Z"
-        />
-        <path
-          d="M201 156Q198 191 203 207M208 210l-1-34M217 186h21v18h-21q-4-2 0-18Z"
-          strokeWidth="2.5"
-        />
-        <path d="M200 148Q195 171 207 174Q230 178 245 170L246 148Z" className="fill-olive" />
-        <path d="M219 166L227 166L227 181L219 181Z" className="fill-sand" strokeWidth="2.4" />
-        <path
-          className="fill-paper"
-          d="M199 149Q189 138 202 132L237 131C249 129 250 151 237 151Z"
-        />
-        <path
-          d="M204 132c-9 5-6 19 0 18s6-14 0-13q-4 4 0 6M217 132q6 8 1 17M230 132q5 7 2 18M203 157l9-2m-9 7 9-3M220 199l6-9 4 5 2-2 3 6Z"
-          strokeWidth="2.4"
-        />
+        <ScoutBackpack />
       </g>
       <g transform="translate(170 0) scale(1.21) rotate(-5 53 77)" strokeWidth="2.7">
         <ScoutHead />
@@ -272,14 +251,24 @@ export function PostDog({ className }: DrawingProps) {
       <g strokeWidth="3.4">
         {/* The pair on the left side of the panorama, nose to nose with the camera. */}
         <g data-dog="weiss">
-          <path className="fill-paper" d="M64 135Q60 113 88 84L149 81Q176 93 183 135" />
+          <path
+            className="fill-paper"
+            d="M60 135C58 119 62 107 75 99L79 83Q113 71 155 79L161 96Q184 100 188 135"
+          />
           <path
             className="fill-petal"
-            d="M77 99Q62 89 47 98L60 108Q51 114 54 123Q67 121 77 110M79 90Q115 112 157 93L163 106Q112 128 72 102Z"
+            d="M76 90C93 100 136 101 159 88Q164 88 164 93L166 101C152 115 93 119 72 104Q71 97 76 90Z"
           />
-          <path d="M61 102L72 106M62 115L71 108" strokeWidth="2.2" />
+          <path d="M80 96Q80 102 76 106M88 99L85 109M149 99L152 108" strokeWidth="2.1" />
+          <path
+            d="M144 96L155 92L158 104L147 108ZM148 98L152 97L154 102L150 104Z"
+            fillRule="evenodd"
+            className="fill-honey"
+            strokeWidth="1.7"
+          />
+          <path d="M72 120Q79 110 91 120M149 118Q161 107 173 119" strokeWidth="2.3" />
           {/* Short cream ears, a dark-rimmed pink nose and the open pant in the photo. */}
-          <g transform="matrix(.96 0 0 .96 21 -10)">
+          <g transform="matrix(.93 0 0 .89 24 -11)">
             <path
               className="fill-paper"
               d="M126 26Q143 19 153 30C176 35 175 59 159 72Q155 79 154 84Q149 92 137 84Z"
@@ -291,7 +280,7 @@ export function PostDog({ className }: DrawingProps) {
             />
             <path
               className="fill-paper"
-              d="M61 49C63 34 78 28 91 29Q117 26 126 23C143 27 144 47 141 63Q144 78 133 94L133 98L131 97Q124 113 115 124Q101 136 84 120L68 97L65 97L66 94Q52 72 61 49Z"
+              d="M60 49C64 28 78 31 92 27Q112 22 127 25C143 28 145 47 143 63Q146 86 135 96Q129 113 116 122Q101 133 84 119Q69 111 64 96Q51 75 60 49Z"
             />
             <path
               className="fill-coat-shade"
@@ -376,7 +365,7 @@ export function PostDog({ className }: DrawingProps) {
             />
             <path d="M98 77l4-1" strokeWidth="1.6" className="stroke-ivory" />
           </g>
-          <g transform="rotate(5 125 136)">
+          <g transform="rotate(3 125 136) translate(0 4)">
             <path className="fill-paper" d="M85 114Q124 115 168 113L169 157Q121 159 84 157Z" />
             <path d="M87 116L125 141L166 115M87 155L111 133M166 155L142 132" strokeWidth="2.4" />
             <path
@@ -392,25 +381,29 @@ export function PostDog({ className }: DrawingProps) {
         <g data-dog="stehohren">
           <path
             className="fill-coat-chestnut"
-            d="M239 135Q255 120 258 94L260 77L299 70Q321 95 324 135"
+            d="M234 135Q238 115 250 104Q254 94 253 78L306 69Q314 82 314 99Q336 110 334 135"
           />
           <path
             className="fill-paper"
-            d="M253 135L270 130L261 126L280 127L268 106L299 86Q301 106 307 119L307 135Z"
+            d="M256 135Q262 126 259 113Q271 115 264 90L300 79Q299 104 309 110Q302 117 307 135Z"
             stroke="none"
           />
           <path
             className="fill-coat-black"
-            d="M262 114Q281 136 317 115L319 122Q286 142 262 121Z"
+            d="M251 103Q275 116 315 98L319 108Q290 128 249 114Z"
             strokeWidth="2.4"
           />
           <path
             className="fill-coat-chestnut"
-            d="M288 127L301 125L302 132L289 134Z"
+            fillRule="evenodd"
+            d="M257 106L267 108L266 119L255 117ZM260 110L264 111L263 115L259 114Z"
             strokeWidth="1.8"
           />
+          <path d="M302 104L306 114M308 102L312 111" strokeWidth="2.3" className="stroke-sand" />
+          <circle cx="293" cy="124" r="6.3" strokeWidth="2.5" className="fill-honey" />
+          <path d="M291 117L293 121" strokeWidth="2.3" />
           {/* The same pair is visible without the overlapping dog in entdecker.webp. */}
-          <g transform="matrix(.193 0 0 .193 196 -4)" strokeWidth="15.5">
+          <g transform="matrix(.202 0 0 .174 192 -2)" strokeWidth="15.5">
             <path
               className="fill-coat-chestnut"
               d="M259 410Q233 394 204 387Q190 380 175 348C129 306 88 246 85 220C78 192 116 214 145 233C197 274 253 285 281 309Q359 258 439 255C453 211 451 137 497 75C507 57 523 51 538 79Q574 147 563 215Q581 249 568 270Q545 295 533 340C557 420 532 469 513 512Q503 552 493 600Q477 648 431 649Q370 649 357 584Q350 544 307 507Q282 482 259 410Z"
@@ -453,13 +446,13 @@ export function PostDog({ className }: DrawingProps) {
             />
             <path
               className="fill-coat-cocoa"
-              d="M290 444Q308 419 335 442Q314 460 290 444ZM454 403Q461 369 498 380Q490 414 454 403Z"
+              d="M289 445Q308 411 336 441Q313 471 289 445ZM452 402Q464 361 499 380Q488 417 452 402Z"
               strokeWidth="7.5"
             />
             <g fill="currentColor" stroke="none">
-              <circle cx="314" cy="440" r="11.5" />
+              <circle cx="314" cy="440" r="13" />
               <circle cx="476" cy="392" r="13.5" />
-              <circle className="fill-paper" cx="310" cy="435" r="4.2" />
+              <circle className="fill-paper" cx="310" cy="435" r="5.2" />
               <circle className="fill-paper" cx="471" cy="386" r="4.5" />
             </g>
             <path

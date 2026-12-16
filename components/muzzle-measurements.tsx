@@ -23,7 +23,7 @@ interface MeasureInputProps {
 function MeasureInput({ field, value, onChange, enlarged }: MeasureInputProps) {
   const id = enlarged ? 'measure-value' : 'maulkorbberatung-' + field.name
   const [checked, setChecked] = useState(false)
-  const invalid = checked && Boolean(value) && !cmPattern.test(value)
+  const invalid = checked && !cmPattern.test(value)
   return (
     <div className="min-w-0">
       <div className="relative">
@@ -42,6 +42,8 @@ function MeasureInput({ field, value, onChange, enlarged }: MeasureInputProps) {
           autoComplete={field.autoComplete}
           maxLength={field.maxLength}
           placeholder={enlarged ? field.placeholder?.replace('z. B. ', '') : field.placeholder}
+          required={!enlarged && field.required}
+          aria-required={field.required}
           pattern={enlarged ? undefined : cmPattern.source}
           title={cmHint}
           aria-label={enlarged ? field.label + ' in Zentimetern' : undefined}
@@ -60,7 +62,7 @@ function MeasureInput({ field, value, onChange, enlarged }: MeasureInputProps) {
       </div>
       {invalid && (
         <p id={id + '-error'} className="mt-1 text-xs font-medium text-destructive">
-          Bitte eine Zahl über 0 eingeben, z. B. 8,5.
+          {value ? 'Bitte eine Zahl über 0 eingeben, z. B. 8,5.' : 'Bitte trage dieses Maß ein.'}
         </p>
       )}
     </div>
@@ -99,7 +101,7 @@ export function MuzzleMeasurements({ disabled }: MuzzleMeasurementsProps) {
 
   return (
     <fieldset disabled={disabled} className="@container mt-2 min-w-0 border-t pt-5 sm:col-span-2">
-      <legend className="sr-only">Maße deines Hundes in Zentimetern (optional)</legend>
+      <legend className="sr-only">Maße deines Hundes in Zentimetern (Pflichtfelder)</legend>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <h3 className="font-gluten text-2xl font-semibold">So misst du richtig</h3>
         <a
@@ -112,8 +114,8 @@ export function MuzzleMeasurements({ disabled }: MuzzleMeasurementsProps) {
         </a>
       </div>
       <p className="mt-1 text-sm leading-relaxed">
-        Die Maße sind freiwillig. Miss zweimal und trage die Werte in Zentimetern ohne Zugaben ein.
-        Den Hechelraum und die Passform stimme ich mit dir ab.
+        Alle vier Maße sind für die Beratung erforderlich. Miss zweimal und trage die Werte in
+        Zentimetern ohne Zugaben ein. Den Hechelraum und die Passform stimme ich mit dir ab.
       </p>
       <p className="mt-2 text-sm font-semibold text-fern">
         Tippe auf ein Bild, um Schritt für Schritt zu messen.
@@ -242,6 +244,7 @@ export function MuzzleMeasurements({ disabled }: MuzzleMeasurementsProps) {
             </Button>
             <div className="min-w-0 flex-1">
               <MeasureInput
+                key={current.name}
                 field={current}
                 enlarged
                 value={values[current.name] ?? ''}
