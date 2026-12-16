@@ -1,119 +1,72 @@
 'use client'
 
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { TestimonialCard, TestimonialNavigation } from './animated-testimonials-shared'
-import type { Testimonial } from './animated-testimonials-shared'
+import { Button } from '@/components/ui/button'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import Image from 'next/image'
+import { useState } from 'react'
 
-const MotionTestimonials = lazy(() =>
-  import('./animated-testimonials-motion').then(module => ({
-    default: module.AnimatedTestimonialsMotion,
-  })),
-)
-
-interface AnimatedTestimonialsProps {
-  testimonials: Testimonial[]
+interface Testimonial {
+  quote: string
+  name: string
+  designation: string
+  src: string
+  alt: string
 }
 
-export function AnimatedTestimonials({ testimonials }: AnimatedTestimonialsProps) {
-  const [shouldLoadMotion, setShouldLoadMotion] = useState(false)
-  const [fallbackActive, setFallbackActive] = useState(0)
-  const rootRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const element = rootRef.current
-    if (!element || shouldLoadMotion) return undefined
-
-    const observer = new IntersectionObserver(
-      entries => {
-        if (!entries[0]?.isIntersecting) return
-
-        setShouldLoadMotion(true)
-        observer.disconnect()
-      },
-      { rootMargin: '320px 0px', threshold: 0 },
-    )
-
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [shouldLoadMotion])
-
-  const handlePrevious = () => {
-    setFallbackActive(previous => (previous - 1 + testimonials.length) % testimonials.length)
-    setShouldLoadMotion(true)
-  }
-
-  const handleNext = () => {
-    setFallbackActive(previous => (previous + 1) % testimonials.length)
-    setShouldLoadMotion(true)
-  }
-
-  const fallback = (
-    <StaticTestimonials
-      testimonials={testimonials}
-      active={fallbackActive}
-      onPrevious={handlePrevious}
-      onNext={handleNext}
-    />
-  )
-
+export function AnimatedTestimonials({ testimonials }: { testimonials: Testimonial[] }) {
+  const [index, setIndex] = useState(0)
+  const { name, designation, src, quote, alt } = testimonials[index]
   return (
-    <div
-      ref={rootRef}
-      className="mx-auto max-w-sm px-4 py-10 font-sans antialiased md:max-w-5xl md:px-8 lg:px-12"
-      onPointerEnter={() => setShouldLoadMotion(true)}
-      onFocusCapture={() => setShouldLoadMotion(true)}
-    >
-      {shouldLoadMotion ? (
-        <Suspense fallback={fallback}>
-          <MotionTestimonials testimonials={testimonials} initialActive={fallbackActive} />
-        </Suspense>
-      ) : (
-        fallback
-      )}
-    </div>
-  )
-}
-
-interface StaticTestimonialsProps extends AnimatedTestimonialsProps {
-  active: number
-  onPrevious: () => void
-  onNext: () => void
-}
-
-function StaticTestimonials({ testimonials, active, onPrevious, onNext }: StaticTestimonialsProps) {
-  const testimonial = testimonials[active]
-
-  return (
-    <div className="relative grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-16">
-      <div className="order-1">
-        <div className="relative mx-auto h-[400px] w-full max-w-[350px] md:h-[450px]">
-          <div className="absolute inset-0 origin-bottom">
-            <TestimonialCard testimonial={testimonial} />
+    <div className="mx-auto max-w-5xl">
+      <div className="grid items-start gap-8 md:grid-cols-[.8fr_1.2fr] md:gap-16">
+        <div className="print relative mx-auto w-[70%] max-w-[19rem] -rotate-[4deg] self-center p-3 pb-2 md:w-full">
+          <div className="relative aspect-square">
+            <Image key={src} src={src} alt={alt} fill sizes="300px" className="object-cover" />
           </div>
+          <span className="tape tape-check" aria-hidden="true" />
+          <p className="pt-2 text-center font-note text-3xl font-bold">{name}</p>
         </div>
-        <TestimonialNavigation
-          className="mt-6 hidden justify-center gap-4 md:flex"
-          onPrevious={onPrevious}
-          onNext={onNext}
-        />
-      </div>
-
-      <TestimonialNavigation
-        className="order-2 flex justify-center gap-4 md:hidden"
-        onPrevious={onPrevious}
-        onNext={onNext}
-      />
-
-      <div className="order-3 flex flex-col py-4 md:order-2" aria-live="polite" aria-atomic="true">
-        <div>
-          <div className="mb-6">
-            <h3 className="text-2xl font-bold text-black dark:text-white">
-              {testimonial.designation}
-            </h3>
+        <div className="md:pt-5">
+          <div
+            role="group"
+            aria-label="Kundenstimmen"
+            className="mb-6 flex items-center justify-center gap-4 md:justify-start"
+          >
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              className="text-lg"
+              aria-label="Vorheriges Testimonial"
+              onClick={() => setIndex((index + testimonials.length - 1) % testimonials.length)}
+            >
+              <ArrowLeft aria-hidden="true" />
+            </Button>
+            <span className="text-sm font-bold tabular-nums">
+              {index + 1} / {testimonials.length}
+            </span>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              className="text-lg"
+              aria-label="Nächstes Testimonial"
+              onClick={() => setIndex((index + 1) % testimonials.length)}
+            >
+              <ArrowRight aria-hidden="true" />
+            </Button>
           </div>
-          <p className="text-base leading-relaxed text-foreground md:text-lg">
-            {testimonial.quote}
-          </p>
+          <figure aria-live="polite" aria-atomic="true">
+            <blockquote
+              key={src}
+              className="leading-relaxed text-pretty motion-safe:animate-in motion-safe:fade-in lg:text-lg"
+            >
+              „{quote}“
+            </blockquote>
+            <figcaption className="mt-5 -rotate-2 font-note text-3xl font-bold text-fern">
+              {designation}
+            </figcaption>
+          </figure>
         </div>
       </div>
     </div>

@@ -1,28 +1,24 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import { Scout } from '@/components/brand'
+import { Button } from '@/components/ui/button'
 
-export const metadata: Metadata = {
-  title: {
-    absolute: '404: This page could not be found.',
-  },
-}
+export const metadata: Metadata = { title: 'Seite nicht gefunden' }
 
 export default function NotFound() {
   return (
-    <div
-      className="flex h-screen flex-col items-center justify-center text-center"
-      style={{
-        fontFamily:
-          'system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"',
-      }}
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="container flex min-h-[65svh] flex-col items-center justify-center gap-5 py-12 text-center"
     >
-      <div>
-        <h1 className="next-error-h1 m-0 mr-5 inline-block border-r border-black/30 px-0 py-0 pr-6 align-top text-2xl leading-[49px] font-medium dark:border-white/30">
-          404
-        </h1>
-        <div className="inline-block">
-          <h2 className="m-0 text-sm leading-[49px] font-normal">This page could not be found.</h2>
-        </div>
-      </div>
-    </div>
+      <Scout className="size-32" />
+      <p className="eyebrow">Fehler 404</p>
+      <h1 className="section-title">Vom Weg abgekommen?</h1>
+      <p>Diese Seite konnte ich leider nicht finden.</p>
+      <Button asChild variant="sunshine" size="lg">
+        <Link href="/">Zur Startseite</Link>
+      </Button>
+    </main>
   )
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageRobots } from '@/lib/deploy-preview'
 import { SITE_DATA } from '@/lib/site-data'
 
 const title = 'Datenschutzerklärung | Pfotenpfadfinder'
@@ -12,16 +13,13 @@ const socialImage = {
 }
 
 export const metadata: Metadata = {
+  robots: pageRobots,
   title: {
     absolute: title,
   },
   description,
   alternates: {
     canonical: `${SITE_DATA.url}/datenschutz`,
-  },
-  robots: {
-    index: true,
-    follow: true,
   },
   openGraph: {
     type: 'website',
@@ -719,6 +717,11 @@ export default function Datenschutz() {
               Nachricht) an Netlify übermittelt und dort gespeichert. Diese Daten werden
               ausschließlich zur Bearbeitung Ihrer Anfrage verwendet und nicht an Dritte
               weitergegeben.
+            </p>
+            <p className="mb-4 leading-relaxed text-foreground/70">
+              Bei einer Anfrage zur Maulkorbberatung können Sie freiwillig Maße und Fotos Ihres
+              Hundes ergänzen. Auch diese Angaben werden beim Absenden an Netlify übermittelt. Bitte
+              wählen Sie Fotos ohne erkennbare Personen aus.
             </p>
 
             <p className="mb-12 leading-relaxed text-foreground/70">

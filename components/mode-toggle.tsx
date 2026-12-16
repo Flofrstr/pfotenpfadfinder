@@ -1,7 +1,7 @@
 'use client'
 
-import { Moon, Sun } from 'lucide-react'
-import { useTheme } from 'next-themes'
+import { Moon, MoonStar, Sun } from 'lucide-react'
+import { useTheme } from '@/components/theme-provider'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -11,6 +11,38 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useHydrated } from '@/components/use-hydrated'
+
+export function HeaderThemeSwitch() {
+  const ready = useHydrated()
+  const { resolvedTheme, setTheme } = useTheme()
+  const dark = resolvedTheme === 'dark'
+
+  return (
+    <span className="inline-flex size-11 shrink-0 sm:size-12">
+      {ready && (
+        <button
+          type="button"
+          role="switch"
+          aria-label="Dunkelmodus"
+          aria-checked={dark}
+          title={dark ? 'Zum hellen Modus wechseln' : 'Zum dunklen Modus wechseln'}
+          onClick={() => setTheme(dark ? 'light' : 'dark')}
+          className="header-theme grid size-full place-items-center rounded-sm border border-border bg-card text-ink transition-[background-color,border-color,scale] duration-150 ease-out hover:bg-secondary motion-safe:active:scale-[.97] dark:text-sunshine"
+        >
+          {dark ? (
+            <Sun aria-hidden="true" className="size-6 fill-sunshine" strokeWidth={1.8} />
+          ) : (
+            <MoonStar
+              aria-hidden="true"
+              className="size-[1.4rem] fill-sunshine"
+              strokeWidth={1.8}
+            />
+          )}
+        </button>
+      )}
+    </span>
+  )
+}
 
 export function ModeToggle() {
   const { setTheme, theme } = useTheme()

@@ -2,6 +2,12 @@
 
 Technische Basis der Pfotenpfadfinder-Website auf Next.js 16, React 19 und Tailwind CSS.
 
+## Vorschau
+
+Mit `npm run vorschau` startet die lokale [Website](http://127.0.0.1:3237/). Im [Beratungsformular](http://127.0.0.1:3237/maulkorbberatung#kontakt) lassen sich vier Maße und drei optionale Fotos ergänzen.
+
+Netlify baut für Pull Requests und Branch-Deploys eine Vorschau mit `NEXT_PUBLIC_DEPLOY_PREVIEW=true`. Sie fordert Suchmaschinen zum Ausschluss der Seiten auf. Beide Formulare prüfen die Eingaben lokal und versenden keine Daten. Der Build erzeugt in der Vorschau keine Netlify-Formulare. Die direkten Kontaktlinks bleiben aktiv. Der Link zur Vorschau ist öffentlich.
+
 ## Tech Stack
 
 - **Runtime:** Node.js 24 (at least 24.15.0) with npm 12.2.3
@@ -62,7 +68,7 @@ Enable selected `shadcn/*` rules in the `rules` object of `.oxlintrc.json`. See 
 ## Checks before production
 
 - Google reviews are a manually verified snapshot in `lib/google-reviews.ts`, with short excerpts, individual source links and a visible verification date. Update the rating, count, excerpts and date together after checking the Google profile; there is no automatic sync or third-party widget.
-- The hero photo is currently 1600 × 1200 pixels. Its responsive image sizes account for the portrait crop, and it uses quality 90. For more detail on large or high-density displays, replace `public/pfotenpfadfinder.jpg` with a higher-resolution original in the same 4:3 aspect ratio.
+- Check both panorama halves in `public/album` on desktop and mobile.
 
 - Verify in the Netlify dashboard whether Netlify Analytics is actually enabled. Its privacy text is intentionally unchanged until the operator confirms the dashboard state.
-- Use a Deploy Preview to check routes, image delivery, headers, caching and Netlify form detection. Only send a clearly marked form test with explicit operator approval.
+- Use a Deploy Preview to check routes, images, headers, caching and form validation. Test Netlify form detection separately before the production launch.

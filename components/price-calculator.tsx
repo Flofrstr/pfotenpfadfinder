@@ -129,24 +129,20 @@ export function PriceCalculatorContent({
           <CalculatorStep number={1} title="Wie viele Hunde?">
             <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
               {[1, 2, 3].map(count => (
-                <button
+                <Button
                   key={count}
                   type="button"
+                  variant="choice"
                   aria-label={`${count} ${count === 1 ? 'Hund' : 'Hunde'} auswählen`}
                   aria-pressed={numberOfDogs === count}
                   onClick={() => {
                     onNumberOfDogsChange(count)
                     setSingleCare(false)
                   }}
-                  className={cn(
-                    'flex min-h-13 items-center justify-center gap-2 rounded-xl border-2 px-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-safe:active:scale-[0.98]',
-                    numberOfDogs === count
-                      ? 'border-service-accent bg-accent/5'
-                      : 'border-foreground/15 bg-transparent hover:border-service-accent/60',
-                  )}
+                  className="px-2"
                 >
                   {count} {count === 1 ? 'Hund' : 'Hunde'}
-                </button>
+                </Button>
               ))}
             </div>
             <p className="mt-3 text-xs text-foreground/60">
@@ -242,7 +238,6 @@ export function PriceCalculatorContent({
                   )
                 }
                 aria-label="Vorheriger Monat"
-                className="size-11 rounded-xl"
               >
                 <ChevronLeft aria-hidden="true" />
               </Button>
@@ -259,7 +254,6 @@ export function PriceCalculatorContent({
                   )
                 }
                 aria-label="Nächster Monat"
-                className="size-11 rounded-xl"
               >
                 <ChevronRight aria-hidden="true" />
               </Button>
@@ -429,11 +423,7 @@ export function PriceCalculatorContent({
                   : 'Feiertagszuschläge werden automatisch berücksichtigt.'}
               </p>
               {calculation && (
-                <Button
-                  asChild
-                  size="lg"
-                  className="mt-6 h-12 w-full rounded-full bg-service-accent font-semibold text-service-accent-foreground hover:bg-service-accent/85 motion-safe:active:scale-[0.98]"
-                >
+                <Button asChild size="lg" variant="sunshine" className="mt-6 w-full">
                   <a href="#kontakt">Verfügbarkeit anfragen</a>
                 </Button>
               )}
@@ -529,13 +519,13 @@ function CalendarGrid({
             aria-pressed={Boolean(isStart || isEnd)}
             aria-current={isToday ? 'date' : undefined}
             className={cn(
-              'relative flex h-11 w-full items-center justify-center rounded-lg text-sm transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+              'relative flex h-11 w-full items-center justify-center rounded-sm text-sm transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
               isPast && 'cursor-not-allowed text-foreground/25',
               !isPast && !isStart && !isEnd && 'hover:bg-accent/20',
               isToday && 'ring-1 ring-accent/50 ring-inset',
               holiday && !isPast && 'ring-1 ring-service-holiday ring-inset',
               inRange && !isStart && !isEnd && 'rounded-none bg-accent/15',
-              isVisualEnd && !isEnd && 'rounded-r-lg',
+              isVisualEnd && !isEnd && 'rounded-r-sm',
               (isStart || isEnd) &&
                 'bg-service-accent font-semibold text-service-accent-foreground',
             )}
@@ -571,7 +561,7 @@ function TimeButton({ active, onClick, label, sublabel }: TimeButtonProps) {
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'flex flex-col items-center gap-1 rounded-xl border-2 px-2 py-4 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-safe:active:scale-[0.98]',
+        'flex flex-col items-center gap-1 rounded-sm border px-2 py-4 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-safe:active:scale-[0.98]',
         active
           ? 'border-accent bg-accent/15'
           : 'border-foreground/15 bg-transparent hover:border-service-accent/60',

@@ -1,32 +1,44 @@
-import Link from 'next/link'
-import { PawPrintIcon as Paw } from 'lucide-react'
+'use client'
 
-// These static routes keep the copyright year from the production build.
+import { usePathname } from 'next/navigation'
+import { previewLink } from '@/lib/hero-variants'
+import Link from 'next/link'
+import { ArrowUp } from 'lucide-react'
+import { Wordmark } from '@/components/brand'
+import { ModeToggle } from '@/components/mode-toggle'
+import { Button } from '@/components/ui/button'
+
 const currentYear = new Date().getFullYear()
 
 export function Footer() {
+  const pathname = usePathname()
   return (
-    <footer className="relative z-10 w-full border-t border-foreground/10 bg-background py-6">
-      <div className="container px-4 md:px-6">
-        <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-          <div className="flex items-center gap-2">
-            <Paw className="h-5 w-5 text-accent" />
-            <p className="text-sm text-foreground/70">
-              © {currentYear} Pfotenpfadfinder. Alle Rechte vorbehalten.
-            </p>
-          </div>
-
-          <nav aria-label="Rechtliches und Kontakt" className="flex gap-4 sm:gap-6">
-            <Link href="/impressum" className="text-sm transition-colors hover:text-accent">
-              Impressum
-            </Link>
-            <Link href="/datenschutz" className="text-sm transition-colors hover:text-accent">
-              Datenschutz
-            </Link>
-            <Link href="/#kontakt" className="text-sm transition-colors hover:text-accent">
-              Kontakt
-            </Link>
-          </nav>
+    <footer className="border-t bg-background">
+      <div className="container flex flex-col items-center justify-between gap-6 py-9 text-sm xl:flex-row">
+        <Link href={previewLink(pathname, '/#hero')} aria-label="Pfotenpfadfinder – Startseite">
+          <Wordmark />
+        </Link>
+        <nav aria-label="Rechtliches und Kontakt" className="flex gap-4 font-semibold sm:gap-6">
+          <Link href="/impressum" className="hover:underline">
+            Impressum
+          </Link>
+          <Link href="/datenschutz" className="hover:underline">
+            Datenschutz
+          </Link>
+          <Link href={previewLink(pathname, '/#kontakt')} className="hover:underline">
+            Kontakt
+          </Link>
+        </nav>
+        <div className="flex flex-wrap items-center justify-center gap-3 text-center">
+          <span className="text-muted-foreground">
+            © {currentYear} Pfotenpfadfinder. Alle Rechte vorbehalten.
+          </span>
+          <ModeToggle />
+          <Button asChild size="icon" variant="outline">
+            <a href="#main-content" aria-label="Zum Seitenanfang">
+              <ArrowUp className="size-5" aria-hidden="true" />
+            </a>
+          </Button>
         </div>
       </div>
     </footer>

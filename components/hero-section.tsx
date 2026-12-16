@@ -1,62 +1,57 @@
-import Image from 'next/image'
-import Link from 'next/link'
-
-import { HeroViewportController } from '@/components/hero-viewport'
-import { Button } from '@/components/ui/button'
+import { ArrowDown, MapPin } from 'lucide-react'
+import { CollageFilm } from '@/components/film-hero'
+import { DepthPortrait } from '@/components/depth-portrait'
+import { Daisy, DogDivider } from '@/components/trail-art'
 
 export function HeroSection() {
   return (
-    <section
-      id="hero"
-      aria-labelledby="hero-heading"
-      className="relative flex w-full items-center justify-center overflow-hidden"
-      style={{ height: '100svh' }}
-    >
-      <HeroViewportController targetId="hero" />
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/pfotenpfadfinder.jpg"
-          alt="Frau mit Brille kniet auf Waldweg zwischen zwei Hunden"
-          fill
-          className="object-cover object-[center_30%]"
-          // Account for the 4:3 photo being enlarged to cover a portrait viewport.
-          sizes="(max-aspect-ratio: 4/3) 133.34lvh, 100vw"
-          quality={90}
-          loading="eager"
-          fetchPriority="high"
-        />
-        <div className="absolute inset-0 bg-background/60 dark:bg-background/45" />
-      </div>
-
-      <div className="relative z-10 container px-6 py-16 md:px-6 md:py-24 lg:py-32">
-        <div className="mx-auto max-w-3xl space-y-6 text-center">
-          <div className="inline-block">
-            <span className="inline-block rounded-full bg-accent px-4 py-2 text-xs font-semibold tracking-wider text-accent-foreground uppercase shadow-lg sm:text-sm">
-              Glückliche Pfoten, sorglose Stunden
-            </span>
-          </div>
-          <p className="font-gluten text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl lg:text-6xl">
-            Mit Herz und Pfote an der Seite deines Lieblings
-          </p>
-          <h1
-            id="hero-heading"
-            className="mx-auto max-w-2xl font-sans text-base text-foreground sm:text-lg md:text-xl"
-          >
-            Professionelle Hundebetreuung und Gassi-Service in Gevelsberg
-          </h1>
-          <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:justify-center">
-            <Button
-              asChild
-              size="lg"
-              className="w-full bg-accent text-accent-foreground hover:bg-accent/90 sm:w-auto"
+    <section id="hero" aria-labelledby="hero-heading">
+      <DepthPortrait />
+      <div className="container pt-10 text-center md:pt-14">
+        <p className="mb-5 -rotate-3 font-note text-[clamp(1.38rem,5.9vw,2.2rem)] leading-tight font-bold text-berry md:mb-8 md:text-[min(2.49vw,2.25rem)]">
+          Glückliche Pfoten, sorglose Stunden
+        </p>
+        <h1
+          id="hero-heading"
+          className="section-title mx-auto max-w-[16em] text-balance max-sm:text-[clamp(1.9rem,8vw,3rem)]"
+        >
+          Mit{' '}
+          <span className="relative inline-block text-berry">
+            Herz
+            <svg
+              viewBox="0 0 170 18"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              className="absolute -bottom-[.05em] left-0 h-[.21em] w-full fill-blush"
             >
-              <Link href="#kontakt">Jetzt Kontakt aufnehmen</Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
-              <Link href="#preise">Unsere Services</Link>
-            </Button>
+              <path d="M1 12Q58-3 167 9Q173 14 164 14Q67 7 5 17Z" />
+            </svg>
+          </span>{' '}
+          und <span className="text-fern">Pfote</span> an der Seite deines Lieblings
+        </h1>
+        <p className="mt-4 flex items-center justify-center gap-1.5 text-[.8rem] font-semibold text-balance sm:text-base md:mt-6 md:text-[min(1.3vw,1.1rem)]">
+          <MapPin className="size-[1.32em] shrink-0 text-accent" aria-hidden="true" />
+          Professionelle Hundebetreuung in Gevelsberg
+        </p>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[.77rem] max-[365px]:gap-x-3 max-[365px]:text-[.7rem] sm:gap-x-6 sm:text-sm md:mt-8 lg:gap-x-8 lg:text-[.95rem]">
+          <CollageFilm />
+          <div className="flex items-center justify-center gap-6">
+            <a href="#preise" className="text-link">
+              Unsere Services <ArrowDown className="size-4" aria-hidden="true" />
+            </a>
+            <a
+              href="#kontakt"
+              className="inline-flex min-h-11 items-center font-medium text-muted-foreground hover:underline"
+            >
+              Jetzt Kontakt aufnehmen
+            </a>
           </div>
         </div>
+      </div>
+
+      <div className="pointer-events-none relative bg-[linear-gradient(to_top,var(--grass)_0_13px,transparent_13px)] pb-3">
+        <DogDivider className="mt-2 md:mt-2" />
+        <Daisy className="absolute bottom-1 left-[15%] w-[clamp(2rem,4vw,4.5rem)] rotate-12" />
       </div>
     </section>
   )

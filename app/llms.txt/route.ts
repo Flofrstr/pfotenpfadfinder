@@ -1,4 +1,4 @@
-import { SITE_DATA } from '@/lib/site-data'
+import { MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
 
 export const dynamic = 'force-static'
 
@@ -34,15 +34,19 @@ Die Anfahrt innerhalb des Servicegebiets kostet ${formatEuro(pricing.travelPerKi
 
 - Tagesbetreuung bis 12 Stunden: ${formatEuro(pricing.dayCare.firstDog)}, jeder weitere Hund ${formatEuro(pricing.dayCare.additionalDogs[0])}
 - Urlaubsbetreuung mit Übernachtung: ${formatEuro(pricing.overnight.firstDog)}, jeder weitere Hund ${formatEuro(pricing.overnight.additionalDogs[0])}
-- Gassi-Service, 30 Minuten: ab ${formatEuro(pricing.walk30.firstDog)}
-- Gassi-Service, 60 Minuten: ab ${formatEuro(pricing.walk60.firstDog)}
 - Kennenlernen mit Gassirunde: ${formatEuro(pricing.meetAndGreet.firstDog)}
 - Probetag: ab ${formatEuro(pricing.trialDay.firstDog)}
 - Probeübernachtung: ab ${formatEuro(pricing.trialOvernight.firstDog)}
 - An Feiertagen gilt der Faktor ${pricing.holidayMultiplier.toLocaleString('de-DE')}.
 - Die Nie-allein-Pauschale beträgt ${formatEuro(pricing.neverAlonePerBillingUnit)} je abrechenbarem Tag oder Nacht.
 
-## Voraussetzungen
+## Maulkorbberatung in Gevelsberg
+
+- Individuelle Beratung: ${formatEuro(MUZZLE_PRICING.consultation)}
+- Hochwertiger Maulkorb: ab ${formatEuro(MUZZLE_PRICING.muzzleFrom)}
+${MUZZLE_PRICING.adjustments.map(({ name, price }) => `- ${name}: ${formatEuro(price)}`).join('\n')}
+
+## Voraussetzungen für die Hundebetreuung
 
 ${SITE_DATA.requirements.map(requirement => `- ${requirement}`).join('\n')}
 
@@ -52,6 +56,7 @@ Für Übernachtungsbetreuung sind vorab ein Kennenlernen, ein Probetag und eine 
 
 - [Homepage](${SITE_DATA.url}/)
 - [Über mich](${SITE_DATA.url}/#about)
+- [Maulkorbberatung](${SITE_DATA.url}/maulkorbberatung)
 - [Leistungen und Preise](${SITE_DATA.url}/#preise)
 - [Häufige Fragen](${SITE_DATA.url}/#faq)
 - [Kontakt](${SITE_DATA.url}/#kontakt)

@@ -1,22 +1,27 @@
 import type React from 'react'
 import type { Metadata } from 'next'
-import { Gluten, Montserrat } from 'next/font/google'
+import localFont from 'next/font/local'
+import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
 import { Footer } from '@/components/footer'
+import { PreviewSwitch } from '@/components/preview-switch'
 import { Header } from '@/components/header'
 import { SITE_DATA } from '@/lib/site-data'
 
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  preload: false,
+const montserrat = localFont({
+  src: '../public/fonts/montserrat.woff2',
+  weight: '100 900',
   variable: '--font-montserrat',
 })
-
-const gluten = Gluten({
-  subsets: ['latin'],
-  weight: '700',
-  preload: false,
+const gluten = localFont({
+  src: '../public/fonts/gluten.woff2',
+  weight: '100 900',
   variable: '--font-gluten',
+})
+const caveat = localFont({
+  src: '../public/fonts/caveat.woff2',
+  weight: '400 700',
+  variable: '--font-caveat',
 })
 
 export const metadata: Metadata = {
@@ -42,9 +47,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="de" suppressHydrationWarning>
+    <html lang="de" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
-        className={`${montserrat.variable} ${gluten.variable} bg-background font-sans text-foreground`}
+        className={`${montserrat.variable} ${gluten.variable} ${caveat.variable} bg-background font-sans text-foreground`}
       >
         <a
           href="#main-content"
@@ -52,9 +57,17 @@ export default function RootLayout({
         >
           Zum Hauptinhalt springen
         </a>
-        <Header />
-        {children}
-        <Footer />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <PreviewSwitch />
+          <Header />
+          {children}
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   )

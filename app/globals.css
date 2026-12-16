@@ -2,146 +2,536 @@
 @import 'tw-animate-css';
 
 @source '../*.{js,ts,jsx,tsx,mdx}';
-
 @custom-variant dark (&:is(.dark *));
+@custom-variant short-landscape (@media (width >= 35rem) and (height <= 36rem));
 
 @utility container {
   margin-inline: auto;
-  padding-inline: 2rem;
-  @media (width >= --theme(--breakpoint-sm)) {
-    max-width: none;
-  }
-  @media (width >= 1400px) {
-    max-width: 1400px;
-  }
+  width: 100%;
+  max-width: 1400px;
+  padding-inline: clamp(1.25rem, 5.5vw, 5rem);
 }
 
-@theme {
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-service-accent: hsl(var(--service-accent));
-  --color-service-accent-foreground: hsl(var(--service-accent-foreground));
-  --color-service-holiday: hsl(var(--service-holiday));
-
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
-
+@theme inline {
   --font-sans: var(--font-montserrat);
   --font-gluten: var(--font-gluten);
+  --font-note: var(--font-caveat);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--accent);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--primary-foreground);
+  --color-service-accent: var(--primary);
+  --color-service-accent-foreground: var(--primary-foreground);
+  --color-service-holiday: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--primary-foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-olive: var(--olive);
+  --color-fern: var(--fern);
+  --color-blush: var(--blush);
+  --color-sand: var(--sand);
+  --color-paper: var(--paper);
+  --color-ivory: var(--ivory);
+  --color-meadow: var(--meadow);
+  --color-taupe: var(--taupe);
+  --color-petal: var(--petal);
+  --color-honey: var(--honey);
+  --color-grass: var(--grass);
+  --color-ridge: var(--ridge);
+  --color-sunshine: var(--sunshine);
+  --color-sage: var(--sage);
+  --color-berry: var(--berry);
+}
+@theme {
+  /* Pigments stay the same on the light and dark paper. */
+  --color-coat-black: #474141;
+  --color-coat-smoke: #887b75;
+  --color-coat-silver: #c4b8aa;
+  --color-coat-shade: #e6ddd1;
+  --color-coat-night: #302d30;
+  --color-coat-cocoa: #85503b;
+  --color-coat-chestnut: #b4633f;
+  --color-coat-ginger: #df9359;
+  --color-coat-wheat: #f0bf80;
+  --color-coat-cream: #fae5c4;
+  --color-ice-blue: #a3d8e6;
+  --color-rosewood: #96595a;
+  --color-nose-pink: #c68e86;
+  --color-tongue: #dc8988;
+  --color-muzzle-ink: #271d20;
+  --color-poppy: #da6358;
+  --radius-lg: 1rem;
+  --radius-md: 0.75rem;
+  --radius-sm: 0.5rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
-}
-
-@layer utilities {
   :root {
-    --background: 24 33% 94%;
-    --foreground: 32 67% 16%;
-    --card: 24 33% 94%;
-    --card-foreground: 32 67% 16%;
-    --popover: 24 33% 94%;
-    --popover-foreground: 32 67% 16%;
-    --primary: 32 67% 16%;
-    --primary-foreground: 24 33% 94%;
-    --secondary: 24 33% 90%;
-    --secondary-foreground: 32 67% 16%;
-    --muted: 24 33% 90%;
-    --muted-foreground: 32 67% 32%;
-    --accent: 329 27% 40%;
-    --accent-foreground: 24 33% 94%;
-    --service-accent: 316 38% 70%;
-    --service-accent-foreground: 32 67% 16%;
-    --service-holiday: 35 75% 32%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 24 33% 94%;
-    --border: 32 67% 85%;
-    --input: 32 67% 85%;
-    --ring: var(--accent);
-    --radius: 0.5rem;
+    --ink: #3a2a21;
+    --depth-shadow: rgb(33 21 9 / 35%);
+    --letter-shadow: rgb(0 0 0 / 65%);
+    --photo-shade: rgb(0 0 0 / 72%);
+    --olive: #757058;
+    --blush: #b98580;
+    --taupe: #835b46;
+    --ivory: #ecd6c3;
+    --petal: #e6aaa1;
+    --honey: #e8b65f;
+    --sage: #b6b790;
+    --berry: #a44842;
+    --sand: #ddc0a7;
+    --paper: #fffcf5;
+    --meadow: #4b624c;
+    --fern: #465e43;
+    --grass: #e2e9cf;
+    --ridge: #c7d6ac;
+    --sky: #e7f2ef;
+    --sunshine: #ffda84;
+    --background: #fff9ee;
+    --foreground: var(--ink);
+    --card: var(--paper);
+    --primary: #4b654b;
+    --primary-foreground: var(--paper);
+    --secondary: #f8ebdc;
+    --muted-foreground: #67594e;
+    --accent: var(--taupe);
+    --destructive: #a23832;
+    --border: #dfd1c1;
+    --input: #baab9d;
   }
-
   .dark {
-    --service-holiday: 39 74% 70%;
-    --background: 32 67% 10%;
-    --foreground: 24 33% 94%;
-    --card: 32 67% 10%;
-    --card-foreground: 24 33% 94%;
-    --popover: 32 67% 10%;
-    --popover-foreground: 24 33% 94%;
-    --primary: 24 33% 94%;
-    --primary-foreground: 32 67% 10%;
-    --secondary: 32 67% 15%;
-    --secondary-foreground: 24 33% 94%;
-    --muted: 32 67% 15%;
-    --muted-foreground: 24 33% 70%;
-    --accent: 329 27% 65%;
-    --accent-foreground: 32 67% 10%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 24 33% 94%;
-    --border: 32 67% 20%;
-    --input: 32 67% 20%;
+    --grass: #27392f;
+    --ridge: #395040;
+    --sky: #263445;
+    --background: #24231f;
+    --foreground: #fff3e5;
+    --card: #332c25;
+    --secondary: #3a312b;
+    --primary: #d3d6a9;
+    --primary-foreground: #252319;
+    --fern: var(--primary);
+    --accent: #efbcb2;
+    --blush: #d89c92;
+    --berry: #f0aca6;
+    --meadow: #25392e;
+    --muted-foreground: #d5c6b7;
+    --border: #594f43;
+    --input: #7d7061;
+    --destructive: #ffaba2;
   }
-
-  body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
-  }
-
-  /* Add a new utility to automatically apply Gluten to all headings */
-  h1,
-  h2 {
-    font-family: var(--font-gluten), sans-serif;
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
   }
   html {
     @apply motion-safe:scroll-smooth;
+    --header-height: 4.7rem;
+    scroll-padding-top: var(--header-height);
+    @media (width >= 40rem) {
+      --header-height: 5.75rem;
+    }
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
   }
+  /* A single tiled grain gives the flat inks a paper finish. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    background: url('/grain.svg') repeat;
+    opacity: 0.048;
+    mix-blend-mode: multiply;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-gluten), sans-serif;
+  }
+  button:enabled,
+  summary {
+    cursor: pointer;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 5px;
+  }
+  ::selection {
+    background: var(--ivory);
+    color: var(--ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      transition-duration: 0s !important;
+    }
+  }
+}
+
+@layer components {
+  .text-link {
+    @apply inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-blush decoration-2 underline-offset-6 transition-colors hover:text-accent;
+  }
+  .dark .dog-pack,
+  .ink-drawing {
+    filter: drop-shadow(1.1px 0 var(--paper)) drop-shadow(-1.1px 0 var(--paper))
+      drop-shadow(0 1.1px var(--paper)) drop-shadow(0 -1.1px var(--paper));
+  }
+  .eyebrow {
+    @apply flex items-center gap-2.5 text-[.7rem] font-bold tracking-[.14em] text-accent uppercase sm:text-xs;
+  }
+  .section-title {
+    @apply text-[clamp(2.4rem,4.6vw,4.4rem)] leading-[.99] font-extrabold tracking-[-.031em] text-balance;
+  }
+  .copy {
+    @apply text-base leading-[1.8] font-medium text-pretty text-foreground/85 lg:text-[1.075rem];
+  }
+  .print {
+    @apply bg-paper text-ink;
+    box-shadow:
+      0 2px 3px rgb(52 32 19 / 8%),
+      0 12px 24px -8px rgb(52 32 19 / 22%);
+  }
+  .tape {
+    @apply absolute -top-[5%] left-[28%] h-[13%] w-[45%] -rotate-6 bg-sand/90;
+    clip-path: polygon(
+      1% 0,
+      100% 1%,
+      98% 15%,
+      100% 30%,
+      98% 54%,
+      100% 80%,
+      98.5% 100%,
+      0 99%,
+      1.5% 78%,
+      0 62%,
+      2% 38%,
+      0 20%
+    );
+  }
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+@keyframes greeting {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(12%) scale(0.92);
+  }
+  14%,
+  83% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes calm-greeting {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+}
+.bark {
+  animation: greeting 1.65s var(--ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bark {
+    animation-name: calm-greeting;
+    animation-duration: 1.65s !important;
+  }
+}
+body:has(.preview-switch) {
+  --preview-height: 2.75rem;
+}
+#hero {
+  scroll-margin-top: var(--preview-height, 0px);
+}
+
+/* Reserve the same space over the photograph in both header states. */
+body:has(.panorama-hero) .site-header {
+  margin-bottom: calc(-1 * var(--header-height));
+}
+body:has(.panorama-hero) .site-header[data-scrolled='false'] {
+  background-color: transparent;
+  color: var(--paper);
+  text-shadow: 0 1px 5px var(--letter-shadow);
+  & .header-contact {
+    text-shadow: none;
+  }
+  @media (hover: hover) {
+    & :is(nav a, button[aria-controls]):hover {
+      background: transparent;
+      color: var(--sunshine);
+    }
+  }
+}
+.panorama-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--header-height) * 1.45);
+  background: linear-gradient(
+    to bottom,
+    var(--photo-shade),
+    color-mix(in srgb, var(--photo-shade) 68%, transparent) 43%,
+    transparent
+  );
+}
+.panorama-heart {
+  color: var(--berry);
+}
+.panorama-hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+.panorama-copy {
+  align-items: center;
+  text-align: center;
+  padding: clamp(1.5rem, 5svh, 3.5rem) 1rem clamp(1rem, 3svh, 2rem);
+}
+.panorama-copy h1 {
+  margin-top: 0.4em;
+  font-size: min(8.65vw, 3rem);
+  line-height: 1.1;
+}
+.panorama-copy p:first-child {
+  font-size: clamp(0.65rem, 3.2vw, 1.05rem);
+}
+.panorama-copy p.font-note {
+  margin-top: 0.6em;
+  font-size: min(6.6vw, 2rem);
+  color: var(--accent);
+}
+.panorama-links {
+  justify-content: center;
+  align-items: stretch;
+  margin-top: 1.55rem;
+}
+@media (width < 30rem) {
+  .panorama-links {
+    width: min(100%, 19rem);
+    flex-direction: column;
+  }
+}
+@media (width >= 48rem) and (aspect-ratio >= 1),
+  (width >= 65rem),
+  (width >= 35rem) and (height <= 36rem) {
+  .panorama-hero {
+    color: var(--paper);
+  }
+  .panorama-photo {
+    grid-area: 1/1;
+  }
+  .panorama-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(0 0 0 / 44%), rgb(0 0 0 / 48%) 34%, transparent 62%);
+  }
+  .panorama-heart {
+    color: var(--sunshine);
+  }
+  .panorama-copy {
+    grid-area: 1/1;
+    align-self: start;
+    justify-content: center;
+    min-height: min(100%, calc(100svh - var(--preview-height, 0px)));
+    text-align: left;
+    align-items: start;
+    padding: calc(var(--header-height) + 1rem) 5.5vw 1.75rem;
+    text-shadow:
+      0 1px 3px var(--letter-shadow),
+      0 1px 14px var(--letter-shadow);
+  }
+  .panorama-copy h1 {
+    font-size: clamp(2rem, min(4.05vw, 7.8svh), 5rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    text-shadow:
+      0 2px 6px var(--letter-shadow),
+      0 4px 26px var(--letter-shadow);
+  }
+  .panorama-copy p:first-child {
+    font-size: clamp(0.8rem, 1.2vw, 1.12rem);
+  }
+  .panorama-copy p.font-note {
+    font-size: clamp(1.5rem, 2.25vw, 2.7rem);
+    color: var(--paper);
+  }
+  .panorama-links {
+    justify-content: start;
+    margin-top: clamp(1rem, 3.5svh, 3rem);
+  }
+  .panorama-links a {
+    font-size: clamp(0.8rem, 1.1vw, 0.94rem);
+    padding-inline: clamp(0.75rem, 1.4vw, 1.25rem);
+    text-shadow: none;
+  }
+  .panorama-links a:last-child {
+    border-color: transparent;
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+  @media (hover: hover) {
+    .panorama-links a:last-child:hover {
+      background-color: var(--ivory);
+    }
+  }
+  @media (width < 65rem) {
+    .panorama-copy {
+      padding: var(--header-height) 3.25vw 1rem;
+    }
+    .panorama-copy h1 {
+      font-size: clamp(1.65rem, 3.54vw, 1.95rem);
+    }
+  }
+  @media (width < 56rem) {
+    .panorama-links {
+      flex-wrap: nowrap;
+      gap: 0.625rem;
+    }
+    .panorama-links a {
+      text-wrap: balance;
+      max-width: 10.5rem;
+      line-height: 1.35;
+      padding: 0.4rem 0.8rem;
+    }
+    .panorama-links svg {
+      display: none;
+    }
+  }
+}
+@media (width >= 35rem) and (height <= 36rem) {
+  .panorama-copy {
+    padding: var(--header-height) 3vw 0.6rem;
+  }
+  .panorama-copy h1 {
+    font-size: min(3.3vw, 7.75svh);
+  }
+  .panorama-copy p:first-child,
+  .panorama-links a {
+    font-size: clamp(0.65rem, 1.34vw, 0.84rem);
+  }
+  .panorama-copy p.font-note {
+    font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+  }
+  .panorama-links {
+    margin-top: 0.65rem;
+  }
+  .panorama-links a {
+    min-height: 2.75rem;
+    padding: 0.45rem 0.8rem;
+  }
+  @media (width < 48rem) {
+    .panorama-copy p:first-child {
+      max-width: 37vw;
+    }
+    .panorama-links a {
+      max-width: 21vw;
+      padding-inline: 0.4rem;
+    }
+  }
+}
+
+/* A little patch of sky between the photo album and Michelle's story. */
+.picnic {
+  height: clamp(8.5rem, 17.5vw, 17rem);
+  background: linear-gradient(var(--sky), var(--background) 70%);
+}
+@media (width < 48rem) and (height > 36rem) {
+  .picnic {
+    background: linear-gradient(var(--background), var(--sky) 62%);
+  }
+}
+.tape-check {
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 9px, var(--check) 9px 18px),
+    repeating-linear-gradient(0deg, transparent 0 9px, var(--check) 9px 18px);
+  --check: color-mix(in srgb, var(--petal) 58%, transparent);
+  opacity: 0.94;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .nav-brand svg,
+  .picnic-butterfly {
+    transition: transform 240ms var(--ease-out);
+    transform-origin: center bottom;
+  }
+  .nav-brand:hover svg {
+    transform: rotate(-7deg);
+  }
+  .picnic-butterfly {
+    transform-box: fill-box;
+  }
+  .picnic:has(.picnic-dog:hover) .picnic-butterfly {
+    transform: translate(-6px, -7px) rotate(-13deg);
+  }
+  .sky-toggle:enabled:hover {
+    transform: rotate(9deg);
+  }
+  .picnic-dog:hover .picnic-tail {
+    transform-origin: 242px 103px;
+    animation: tail-wag 440ms ease-in-out 2;
+  }
+}
+.dark .picnic-dog,
+.dark .picnic-flowers {
+  filter: drop-shadow(1px 0 var(--ivory)) drop-shadow(-1px 0 var(--ivory))
+    drop-shadow(0 1px var(--ivory)) drop-shadow(0 -1px var(--ivory));
+}
+
+@keyframes tail-wag {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  36% {
+    transform: rotate(-15deg);
+  }
+  72% {
+    transform: rotate(7deg);
+  }
+}
+@layer components {
+  .pen-mark {
+    position: relative;
+    display: inline-block;
+  }
+  .pen-mark::after {
+    content: '';
+    position: absolute;
+    inset: auto 1% -0.08em 0;
+    height: 0.13em;
+    border-top: 0.075em solid var(--blush);
+    border-radius: 50%;
+    transform: rotate(-1.5deg);
+  }
+}
+
+.paper-card {
+  box-shadow:
+    0 3px 0 color-mix(in srgb, var(--ink) 8%, transparent),
+    0 14px 40px -20px var(--depth-shadow);
 }

@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { CONTACT_FORM_FIELDS } from '@/components/contact-form-fields'
+import { contactFields, formNames } from '@/components/contact-form-fields'
 
 interface HtmlField {
   tagName: 'input' | 'textarea'
@@ -42,19 +42,24 @@ function getFields(html: string): HtmlField[] {
     .filter((field): field is HtmlField => Boolean(field))
 }
 
-describe('statischer Netlify-Formular-Blueprint', () => {
-  const fields = getFields(blueprint)
+describe.each(formNames)('statisches Netlify-Formular %s', name => {
+  const forms = [...blueprint.matchAll(/<form\b[^>]*>[\s\S]*?<\/form>/gi)].map(match => match[0])
+  const matching = forms.filter(form => readAttribute(form.split('>')[0], 'name') === name)
+  const markup = matching[0] ?? ''
+  const fields = getFields(markup)
+  const expected = contactFields(name)
 
   it('verwendet dieselben fachlichen Felder wie das sichtbare Formular', () => {
+    expect(matching).toHaveLength(1)
     const blueprintFieldNames = fields
       .map(field => field.name)
-      .filter(name => name !== 'form-name' && name !== 'bot-field')
+      .filter(fieldName => fieldName !== 'form-name' && fieldName !== 'bot-field')
 
-    expect(blueprintFieldNames).toEqual(CONTACT_FORM_FIELDS.map(field => field.name))
+    expect(blueprintFieldNames).toEqual(expected.map(field => field.name))
     expect(new Set(blueprintFieldNames).size).toBe(blueprintFieldNames.length)
   })
 
-  it.each(CONTACT_FORM_FIELDS)('$name spiegelt Typ, Limits und Browser-Hinweise', field => {
+  it.each(expected)('$name spiegelt Typ, Limits und Browser-Hinweise', field => {
     const blueprintField = fields.find(candidate => candidate.name === field.name)
 
     expect(blueprintField, `Feld ${field.name} fehlt in ${blueprintPath}`).toBeDefined()
@@ -65,26 +70,29 @@ describe('statischer Netlify-Formular-Blueprint', () => {
       field.type === 'textarea' ? undefined : field.type,
     )
     expect(readAttribute(blueprintField.source, 'autocomplete')).toBe(field.autoComplete)
-    expect(readAttribute(blueprintField.source, 'maxlength')).toBe(String(field.maxLength))
+    expect(readAttribute(blueprintField.source, 'maxlength')).toBe(field.maxLength?.toString())
     expect(hasBooleanAttribute(blueprintField.source, 'required')).toBe(field.required)
   })
 
   it('sendet an den statischen Netlify-Pfad statt an den Next.js-Handler', () => {
-    const form = /<form\b[^>]*>/i.exec(blueprint)?.[0]
+    const form = /<form\b[^>]*>/i.exec(markup)?.[0]
 
     expect(form).toBeDefined()
     if (!form) throw new Error(`Formular fehlt in ${blueprintPath}`)
 
-    expect(readAttribute(form, 'name')).toBe('contact')
+    expect(readAttribute(form, 'name')).toBe(name)
     expect(readAttribute(form, 'action')).toBe('/contact-form.html')
     expect(readAttribute(form, 'method')?.toUpperCase()).toBe('POST')
+    expect(readAttribute(form, 'enctype')).toBe(
+      name === 'maulkorbberatung' ? 'multipart/form-data' : undefined,
+    )
     expect(readAttribute(form, 'data-netlify')).toBe('true')
     expect(readAttribute(form, 'netlify-honeypot')).toBe('bot-field')
 
     const formNameFields = fields.filter(field => field.name === 'form-name')
     expect(formNameFields).toHaveLength(1)
     expect(readAttribute(formNameFields[0].source, 'type')).toBe('hidden')
-    expect(readAttribute(formNameFields[0].source, 'value')).toBe('contact')
+    expect(readAttribute(formNameFields[0].source, 'value')).toBe(name)
   })
 
   it('nutzt einen textuellen Honeypot und verhindert die Indexierung', () => {

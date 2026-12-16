@@ -10,10 +10,11 @@ interface SocialImageOptions {
 
 export async function createSocialImage({
   heading = 'Dein Hund.\nIn guten Händen.',
-  description = 'Hundebetreuung & Gassi-Service',
+  description = 'Hundebetreuung',
 }: SocialImageOptions = {}) {
-  const [photo, headingFont, bodyFont, css] = await Promise.all([
+  const [photo, logo, headingFont, bodyFont, css] = await Promise.all([
     readFile(join(process.cwd(), 'public/pfotenpfadfinder.jpg')),
+    readFile(join(process.cwd(), 'app/icon.png')),
     readFile(join(process.cwd(), 'public/fonts/Gluten-Bold.ttf')),
     readFile(join(process.cwd(), 'public/fonts/Inter_18pt-Regular.ttf')),
     readFile(join(process.cwd(), 'app/globals.css'), 'utf8'),
@@ -23,7 +24,7 @@ export async function createSocialImage({
   const color = (name: string) => {
     const value = lightTheme.match(new RegExp(`--${name}:\\s*([^;]+);`))?.[1]
     if (!value) throw new Error(`Missing social image color token: ${name}`)
-    return `hsl(${value.trim().split(/\s+/).join(', ')})`
+    return value.trim()
   }
 
   return new ImageResponse(
@@ -35,7 +36,7 @@ export async function createSocialImage({
         position: 'relative',
         overflow: 'hidden',
         background: color('background'),
-        color: color('foreground'),
+        color: color('ink'),
         fontFamily: 'Inter',
         padding: 56,
       }}
@@ -63,13 +64,13 @@ export async function createSocialImage({
             fontSize: 42,
           }}
         >
-          <svg width="46" height="46" viewBox="0 0 24 24" fill={color('accent')}>
-            <ellipse cx="5" cy="8" rx="2.5" ry="3.3" transform="rotate(-25 5 8)" />
-            <ellipse cx="10" cy="4.5" rx="2.5" ry="3.3" />
-            <ellipse cx="16" cy="5" rx="2.5" ry="3.3" transform="rotate(15 16 5)" />
-            <ellipse cx="20" cy="10" rx="2.5" ry="3.3" transform="rotate(30 20 10)" />
-            <path d="M5 18c0-3 4-8 7-8s7 5 7 8c0 5-5 2-7 2s-7 3-7-2Z" />
-          </svg>
+          {/* oxlint-disable-next-line nextjs/no-img-element */}
+          <img
+            src={`data:image/png;base64,${logo.toString('base64')}`}
+            alt=""
+            width={86}
+            height={86}
+          />
           {SITE_DATA.name}
         </div>
         <div
@@ -80,7 +81,7 @@ export async function createSocialImage({
             fontWeight: 700,
             fontSize: 64,
             lineHeight: 1.12,
-            marginTop: 68,
+            marginTop: 48,
             maxWidth: 620,
           }}
         >
@@ -98,13 +99,13 @@ export async function createSocialImage({
               width: 64,
               height: 6,
               borderRadius: 3,
-              background: color('accent'),
+              background: color('taupe'),
               marginBottom: 12,
             }}
           />
           <div style={{ display: 'flex', fontSize: 24 }}>Gevelsberg & Umgebung</div>
           <div style={{ display: 'flex', fontSize: 19, color: color('muted-foreground') }}>
-            Gassi gehen. Wohlfühlen. Dazugehören.
+            Wohlfühlen. Dazugehören.
           </div>
         </div>
       </div>

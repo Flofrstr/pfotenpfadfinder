@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
+import { pageRobots } from '@/lib/deploy-preview'
 import { SITE_DATA } from '@/lib/site-data'
 
 const title = 'Impressum | Pfotenpfadfinder'
 const description =
-  'Impressum und Anbieterinformationen von Pfotenpfadfinder, Hundebetreuung und Gassi-Service in Gevelsberg.'
+  'Impressum und Anbieterinformationen von Pfotenpfadfinder, Hundebetreuung in Gevelsberg.'
 const socialImage = {
   url: '/impressum/opengraph-image?v=20260928',
   width: 1200,
@@ -12,16 +13,13 @@ const socialImage = {
 }
 
 export const metadata: Metadata = {
+  robots: pageRobots,
   title: {
     absolute: title,
   },
   description,
   alternates: {
     canonical: `${SITE_DATA.url}/impressum`,
-  },
-  robots: {
-    index: true,
-    follow: true,
   },
   openGraph: {
     type: 'website',

@@ -1,10 +1,14 @@
 import type { MetadataRoute } from 'next'
 import { SITE_DATA } from '@/lib/site-data'
 
-const LAST_SIGNIFICANT_UPDATE = '2026-08-25'
+const LAST_SIGNIFICANT_UPDATE = '2026-12-12'
 
 const HOME_IMAGE_PATHS = [
-  '/pfotenpfadfinder.jpg',
+  '/album/links.jpeg',
+  '/album/rechts.jpeg',
+  '/pfoten/schlappohren.webp',
+  '/pfoten/wald.webp',
+  '/pfoten/tag.webp',
   '/ueber_mich_michelle-plus-hunde.jpeg',
   '/Wilma.jpeg',
   '/Pino.jpeg',
@@ -21,6 +25,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: SITE_DATA.url,
       lastModified: LAST_SIGNIFICANT_UPDATE,
       images: HOME_IMAGE_PATHS.map(path => new URL(path, SITE_DATA.url).href),
+    },
+    {
+      url: `${SITE_DATA.url}/maulkorbberatung`,
+      lastModified: LAST_SIGNIFICANT_UPDATE,
     },
     {
       url: `${SITE_DATA.url}/impressum`,

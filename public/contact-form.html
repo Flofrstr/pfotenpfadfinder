@@ -22,7 +22,35 @@
       <input type="text" name="name" autocomplete="name" maxlength="100" required />
       <input type="email" name="email" autocomplete="email" maxlength="254" required />
       <input type="tel" name="phone" autocomplete="tel" maxlength="30" />
+      <input type="text" name="zeitraum" autocomplete="off" maxlength="150" />
       <textarea name="message" autocomplete="off" maxlength="5000" required></textarea>
+    </form>
+    <form
+      name="maulkorbberatung"
+      action="/contact-form.html"
+      method="POST"
+      enctype="multipart/form-data"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      hidden
+    >
+      <input type="hidden" name="form-name" value="maulkorbberatung" />
+      <label style="position: absolute; width: 1px; height: 1px; overflow: hidden">
+        Dieses Feld nicht ausfüllen:
+        <input type="text" name="bot-field" tabindex="-1" autocomplete="off" />
+      </label>
+      <input type="text" name="name" autocomplete="name" maxlength="100" required />
+      <input type="email" name="email" autocomplete="email" maxlength="254" required />
+      <input type="tel" name="phone" autocomplete="tel" maxlength="30" />
+      <input type="text" name="anlass" autocomplete="off" maxlength="150" />
+      <textarea name="message" autocomplete="off" maxlength="5000" required></textarea>
+      <input type="text" name="schnauzenlaenge" autocomplete="off" maxlength="6" />
+      <input type="text" name="schnauzenbreite" autocomplete="off" maxlength="6" />
+      <input type="text" name="kopfbreite" autocomplete="off" maxlength="6" />
+      <input type="text" name="schnauzenumfang" autocomplete="off" maxlength="6" />
+      <input type="file" name="foto_vorne" autocomplete="off" />
+      <input type="file" name="foto_oben" autocomplete="off" />
+      <input type="file" name="foto_seite" autocomplete="off" />
     </form>
   </body>
 </html>

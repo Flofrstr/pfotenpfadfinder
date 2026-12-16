@@ -28,6 +28,28 @@
     "required": false
   },
   {
+    "form": "contact",
+    "name": "zeitraum",
+    "label": "Betreuungszeitraum",
+    "optionalLabel": "(optional)",
+    "type": "text",
+    "placeholder": "z. B. 12. bis 16. Mai",
+    "autoComplete": "off",
+    "maxLength": 150,
+    "required": false
+  },
+  {
+    "form": "maulkorbberatung",
+    "name": "anlass",
+    "label": "Wofür braucht ihr den Maulkorb?",
+    "optionalLabel": "(optional)",
+    "type": "text",
+    "placeholder": "z. B. für die Bahnfahrt",
+    "autoComplete": "off",
+    "maxLength": 150,
+    "required": false
+  },
+  {
     "name": "message",
     "label": "Nachricht",
     "type": "textarea",
@@ -35,5 +57,73 @@
     "autoComplete": "off",
     "maxLength": 5000,
     "required": true
+  },
+  {
+    "form": "maulkorbberatung",
+    "name": "schnauzenlaenge",
+    "label": "Schnauzenlänge",
+    "type": "text",
+    "measurement": "Miss auf dem Nasenrücken ab ca. 1 cm vor dem inneren Augenwinkel bis zur Nasenspitze.",
+    "placeholder": "z. B. 8,5",
+    "autoComplete": "off",
+    "maxLength": 6,
+    "required": false
+  },
+  {
+    "form": "maulkorbberatung",
+    "name": "schnauzenbreite",
+    "label": "Schnauzenbreite",
+    "type": "text",
+    "measurement": "Miss ca. 1 cm vor dem inneren Augenwinkel die Schnauzenbreite mit dem Lineal gerade von Seite zu Seite.",
+    "placeholder": "z. B. 6",
+    "autoComplete": "off",
+    "maxLength": 6,
+    "required": false
+  },
+  {
+    "form": "maulkorbberatung",
+    "name": "kopfbreite",
+    "label": "Kopfbreite",
+    "type": "text",
+    "measurement": "Miss die breiteste Stelle des Kopfes ca. 1 cm vor den Ohren. Halte das Lineal waagerecht von einer Kopfseite zur anderen. Die Ohren misst du nicht mit.",
+    "placeholder": "z. B. 12",
+    "autoComplete": "off",
+    "maxLength": 6,
+    "required": false
+  },
+  {
+    "form": "maulkorbberatung",
+    "name": "schnauzenumfang",
+    "label": "Schnauzenumfang",
+    "type": "text",
+    "measurement": "Lege das Maßband ca. 1 cm vor dem inneren Augenwinkel einmal um die geschlossene Schnauze. Nicht zuziehen.",
+    "placeholder": "z. B. 22,5",
+    "autoComplete": "off",
+    "maxLength": 6,
+    "required": false
+  },
+  {
+    "form": "maulkorbberatung",
+    "name": "foto_vorne",
+    "label": "Von vorne",
+    "type": "file",
+    "autoComplete": "off",
+    "required": false
+  },
+  {
+    "form": "maulkorbberatung",
+    "name": "foto_oben",
+    "label": "Von oben",
+    "type": "file",
+    "autoComplete": "off",
+    "required": false
+  },
+  {
+    "form": "maulkorbberatung",
+    "name": "foto_seite",
+    "label": "Von der Seite",
+    "type": "file",
+    "autoComplete": "off",
+    "required": false
   }
 ]
