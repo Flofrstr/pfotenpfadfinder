@@ -170,6 +170,42 @@ export function SeasonArt({
   )
 }
 
+export function PicnicHat({ children }: { children: ReactNode }) {
+  const { christmasHat } = useScene()
+  if (!christmasHat) return children
+
+  return (
+    <g data-hat="christmas" strokeWidth="2.65">
+      <path
+        className="fill-berry-red"
+        d="M16 43C19 30 25 12 41 6Q53 1 74 9C89 15 100 19 108 31Q102 38 96 37L78 29L89 47Z"
+      />
+      <path className="fill-holly-red" stroke="none" d="M53 7Q77 12 88 39L73 31Q66 13 53 7Z" />
+      <path className="fill-berry-red" d="M67 10Q80 16 84 26Q90 37 102 37L108 29Q97 17 74 9" />
+      <path
+        d="M28 34Q31 24 40 19M43 16l3-1M78 14q11 4 16 10"
+        className="stroke-petal"
+        strokeWidth="2"
+      />
+      <path d="M68 26q6 2 11 8M23 37l4-3" strokeWidth="1.75" />
+      <path
+        className="fill-paper"
+        d="M13 39Q13 34 19 34Q22 30 28 31Q33 28 40 30Q46 27 52 29Q59 26 65 29Q72 27 77 30Q87 28 89 34C99 35 100 41 98 46Q101 51 96 54Q94 59 87 57Q82 60 76 57Q70 58 65 55Q59 57 53 55Q47 57 40 56Q34 59 28 57Q21 60 18 57C9 59 6 54 8 50Q4 44 13 39Z"
+      />
+      <path
+        className="stroke-sand"
+        d="M14 49q2 5 7 3m4 0 3-1M76 51q9 4 13 0M36 35l-5 1"
+        strokeWidth="1.9"
+      />
+      <path
+        className="fill-paper"
+        d="M100 29Q99 24 105 24Q109 20 113 24Q120 23 119 29Q125 33 120 37Q120 44 114 43Q109 49 105 44Q98 46 98 39Q92 34 100 29Z"
+      />
+      <path className="stroke-sand" d="M103 37q2 4 7 3" strokeWidth="2" />
+    </g>
+  )
+}
+
 export function HatPin({ children }: { children: ReactNode }) {
   const { season } = useScene()
   if (season === 'winter')

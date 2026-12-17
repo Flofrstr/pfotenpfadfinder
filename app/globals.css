@@ -50,7 +50,6 @@
   --color-petal: var(--petal);
   --color-honey: var(--honey);
   --color-grass: var(--grass);
-  --color-ridge: var(--ridge);
   --color-sunshine: var(--sunshine);
   --color-sage: var(--sage);
   --color-berry: var(--berry);
@@ -74,8 +73,8 @@
   --color-muzzle-ink: #271d20;
   --color-poppy: #da6358;
   --color-pine: #63846b;
-  --color-night-sky: #263445;
-  --color-winter-day: #e7f2ef;
+  --color-berry-red: #db403c;
+  --color-holly-red: #a02b33;
   --radius-lg: 1rem;
   --radius-md: 0.75rem;
   --radius-sm: 0.5rem;
@@ -101,8 +100,6 @@
     --meadow: #4b624c;
     --fern: #465e43;
     --grass: #e2e9cf;
-    --ridge: #c7d6ac;
-    --sky: #e7f2ef;
     --sunshine: #ffda84;
     --background: #fff9ee;
     --foreground: var(--ink);
@@ -118,8 +115,6 @@
   }
   .dark {
     --grass: #27392f;
-    --ridge: #395040;
-    --sky: #263445;
     --background: #24231f;
     --foreground: #fff3e5;
     --card: #332c25;
@@ -458,40 +453,91 @@ body:has(.panorama-hero) .site-header[data-scrolled='false'] {
   }
 }
 
-/* A little patch of sky between the photo album and Michelle's story. */
+/* The time of day belongs to the scene, independently of the page's paper colour. */
 .picnic {
-  height: clamp(8.5rem, 17.5vw, 17rem);
-  background: linear-gradient(var(--sky), var(--background) 70%);
+  height: clamp(10rem, 19vw, 19rem);
 }
-@media (width < 48rem) and (height > 36rem) {
-  .picnic {
-    background: linear-gradient(var(--background), var(--sky) 62%);
-  }
+.landscape {
+  --line: #524337;
+  --cloud: var(--paper);
+  --shine: var(--paper);
+  background: linear-gradient(var(--zenith), var(--horizon) 58%);
+}
+.landscape[data-landscape='spring'] {
+  --zenith: #bce3e4;
+  --horizon: #fff3da;
+  --haze: #a7c7ae;
+  --far: #84ad83;
+  --bank: #9dc47d;
+  --water: #89cacf;
+  --ground: #ccdf94;
+  --blossom: #f6acae;
+}
+.landscape[data-landscape='summer'] {
+  --zenith: #92d3e6;
+  --horizon: #fff4d6;
+  --haze: #92bfb4;
+  --far: #578d7a;
+  --water: #77c4cc;
+  --bank: #f9d58f;
+  --ground: #c1d57f;
+}
+.landscape[data-landscape='autumn'] {
+  --zenith: #f6bc95;
+  --horizon: #fff0c8;
+  --haze: #de9a72;
+  --far: #b96849;
+  --bank: #e48d42;
+  --ground: #efb865;
+  --track: #ffdda4;
+  --rust: #ce5635;
+  --gold: #f5a436;
+  --shine: #ffda84;
+}
+.landscape[data-landscape='winter'] {
+  --zenith: #91b9d1;
+  --horizon: #f8e9dc;
+  --haze: #9eafbf;
+  --far: #7492a8;
+  --bank: #bed6e0;
+  --ground: #eff8f8;
+  --snow: var(--paper);
+  --pine: #466c60;
 }
 .picnic:has([data-sky='night']) {
-  --sky: var(--color-night-sky);
-  background: linear-gradient(var(--sky) 25%, color-mix(in srgb, var(--sky) 72%, var(--ridge)) 66%);
-}
-.picnic:has([data-sky='night']) .picnic-stars {
-  display: block;
-}
-.picnic:has([data-sky='night']) .picnic-stars + svg {
-  color: var(--paper);
-}
-.picnic:has([data-sky='day']) {
-  --sky: var(--color-winter-day);
-}
-.dark .picnic:has([data-sky='day']) {
-  background: linear-gradient(var(--sky) 12%, color-mix(in srgb, var(--sky) 52%, var(--ridge)) 70%);
-}
-.picnic:has([data-sky='day']) .picnic-stars + svg {
-  color: var(--ink);
+  .landscape {
+    --zenith: #14213d;
+    --horizon: #505b78;
+    --cloud: #566580;
+    --line: #25283b;
+    --snow: #d3e3ed;
+  }
+  .landscape[data-landscape='winter'] {
+    --haze: #566888;
+    --far: #334864;
+    --bank: #829db9;
+    --ground: #becfe1;
+  }
+  .landscape-art {
+    opacity: 0.58;
+  }
+  .landscape[data-landscape='winter'] .landscape-art {
+    opacity: 1;
+  }
+  .picnic-stars {
+    display: block;
+  }
+  .picnic-breeze {
+    color: var(--paper);
+  }
 }
 .picnic-flake,
-.picnic:has([data-season='winter']) .picnic-butterfly {
+.picnic-leaf,
+.picnic:has([data-landscape='winter'], [data-landscape='autumn']) .picnic-butterfly {
   display: none;
 }
-.picnic:has([data-season='winter']) .picnic-flake {
+.picnic:has([data-landscape='winter']) .picnic-flake,
+.picnic:has([data-landscape='autumn']) .picnic-leaf {
   display: inline;
 }
 .tape-check {
@@ -525,9 +571,8 @@ body:has(.panorama-hero) .site-header[data-scrolled='false'] {
     animation: tail-wag 440ms ease-in-out 2;
   }
 }
-.picnic:has([data-sky='night']) .picnic-dog,
-.dark .picnic-dog,
-.dark .picnic-flowers {
+.picnic:has([data-sky='night']) :is(.picnic-dog, .picnic-flowers),
+.dark .picnic-flowers:not(.picnic *) {
   filter: drop-shadow(1px 0 var(--ivory)) drop-shadow(-1px 0 var(--ivory))
     drop-shadow(0 1px var(--ivory)) drop-shadow(0 -1px var(--ivory));
 }

@@ -1,6 +1,9 @@
-import { SeasonArt } from '@/components/season-art'
+import { PicnicHat, SeasonArt } from '@/components/season-art'
 import { useId } from 'react'
-import { InkTexture, ScoutLogoDrawing } from '@/components/brand'
+import { InkTexture, ScoutHatDrawing, ScoutLogoDrawing } from '@/components/brand'
+import { PicnicLandscape } from '@/components/picnic-landscape'
+import { SeasonSwitcher } from '@/components/season-switcher'
+import { isDeployPreview } from '@/lib/deploy-preview'
 import { SkyToggle } from '@/components/sky-toggle'
 import { cn } from '@/lib/utils'
 
@@ -47,7 +50,7 @@ function PicnicDog() {
   return (
     <svg
       aria-hidden="true"
-      className="picnic-dog relative h-full max-w-[64%] text-ink sm:max-w-[52%]"
+      className="picnic-dog relative mb-[2%] max-h-[92%] w-[57%] self-end text-ink sm:mb-[1%] sm:h-[95%] sm:w-auto sm:max-w-[48%]"
       viewBox="0 0 340 166"
       fill="none"
       stroke="currentColor"
@@ -102,7 +105,13 @@ function PicnicDog() {
           strokeWidth="2.3"
         />
         <g transform="translate(49 9) scale(1.19)" strokeWidth="2.45">
-          <ScoutLogoDrawing />
+          <ScoutLogoDrawing
+            hat={
+              <PicnicHat>
+                <ScoutHatDrawing />
+              </PicnicHat>
+            }
+          />
         </g>
         <circle cx="271" cy="119" r="16" className="fill-honey" />
         <path d="M263 109q14 1 11 21M284 116q-9-4-10-9" className="stroke-paper" />
@@ -115,7 +124,7 @@ function Breeze() {
   return (
     <svg
       aria-hidden="true"
-      className="absolute right-[2%] bottom-[54%] w-[23%] max-w-64 overflow-visible text-foreground sm:right-[10%] sm:bottom-[29%]"
+      className="picnic-breeze absolute top-[3%] right-[21%] w-[17%] max-w-60 overflow-visible text-ink sm:top-[9%] sm:right-[17%] sm:w-[14%]"
       viewBox="0 0 250 120"
       stroke="currentColor"
       strokeLinecap="round"
@@ -130,12 +139,16 @@ function Breeze() {
       <g className="picnic-flake" strokeWidth="3">
         <path d="M32 17v50M10 29l44 25M54 29L10 54M24 24l8 6 8-6M24 59l8-6 8 6M13 39l9-3-1-9M43 55l-1-8 9-3M13 44l9 3-1 8M43 27l-1 9 9 3" />
       </g>
+      <g className="picnic-leaf stroke-ink" strokeWidth="3">
+        <path className="fill-poppy" d="M47 58Q14 61 10 16Q57 14 47 58Z" />
+        <path d="M21 25L54 66M40 48l-15-6m7-5 1-10" />
+      </g>
       <g className="picnic-butterfly" strokeWidth="3">
         <path
           d="M33 48C-7 43 12 8 25 24Q34 31 33 42C42 5 80 37 42 51Q58 70 34 56Q11 69 33 48Z"
           className="fill-petal stroke-ink"
         />
-        <path d="M35 44l1-9m-3 0-5-11" />
+        <path className="stroke-ink" d="M35 44l1-9m-3 0-5-11" />
       </g>
     </svg>
   )
@@ -143,35 +156,30 @@ function Breeze() {
 
 export function Picnic() {
   return (
-    <div className="picnic relative isolate">
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 240"
-        preserveAspectRatio="none"
-        className="absolute inset-0 size-full"
-      >
-        <path className="fill-ridge" d="M0 103Q208 50 531 145Q759 185 1046 119T1440 112V240H0Z" />
-        <path className="fill-grass" d="M0 154C365 206 450 103 777 134S1233 195 1440 131V240H0Z" />
-      </svg>
-      <div className="relative mx-auto flex h-full max-w-[100rem] justify-center">
-        <SkyToggle className="top-[4%] left-[5%] h-[43%] sm:left-[15%]" />
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 100 48"
-          className="picnic-stars absolute top-[12%] left-[22%] hidden w-[9%] fill-sunshine sm:left-[27%]"
-        >
-          <path d="M19 11Q18 22 9 23Q18 24 19 35Q20 24 30 23Q20 22 19 11ZM82 1Q80 13 71 14Q80 15 82 26Q83 15 92 14Q83 12 82 1Z" />
-          <circle cx="50" cy="39" r="3" />
-          <circle cx="46" cy="6" r="2" />
-        </svg>
-        <Breeze />
-        <PicnicDog />
-        <Daisies className="picnic-flowers absolute bottom-[5%] left-[2%] w-[17%] max-w-32 sm:left-[22%] sm:w-[9%]" />
-        <Daisies
-          alternate
-          className="picnic-flowers absolute right-[2%] bottom-[8%] w-[14%] max-w-24 -scale-x-100 sm:right-[24%] sm:w-[7%]"
-        />
+    <div id="landschaft">
+      <div className="picnic relative isolate">
+        <PicnicLandscape />
+        <div className="relative mx-auto flex h-full max-w-[100rem] justify-center">
+          <SkyToggle className="top-[1%] left-[17%] h-[31%] min-h-11 sm:left-[18%] sm:h-[36%]" />
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 100 48"
+            className="picnic-stars absolute top-[6%] left-[52%] hidden w-[7%] fill-sunshine sm:left-[54%]"
+          >
+            <path d="M19 11Q18 22 9 23Q18 24 19 35Q20 24 30 23Q20 22 19 11ZM82 1Q80 13 71 14Q80 15 82 26Q83 15 92 14Q83 12 82 1Z" />
+            <circle cx="50" cy="39" r="3" />
+            <circle cx="46" cy="6" r="2" />
+          </svg>
+          <Breeze />
+          <PicnicDog />
+          <Daisies className="picnic-flowers absolute bottom-[4%] left-[7%] w-[15%] max-w-32 sm:left-[19%] sm:w-[9%] md:left-[21%] lg:left-[22%]" />
+          <Daisies
+            alternate
+            className="picnic-flowers absolute right-[6%] bottom-[8%] w-[14%] max-w-24 -scale-x-100 sm:right-[20%] sm:w-[7%] md:right-[22%] lg:right-[24%]"
+          />
+        </div>
       </div>
+      {(isDeployPreview || process.env.NODE_ENV === 'development') && <SeasonSwitcher />}
     </div>
   )
 }

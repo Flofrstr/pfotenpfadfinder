@@ -515,9 +515,11 @@ test('Der Himmel folgt der Berliner Uhrzeit und die Wiese wechselt mit der Jahre
   await page.clock.install({ time: new Date('2026-08-31T21:59:20Z') })
   await page.goto('/')
   const field = page.locator('.picnic')
+  await expect(field.locator('[data-landscape]')).toHaveAttribute('data-landscape', 'summer')
   await expect(field.locator('[data-season=summer]')).toHaveCount(2)
   await expect(field.locator('.sky-toggle')).toHaveAttribute('data-sky', 'night')
   await page.clock.fastForward(61_000)
+  await expect(field.locator('[data-landscape]')).toHaveAttribute('data-landscape', 'autumn')
   await expect(field.locator('[data-season=autumn]')).toHaveCount(2)
   await page.clock.fastForward(12 * 60 * 60 * 1000)
   await expect(field.locator('.sky-toggle')).toHaveAttribute('data-sky', 'day')
@@ -526,13 +528,47 @@ test('Der Himmel folgt der Berliner Uhrzeit und die Wiese wechselt mit der Jahre
   await expect(field.locator('.sky-toggle')).toHaveAttribute('data-sky', 'day')
 })
 
+test('Die Weihnachtsmütze verschwindet am 27. Dezember um Mitternacht, der Schnee bleibt', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date('2026-12-26T23:59:30+01:00') })
+  await page.goto('/')
+  const field = page.locator('.picnic')
+  const hat = field.locator('[data-hat=christmas]')
+  await expect(hat).toBeVisible()
+  await page.clock.fastForward(31_000)
+  await expect(hat).toHaveCount(0)
+  await expect(field.locator('[data-landscape=winter]')).toBeVisible()
+})
+
+test('Der Himmel wechselt an den Sonnenzeiten in Gevelsberg unabhängig vom Farbschema', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+  await page.clock.install({ time: new Date('2026-12-17T08:29:30+01:00') })
+  await page.goto('/')
+  const sky = page.locator('.picnic .sky-toggle')
+  await expect(sky).toHaveAttribute('data-sky', 'night')
+  await page.clock.fastForward(31_000)
+  await expect(sky).toHaveAttribute('data-sky', 'day')
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await page.getByRole('banner').getByRole('switch').click()
+  await expect(page.locator('html')).toHaveClass(/light/)
+  await page.clock.fastForward((7 * 60 + 52) * 60_000)
+  await expect(sky).toHaveAttribute('data-sky', 'day')
+  await page.clock.fastForward(60_000)
+  await expect(sky).toHaveAttribute('data-sky', 'night')
+  await page.getByRole('banner').getByRole('switch').click()
+  await expect(sky).toHaveAttribute('data-sky', 'night')
+})
+
 test('Sonne und Mond wechseln das Farbschema auf beiden Seiten auch per Tastatur', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' })
   await page.goto('/')
-  const sun = page.getByRole('button', { name: 'Nachtmodus einschalten' })
-  const moon = page.getByRole('button', { name: 'Tagmodus einschalten' })
+  const sun = page.getByRole('button', { name: 'Dunkles Farbschema einschalten' })
+  const moon = page.getByRole('button', { name: 'Helles Farbschema einschalten' })
   await expect(sun).toBeEnabled()
   await sun.press('Enter')
   await expect(moon).toBeFocused()
@@ -576,7 +612,7 @@ test('der Schalter im Header folgt dem System und lässt den Logo-Hund unveränd
   await expect(control).toBeChecked()
   await expect(root).toHaveClass(/\bdark\b/)
   expect(await logoStyle()).toEqual(lightLogo)
-  await expect(page.getByRole('button', { name: 'Tagmodus einschalten' })).toBeEnabled()
+  await expect(page.getByRole('button', { name: 'Helles Farbschema einschalten' })).toBeEnabled()
   await page.getByRole('button', { name: 'Theme wechseln' }).click()
   await expect(page.getByRole('menuitemradio', { name: 'Dunkel' })).toBeChecked()
   await page.getByRole('menuitemradio', { name: 'System' }).click()

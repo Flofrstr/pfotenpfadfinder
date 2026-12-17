@@ -4,31 +4,63 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { sceneTime } from '@/lib/scene-time'
 
 type Scene = ReturnType<typeof sceneTime>
-const initial: Scene = { season: 'spring', night: false, festive: false }
+type SeasonChoice = Scene['season'] | 'christmas' | 'auto'
+const ChoiceContext = createContext<{
+  choice: SeasonChoice
+  setChoice: (choice: SeasonChoice) => void
+} | null>(null)
+
+const initial: Scene = { season: 'spring', night: false, festive: false, christmasHat: false }
 const SceneContext = createContext<Scene>(initial)
 
 export function SceneClock({ children }: { children: ReactNode }) {
   const [scene, setScene] = useState(initial)
+  const [choice, setChoice] = useState<SeasonChoice>('auto')
   useEffect(() => {
     const update = () => {
       const next = sceneTime(new Date())
       setScene(old =>
-        old.season === next.season && old.night === next.night && old.festive === next.festive
+        old.season === next.season &&
+        old.night === next.night &&
+        old.festive === next.festive &&
+        old.christmasHat === next.christmasHat
           ? old
           : next,
       )
     }
-    update()
-    const timer = setInterval(update, 60_000)
+    let timer: number
+    const tick = () => {
+      update()
+      timer = window.setTimeout(tick, 60_000 - (Date.now() % 60_000))
+    }
+    tick()
     document.addEventListener('visibilitychange', update)
     return () => {
-      clearInterval(timer)
+      window.clearTimeout(timer)
       document.removeEventListener('visibilitychange', update)
     }
   }, [])
-  return <SceneContext value={scene}>{children}</SceneContext>
+  const christmas = choice === 'christmas'
+  const current: Scene =
+    choice === 'auto'
+      ? scene
+      : {
+          season: christmas ? 'winter' : choice,
+          night: scene.night,
+          festive: christmas,
+          christmasHat: christmas,
+        }
+  return (
+    <ChoiceContext value={{ choice, setChoice }}>
+      <SceneContext value={current}>{children}</SceneContext>
+    </ChoiceContext>
+  )
 }
 
 export function useScene() {
   return useContext(SceneContext)
+}
+
+export function useSeasonChoice() {
+  return useContext(ChoiceContext)
 }

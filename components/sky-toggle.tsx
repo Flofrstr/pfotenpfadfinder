@@ -14,7 +14,9 @@ export function SkyToggle({ className }: SkyToggleProps) {
   const ready = useHydrated()
   const { night } = useScene()
   const label =
-    ready && resolvedTheme === 'dark' ? 'Tagmodus einschalten' : 'Nachtmodus einschalten'
+    ready && resolvedTheme === 'dark'
+      ? 'Helles Farbschema einschalten'
+      : 'Dunkles Farbschema einschalten'
 
   return (
     <button
