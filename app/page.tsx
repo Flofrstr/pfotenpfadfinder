@@ -8,7 +8,7 @@ const title = 'Pfotenpfadfinder | Hundebetreuung Gevelsberg'
 const description =
   'Hundebetreuung in Gevelsberg, Schwelm, Ennepetal und Hasslinghausen: Tagesbetreuung und Urlaubsbetreuung – liebevoll und zuverlässig.'
 const socialImage = {
-  url: '/opengraph-image?v=20260928',
+  url: '/opengraph-image?v=20261217',
   width: 1200,
   height: 630,
   alt: 'Pfotenpfadfinder – liebevolle Hundebetreuung in Gevelsberg',

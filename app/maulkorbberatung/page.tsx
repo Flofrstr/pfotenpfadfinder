@@ -16,7 +16,7 @@ const description = `Individuelle Maulkorbberatung in Gevelsberg ab ${MUZZLE_PRI
 const url = SITE_DATA.url + '/maulkorbberatung'
 const images = [
   {
-    url: url + '/opengraph-image',
+    url: url + '/opengraph-image?v=20261217',
     width: 1200,
     height: 630,
     alt: 'Maulkorbberatung – Pfotenpfadfinder in Gevelsberg',

@@ -56,6 +56,9 @@
 }
 @theme {
   /* Pigments stay the same on the light and dark paper. */
+  --color-scout-coat: #594338;
+  --color-scout-fold: #866c5c;
+  --color-scout-tan: #e7ad73;
   --color-coat-black: #474141;
   --color-coat-smoke: #887b75;
   --color-coat-silver: #c4b8aa;

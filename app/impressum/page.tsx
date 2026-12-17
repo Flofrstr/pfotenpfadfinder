@@ -6,7 +6,7 @@ const title = 'Impressum | Pfotenpfadfinder'
 const description =
   'Impressum und Anbieterinformationen von Pfotenpfadfinder, Hundebetreuung in Gevelsberg.'
 const socialImage = {
-  url: '/impressum/opengraph-image?v=20260928',
+  url: '/impressum/opengraph-image?v=20261217',
   width: 1200,
   height: 630,
   alt: 'Impressum – Pfotenpfadfinder',

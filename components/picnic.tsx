@@ -84,27 +84,44 @@ function PicnicDog() {
         <g className="picnic-tail">
           <path
             d="M229 86C260 104 278 89 292 69Q304 53 308 67C313 100 265 117 235 108Z"
-            className="fill-paper"
+            className="fill-scout-coat"
           />
-          <path d="M285 79Q307 51 307 69Q307 82 293 93Q292 83 285 79Z" fill="currentColor" />
+          <path
+            d="M279 87Q288 78 295 69Q303 56 307 69Q308 83 293 95L292 90L284 93L284 88Z"
+            className="fill-paper"
+            stroke="none"
+          />
+          <path
+            d="M276 91L286 84L285 88Q295 86 301 78Q299 94 283 99L284 94Z"
+            className="fill-scout-tan"
+            stroke="none"
+          />
         </g>
         <path
+          className="fill-scout-coat"
+          d="M87 98C107 72 144 71 163 75C192 74 226 53 251 78C282 108 248 128 221 127L158 126Q114 123 87 98Z"
+        />
+        <path
+          className="fill-scout-tan"
+          stroke="none"
+          d="M138 109L153 103L154 106Q166 101 175 103L171 106Q185 106 199 96L205 121L194 125L149 125Z"
+        />
+        <path d="M157 111Q158 119 150 125" strokeWidth="2.4" />
+        <path
           className="fill-paper"
-          d="M87 98C107 72 144 71 163 75C192 74 226 53 251 78C282 108 248 128 221 127L158 126Q88 134 87 98Z"
+          d="M214 84Q186 93 194 112C161 106 164 129 182 128L228 126C252 120 259 100 245 86"
+          stroke="none"
         />
         <path
-          d="M144 76C153 86 165 92 179 89C201 84 190 67 213 68Q157 78 144 76Z"
-          fill="currentColor"
+          className="fill-scout-tan"
+          stroke="none"
+          d="M204 90C218 72 229 81 240 86L237 79Q250 81 257 98Q259 108 246 117Q230 126 217 111Q201 106 211 93Z"
         />
         <path
-          className="fill-paper"
-          d="M213 83Q185 91 195 112C161 106 164 129 182 128L228 126C252 120 259 100 245 86"
-        />
-        <path
-          d="M178 127l-1-6m8 6-1-5m43-1q17-4 18-17m-11 9 6-8M316 67l6-11m0 22 9-7"
+          d="M194 112C161 106 164 129 182 128L228 126M194 112Q186 99 203 89M178 127l-1-6m8 6-1-5m43-1q17-4 18-17m-11 9 6-8M316 67l6-11m0 22 9-7"
           strokeWidth="2.3"
         />
-        <g transform="translate(49 9) scale(1.19)" strokeWidth="2.45">
+        <g transform="translate(49 10) scale(1.16)" strokeWidth="2.45">
           <ScoutLogoDrawing
             hat={
               <PicnicHat>

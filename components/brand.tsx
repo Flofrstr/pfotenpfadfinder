@@ -48,38 +48,34 @@ export function InkTexture({ id, large = false }: { id: string; large?: boolean 
 
 export function ScoutHatDrawing() {
   return (
-    <g transform="translate(3 4) scale(.93 1)">
+    <g>
       <path
-        d="M19 36C21 24 20 13 29 9C33 7 39 8 45 9Q54 10 60 7C78 1 83 11 87 34Z"
+        d="M19 39C22 23 24 8 38 8C47 8 50 14 63 9C81 2 85 22 87 39Z"
+        className="fill-ivory"
+        strokeWidth="2.7"
+      />
+      <path
+        d="M27 27Q29 15 37 14M31 26l2-5M48 15q8 3 19-2"
+        className="stroke-paper"
+        strokeWidth="1.7"
+      />
+      <path d="M74 15Q79 19 81 30M77 26l1 4" strokeWidth="1.4" />
+      <path d="M21 30Q53 28 85 30L87 39Q54 36 19 38Z" className="fill-sage" strokeWidth="2.1" />
+      <path
+        d="M9 47Q14 43 19 38Q54 36 87 39Q91 43 98 48C106 55 89 58 76 56Q55 52 33 55C20 57 1 54 9 47Z"
         className="fill-ivory"
         strokeWidth="2.65"
       />
-      <path
-        d="M26 27Q26 13 33 12M30 24l1-5M46 13Q56 15 65 10"
-        className="stroke-paper"
-        strokeWidth="1.5"
-      />
-      <path d="M74 12Q78 15 79 23M76 22l1 3" strokeWidth="1.24" />
-      <path
-        d="M21 27Q33 28 45 26Q71 22 85 26L87 35Q63 30 47 34Q30 36 18 35Z"
-        className="fill-sage"
-        strokeWidth="1.8"
-      />
-      <path
-        d="M5 43C10 40 14 34 19 33C30 34 37 34 49 32C65 29 77 31 86 33C90 36 92 42 100 47C103 51 98 54 89 54C71 55 65 49 52 50C38 51 20 56 8 51Q1 48 5 43Z"
-        className="fill-ivory"
-        strokeWidth="2.85"
-      />
-      <path d="M10 47q6 3 15 2m4-.6 5-.8m4-.5 3-.4M75 48q13 4 21 1" strokeWidth="1.37" />
-      <path d="M15 42l6-5M35 38q6 .1 18-2M87 41l5 4" className="stroke-paper" strokeWidth="1.35" />
-      <g transform="translate(46 27)">
+      <path d="M12 50q5 2 13 1.8m3.3-.1 2.5-.3m3.2-.5 3.4-.3M74 51q11 3 19 1" strokeWidth="1.43" />
+      <path d="M15 47l6-5M83 42l5 4" className="stroke-paper" strokeWidth="1.6" />
+      <g transform="translate(52 32) scale(1.17)">
         <HatPin>
           <path
             d="M-3-4C-4-10 4-10 4-4C10-7 12 1 6 2C10 8 3 11 0 5C-3 11-10 8-6 2C-12 1-10-6-3-4Z"
             className="fill-paper"
-            strokeWidth="1.85"
+            strokeWidth="1.65"
           />
-          <circle cx="0.1" cy="0.45" r="2.85" className="fill-honey" strokeWidth="1.45" />
+          <circle cx="0" cy="0" r="2.85" className="fill-honey" strokeWidth="1.42" />
         </HatPin>
       </g>
     </g>
@@ -102,10 +98,6 @@ function RestingPaw() {
 export function ScoutBackpack() {
   return (
     <>
-      <path
-        className="fill-rosewood"
-        d="M246 134C269 133 270 184 250 198L241 196Q264 165 236 140Z"
-      />
       <path
         className="fill-ivory"
         d="M199 149C192 153 193 197 196 205Q198 211 210 211L237 210Q246 210 246 196L246 151L229 143Z"
@@ -137,37 +129,45 @@ export function ScoutHead({ hat }: ScoutDrawingProps) {
   return (
     <g>
       <path
-        d="M20 93Q9 88 8 77Q6 64 16 52Q30 34 49 34Q90 31 97 71Q102 89 82 92Z"
-        fill="currentColor"
-        strokeWidth="2.6"
-      />
-      <path
-        d="M24 89L22 77Q57 81 84 76L83 89Q70 98 53 102Q26 94 24 89Z"
+        d="M24 79Q53 85 82 79L81 91Q72 98 53 103Q36 99 24 92Z"
         className="fill-petal"
         strokeWidth="2.6"
       />
-      <g transform="rotate(6 53 70)">
-        <path
-          d="M22 57C26 30 81 21 84 58Q90 71 80 82C69 94 31 92 24 82Q16 72 22 57Z"
-          className="fill-paper"
-          strokeWidth="2.8"
-        />
-        <g transform="translate(53.5 68.5) rotate(2) scale(1.04)">
-          <path
-            d="M-11-2C-11-9 10-10 11-3C13 4 5 9 0 9C-5 9-11 4-11-2Z"
-            fill="currentColor"
-            strokeWidth="1.5"
-          />
-          <path d="M-7-2Q-5-5 0-5" className="stroke-paper" strokeWidth="1.55" />
-        </g>
-        <path d="M53 76l-.5 3Q49 82 45 80M53 79Q56 82 60 79" strokeWidth="2" />
-        <circle cx="37" cy="71" r="1" fill="currentColor" stroke="none" />
-        <circle cx="40" cy="74" r="1" fill="currentColor" stroke="none" />
-        <circle cx="69" cy="70" r="1" fill="currentColor" stroke="none" />
-        <circle cx="66" cy="74" r="1" fill="currentColor" stroke="none" />
-        <path d="M14 74l2-7m72-6 4 11" className="stroke-paper" strokeWidth="1.3" />
-        {hat ?? <ScoutHatDrawing />}
+      <g className="fill-scout-coat" strokeWidth="2.5">
+        <path d="M24 52C6 50-4 58-5 66Q-5 68 2 65Q7 71 14 72L21 66Z" />
+        <path d="M82 52C99 50 110 58 110 66Q110 69 102 66Q99 70 91 73L84 66Z" />
       </g>
+      <path
+        d="M-1 63Q7 55 17 56L13 69M92 70L89 57Q98 55 105 63"
+        className="stroke-scout-fold"
+        strokeWidth="2.1"
+      />
+      <path d="M1 65l5-3m96 4-5-3" strokeWidth="1.7" />
+      <path
+        d="M20 55C17 78 28 91 53 91C79 91 88 77 85 55Q59 40 20 55Z"
+        className="fill-scout-coat"
+        stroke="none"
+      />
+      <path
+        className="fill-scout-tan"
+        stroke="none"
+        d="M21.2 69Q24 62 32 62T44 57L50 57L59 56Q62 61 72 62Q81 62 84 68Q82 87 53 90Q26 88 21.2 69Z"
+      />
+      <path
+        className="fill-paper"
+        stroke="none"
+        d="M46 51C48 63 39 64 36 69Q33 74 31 82C38 91 66 94 75 82C73 73 70 69 65 65Q58 60 59 51Z"
+      />
+      <path d="M20 55C17 78 28 91 53 91C79 91 88 77 85 55" strokeWidth="2.45" fill="none" />
+      <path
+        d="M44.3 74C44.3 67.5 61.8 67 61.8 74C62 77.3 56.4 81 53 81Q45 80 44.3 74Z"
+        fill="currentColor"
+        strokeWidth="1.26"
+      />
+      <path d="M47.4 73Q49 70.7 53 71" className="stroke-paper" strokeWidth="1.52" />
+      <path d="M53 80v2.2m-6.7.6q3.5 3.3 6.7-.6q3.5 3.6 6.8.4" strokeWidth="1.85" />
+      <path d="M39 76h.05m2.8 4h.05m25-4.1h.05m-2.7 3.6h.05" strokeWidth="1.85" />
+      {hat ?? <ScoutHatDrawing />}
     </g>
   )
 }
@@ -176,10 +176,10 @@ export function ScoutLogoDrawing({ hat }: ScoutDrawingProps) {
   return (
     <g>
       <ScoutHead hat={hat} />
-      <g transform="translate(12 88) rotate(-7)">
+      <g transform="translate(13 87) rotate(-4)">
         <RestingPaw />
       </g>
-      <g transform="translate(70 85) rotate(8)">
+      <g transform="translate(69 86) rotate(4)">
         <RestingPaw />
       </g>
     </g>
@@ -192,7 +192,7 @@ export function Scout({ className }: ScoutProps) {
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 106 108"
+      viewBox="-10 1 126 108"
       className={cn('text-ink', className)}
       fill="none"
       stroke="currentColor"
@@ -211,7 +211,7 @@ export function Scout({ className }: ScoutProps) {
 export function Wordmark() {
   return (
     <span className="inline-flex items-center gap-1.5 text-[clamp(1.375rem,6.1vw,1.65rem)] sm:gap-2 sm:text-[2rem]">
-      <Scout className="ink-drawing size-[1.94em] shrink-0 sm:size-[2.05em]" />
+      <Scout className="ink-drawing h-[1.94em] w-[2.25em] shrink-0 sm:h-[2.05em] sm:w-[2.38em]" />
       <span className="flex flex-col pt-1 font-gluten leading-[.76] font-black tracking-[.018em]">
         PFOTEN<span className="text-[.655em] leading-[.95] tracking-[.002em]">PFADFINDER</span>
       </span>

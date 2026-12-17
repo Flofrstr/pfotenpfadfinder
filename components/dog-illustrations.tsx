@@ -31,30 +31,67 @@ function Illustration({ className, viewBox, children }: IllustrationProps) {
 }
 
 export function TrailScout({ className }: DrawingProps) {
+  const body =
+    'M213 81L198 108C171 115 131 103 121 131Q116 142 116 159L99 182C91 196 104 202 113 200Q121 198 114 190L148 164Q173 169 204 162C219 181 234 192 247 194L263 193C277 193 271 181 259 183L233 148Q248 134 250 104Z'
+  const tail = 'M136 136C103 144 87 111 99 104Q109 99 111 112Q112 122 134 121'
   return (
     <Illustration viewBox="0 0 363 215" className={className}>
-      <path d="M292 176h32" strokeWidth="2.8" />
+      <path d="M289 185h29" strokeWidth="2.8" />
+      <path className="fill-scout-coat" stroke="none" d={tail} />
       <path
-        d="M132 135C104 138 88 110 101 103Q114 100 113 113Q114 119 134 122"
+        stroke="none"
+        className="fill-paper"
+        d="M97 118C93 108 103 98 108 111Q109 118 114 121Q107 120 103 126Q99 123 97 118Z"
+      />
+      <path d="M98 123Q100 119 105 120L111 123L104 129Z" className="fill-scout-tan" stroke="none" />
+      <path d={tail} fill="none" />
+      <path d="M89 114Q85 104 94 96M81 109q-1-8 5-15" strokeWidth="2.6" />
+      {/* Far legs pass behind the belly and the two nearer limbs. */}
+      <path
+        d="M151 145Q164 174 176 188C188 186 194 199 184 200H171Q165 200 161 193L133 161ZM226 141Q236 157 214 189C225 187 230 199 221 200H206Q198 200 201 193Q205 175 206 149Z"
         className="fill-paper"
       />
-      <path d="M89 118Q84 106 92 97M82 103l-3 8" strokeWidth="2.5" />
       <path
-        d="M151 146Q172 169 178 185C198 184 197 197 191 198H170Q153 185 139 162M230 135Q239 151 207 187Q222 190 218 198L197 199Q198 178 206 151"
-        className="fill-paper"
+        className="fill-scout-tan"
+        stroke="none"
+        d="M142 166L155 153L168 179Q160 174 156 185ZM205 179L208 154L218 158L221 169Q210 169 205 179Z"
+      />
+      <path className="fill-paper" stroke="none" d={body} />
+      <path
+        className="fill-scout-tan"
+        stroke="none"
+        d="M116 162Q118 137 130 127L151 139L151 161Q140 169 126 172L121 170L109 172ZM158 143L197 116L211 119L222 152Q219 167 231 181Q214 170 204 160Q181 166 157 164Z"
       />
       <path
-        className="fill-paper"
-        d="M217 76L201 110C179 116 133 104 122 131Q116 143 118 159L99 183Q93 191 107 200L117 201Q123 197 116 189L150 164Q183 172 208 160Q225 176 247 186L270 185C274 173 258 174 255 174L236 149C246 140 252 126 250 100Z"
+        className="fill-scout-coat"
+        stroke="none"
+        d="M117 157Q118 120 137 117Q151 112 169 112L199 107L213 89L227 113Q223 131 212 143L208 140L201 148L189 141L184 151L165 141Q146 146 136 153L132 150Z"
       />
+      <path d={body} fill="none" />
       <path
-        d="M151 142Q159 158 137 174M204 138Q202 154 211 163M239 144L233 153M110 196l-2 3M187 197l-2-5M209 198v-5M263 184l-2-4"
-        strokeWidth="2.6"
+        d="M149 143Q158 160 137 172M202 143Q201 156 209 167M237 143L231 151M110 198l-2-4M182 199l-2-5M217 199l-1-4M262 193l-3-5"
+        strokeWidth="2.5"
       />
-      <g transform="translate(-59 -43) rotate(-8 228 173)" strokeWidth="3.3">
+      {/* The breast strap crosses the chest above the front leg. The belly band sits behind it. */}
+      <g strokeWidth="2.65">
+        <path
+          className="fill-rosewood"
+          d="M175 136L189 136Q188 152 194 165L182 167Q175 154 175 136Z"
+        />
+        <path
+          className="fill-rosewood"
+          d="M171 112Q189 107 207 118Q230 131 244 129L239 139Q219 139 201 127Q190 121 173 125Z"
+        />
+        <path className="fill-honey" d="M199 112L207 116L201 128L193 124Z" strokeWidth="2" />
+        <path d="M211 125l8 3m4 1 4 1" className="stroke-petal" strokeWidth="1.7" />
+      </g>
+      <g
+        transform="translate(162 126) rotate(-8) scale(.93) translate(-221 -171)"
+        strokeWidth="3.3"
+      >
         <ScoutBackpack />
       </g>
-      <g transform="translate(170 0) scale(1.21) rotate(-5 53 77)" strokeWidth="2.7">
+      <g transform="translate(173 3) scale(1.13) rotate(4 53 73)" strokeWidth="2.7">
         <ScoutHead />
       </g>
       <g transform="translate(10 0) rotate(-16 318 67)">
@@ -127,7 +164,7 @@ export function TrailScout({ className }: DrawingProps) {
           <Nose x={94} y={105} scale={1.6} />
         </g>
       </g>
-      <path strokeWidth="2.6" d="M92 204l48-1m122-7 18 2" />
+      <path strokeWidth="2.6" d="M93 204l41-1m140-4 14 2" />
     </Illustration>
   )
 }
@@ -617,7 +654,7 @@ export function PriceDogs({ count }: { count: number }) {
           <AutumnLab />
         </g>
       )}
-      <g data-puppy="" transform="translate(250 -1) scale(.96)" strokeWidth="2.45">
+      <g data-puppy="" transform="translate(245 -1) scale(.96)" strokeWidth="2.45">
         <ScoutLogoDrawing />
       </g>
     </Illustration>

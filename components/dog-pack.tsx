@@ -108,7 +108,12 @@ function ScoutWithPack() {
         d="M231 209C226 227 191 251 181 238C175 231 185 227 192 233C188 211 160 219 166 239Q173 261 238 249Z"
       />
       <path
-        className="fill-paper"
+        className="fill-scout-coat"
+        stroke="none"
+        d="M225 214L238 247Q199 254 183 250L188 243Q206 245 225 214Z"
+      />
+      <path
+        className="fill-scout-coat"
         d="M256 143C241 157 226 183 224 202C200 211 196 244 219 251Q245 255 269 251L300 247L305 185L296 144Z"
       />
       <path
@@ -124,13 +129,31 @@ function ScoutWithPack() {
         className="fill-paper"
       />
       <path
+        className="fill-paper"
+        stroke="none"
+        d="M261 146L288 137L298 169L292 208L285 204L283 212L267 206L256 184Z"
+      />
+      <path
+        className="fill-scout-tan"
+        stroke="none"
+        d="M213 227Q212 203 243 201L245 211Q250 235 241 233Q237 217 213 227ZM253 186L270 177Q272 194 263 216Q257 221 261 231Q250 207 253 186ZM297 166Q313 186 309 219L302 222Q297 206 300 193Z"
+      />
+      <path
         d="M227 247Q231 242 241 242M247 254q1-4-1-6m7 6q0-3-2-5m28 8q1-5-2-7m10 7q1-4-2-6m23 0v-5m7 4-1-4M224 209l-7 11m13-13-7 9m11-8-4 5m74-28 2 9"
         strokeWidth="2.25"
       />
-      <g transform="rotate(13 228 173)" strokeWidth="3.4">
+      <g strokeWidth="3">
+        <path
+          className="fill-rosewood"
+          d="M236 153Q257 152 283 177L298 154L303 169L288 190Q282 194 276 188Q257 170 235 165Z"
+        />
+        <path className="fill-honey" d="M278 174L291 175L289 189L276 188Z" strokeWidth="2.5" />
+        <path className="fill-rosewood" d="M232 183L248 183L253 205L243 210L230 199Z" />
+      </g>
+      <g transform="translate(6 0) rotate(13 228 173)" strokeWidth="3.4">
         <ScoutBackpack />
       </g>
-      <g transform="translate(213 27) scale(1.26)" strokeWidth="2.7">
+      <g transform="translate(225 33) scale(1.10) rotate(2 53 70)" strokeWidth="2.7">
         <ScoutHead />
       </g>
     </g>
