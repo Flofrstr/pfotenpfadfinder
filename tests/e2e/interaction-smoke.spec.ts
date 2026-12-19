@@ -168,7 +168,7 @@ test('Preisübersicht, Rechner und Carousel sind verständlich bedienbar', async
   await expect(prices.getByRole('heading', { name: 'Preisrechner', exact: true })).toBeFocused()
   await expect(twoDogs).toHaveAttribute('aria-pressed', 'true')
   await prices.getByRole('button', { name: '3 Hunde auswählen' }).click()
-  await prices.getByRole('link', { name: 'Zur Preisübersicht' }).click()
+  await prices.getByRole('button', { name: 'Zur Preisübersicht' }).click()
   await expect(
     prices.getByRole('heading', { name: 'Preise & Services', exact: true }),
   ).toBeFocused()

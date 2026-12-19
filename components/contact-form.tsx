@@ -13,16 +13,31 @@ import { Textarea } from '@/components/ui/textarea'
 import { isDeployPreview } from '@/lib/deploy-preview'
 import { cn } from '@/lib/utils'
 
-type SubmissionStatus = 'idle' | 'preview' | 'submitting' | 'success' | 'error'
+type SubmissionStatus = 'idle' | 'preview' | 'submitting' | 'success' | 'limited' | 'error'
+
+function submitContact(form: HTMLFormElement, isMuzzleForm: boolean) {
+  const formData = new FormData(form)
+  // Omit empty file controls and let fetch set the multipart boundary for photos.
+  const body = isMuzzleForm ? new FormData() : new URLSearchParams()
+  for (const [key, value] of formData) {
+    if (typeof value === 'string') body.append(key, value)
+    else if (value.size && body instanceof FormData) body.append(key, value)
+  }
+
+  return fetch('/contact-form.html', {
+    method: 'POST',
+    mode: 'same-origin',
+    body,
+  })
+}
 
 interface ContactFormProps {
   name: FormName
 }
 
-function ContactForm({ name }: ContactFormProps) {
+function useContactSubmission(isMuzzleForm: boolean) {
   const [status, setStatus] = useState<SubmissionStatus>('idle')
-  const [resetCount, setResetCount] = useState(0)
-  const isMuzzleForm = name === 'maulkorbberatung'
+  const inFlight = useRef(false)
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(
@@ -34,40 +49,38 @@ function ContactForm({ name }: ContactFormProps) {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (status === 'submitting') return
+    if (inFlight.current) return
     if (resetTimer.current) clearTimeout(resetTimer.current)
     if (isDeployPreview || ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
       setStatus('preview')
       return
     }
-    setStatus('submitting')
-
     const form = event.currentTarget
-    const formData = new FormData(form)
-    // Omit empty file controls and let fetch set the multipart boundary for photos.
-    const body = isMuzzleForm ? new FormData() : new URLSearchParams()
-    for (const [key, value] of formData) {
-      if (typeof value === 'string') body.append(key, value)
-      else if (value.size && body instanceof FormData) body.append(key, value)
-    }
-
+    inFlight.current = true
+    setStatus('submitting')
     try {
-      // Netlify Forms must receive the POST on a static asset, outside the Next.js handler.
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body,
-      })
-
-      if (!response.ok) throw new Error(`Formularübermittlung fehlgeschlagen: ${response.status}`)
-
+      const response = await submitContact(form, isMuzzleForm)
+      if (!response.ok) {
+        setStatus(response.status === 429 ? 'limited' : 'error')
+        return
+      }
       setStatus('success')
       form.reset()
       resetTimer.current = setTimeout(() => setStatus('idle'), 5000)
     } catch {
       setStatus('error')
+    } finally {
+      inFlight.current = false
     }
   }
 
+  return { status, handleSubmit, setStatus }
+}
+
+function ContactForm({ name }: ContactFormProps) {
+  const [resetCount, setResetCount] = useState(0)
+  const isMuzzleForm = name === 'maulkorbberatung'
+  const { status, handleSubmit, setStatus } = useContactSubmission(isMuzzleForm)
   const isSubmitting = status === 'submitting'
 
   return (
@@ -179,47 +192,55 @@ function ContactForm({ name }: ContactFormProps) {
               : 'Nachricht senden'}
         </Button>
       </form>
-      <div
-        aria-live="polite"
-        aria-atomic="true"
-        ref={element => {
-          if (element && status !== 'idle' && !isSubmitting)
-            element.scrollIntoView({ block: 'nearest' })
-        }}
-      >
-        {status === 'preview' && (
-          <p role="status" className="mt-5 rounded-xl bg-secondary p-4 text-sm font-medium">
-            {isDeployPreview ? 'Vorschau' : 'Lokale Vorschau'} – deine Eingaben sind vollständig. Es
-            wurde keine Nachricht versendet.
-          </p>
-        )}
-        {status === 'success' && (
-          <div
-            role="status"
-            className="mt-6 flex items-start gap-3 rounded-lg bg-primary/10 p-4 text-primary"
-          >
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-            <p className="text-sm font-medium">
-              Vielen Dank! Deine Nachricht wurde erfolgreich gesendet.
-            </p>
-          </div>
-        )}
-        {status === 'error' && (
-          <div
-            role="alert"
-            className="mt-6 flex items-start gap-3 rounded-lg bg-destructive/10 p-4 text-destructive"
-          >
-            <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-            <p className="text-sm font-medium">
-              Deine Nachricht konnte nicht gesendet werden. Bitte versuche es erneut oder nutze den
-              direkten Kontakt.
-            </p>
-          </div>
-        )}
-      </div>
+      <SubmissionFeedback status={status} />
     </>
   )
 }
+
+function SubmissionFeedback({ status }: { status: SubmissionStatus }) {
+  return (
+    <div
+      aria-live="polite"
+      aria-atomic="true"
+      ref={element => {
+        if (element && status !== 'idle' && status !== 'submitting')
+          element.scrollIntoView({ block: 'nearest' })
+      }}
+    >
+      {status === 'preview' && (
+        <p role="status" className="mt-5 rounded-xl bg-secondary p-4 text-sm font-medium">
+          {isDeployPreview ? 'Vorschau' : 'Lokale Vorschau'} – deine Eingaben sind vollständig. Es
+          wurde keine Nachricht versendet.
+        </p>
+      )}
+      {status === 'success' && (
+        <div
+          role="status"
+          className="mt-6 flex items-start gap-3 rounded-lg bg-primary/10 p-4 text-primary"
+        >
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+          <p className="text-sm font-medium">
+            Vielen Dank! Deine Nachricht wurde erfolgreich gesendet.
+          </p>
+        </div>
+      )}
+      {(status === 'error' || status === 'limited') && (
+        <div
+          role="alert"
+          className="mt-6 flex items-start gap-3 rounded-lg bg-destructive/10 p-4 text-destructive"
+        >
+          <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+          <p className="text-sm font-medium">
+            {status === 'limited'
+              ? 'Zu viele Anfragen. Bitte warte eine Minute und versuche es dann erneut.'
+              : 'Deine Nachricht konnte nicht gesendet werden. Bitte versuche es erneut oder nutze den direkten Kontakt.'}
+          </p>
+        </div>
+      )}
+    </div>
+  )
+}
+
 interface ContactFormsProps {
   initialForm: FormName
   availability: { headline: string; detail: string; bookedThrough: string }

@@ -63,17 +63,14 @@ export function ServicesSection({ mascot }: ServicesSectionProps) {
         <div className="mx-auto max-w-6xl">
           {showCalculator ? (
             <>
-              <a
-                href="#preise"
-                onClick={event => {
-                  event.preventDefault()
-                  changeView(false)
-                }}
+              <button
+                type="button"
+                onClick={() => changeView(false)}
                 className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring dark:text-service-accent"
               >
                 <ArrowLeft aria-hidden="true" className="size-4" />
                 Zur Preisübersicht
-              </a>
+              </button>
               <h2
                 ref={focusHeading}
                 id="price-section-heading"

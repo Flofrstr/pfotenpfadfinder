@@ -48,6 +48,7 @@ function ThemeButton({ disabled, onOpen }: { disabled?: boolean; onOpen?: () => 
       variant="outline"
       size="icon"
       disabled={disabled}
+      aria-label="Theme wechseln"
       aria-haspopup="menu"
       aria-expanded={false}
       onFocus={() => void loadThemeMenu()}
@@ -70,7 +71,6 @@ function ThemeIcon() {
     <>
       <Sun className="size-5 dark:hidden" aria-hidden="true" />
       <Moon className="hidden size-5 dark:block" aria-hidden="true" />
-      <span className="sr-only">Theme wechseln</span>
     </>
   )
 }
@@ -83,7 +83,7 @@ export function ModeToggle() {
   }
   return (
     <ThemeMenu>
-      <Button variant="outline" size="icon">
+      <Button variant="outline" size="icon" aria-label="Theme wechseln">
         <ThemeIcon />
       </Button>
     </ThemeMenu>

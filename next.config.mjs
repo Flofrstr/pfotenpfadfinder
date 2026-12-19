@@ -5,10 +5,34 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url))
 
 // Netlify applies netlify.toml to static assets. Next must also send the
 // same policies on responses handled by the framework runtime.
+const preview = process.env.NEXT_PUBLIC_DEPLOY_PREVIEW === 'true'
+const production = process.env.NODE_ENV === 'production'
+
+// Static Next.js pages use inline bootstrap scripts. Keep the Netlify toolbar
+// confined to previews. Local development also needs the HMR connection.
+const csp = [
+  "base-uri 'none'",
+  "object-src 'none'",
+  "frame-ancestors 'none'",
+  "form-action 'self'",
+  "script-src-attr 'none'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "media-src 'self' blob:",
+  ...(production
+    ? [
+        "default-src 'self'",
+        "style-src 'self' 'unsafe-inline'",
+        "script-src 'self' 'unsafe-inline'" + (preview ? ' https://app.netlify.com' : ''),
+        "connect-src 'self'",
+        preview ? 'frame-src https://app.netlify.com' : "frame-src 'none'",
+      ]
+    : []),
+].join('; ')
 const policies = [
   {
     key: 'Content-Security-Policy',
-    value: "base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'",
+    value: csp,
   },
   {
     key: 'Permissions-Policy',
@@ -24,7 +48,6 @@ const nextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   async headers() {
-    const preview = process.env.NEXT_PUBLIC_DEPLOY_PREVIEW === 'true'
     return [
       {
         source: '/:path*',
@@ -40,6 +63,14 @@ const nextConfig = {
   },
   images: {
     formats: ['image/webp'],
+    maximumRedirects: 0,
+    localPatterns: [
+      '/*.jpeg',
+      '/pfotenpfadfinder.jpg',
+      '/album/*.jpeg',
+      '/pfoten/*.webp',
+      '/messanleitung/*.png',
+    ].map(pathname => ({ pathname, search: '' })),
     imageSizes: [32, 48, 64, 96, 128, 160, 192, 256, 320, 384],
     deviceSizes: [480, 640, 750, 828, 960, 1080, 1200, 1440, 1920, 2048, 3840],
     qualities: [50, 75, 90],

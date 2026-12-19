@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { sceneTime } from '@/lib/scene-time'
 
 type Scene = ReturnType<typeof sceneTime>
@@ -47,6 +47,7 @@ export function SceneClock({ children }: { children: ReactNode }) {
       document.removeEventListener('visibilitychange', update)
     }
   }, [])
+  const selection = useMemo(() => ({ choice, setChoice }), [choice])
   const christmas = choice === 'christmas'
   const current: Scene =
     choice === 'auto'
@@ -59,7 +60,7 @@ export function SceneClock({ children }: { children: ReactNode }) {
           christmasHat: christmas,
         }
   return (
-    <ChoiceContext value={{ choice, setChoice }}>
+    <ChoiceContext value={selection}>
       <SceneContext value={current}>{children}</SceneContext>
     </ChoiceContext>
   )

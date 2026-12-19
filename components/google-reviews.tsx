@@ -14,14 +14,14 @@ function ReviewStars() {
   )
 }
 
-export function GoogleReviews() {
-  const checkedAt = new Intl.DateTimeFormat('de-DE', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    timeZone: 'Europe/Berlin',
-  }).format(new Date(GOOGLE_REVIEWS.checkedAt))
+const checkedAt = new Intl.DateTimeFormat('de-DE', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  timeZone: 'Europe/Berlin',
+}).format(new Date(GOOGLE_REVIEWS.checkedAt))
 
+export function GoogleReviews() {
   return (
     <section
       id="google-rezensionen"

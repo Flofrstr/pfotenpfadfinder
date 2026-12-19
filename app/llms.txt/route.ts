@@ -2,11 +2,13 @@ import { MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
 
 export const dynamic = 'force-static'
 
-function formatEuro(amount: number): string {
-  return new Intl.NumberFormat('de-DE', {
-    style: 'currency',
-    currency: SITE_DATA.pricing.currency,
-  }).format(amount)
+const euro = new Intl.NumberFormat('de-DE', {
+  style: 'currency',
+  currency: SITE_DATA.pricing.currency,
+})
+
+function formatEuro(amount: number) {
+  return euro.format(amount)
 }
 
 function createLlmsText(): string {

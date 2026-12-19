@@ -2,37 +2,13 @@
 
 import { Camera, Plus, X } from 'lucide-react'
 import Image from 'next/image'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { contactFields, type ContactFormField } from '@/components/contact-form-fields'
 import { CONTACT_PHONE } from '@/lib/site-data'
 
 const views = contactFields('maulkorbberatung').filter(field => field.type === 'file')
 const formats = ['image/jpeg', 'image/png', 'image/webp']
-
-// Leave room for all three files and the text within Netlify's 8 MB request limit.
-async function preparePhoto(file: File, name: string) {
-  const image = document.createElement('img')
-  const url = URL.createObjectURL(file)
-  try {
-    image.src = url
-    await image.decode()
-    const scale = Math.min(1, 1600 / Math.max(image.naturalWidth, image.naturalHeight))
-    const canvas = document.createElement('canvas')
-    canvas.width = Math.round(image.naturalWidth * scale)
-    canvas.height = Math.round(image.naturalHeight * scale)
-    const context = canvas.getContext('2d')
-    if (!context) return null
-    context.drawImage(image, 0, 0, canvas.width, canvas.height)
-    const blob = await new Promise<Blob | null>(resolve =>
-      canvas.toBlob(resolve, 'image/jpeg', 0.83),
-    )
-    if (!blob || blob.size > 2_400_000) return null
-    return new File([blob], name + '.jpg', { type: 'image/jpeg' })
-  } finally {
-    URL.revokeObjectURL(url)
-  }
-}
 
 interface PhotoFieldProps {
   field: ContactFormField
@@ -45,13 +21,6 @@ function PhotoField({ field }: PhotoFieldProps) {
   const [pending, setPending] = useState(false)
   const [missing, setMissing] = useState(false)
   const id = 'maulkorbberatung-' + field.name
-
-  useEffect(
-    () => () => {
-      if (preview) URL.revokeObjectURL(preview)
-    },
-    [preview],
-  )
 
   function clearPhoto() {
     if (ref.current) {
@@ -77,20 +46,27 @@ function PhotoField({ field }: PhotoFieldProps) {
 
     input.setCustomValidity('Bitte warte, bis dein Foto bereit ist.')
     setPending(true)
-    const photo = formats.includes(file.type)
-      ? await preparePhoto(file, field.name).catch(() => null)
-      : null
+    const tooBig = file.size > 25_000_000
+    const photo =
+      !tooBig && formats.includes(file.type)
+        ? await import('@/lib/prepare-photo')
+            .then(({ preparePhoto }) => preparePhoto(file, field.name))
+            .catch(() => null)
+        : null
+    // The selection can change while decoding. Never restore an older photo.
     if (!input.isConnected || input.files?.[0] !== file) return
     setPending(false)
     try {
       if (!photo) throw new Error('Das Foto konnte nicht vorbereitet werden.')
       const transfer = new DataTransfer()
-      transfer.items.add(photo)
+      transfer.items.add(photo.file)
       input.files = transfer.files
-      setPreview(URL.createObjectURL(photo))
+      setPreview(photo.thumbnail)
       input.setCustomValidity('')
     } catch {
-      const message = 'Bild unlesbar. Bitte JPG, PNG oder WebP wählen oder Foto entfernen.'
+      const message = tooBig
+        ? 'Das Originalfoto darf höchstens 25 MB groß sein.'
+        : 'Bild unlesbar. Bitte JPG, PNG oder WebP wählen oder Foto entfernen.'
       input.value = ''
       input.setCustomValidity(message)
       setError(message)
@@ -189,7 +165,8 @@ export function MuzzlePhotos({ disabled }: MuzzlePhotosProps) {
         ))}
       </div>
       <p className="text-xs leading-relaxed text-muted-foreground">
-        JPG, PNG oder WebP. Bitte ohne Personen im Bild. Bei Fragen zum Messen erreichst du mich per{' '}
+        JPG, PNG oder WebP bis 25 MB pro Foto. Bitte ohne Personen im Bild. Bei Fragen zum Messen
+        erreichst du mich per{' '}
         <a
           href={'https://wa.me/' + CONTACT_PHONE.slice(1)}
           target="_blank"

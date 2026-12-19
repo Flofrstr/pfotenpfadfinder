@@ -34,8 +34,21 @@ function isBetween(date: Date, start: Date, end: Date): boolean {
   return !isBeforeDay(date, start) && !isBeforeDay(end, date)
 }
 
-function formatDate(date: Date): string {
-  return date.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })
+const dateFormatter = new Intl.DateTimeFormat('de-DE', {
+  timeZone: 'UTC',
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+})
+const monthFormatter = new Intl.DateTimeFormat('de-DE', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+// Calendar cells are local civil dates, not instants. Preserve their day in any time zone.
+function calendarDate(date: Date, formatter = dateFormatter) {
+  return formatter.format(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()))
 }
 
 const currencyFormatter = new Intl.NumberFormat('de-DE', {
@@ -109,7 +122,7 @@ export function PriceCalculatorContent({
       const holiday = isNrwHoliday(date)
       items.push({
         key: toLocalDateKey(date),
-        label: `Übernachtung ${formatDate(date)} → ${formatDate(next)}`,
+        label: `Übernachtung ${calendarDate(date)} → ${calendarDate(next)}`,
         holiday,
         price: overnightPrice * (holiday ? PRICING.holidayMultiplier : 1),
       })
@@ -213,11 +226,11 @@ export function PriceCalculatorContent({
               {!startDate ? (
                 'Wähle zuerst den Anreisetag.'
               ) : !endDate ? (
-                `${formatDate(startDate)} → Abreisetag wählen`
+                `${calendarDate(startDate)} → Abreisetag wählen`
               ) : (
                 <>
-                  {formatDate(startDate)}
-                  {!isDaycare && ` → ${formatDate(endDate)}`}
+                  {calendarDate(startDate)}
+                  {!isDaycare && ` → ${calendarDate(endDate)}`}
                   <span className="mt-1 block text-xs font-normal text-muted-foreground">
                     {isDaycare
                       ? '1 Tag Tagesbetreuung'
@@ -242,7 +255,7 @@ export function PriceCalculatorContent({
                 <ChevronLeft aria-hidden="true" />
               </Button>
               <p aria-live="polite" className="text-sm font-semibold">
-                {viewMonth.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}
+                {calendarDate(viewMonth, monthFormatter)}
               </p>
               <Button
                 type="button"
@@ -379,8 +392,8 @@ export function PriceCalculatorContent({
                   <LineItem
                     label={
                       isDaycare
-                        ? `Tagesbetreuung ${formatDate(endDate)}`
-                        : `Abholung ${formatDate(endDate)} ab 12 Uhr`
+                        ? `Tagesbetreuung ${calendarDate(endDate)}`
+                        : `Abholung ${calendarDate(endDate)} ab 12 Uhr`
                     }
                     detail={
                       calculation.holidayDaycare
@@ -518,7 +531,7 @@ function CalendarGrid({
             onClick={() => onDayClick(date)}
             onMouseEnter={() => onDayHover(date)}
             disabled={isPast}
-            aria-label={`${date.getDate()}. ${date.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}${holiday ? ' (Feiertag)' : ''}`}
+            aria-label={`${date.getDate()}. ${calendarDate(date, monthFormatter)}${holiday ? ' (Feiertag)' : ''}`}
             aria-pressed={Boolean(isStart || isEnd)}
             aria-current={isToday ? 'date' : undefined}
             className={cn(

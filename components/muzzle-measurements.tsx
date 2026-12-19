@@ -6,11 +6,12 @@ import { useRef, useState } from 'react'
 
 import { contactFields, type ContactFormField } from '@/components/contact-form-fields'
 import { Button } from '@/components/ui/button'
+import limits from '@/lib/contact-limits.json'
 import { Input } from '@/components/ui/input'
 
 const measures = contactFields('maulkorbberatung').filter(field => field.measurement)
 
-const cmPattern = /^(?=.*[1-9])[0-9]{1,3}([,.][0-9]{1,2})?$/
+const cmPattern = new RegExp(limits.measurement)
 const cmHint = 'Gib ein Maß größer als 0 in Zentimetern ein, z. B. 8,5.'
 
 interface MeasureInputProps {

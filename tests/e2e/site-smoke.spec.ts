@@ -309,13 +309,21 @@ test('Next liefert die Schutz-Header auf allen öffentlichen Seiten aus', async 
     const response = await request.get(path)
     expect(response.status()).toBe(200)
     expect(response.headers()).toMatchObject({
-      'content-security-policy':
+      'content-security-policy': expect.stringContaining(
         "base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'",
+      ),
       'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
       'referrer-policy': 'strict-origin-when-cross-origin',
       'x-content-type-options': 'nosniff',
       'x-frame-options': 'DENY',
     })
+    const policy = response.headers()['content-security-policy']
+    expect(policy).toContain("script-src-attr 'none'")
+    if (process.env.CI) {
+      expect(policy).toContain("connect-src 'self'")
+      expect(policy).toContain("frame-src 'none'")
+      expect(policy).not.toContain('app.netlify.com')
+    }
     expect(response.headers()['x-robots-tag']).toBeUndefined()
   }
 })
