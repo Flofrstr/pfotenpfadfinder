@@ -1,10 +1,43 @@
-import { Mail, Phone } from 'lucide-react'
+import { CalendarOff, Mail, Phone } from 'lucide-react'
 
 import { ContactForms } from '@/components/contact-form'
 import type { FormName } from '@/components/contact-form-fields'
+import { ShowThrough } from '@/components/scene-clock'
 import { DogDivider } from '@/components/trail-art'
 import { Card, CardContent } from '@/components/ui/card'
 import { SITE_DATA } from '@/lib/site-data'
+import { vacationLabel, vacations } from '@/lib/vacations'
+
+function VacationNotice() {
+  const last = vacations.at(-1)
+  if (!last) return null
+
+  return (
+    <ShowThrough date={last.end}>
+      <aside
+        id="urlaubszeiten"
+        aria-labelledby="vacation-title"
+        className="max-w-lg scroll-mt-6 rounded-2xl bg-ink/20 px-5 py-4 sm:px-6"
+      >
+        <h3
+          id="vacation-title"
+          className="flex items-center gap-2.5 text-lg font-bold text-sunshine"
+        >
+          <CalendarOff aria-hidden="true" className="size-5" />
+          Meine Urlaubszeiten
+        </h3>
+        <p className="mt-1 text-sm text-pretty">An diesen Tagen sind keine Termine möglich.</p>
+        <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm font-semibold marker:text-sunshine sm:text-base">
+          {vacations.map(period => (
+            <ShowThrough key={period.start} date={period.end}>
+              <li className="pl-0.5 text-balance">{vacationLabel(period)}</li>
+            </ShowThrough>
+          ))}
+        </ul>
+      </aside>
+    </ShowThrough>
+  )
+}
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -41,7 +74,7 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
       >
         <div className="container">
           <div className="mx-auto grid max-w-6xl gap-y-8 lg:grid-cols-[1fr_1.04fr] lg:gap-x-[7%]">
-            <div className="contents lg:sticky lg:top-32 lg:flex lg:flex-col lg:gap-8 lg:self-start lg:pt-12">
+            <div className="contents lg:sticky lg:top-28 lg:flex lg:flex-col lg:gap-6 lg:self-start">
               <div>
                 {initialForm === 'maulkorbberatung' && (
                   <div
@@ -58,6 +91,7 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
                   Nachricht!
                 </p>
               </div>
+              <VacationNotice />
               <div className="max-lg:order-last">
                 <h3 className="text-xl font-bold">Direkter Kontakt</h3>
                 <p className="mt-1 text-sm">Du kannst mich auch direkt erreichen</p>

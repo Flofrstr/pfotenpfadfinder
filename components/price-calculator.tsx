@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils'
 import { isNrwHoliday } from '@/lib/nrw-holidays'
 import { calculatePrice, getTieredPrice, toLocalDateKey } from '@/lib/pricing'
 import { PRICING } from '@/lib/site-data'
+import { vacationLabel, vacationsDuring } from '@/lib/vacations'
 
 type DepartureTime = 'vor12' | 'ab12'
 
@@ -92,6 +93,11 @@ export function PriceCalculatorContent({
   const overnightPrice = getTieredPrice(PRICING.overnight, billingDogs)
   const holidaySurcharge = Math.round((PRICING.holidayMultiplier - 1) * 100)
   const isDaycare = Boolean(startDate && endDate && isSameDay(startDate, endDate))
+  const vacationDates = startDate
+    ? vacationsDuring(toLocalDateKey(startDate), toLocalDateKey(endDate ?? startDate))
+        .map(vacationLabel)
+        .join(', ')
+    : ''
 
   const handleDayClick = useCallback(
     (date: Date) => {
@@ -204,17 +210,17 @@ export function PriceCalculatorContent({
                 Der Kalender dient nur zur Preisberechnung. Auch belegte Tage sind auswählbar.
               </p>
               <a
-                href="#kontakt"
+                href={vacationDates ? '#urlaubszeiten' : '#kontakt'}
                 className="mt-2 inline-flex min-h-8 items-center gap-2 rounded-sm text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
               >
-                Wunschtermin anfragen
+                {vacationDates ? 'Meine Urlaubszeiten' : 'Wunschtermin anfragen'}
                 <ArrowRight aria-hidden="true" className="size-4" />
               </a>
             </div>
             <div
               aria-live="polite"
               aria-atomic="true"
-              className="mt-5 rounded-xl bg-accent/10 px-4 py-3 text-sm font-medium"
+              className="mt-5 min-h-16 content-center rounded-xl bg-accent/10 px-4 py-3 text-sm font-medium"
             >
               {!startDate ? (
                 'Wähle zuerst den Anreisetag.'
@@ -283,6 +289,14 @@ export function PriceCalculatorContent({
               onDayClick={handleDayClick}
               onDayHover={setHoverDate}
             />
+            <div aria-live="polite" aria-atomic="true">
+              {vacationDates && (
+                <p className="mt-3 text-sm font-semibold text-berry">
+                  Keine Betreuung während meines Urlaubs
+                  <span className="mt-1 block font-medium text-balance">{vacationDates}</span>
+                </p>
+              )}
+            </div>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
               <span className="flex items-center gap-2">
                 <span aria-hidden="true" className="size-2 rounded-full bg-service-holiday" />
@@ -291,6 +305,15 @@ export function PriceCalculatorContent({
               <span className="flex items-center gap-2">
                 <span aria-hidden="true" className="size-3 rounded-sm bg-service-accent" />
                 Ankunft / Abreise
+              </span>
+              <span className="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="h-3 w-4 rounded-sm bg-berry/15 text-center leading-3 text-berry"
+                >
+                  —
+                </span>
+                Mein Urlaub
               </span>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
@@ -437,11 +460,22 @@ export function PriceCalculatorContent({
                   ? 'Feiertagszuschläge sind enthalten.'
                   : 'Feiertagszuschläge werden automatisch berücksichtigt.'}
               </p>
-              {calculation && (
-                <Button asChild size="lg" variant="sunshine" className="mt-6 w-full">
-                  <a href="#kontakt">Verfügbarkeit anfragen</a>
-                </Button>
-              )}
+              {calculation &&
+                (vacationDates ? (
+                  <div className="mt-5 text-sm">
+                    <p className="font-semibold text-berry">
+                      Dein Zeitraum überschneidet sich mit meinem Urlaub.
+                    </p>
+                    <p className="mt-1">{vacationDates}</p>
+                    <a className="text-link mt-1" href="#calculator-step-2">
+                      Anderen Zeitraum wählen
+                    </a>
+                  </div>
+                ) : (
+                  <Button asChild size="lg" variant="sunshine" className="mt-6 w-full">
+                    <a href="#kontakt">Verfügbarkeit anfragen</a>
+                  </Button>
+                ))}
               <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
                 Gemäß §19 UStG wird keine Umsatzsteuer berechnet.
               </p>
@@ -519,6 +553,7 @@ function CalendarGrid({
         const isPast = isBeforeDay(date, today)
         const isToday = isSameDay(date, today)
         const holiday = isNrwHoliday(date)
+        const vacation = !isPast && vacationsDuring(toLocalDateKey(date)).length > 0
         const isStart = startDate && isSameDay(date, startDate)
         const isEnd = endDate && isSameDay(date, endDate)
         const isVisualEnd = visualEnd && isSameDay(date, visualEnd)
@@ -530,7 +565,7 @@ function CalendarGrid({
             onClick={() => onDayClick(date)}
             onMouseEnter={() => onDayHover(date)}
             disabled={isPast}
-            aria-label={`${date.getDate()}. ${calendarDate(date, monthFormatter)}${holiday ? ' (Feiertag)' : ''}`}
+            aria-label={`${date.getDate()}. ${calendarDate(date, monthFormatter)}${holiday ? ' (Feiertag)' : ''}${vacation ? ' (Urlaub, keine Betreuung)' : ''}`}
             aria-pressed={Boolean(isStart || isEnd)}
             aria-current={isToday ? 'date' : undefined}
             className={cn(
@@ -540,9 +575,10 @@ function CalendarGrid({
               isToday && 'ring-1 ring-accent/50 ring-inset',
               holiday && !isPast && 'ring-1 ring-service-holiday ring-inset',
               inRange && !isStart && !isEnd && 'rounded-none bg-accent/15',
+              vacation && 'bg-berry/10 text-berry line-through hover:bg-berry/15',
               isVisualEnd && !isEnd && 'rounded-r-sm',
               (isStart || isEnd) &&
-                'bg-service-accent font-semibold text-service-accent-foreground',
+                'bg-service-accent font-semibold text-service-accent-foreground hover:bg-service-accent',
             )}
           >
             <span>{date.getDate()}</span>

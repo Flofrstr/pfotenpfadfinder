@@ -43,6 +43,8 @@ export const metadata: Metadata = {
   },
 }
 
+const buildYear = new Date().getFullYear()
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -68,7 +70,7 @@ export default function RootLayout({
           <SceneClock>
             <Header />
             {children}
-            <Footer>
+            <Footer initialYear={buildYear}>
               <Wordmark />
             </Footer>
           </SceneClock>

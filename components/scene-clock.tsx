@@ -47,3 +47,13 @@ export function SceneClock({ children }: { children: ReactNode }) {
 export function useScene() {
   return useContext(SceneContext)
 }
+
+interface ShowThroughProps {
+  date: string
+  children: ReactNode
+}
+
+export function ShowThrough({ date, children }: ShowThroughProps) {
+  const { today } = useScene()
+  return today <= date ? children : null
+}

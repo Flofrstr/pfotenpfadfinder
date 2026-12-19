@@ -6,12 +6,18 @@ import Link from 'next/link'
 import { ArrowUp } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { ModeToggle } from '@/components/mode-toggle'
+import { useScene } from '@/components/scene-clock'
 import { Button } from '@/components/ui/button'
 
-const currentYear = new Date().getFullYear()
+interface FooterProps {
+  children: ReactNode
+  initialYear: number
+}
 
-export function Footer({ children }: { children: ReactNode }) {
+export function Footer({ children, initialYear }: FooterProps) {
   const pathname = usePathname()
+  const { today } = useScene()
+  const currentYear = today.slice(0, 4) || initialYear
   return (
     <footer className="border-t bg-background">
       <div className="container flex flex-col items-center justify-between gap-6 py-9 text-sm xl:flex-row">
