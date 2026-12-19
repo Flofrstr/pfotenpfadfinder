@@ -10,18 +10,12 @@ import { Daisies, MeadowEdge } from '@/components/picnic'
 import { DogDivider } from '@/components/trail-art'
 import { pageRobots } from '@/lib/deploy-preview'
 import { MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
+import { socialImage } from '@/lib/social-metadata'
 
 const title = 'Maulkorbberatung | Pfotenpfadfinder'
 const description = `Individuelle Maulkorbberatung in Gevelsberg ab ${MUZZLE_PRICING.consultation} €. Michelle passt deinen Maulkorb an und bietet neue Maulkörbe ab ${MUZZLE_PRICING.muzzleFrom} € an.`
 const url = SITE_DATA.url + '/maulkorbberatung'
-const images = [
-  {
-    url: url + '/opengraph-image?v=20261217',
-    width: 1200,
-    height: 630,
-    alt: 'Maulkorbberatung – Pfotenpfadfinder in Gevelsberg',
-  },
-]
+const images = [socialImage('muzzle')]
 export const metadata: Metadata = {
   robots: pageRobots,
   title: { absolute: title },

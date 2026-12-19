@@ -169,7 +169,7 @@ test('Kontakt und Terminanfrage öffnen direkt das Beratungsformular', async ({ 
   await expect(advice).toBeInViewport()
 })
 
-test('die Navigation liegt nur oben transparent mit heller Schrift auf dem Panorama', async ({
+test('das Panorama beginnt mobil unter dem Menü und nur am Desktop hinter der Navigation', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -179,16 +179,32 @@ test('die Navigation liegt nur oben transparent mit heller Schrift auf dem Panor
   const contact = header.getByRole('link', { name: 'Kontakt', exact: true })
   const mode = header.getByRole('switch', { name: 'Dunkelmodus' })
   await expect(mode).toBeEnabled()
-  for (const width of [390, 1280]) {
-    await page.setViewportSize({ width, height: 844 })
-    await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
-    await expect(header).toHaveCSS('color', 'rgb(255, 252, 245)')
+  for (const [width, height] of [
+    [390, 844],
+    [844, 390],
+    [768, 1024],
+    [1024, 1366],
+    [1024, 768],
+    [1280, 844],
+  ]) {
+    await page.setViewportSize({ width, height })
+    const desktop = width >= 1024 && width >= height
+    const start = desktop ? 0 : await header.evaluate(el => el.getBoundingClientRect().bottom)
+    if (desktop) {
+      await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+      await expect(header).toHaveCSS('color', 'rgb(255, 252, 245)')
+    } else {
+      await expect(header).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+      expect(await photo.evaluate(el => getComputedStyle(el, '::before').content)).toBe('none')
+      const bottom = await photo.evaluate(el => el.getBoundingClientRect().bottom)
+      expect((await page.locator('.panorama-copy').boundingBox())?.y).toBeGreaterThanOrEqual(bottom)
+    }
     const contactColor = await contact.evaluate(el => getComputedStyle(el).backgroundColor)
     expect(contactColor).not.toBe('rgba(0, 0, 0, 0)')
     await expect(contact).toHaveCSS('text-shadow', 'none')
     await expect(mode.locator('svg')).toHaveCount(1)
     await expect(mode).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
-    expect((await photo.boundingBox())?.y).toBe(0)
+    expect((await photo.boundingBox())?.y).toBeCloseTo(start, 1)
     await page.evaluate(() => document.fonts.ready)
     await photo
       .locator('img')
@@ -205,7 +221,7 @@ test('die Navigation liegt nur oben transparent mit heller Schrift auf dem Panor
     await expect(header).toHaveAttribute('data-scrolled', 'true')
     await expect(header).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
     await expect(contact).toHaveCSS('background-color', contactColor)
-    expect((await photo.boundingBox())?.y).toBe(-100)
+    expect((await photo.boundingBox())?.y).toBeCloseTo(start - 100, 1)
     await page.evaluate(() => window.scrollTo(0, 0))
     await expect(header).toHaveAttribute('data-scrolled', 'false')
   }

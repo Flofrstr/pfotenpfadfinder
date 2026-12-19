@@ -1,16 +1,12 @@
 import type { Metadata } from 'next'
 import { pageRobots } from '@/lib/deploy-preview'
 import { SITE_DATA } from '@/lib/site-data'
+import { socialImage } from '@/lib/social-metadata'
 
 const title = 'Datenschutzerklärung | Pfotenpfadfinder'
 const description =
   'Datenschutzerklärung von Pfotenpfadfinder mit Informationen zur Verarbeitung personenbezogener Daten gemäß DSGVO.'
-const socialImage = {
-  url: '/datenschutz/opengraph-image?v=20261217',
-  width: 1200,
-  height: 630,
-  alt: 'Datenschutzerklärung – Pfotenpfadfinder',
-}
+const images = [socialImage('privacy')]
 
 export const metadata: Metadata = {
   robots: pageRobots,
@@ -28,13 +24,13 @@ export const metadata: Metadata = {
     siteName: SITE_DATA.name,
     title,
     description,
-    images: [socialImage],
+    images,
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: [socialImage],
+    images,
   },
 }
 

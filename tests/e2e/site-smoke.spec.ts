@@ -6,7 +6,7 @@ const canonicalPages = [
   {
     path: '/',
     canonical: SITE_DATA.url,
-    title: 'Pfotenpfadfinder | Hundebetreuung Gevelsberg',
+    title: 'Pfotenpfadfinder | Hundebetreuung und Maulkorbberatung in Gevelsberg',
   },
   {
     path: '/maulkorbberatung',
@@ -106,6 +106,18 @@ test.describe('kanonische Seiten', () => {
       await expect(openGraph.url).toHaveAttribute('content', route.canonical)
       await expect(openGraph.image).toHaveAttribute('content', /^https:\/\/.+/)
       await expect(openGraph.imageAlt).not.toHaveAttribute('content', '')
+      const image = new URL((await openGraph.image.getAttribute('content')) ?? '')
+      expect(image.pathname).toBe((route.path === '/' ? '' : route.path) + '/opengraph-image')
+      expect(image.searchParams.get('v')).toBeTruthy()
+      await expect(page.locator('head meta[name="twitter:image"]')).toHaveAttribute(
+        'content',
+        image.href,
+      )
+      const png = await page.request.get(image.pathname + image.search)
+      expect(png.status()).toBe(200)
+      expect(png.headers()['content-type']).toContain('image/png')
+      const body = await png.body()
+      expect([body.readUInt32BE(16), body.readUInt32BE(20)]).toEqual([1200, 630])
 
       await expect(page.locator('head meta[name="twitter:card"]')).toHaveAttribute(
         'content',

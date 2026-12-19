@@ -1,11 +1,11 @@
 import { createSocialImage } from '@/lib/social-image'
+import { socialImage } from '@/lib/social-metadata'
 
 export const dynamic = 'force-static'
-export const alt =
-  'Pfotenpfadfinder – Dein Hund. In guten Händen. Hundebetreuung in Gevelsberg und Umgebung.'
+export const alt = socialImage('home').alt
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-export default async function Image() {
-  return createSocialImage()
+export default function Image() {
+  return createSocialImage('home')
 }

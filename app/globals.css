@@ -272,36 +272,6 @@ body:has(.preview-switch) {
   scroll-margin-top: var(--preview-height, 0px);
 }
 
-/* Reserve the same space over the photograph in both header states. */
-body:has(.panorama-hero) .site-header {
-  margin-bottom: calc(-1 * var(--header-height));
-}
-body:has(.panorama-hero) .site-header[data-scrolled='false'] {
-  background-color: transparent;
-  color: var(--paper);
-  text-shadow: 0 1px 5px var(--letter-shadow);
-  & .header-contact {
-    text-shadow: none;
-  }
-  @media (hover: hover) {
-    & :is(nav a, button[aria-controls]):hover {
-      background: transparent;
-      color: var(--sunshine);
-    }
-  }
-}
-.panorama-photo::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: calc(var(--header-height) * 1.45);
-  background: linear-gradient(
-    to bottom,
-    var(--photo-shade),
-    color-mix(in srgb, var(--photo-shade) 68%, transparent) 43%,
-    transparent
-  );
-}
 .panorama-heart {
   color: var(--berry);
 }
@@ -318,8 +288,7 @@ body:has(.panorama-hero) .site-header[data-scrolled='false'] {
   scroll-margin-top: min(52svh, 29rem);
 }
 /* The paper sits across the join, leaving the two source photos at their original ratio. */
-.panorama-hero::after,
-.panorama-copy::before {
+.panorama-hero::after {
   content: '';
   position: absolute;
   inset-inline: 0;
@@ -327,15 +296,8 @@ body:has(.panorama-hero) .site-header[data-scrolled='false'] {
   pointer-events: none;
   background: var(--background);
   mask: url('/album/papierkante.svg') center / 100% 100% no-repeat;
-}
-.panorama-hero::after {
   bottom: 0;
   translate: 0 70%;
-}
-.panorama-copy::before {
-  top: 0;
-  translate: 0 -30%;
-  scale: -1 1;
 }
 .panorama-copy {
   align-items: center;
@@ -366,17 +328,42 @@ body:has(.panorama-hero) .site-header[data-scrolled='false'] {
     flex-direction: column;
   }
 }
-@media (width >= 48rem) and (aspect-ratio >= 1),
-  (width >= 65rem),
-  (width >= 35rem) and (height <= 36rem) {
+/* Only the desktop navigation overlays the panorama. Keep the entire photo clear on mobile. */
+@media (width >= 64rem) and (aspect-ratio >= 1) {
+  body:has(.panorama-hero) .site-header {
+    margin-bottom: calc(-1 * var(--header-height));
+  }
+  body:has(.panorama-hero) .site-header[data-scrolled='false'] {
+    background-color: transparent;
+    color: var(--paper);
+    text-shadow: 0 1px 5px var(--letter-shadow);
+    & .header-contact {
+      text-shadow: none;
+    }
+    @media (hover: hover) {
+      & :is(nav a, button[aria-controls]):hover {
+        background: transparent;
+        color: var(--sunshine);
+      }
+    }
+  }
+  .panorama-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--header-height) * 1.45);
+    background: linear-gradient(
+      to bottom,
+      var(--photo-shade),
+      color-mix(in srgb, var(--photo-shade) 68%, transparent) 43%,
+      transparent
+    );
+  }
   .panorama-hero {
     color: var(--paper);
   }
   .panorama-hero::after {
     background: color-mix(in srgb, var(--paper) 85%, var(--background));
-  }
-  .panorama-copy::before {
-    content: none;
   }
   #landschaft {
     scroll-margin-top: min(14vw, 20svh, 16rem);
@@ -445,55 +432,6 @@ body:has(.panorama-hero) .site-header[data-scrolled='false'] {
     }
     .panorama-copy h1 {
       font-size: clamp(1.65rem, 3.54vw, 1.95rem);
-    }
-  }
-  @media (width < 56rem) {
-    .panorama-links {
-      flex-wrap: nowrap;
-      gap: 0.625rem;
-    }
-    .panorama-links a {
-      text-wrap: balance;
-      max-width: 10.5rem;
-      line-height: 1.35;
-      padding: 0.4rem 0.8rem;
-    }
-    .panorama-links svg {
-      display: none;
-    }
-  }
-}
-@media (width >= 35rem) and (height <= 36rem) {
-  #landschaft {
-    scroll-margin-top: 8svh;
-  }
-  .panorama-copy {
-    padding: var(--header-height) 3vw 0.6rem;
-  }
-  .panorama-copy h1 {
-    font-size: min(3.3vw, 7.75svh);
-  }
-  .panorama-copy p:first-child,
-  .panorama-links a {
-    font-size: clamp(0.65rem, 1.34vw, 0.84rem);
-  }
-  .panorama-copy p.font-note {
-    font-size: clamp(1.05rem, 2.4vw, 1.5rem);
-  }
-  .panorama-links {
-    margin-top: 0.65rem;
-  }
-  .panorama-links a {
-    min-height: 2.75rem;
-    padding: 0.45rem 0.8rem;
-  }
-  @media (width < 48rem) {
-    .panorama-copy p:first-child {
-      max-width: 37vw;
-    }
-    .panorama-links a {
-      max-width: 21vw;
-      padding-inline: 0.4rem;
     }
   }
 }

@@ -3,16 +3,12 @@ import { PanoramaHero } from '@/components/hero-variants'
 import { HomeContent } from '@/components/home-content'
 import { pageRobots } from '@/lib/deploy-preview'
 import { SITE_DATA } from '@/lib/site-data'
+import { socialImage } from '@/lib/social-metadata'
 
-const title = 'Pfotenpfadfinder | Hundebetreuung Gevelsberg'
+const title = 'Pfotenpfadfinder | Hundebetreuung und Maulkorbberatung in Gevelsberg'
 const description =
-  'Hundebetreuung in Gevelsberg, Schwelm, Ennepetal und Hasslinghausen: Tagesbetreuung und Urlaubsbetreuung – liebevoll und zuverlässig.'
-const socialImage = {
-  url: '/opengraph-image?v=20261217',
-  width: 1200,
-  height: 630,
-  alt: 'Pfotenpfadfinder – liebevolle Hundebetreuung in Gevelsberg',
-}
+  'Hundebetreuung und Maulkorbberatung in Gevelsberg, Schwelm, Ennepetal und Hasslinghausen. Liebevolle Tagesbetreuung und Urlaubsbetreuung für deinen Hund.'
+const images = [socialImage('home')]
 
 export const metadata: Metadata = {
   title: {
@@ -38,13 +34,13 @@ export const metadata: Metadata = {
     siteName: SITE_DATA.name,
     title,
     description,
-    images: [socialImage],
+    images,
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: [socialImage],
+    images,
   },
 }
 
