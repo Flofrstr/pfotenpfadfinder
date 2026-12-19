@@ -3,7 +3,7 @@ import { SITE_DATA } from '@/lib/site-data'
 
 // Keep preview cards on the same deployment, without changing production canonicals.
 const origin = (isDeployPreview && process.env.DEPLOY_PRIME_URL) || SITE_DATA.url
-const version = '20261219'
+const version = '20261219-2'
 
 const cards = {
   home: {

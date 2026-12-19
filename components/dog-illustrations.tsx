@@ -111,20 +111,24 @@ export function TrailScout({ className }: DrawingProps) {
         <path d="M5 16L4 10M13 17L16 9" strokeWidth="2.3" />
         <path
           className="fill-coat-cocoa"
-          d="M24 55L39 59L44 70Q53 70 50 76H37L28 67M65 55L64 78H52Q49 73 56 70L54 58"
+          d="M23 51Q24 62 32 68C32 78 39 77 43 76Q48 76 46 72Q45 69 41 68L38 53ZM56 49L52 72Q50 78 55 78H61C65 78 62 72 60 71L65 53Z"
         />
         <path
           className="fill-coat-black"
-          d="M49 22C52 54 34 31 19 42Q11 46 14 60L9 73Q6 81 23 78L30 64L57 65Q61 71 72 74L81 69L72 58Q79 43 77 30Z"
+          d="M49 22C52 54 34 31 19 42Q11 46 14 60L9 73Q6 81 23 78L30 64Q41 67 57 64Q65 67 72 76L82 72L72 58Q79 43 77 30Z"
         />
         <path
           className="fill-coat-ginger"
-          d="M12 68L23 72Q30 79 21 80L9 79Q6 76 12 68ZM65 69Q75 64 84 70Q92 79 76 78L70 78Z"
+          d="M12 68L23 72Q30 79 21 80L9 79Q6 76 12 68ZM67 70Q75 66 82 70Q91 79 79 79L72 79Z"
         />
         <path
-          d="M24 52Q34 52 28 65M20 78L19 75M82 77L81 74M17 49Q20 42 31 44"
+          d="M24 52Q34 52 28 65M17 49Q20 42 31 44"
           className="stroke-coat-smoke"
           strokeWidth="2"
+        />
+        <path
+          d="M20 79l-1-4m-4 4-1-3M42 76l-1-3M59 77l-1-3M82 78l-2-3m-3 4-1-4"
+          strokeWidth="1.7"
         />
         <path d="M42 40Q41 55 54 65M51 40L42 46" className="stroke-paper" strokeWidth="2.4" />
         <path
@@ -555,10 +559,10 @@ export function FetchDogs({ className }: DrawingProps) {
           className="fill-paper"
           stroke="none"
         />
-        <path d="M31 38q-6 7 0 18M22 44q-3 3-2 8M25 92h21m-7 9h17" strokeWidth="2.7" />
+        <path d="M31 38q-6 7 0 18M22 44q-3 3-2 8M18 86h21m-29 11h13" strokeWidth="2.7" />
         <path
           className="fill-ivory"
-          d="M102 95L75 118L53 110Q45 101 39 110L40 117Q59 127 78 132L118 115M165 86L208 107L229 105C242 106 240 121 229 122L197 123L162 109"
+          d="M100 88Q78 95 69 109L49 100C43 89 31 94 32 103Q33 112 46 114L68 127Q80 131 107 109ZM165 86Q192 101 210 103L228 100C243 97 247 113 232 117L201 122Q179 118 162 109"
         />
         <path
           className="fill-paper"
@@ -575,7 +579,7 @@ export function FetchDogs({ className }: DrawingProps) {
           stroke="none"
         />
         <path
-          d="M86 82l6-3m-2 8 7-4M108 112Q119 97 110 89M163 115Q156 108 155 99M36 135l3 5m176-3 3-5"
+          d="M86 82l6-3m-2 8 7-4M108 112Q119 97 110 89M163 115Q156 108 155 99M36 135l3 5m3-8 3 5M215 137l3-5m3 9 2-5M39 110l3-5M231 116l-1-4M224 117l-1-4"
           strokeWidth="2.65"
         />
         <path d="M150 69Q164 93 195 88L196 96C175 104 154 90 144 72Z" className="fill-olive" />
@@ -658,7 +662,7 @@ export function FetchDogs({ className }: DrawingProps) {
         <path d="M542 26q6 4 7 12m-1-18 6 6" strokeWidth="2.7" />
         <path
           className="fill-ivory"
-          d="M456 99L457 131Q442 133 446 145L469 144L482 86M392 102Q365 126 340 126C328 124 318 139 335 141L379 137L411 114"
+          d="M447 96Q454 115 452 130C437 131 436 145 448 145L460 145Q466 145 467 137L479 90M392 102Q365 126 340 126C328 124 318 139 335 141L379 137L411 114"
         />
         <path
           className="fill-coat-ginger"
@@ -675,7 +679,7 @@ export function FetchDogs({ className }: DrawingProps) {
           stroke="none"
         />
         <path
-          d="M449 106q12-25 25-12m-3 14-1-6m-3 33-2 7m30-2 1 7m-125-4 3 5m8-6 2 4M444 94l-6 12m0-11-4 7M476 65l7 6m-16-5 5 5"
+          d="M449 106q12-25 25-12m-3 14-1-6M448 144l2-5m5 5 1-4M493 141l-1 6m7-5-1 5M337 140l2-5m6 4 1-4M367 144l3 5m6-7 2 5M444 94l-6 12m0-11-4 7M476 65l7 6m-16-5 5 5"
           strokeWidth="2.55"
         />
         <path

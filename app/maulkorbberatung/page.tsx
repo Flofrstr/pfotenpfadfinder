@@ -5,6 +5,7 @@ import { MuzzlePrices } from '@/components/muzzle-prices'
 import { ContactSection } from '@/components/contact-section'
 import { ArrowDown, ArrowLeft, ChevronDown } from 'lucide-react'
 import { MuzzleDog } from '@/components/muzzle-dog'
+import { ScrollProgress } from '@/components/scroll-progress'
 import { SkyToggle } from '@/components/sky-toggle'
 import { Daisies, MeadowEdge } from '@/components/picnic'
 import { DogDivider } from '@/components/trail-art'
@@ -67,6 +68,7 @@ const questions = [
 export default function Maulkorbberatung() {
   return (
     <main id="main-content" tabIndex={-1} className="overflow-clip">
+      <ScrollProgress />
       <div className="container">
         <Link
           href="/#warum-ich"
