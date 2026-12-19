@@ -304,8 +304,33 @@ body:has(.panorama-hero) .site-header[data-scrolled='false'] {
 .panorama-heart {
   color: var(--berry);
 }
+.panorama-hero,
+.picnic {
+  --paper-edge-height: clamp(1rem, 2.65vw, 3rem);
+}
 .panorama-hero {
+  z-index: 1;
   grid-template-columns: minmax(0, 1fr);
+}
+/* The paper sits across the join, leaving the two source photos at their original ratio. */
+.panorama-hero::after,
+.panorama-copy::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: var(--paper-edge-height);
+  pointer-events: none;
+  background: var(--background);
+  mask: url('/album/papierkante.svg') center / 100% 100% no-repeat;
+}
+.panorama-hero::after {
+  bottom: 0;
+  translate: 0 70%;
+}
+.panorama-copy::before {
+  top: 0;
+  translate: 0 -30%;
+  scale: -1 1;
 }
 .panorama-copy {
   align-items: center;
@@ -341,6 +366,12 @@ body:has(.panorama-hero) .site-header[data-scrolled='false'] {
   (width >= 35rem) and (height <= 36rem) {
   .panorama-hero {
     color: var(--paper);
+  }
+  .panorama-hero::after {
+    background: color-mix(in srgb, var(--paper) 85%, var(--background));
+  }
+  .panorama-copy::before {
+    content: none;
   }
   .panorama-photo {
     grid-area: 1/1;
@@ -458,13 +489,19 @@ body:has(.panorama-hero) .site-header[data-scrolled='false'] {
 
 /* The time of day belongs to the scene, independently of the page's paper colour. */
 .picnic {
+  --sky-inset: calc(var(--paper-edge-height) * 0.68);
+  box-sizing: content-box;
   height: clamp(10rem, 19vw, 19rem);
+  padding-top: var(--sky-inset);
+}
+.landscape-art {
+  top: var(--sky-inset);
 }
 .landscape {
   --line: #524337;
   --cloud: var(--paper);
   --shine: var(--paper);
-  background: linear-gradient(var(--zenith), var(--horizon) 58%);
+  background: linear-gradient(var(--zenith) var(--sky-inset), var(--horizon) 58%);
 }
 .landscape[data-landscape='spring'] {
   --zenith: #bce3e4;
