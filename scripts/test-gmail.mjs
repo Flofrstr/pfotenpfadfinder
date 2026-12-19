@@ -87,8 +87,8 @@ async function render() {
   }
 }
 
-const approvedReview = ''
-const sendBefore = 0
+const approvedReview = '50'
+const sendBefore = Date.parse('2026-12-19T17:32:09.757Z')
 const { NETLIFY, CONTEXT, HEAD, REVIEW_ID, SITE_NAME } = process.env
 const messages = await render()
 
