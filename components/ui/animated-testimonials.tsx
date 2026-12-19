@@ -57,12 +57,7 @@ export function AnimatedTestimonials({ testimonials }: { testimonials: Testimoni
             </Button>
           </div>
           <figure aria-live="polite" aria-atomic="true">
-            <blockquote
-              key={src}
-              className="leading-relaxed text-pretty motion-safe:animate-in motion-safe:fade-in lg:text-lg"
-            >
-              „{quote}“
-            </blockquote>
+            <blockquote className="leading-relaxed text-pretty lg:text-lg">„{quote}“</blockquote>
             <figcaption className="mt-5 -rotate-2 font-note text-3xl font-bold text-fern">
               {designation}
             </figcaption>

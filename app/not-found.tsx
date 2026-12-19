@@ -17,7 +17,9 @@ export default function NotFound() {
       <h1 className="section-title">Vom Weg abgekommen?</h1>
       <p>Diese Seite konnte ich leider nicht finden.</p>
       <Button asChild variant="sunshine" size="lg">
-        <Link href="/">Zur Startseite</Link>
+        <Link prefetch={false} href="/">
+          Zur Startseite
+        </Link>
       </Button>
     </main>
   )

@@ -4,28 +4,39 @@ import { usePathname } from 'next/navigation'
 import { previewLink } from '@/lib/hero-variants'
 import Link from 'next/link'
 import { ArrowUp } from 'lucide-react'
-import { Wordmark } from '@/components/brand'
+import type { ReactNode } from 'react'
 import { ModeToggle } from '@/components/mode-toggle'
 import { Button } from '@/components/ui/button'
 
 const currentYear = new Date().getFullYear()
 
-export function Footer() {
+export function Footer({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   return (
     <footer className="border-t bg-background">
       <div className="container flex flex-col items-center justify-between gap-6 py-9 text-sm xl:flex-row">
-        <Link href={previewLink(pathname, '/#hero')} aria-label="Pfotenpfadfinder – Startseite">
-          <Wordmark />
+        <Link
+          prefetch={false}
+          href={previewLink(pathname, '/#hero')}
+          aria-label="Pfotenpfadfinder – Startseite"
+        >
+          {children}
         </Link>
-        <nav aria-label="Rechtliches und Kontakt" className="flex gap-4 font-semibold sm:gap-6">
-          <Link href="/impressum" className="hover:underline">
+        <nav
+          aria-label="Rechtliches und Kontakt"
+          className="flex gap-4 font-semibold sm:gap-6 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center"
+        >
+          <Link prefetch={false} href="/impressum" className="hover:underline">
             Impressum
           </Link>
-          <Link href="/datenschutz" className="hover:underline">
+          <Link prefetch={false} href="/datenschutz" className="hover:underline">
             Datenschutz
           </Link>
-          <Link href={previewLink(pathname, '/#kontakt')} className="hover:underline">
+          <Link
+            prefetch={false}
+            href={previewLink(pathname, '/#kontakt')}
+            className="hover:underline"
+          >
             Kontakt
           </Link>
         </nav>

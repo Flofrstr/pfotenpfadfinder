@@ -1,5 +1,4 @@
 import { Mail, Phone } from 'lucide-react'
-import Link from 'next/link'
 
 import { ContactForms } from '@/components/contact-form'
 import type { FormName } from '@/components/contact-form-fields'
@@ -79,7 +78,7 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
                     <span className="font-normal">E-Mail</span>
                     <span className="break-all">{contact.email}</span>
                   </a>
-                  <Link
+                  <a
                     href={social.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -88,7 +87,7 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
                     <InstagramIcon className="size-5" />
                     <span className="font-normal">Instagram</span>
                     {social.instagramHandle}
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>

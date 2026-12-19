@@ -44,7 +44,7 @@ export default function Impressum() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="container mx-auto max-w-4xl px-4 py-16 md:px-8"
+        className="container mx-auto max-w-4xl px-4 py-16 wrap-anywhere hyphens-auto md:px-8"
       >
         <div>
           <h1 className="mb-8 text-4xl font-bold text-foreground md:text-5xl">Impressum</h1>
@@ -66,13 +66,16 @@ export default function Impressum() {
             <div className="mb-12 rounded-lg bg-accent/5 p-6">
               <p className="text-foreground/70">
                 Mobil:{' '}
-                <a href="tel:+4915772199639" className="text-accent hover:underline">
+                <a href="tel:+4915772199639" className="text-accent underline underline-offset-4">
                   0157 72199639
                 </a>
               </p>
               <p className="text-foreground/70">
                 E-Mail:{' '}
-                <a href="mailto:pfotenpfadfinder@gmail.com" className="text-accent hover:underline">
+                <a
+                  href="mailto:pfotenpfadfinder@gmail.com"
+                  className="text-accent underline underline-offset-4"
+                >
                   pfotenpfadfinder@gmail.com
                 </a>
               </p>

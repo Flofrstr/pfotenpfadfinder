@@ -3,13 +3,8 @@
 import { Moon, MoonStar, Sun } from 'lucide-react'
 import { useTheme } from '@/components/theme-provider'
 import { Button } from '@/components/ui/button'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+import dynamic from 'next/dynamic'
+import { useState } from 'react'
 import { useHydrated } from '@/components/use-hydrated'
 
 export function HeaderThemeSwitch() {
@@ -44,41 +39,53 @@ export function HeaderThemeSwitch() {
   )
 }
 
-export function ModeToggle() {
-  const { setTheme, theme } = useTheme()
-  const mounted = useHydrated()
+const loadThemeMenu = () => import('@/components/theme-menu')
+const ThemeMenu = dynamic(loadThemeMenu, { ssr: false, loading: () => <ThemeButton disabled /> })
 
-  if (!mounted) {
-    return (
-      <Button variant="outline" size="icon" disabled>
-        <Sun className="size-[1.2rem]" aria-hidden="true" />
-        <span className="sr-only">Theme wechseln</span>
-      </Button>
-    )
-  }
-
+function ThemeButton({ disabled, onOpen }: { disabled?: boolean; onOpen?: () => void }) {
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon">
-          <Sun
-            className="size-[1.2rem] scale-100 rotate-0 motion-safe:transition-transform dark:scale-0 dark:-rotate-90"
-            aria-hidden="true"
-          />
-          <Moon
-            className="absolute size-[1.2rem] scale-0 rotate-90 motion-safe:transition-transform dark:scale-100 dark:rotate-0"
-            aria-hidden="true"
-          />
-          <span className="sr-only">Theme wechseln</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuRadioGroup value={theme} onValueChange={setTheme} aria-label="Farbschema">
-          <DropdownMenuRadioItem value="light">Hell</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="dark">Dunkel</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <Button
+      variant="outline"
+      size="icon"
+      disabled={disabled}
+      aria-haspopup="menu"
+      aria-expanded={false}
+      onFocus={() => void loadThemeMenu()}
+      onPointerEnter={() => void loadThemeMenu()}
+      onClick={onOpen}
+      onKeyDown={event => {
+        if (event.key === 'ArrowDown') {
+          event.preventDefault()
+          onOpen?.()
+        }
+      }}
+    >
+      <ThemeIcon />
+    </Button>
+  )
+}
+
+function ThemeIcon() {
+  return (
+    <>
+      <Sun className="size-5 dark:hidden" aria-hidden="true" />
+      <Moon className="hidden size-5 dark:block" aria-hidden="true" />
+      <span className="sr-only">Theme wechseln</span>
+    </>
+  )
+}
+
+export function ModeToggle() {
+  const mounted = useHydrated()
+  const [activated, setActivated] = useState(false)
+  if (!activated) {
+    return <ThemeButton disabled={!mounted} onOpen={() => setActivated(true)} />
+  }
+  return (
+    <ThemeMenu>
+      <Button variant="outline" size="icon">
+        <ThemeIcon />
+      </Button>
+    </ThemeMenu>
   )
 }

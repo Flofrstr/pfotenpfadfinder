@@ -145,7 +145,7 @@ export function PriceCalculatorContent({
                 </Button>
               ))}
             </div>
-            <p className="mt-3 text-xs text-foreground/60">
+            <p className="mt-3 text-xs text-muted-foreground">
               Staffelpreise gelten für Hunde aus einem Haushalt.
             </p>
             {numberOfDogs === 1 && (
@@ -158,7 +158,7 @@ export function PriceCalculatorContent({
                 />
                 <span>
                   Einzelbetreuung gewünscht
-                  <span className="mt-1 block text-xs text-foreground/60">
+                  <span className="mt-1 block text-xs text-muted-foreground">
                     Wird zum Preis für 2 Hunde berechnet.
                   </span>
                 </span>
@@ -218,7 +218,7 @@ export function PriceCalculatorContent({
                 <>
                   {formatDate(startDate)}
                   {!isDaycare && ` → ${formatDate(endDate)}`}
-                  <span className="mt-1 block text-xs font-normal text-foreground/65">
+                  <span className="mt-1 block text-xs font-normal text-muted-foreground">
                     {isDaycare
                       ? '1 Tag Tagesbetreuung'
                       : `${calculation?.overnightNights} ${calculation?.overnightNights === 1 ? 'Nacht' : 'Nächte'}`}
@@ -260,7 +260,10 @@ export function PriceCalculatorContent({
             </div>
             <div className="mt-2 grid grid-cols-7">
               {WEEKDAYS.map(day => (
-                <div key={day} className="py-2 text-center text-xs font-medium text-foreground/60">
+                <div
+                  key={day}
+                  className="py-2 text-center text-xs font-medium text-muted-foreground"
+                >
                   {day}
                 </div>
               ))}
@@ -274,7 +277,7 @@ export function PriceCalculatorContent({
               onDayClick={handleDayClick}
               onDayHover={setHoverDate}
             />
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4 text-xs text-foreground/65">
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
               <span className="flex items-center gap-2">
                 <span aria-hidden="true" className="size-2 rounded-full bg-service-holiday" />
                 Feiertag (NRW) · +{holidaySurcharge} %
@@ -284,7 +287,7 @@ export function PriceCalculatorContent({
                 Ankunft / Abreise
               </span>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-foreground/60">
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
               Nur Tagesbetreuung? Wähle denselben Tag zweimal.
             </p>
           </CalculatorStep>
@@ -325,7 +328,7 @@ export function PriceCalculatorContent({
                   <Heart aria-hidden="true" className="size-4 text-accent" />
                   Nie allein Pauschale
                 </span>
-                <span className="mt-1 block text-xs text-foreground/60">
+                <span className="mt-1 block text-xs text-muted-foreground">
                   Optional · +{currencyFormatter.format(PRICING.neverAlonePerBillingUnit)} pro
                   Tag/Nacht
                 </span>
@@ -353,9 +356,9 @@ export function PriceCalculatorContent({
             {!calculation ? (
               <div className="flex flex-col items-center gap-4 py-10 text-center">
                 <span className="rounded-full bg-accent/10 p-5">
-                  <CalendarDays aria-hidden="true" className="size-9 text-foreground/60" />
+                  <CalendarDays aria-hidden="true" className="size-9 text-muted-foreground" />
                 </span>
-                <p className="max-w-64 text-sm leading-relaxed text-foreground/65">
+                <p className="max-w-64 text-sm leading-relaxed text-muted-foreground">
                   Wähle Ankunft und Abreise, um den Preis für deinen Wunschzeitraum zu sehen.
                 </p>
               </div>
@@ -414,7 +417,7 @@ export function PriceCalculatorContent({
                   {calculation ? currencyFormatter.format(calculation.total) : '– €'}
                 </output>
               </div>
-              <p className="mt-4 text-xs leading-relaxed text-foreground/65">
+              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
                 Preis für {numberOfDogs} {numberOfDogs === 1 ? 'Hund' : 'Hunde'}
                 {singleCare && numberOfDogs === 1 && ' · Einzelbetreuung zum Preis für 2 Hunde'}
                 {' · '}
@@ -427,7 +430,7 @@ export function PriceCalculatorContent({
                   <a href="#kontakt">Verfügbarkeit anfragen</a>
                 </Button>
               )}
-              <p className="mt-4 text-xs leading-relaxed text-foreground/55">
+              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
                 Gemäß §19 UStG wird keine Umsatzsteuer berechnet.
               </p>
             </div>
@@ -568,7 +571,7 @@ function TimeButton({ active, onClick, label, sublabel }: TimeButtonProps) {
       )}
     >
       <span className="text-sm font-semibold">{label}</span>
-      <span className="text-xs text-foreground/65">{sublabel}</span>
+      <span className="text-xs text-muted-foreground">{sublabel}</span>
     </button>
   )
 }
@@ -587,7 +590,7 @@ function LineItem({ label, detail, price, highlight }: LineItemProps) {
         <p className="text-sm font-medium">{label}</p>
         <p
           className={cn(
-            'mt-1 text-xs leading-relaxed text-foreground/60',
+            'mt-1 text-xs leading-relaxed text-muted-foreground',
             highlight && 'font-medium text-service-holiday',
           )}
         >

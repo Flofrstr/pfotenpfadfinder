@@ -90,7 +90,7 @@ function MobileMenuDrawerContent({ isOpen, onClose }: MobileMenuDrawerProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: reduceMotion ? 0 : 0.18 }}
             className="fixed inset-0 z-50 bg-ink/50 lg:hidden"
             onClick={() => onClose()}
             aria-hidden="true"
@@ -105,7 +105,7 @@ function MobileMenuDrawerContent({ isOpen, onClose }: MobileMenuDrawerProps) {
             initial={{ x: reduceMotion ? 0 : '100%' }}
             animate={{ x: 0 }}
             exit={{ x: reduceMotion ? 0 : '100%' }}
-            transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+            transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.23, 1, 0.32, 1] }}
             className="fixed top-0 right-0 z-50 h-dvh w-full bg-background shadow-xl lg:hidden"
           >
             <div className="flex h-full flex-col">
@@ -119,7 +119,7 @@ function MobileMenuDrawerContent({ isOpen, onClose }: MobileMenuDrawerProps) {
                   ref={closeButtonRef}
                   type="button"
                   onClick={() => onClose()}
-                  className="rounded-sm p-2 transition-colors hover:bg-accent/10"
+                  className="grid size-11 shrink-0 place-items-center rounded-sm transition-colors hover:bg-accent/10"
                   aria-label="Mobiles Menü schließen"
                 >
                   <X className="h-6 w-6" aria-hidden="true" />
@@ -133,6 +133,7 @@ function MobileMenuDrawerContent({ isOpen, onClose }: MobileMenuDrawerProps) {
                 >
                   {[...NAVIGATION, { href: '/#kontakt', label: 'Kontakt' }].map(item => (
                     <Link
+                      prefetch={false}
                       key={item.href}
                       href={previewLink(pathname, item.href)}
                       className="w-full py-2 text-center font-gluten text-3xl font-bold transition-colors hover:text-primary"

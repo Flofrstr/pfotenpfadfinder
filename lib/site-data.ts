@@ -216,6 +216,8 @@ export const FAQ_CATEGORIES = [
   },
 ] as const satisfies readonly FAQCategory[]
 
+export const CONTACT_PHONE = '+4915772199639'
+
 export const SITE_DATA = {
   name: 'Pfotenpfadfinder',
   legalName: 'Pfotenpfadfinder - Hundebetreuung Gevelsberg',
@@ -225,7 +227,7 @@ export const SITE_DATA = {
   owner: 'Michelle Wattenberg',
   founded: '2025-02',
   contact: {
-    phone: '+4915772199639',
+    phone: CONTACT_PHONE,
     phoneDisplay: '0157 72199639',
     email: 'pfotenpfadfinder@gmail.com',
   },

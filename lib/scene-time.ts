@@ -1,7 +1,8 @@
 const berlinTime = new Intl.DateTimeFormat('de-DE', {
   timeZone: 'Europe/Berlin',
-  month: 'numeric',
-  day: 'numeric',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
 })
 
 const radians = Math.PI / 180
@@ -34,11 +35,14 @@ function isNight(date: Date) {
 
 export function sceneTime(date: Date) {
   const parts = berlinTime.formatToParts(date)
-  const month = Number(parts.find(part => part.type === 'month')?.value)
-  const day = Number(parts.find(part => part.type === 'day')?.value)
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find(piece => piece.type === type)?.value
+  const month = Number(part('month'))
+  const day = Number(part('day'))
   const season =
     month === 12 || month < 3 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'
   return {
+    today: [part('year'), part('month'), part('day')].join('-'),
     season,
     night: isNight(date),
     festive: month === 12,

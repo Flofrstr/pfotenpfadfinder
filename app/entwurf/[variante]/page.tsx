@@ -11,7 +11,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
+// Keep design comparisons in local development and review deploys only.
+export const dynamicParams = false
+
 export function generateStaticParams() {
+  if (process.env.CONTEXT === 'production') return []
   return variants.map(({ id }) => ({ variante: id }))
 }
 

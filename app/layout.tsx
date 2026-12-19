@@ -5,7 +5,7 @@ import { ThemeProvider } from '@/components/theme-provider'
 import { SceneClock } from '@/components/scene-clock'
 import './globals.css'
 import { Footer } from '@/components/footer'
-import { PreviewSwitch } from '@/components/preview-switch'
+import { Wordmark } from '@/components/brand'
 import { Header } from '@/components/header'
 import { SITE_DATA } from '@/lib/site-data'
 
@@ -23,6 +23,7 @@ const caveat = localFont({
   src: '../public/fonts/caveat.woff2',
   weight: '400 700',
   variable: '--font-caveat',
+  preload: false,
 })
 
 export const metadata: Metadata = {
@@ -65,10 +66,11 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <SceneClock>
-            <PreviewSwitch />
             <Header />
             {children}
-            <Footer />
+            <Footer>
+              <Wordmark />
+            </Footer>
           </SceneClock>
         </ThemeProvider>
       </body>

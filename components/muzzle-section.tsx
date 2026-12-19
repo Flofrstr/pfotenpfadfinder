@@ -32,6 +32,7 @@ export function MuzzleSection() {
             Individuelle Beratung <strong>ab {MUZZLE_PRICING.consultation} €</strong> in Gevelsberg
           </p>
           <Link
+            prefetch={false}
             href="/maulkorbberatung"
             className="group mt-2 inline-flex min-h-11 items-center gap-3 font-semibold underline decoration-2 underline-offset-6"
           >

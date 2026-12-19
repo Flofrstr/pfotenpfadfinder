@@ -243,7 +243,7 @@ test.describe('Crawler- und Agenten-Routen', () => {
       `${SITE_DATA.url}/impressum`,
       `${SITE_DATA.url}/datenschutz`,
     ])
-    expect(body.match(/<lastmod>2026-12-16<\/lastmod>/g)).toHaveLength(4)
+    expect(body.match(/<lastmod>2026-12-19<\/lastmod>/g)).toHaveLength(4)
     expect(body).not.toMatch(/<(?:changefreq|priority)>/i)
 
     const homepageImages = [...urlEntries[0].matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(
@@ -302,4 +302,22 @@ test.describe('Crawler- und Agenten-Routen', () => {
       expect(body).toMatch(new RegExp(`\\bname=["']${field}["']`))
     }
   })
+})
+test('Rechtstexte bleiben bei 320 Pixeln ohne seitliches Scrollen lesbar', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  for (const route of ['/datenschutz', '/impressum']) {
+    await page.goto(route)
+    await page.evaluate(() => document.fonts.ready)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  }
+})
+
+test('die Dezember-Auslastung endet um Mitternacht in Gevelsberg', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-31T23:59:30+01:00') })
+  await page.goto('/#kontakt')
+  const notice = page.getByText('Bis einschließlich Dezember ausgebucht')
+  await expect(notice).toBeVisible()
+  await page.clock.fastForward(60_000)
+  await expect(notice).toBeHidden()
+  await expect(page.getByRole('form', { name: 'Betreuung', exact: true })).toBeVisible()
 })

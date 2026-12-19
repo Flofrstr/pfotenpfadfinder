@@ -22,6 +22,8 @@ const nextConfig = {
   },
   images: {
     formats: ['image/webp'],
+    imageSizes: [32, 48, 64, 96, 128, 160, 192, 256, 320, 384],
+    deviceSizes: [480, 640, 750, 828, 960, 1080, 1200, 1440, 1920, 2048, 3840],
     qualities: [50, 75, 90],
   },
 }

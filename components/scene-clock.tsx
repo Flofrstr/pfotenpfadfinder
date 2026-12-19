@@ -10,7 +10,13 @@ const ChoiceContext = createContext<{
   setChoice: (choice: SeasonChoice) => void
 } | null>(null)
 
-const initial: Scene = { season: 'spring', night: false, festive: false, christmasHat: false }
+const initial: Scene = {
+  today: '',
+  season: 'spring',
+  night: false,
+  festive: false,
+  christmasHat: false,
+}
 const SceneContext = createContext<Scene>(initial)
 
 export function SceneClock({ children }: { children: ReactNode }) {
@@ -20,6 +26,7 @@ export function SceneClock({ children }: { children: ReactNode }) {
     const update = () => {
       const next = sceneTime(new Date())
       setScene(old =>
+        old.today === next.today &&
         old.season === next.season &&
         old.night === next.night &&
         old.festive === next.festive &&
@@ -45,6 +52,7 @@ export function SceneClock({ children }: { children: ReactNode }) {
     choice === 'auto'
       ? scene
       : {
+          today: scene.today,
           season: christmas ? 'winter' : choice,
           night: scene.night,
           festive: christmas,

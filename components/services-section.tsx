@@ -19,6 +19,9 @@ import { getTieredPrice } from '@/lib/pricing'
 import { PRICING, SERVICE_AREAS } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 
+const loadCompanions = () => import('@/components/price-companions')
+const PriceCompanions = dynamic(loadCompanions)
+
 const loadPriceCalculator = () =>
   import('@/components/price-calculator').then(module => module.PriceCalculatorContent)
 const PriceCalculatorContent = dynamic(loadPriceCalculator, {
@@ -29,7 +32,11 @@ const PriceCalculatorContent = dynamic(loadPriceCalculator, {
   ),
 })
 
-export function ServicesSection() {
+interface ServicesSectionProps {
+  mascot: ReactNode
+}
+
+export function ServicesSection({ mascot }: ServicesSectionProps) {
   const [showCalculator, setShowCalculator] = useState(false)
   const [numberOfDogs, setNumberOfDogs] = useState(1)
   const [showHolidayPricing, setShowHolidayPricing] = useState(false)
@@ -113,6 +120,8 @@ export function ServicesSection() {
                             aria-label={label + ' auswählen'}
                             aria-pressed={count === numberOfDogs}
                             onClick={() => setNumberOfDogs(count)}
+                            onFocus={() => void loadCompanions()}
+                            onPointerEnter={() => void loadCompanions()}
                             className="px-3 sm:px-5"
                           >
                             {label}
@@ -182,7 +191,10 @@ export function ServicesSection() {
                 </div>
                 <div className="relative pt-10 lg:pt-12">
                   <div className="pointer-events-none absolute top-10 right-[7%] z-10 w-[min(74%,15rem)] -translate-y-[77%] lg:top-12">
-                    <PriceDogs count={numberOfDogs} />
+                    <PriceDogs>
+                      {numberOfDogs > 1 && <PriceCompanions count={numberOfDogs} />}
+                      {mascot}
+                    </PriceDogs>
                   </div>
                   <Card className="paper-card overflow-hidden rounded-[2rem] border-border">
                     <p
@@ -317,7 +329,7 @@ function PriceItem({ title, subtitle, value, perUnit = '/Tag' }: PriceItemProps)
     <div className="flex items-start justify-between gap-1">
       <div className="flex-1 space-y-1">
         <p className="text-sm leading-tight font-semibold sm:text-base">{title}</p>
-        <p className="text-xs leading-tight text-foreground/60">{subtitle}</p>
+        <p className="text-xs leading-tight text-muted-foreground">{subtitle}</p>
       </div>
       <div className="flex min-w-[75px] shrink-0 flex-col items-end">
         <span className="inline-flex items-baseline gap-0.5 whitespace-nowrap">

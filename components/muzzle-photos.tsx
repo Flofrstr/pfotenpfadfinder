@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
 import { contactFields, type ContactFormField } from '@/components/contact-form-fields'
-import { SITE_DATA } from '@/lib/site-data'
+import { CONTACT_PHONE } from '@/lib/site-data'
 
 const views = contactFields('maulkorbberatung').filter(field => field.type === 'file')
 const formats = ['image/jpeg', 'image/png', 'image/webp']
@@ -191,7 +191,7 @@ export function MuzzlePhotos({ disabled }: MuzzlePhotosProps) {
       <p className="text-xs leading-relaxed text-muted-foreground">
         JPG, PNG oder WebP. Bitte ohne Personen im Bild. Bei Fragen zum Messen erreichst du mich per{' '}
         <a
-          href={'https://wa.me/' + SITE_DATA.contact.phone.slice(1)}
+          href={'https://wa.me/' + CONTACT_PHONE.slice(1)}
           target="_blank"
           rel="noopener noreferrer"
           className="font-semibold text-fern underline underline-offset-2"

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X, Mail } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Wordmark } from '@/components/brand'
+import type { ReactNode } from 'react'
 import { HeaderThemeSwitch } from '@/components/mode-toggle'
 import { Button } from '@/components/ui/button'
 import { isDraft, previewLink } from '@/lib/hero-variants'
@@ -14,7 +14,11 @@ import { NAVIGATION } from '@/lib/navigation'
 const loadMobileMenuDrawer = () => import('@/components/mobile-menu-drawer')
 const MobileMenuDrawer = dynamic(loadMobileMenuDrawer, { ssr: false })
 
-export function HeaderClient() {
+const PreviewSwitch = dynamic(() =>
+  import('@/components/preview-switch').then(module => module.PreviewSwitch),
+)
+
+export function HeaderClient({ children }: { children: ReactNode }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [hasOpenedMenu, setHasOpenedMenu] = useState(false)
   const [active, setActive] = useState('hero')
@@ -47,17 +51,19 @@ export function HeaderClient() {
 
   return (
     <>
+      {isDraft(pathname) && <PreviewSwitch />}
       <header
         data-scrolled={scrolled}
         className="site-header sticky top-0 z-50 bg-background transition-[background-color,color,box-shadow] duration-200 ease-out data-[scrolled=true]:shadow-[0_1px_0_var(--border)]"
       >
         <div className="container flex h-(--header-height) items-center justify-between gap-2 max-[390px]:px-3 min-[390px]:max-sm:px-4 lg:max-xl:px-[3vw]">
           <Link
+            prefetch={false}
             href={previewLink(pathname, '/#hero')}
             aria-label="Pfotenpfadfinder – Startseite"
             className="nav-brand inline-flex shrink-0"
           >
-            <Wordmark />
+            {children}
           </Link>
           <nav
             aria-label="Hauptnavigation"
@@ -65,6 +71,7 @@ export function HeaderClient() {
           >
             {NAVIGATION.map(item => (
               <Link
+                prefetch={false}
                 key={item.href}
                 href={previewLink(pathname, item.href)}
                 aria-current={
@@ -96,7 +103,7 @@ export function HeaderClient() {
               variant="sunshine"
               className="header-contact max-[390px]:size-11 max-[390px]:p-0 max-[320px]:hidden min-[390px]:max-sm:px-3 lg:max-xl:px-3 lg:max-xl:text-sm"
             >
-              <Link href={previewLink(pathname, '/#kontakt')}>
+              <Link prefetch={false} href={previewLink(pathname, '/#kontakt')}>
                 <Mail className="size-[1.2em] min-[390px]:max-sm:hidden" aria-hidden="true" />
                 <span className="max-[390px]:sr-only">Kontakt</span>
               </Link>

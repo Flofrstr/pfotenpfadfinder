@@ -4,12 +4,11 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { EyeOff, PanelsTopLeft } from 'lucide-react'
-import { isDraft, variants } from '@/lib/hero-variants'
+import { variants } from '@/lib/hero-variants'
 
 export function PreviewSwitch() {
   const path = usePathname()
   const [visible, setVisible] = useState(true)
-  if (!isDraft(path)) return null
   if (!visible)
     return (
       <button

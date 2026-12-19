@@ -15,7 +15,6 @@ export function CollagePhoto({ panorama = false }: { panorama?: boolean }) {
           height={2048}
           className="h-full w-1/2 shrink-0"
           sizes={panorama ? '50vw' : '(max-width: 1024px) 50vw, (max-width: 1600px) 28vw, 448px'}
-          quality={90}
           loading="eager"
           fetchPriority={panorama ? 'high' : 'auto'}
         />

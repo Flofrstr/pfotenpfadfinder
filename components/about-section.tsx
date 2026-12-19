@@ -30,7 +30,7 @@ export function AboutSection() {
                   src="/ueber_mich_michelle-plus-hunde.jpeg"
                   alt="Frau mit Brille sitzt auf Baumstamm im Wald mit drei Hunden"
                   fill
-                  sizes="(min-width: 768px) 460px, 82vw"
+                  sizes="(min-width: 1280px) 360px, (min-width: 768px) 30vw, (min-width: 480px) 392px, 78vw"
                   className="object-cover object-[center_55%]"
                 />
               </div>

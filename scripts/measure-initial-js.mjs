@@ -5,6 +5,7 @@ const baseUrl = process.env.PERF_BASE_URL ?? 'http://127.0.0.1:3000'
 const showDetails = process.argv.includes('--details')
 const routes = [
   { path: '/', limitKilobytes: 220 },
+  { path: '/maulkorbberatung', limitKilobytes: 220 },
   { path: '/impressum', limitKilobytes: 200 },
   { path: '/datenschutz', limitKilobytes: 200 },
 ]

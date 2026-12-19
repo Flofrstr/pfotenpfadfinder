@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 
 import { contactFields, formNames, type FormName } from '@/components/contact-form-fields'
 import { MuzzleMeasurements } from '@/components/muzzle-measurements'
+import { useScene } from '@/components/scene-clock'
 import { MuzzlePhotos } from '@/components/muzzle-photos'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -221,10 +222,11 @@ function ContactForm({ name }: ContactFormProps) {
 }
 interface ContactFormsProps {
   initialForm: FormName
-  availability: { headline: string; detail: string }
+  availability: { headline: string; detail: string; bookedThrough: string }
 }
 
 export function ContactForms({ initialForm, availability }: ContactFormsProps) {
+  const { today } = useScene()
   const [activeForm, setActiveForm] = useState(initialForm)
 
   // The price list and calculator always refer to the current page’s service.
@@ -278,13 +280,16 @@ export function ContactForms({ initialForm, availability }: ContactFormsProps) {
       {formNames.map(name => (
         <div key={name} id={name + '-panel'} hidden={activeForm !== name}>
           {name === 'contact' ? (
-            <div className="mb-5 flex items-start gap-3 rounded-md bg-grass p-3 text-sm">
-              <CalendarDays aria-hidden="true" className="size-5 shrink-0 text-fern" />
-              <p>
-                <strong className="block">{availability.headline}</strong>
-                {availability.detail}
-              </p>
-            </div>
+            today &&
+            today <= availability.bookedThrough && (
+              <div className="mb-5 flex items-start gap-3 rounded-md bg-grass p-3 text-sm">
+                <CalendarDays aria-hidden="true" className="size-5 shrink-0 text-fern" />
+                <p>
+                  <strong className="block">{availability.headline}</strong>
+                  {availability.detail}
+                </p>
+              </div>
+            )
           ) : (
             <div className="mb-5 flex items-start gap-3 rounded-md bg-grass p-3 text-sm">
               <Info aria-hidden="true" className="size-5 shrink-0 text-fern" />
