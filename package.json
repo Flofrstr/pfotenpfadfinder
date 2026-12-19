@@ -12,6 +12,7 @@
     "doctor": "react-doctor . --scope full --yes --no-cache --no-telemetry --no-supply-chain --no-respect-inline-disables --blocking error --verbose",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:mail-preview": "node scripts/test-gmail.mjs",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "generate:form": "node scripts/generate-contact-form.mjs",
