@@ -39,6 +39,26 @@ test('auf schmalen Displays hat der Menübutton Platz neben dem Schriftzug', asy
   expect(rightEdge).toBeLessThan(leftEdge)
 })
 
+test('Maulkorbberatung passt auch im kleinsten Menü vollständig in eine Zeile', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).click()
+  const link = page.getByRole('dialog').getByRole('link', { name: 'Maulkorbberatung' })
+  await expect(link).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  expect(
+    await link.evaluate(element => {
+      const text = document.createRange()
+      text.selectNodeContents(element)
+      const bounds = text.getBoundingClientRect()
+      return text.getClientRects().length === 1 && bounds.left >= 0 && bounds.right <= innerWidth
+    }),
+  ).toBe(true)
+})
+
 test('das mobile Menü ist per Tastatur ein vollständiger Dialog', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const assertNoBrowserErrors = monitorBrowserErrors(page)

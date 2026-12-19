@@ -126,7 +126,7 @@ function MobileMenuDrawerContent({ isOpen, onClose }: MobileMenuDrawerProps) {
                 </button>
               </div>
 
-              <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-6 py-8">
+              <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 py-8 min-[375px]:px-6">
                 <nav
                   aria-label="Mobile Hauptnavigation"
                   className="my-auto flex shrink-0 flex-col gap-2 pb-6"
@@ -136,7 +136,7 @@ function MobileMenuDrawerContent({ isOpen, onClose }: MobileMenuDrawerProps) {
                       prefetch={false}
                       key={item.href}
                       href={previewLink(pathname, item.href)}
-                      className="w-full py-2 text-center font-gluten text-3xl font-bold transition-colors hover:text-primary"
+                      className="min-h-11 w-full py-2 text-center font-gluten text-[min(7.5vw,1.875rem)] leading-[1.2] font-bold wrap-anywhere transition-colors hover:text-primary"
                       onClick={() => onClose(false)}
                     >
                       {item.label}
