@@ -303,6 +303,23 @@ test.describe('Crawler- und Agenten-Routen', () => {
     }
   })
 })
+
+test('Next liefert die Schutz-Header auf allen öffentlichen Seiten aus', async ({ request }) => {
+  for (const { path } of canonicalPages) {
+    const response = await request.get(path)
+    expect(response.status()).toBe(200)
+    expect(response.headers()).toMatchObject({
+      'content-security-policy':
+        "base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'",
+      'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+      'referrer-policy': 'strict-origin-when-cross-origin',
+      'x-content-type-options': 'nosniff',
+      'x-frame-options': 'DENY',
+    })
+    expect(response.headers()['x-robots-tag']).toBeUndefined()
+  }
+})
+
 test('Rechtstexte bleiben bei 320 Pixeln ohne seitliches Scrollen lesbar', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
   for (const route of ['/datenschutz', '/impressum']) {
