@@ -1,5 +1,3 @@
-import { useId } from 'react'
-import { InkTexture } from '@/components/brand'
 import { MuzzleDrawing } from '@/components/muzzle-dog'
 
 const fitPoints = [
@@ -30,9 +28,9 @@ const fitPoints = [
 ] as const
 
 function FitDrawing() {
-  const ink = useId()
   return (
     <svg
+      shapeRendering="geometricPrecision"
       aria-hidden="true"
       viewBox="0 0 500 360"
       className="ink-drawing mx-auto w-full max-w-[31rem] text-ink"
@@ -42,8 +40,7 @@ function FitDrawing() {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <InkTexture id={ink} large />
-      <g filter={`url(#${ink})`}>
+      <g>
         <MuzzleDrawing panting />
         {fitPoints.map(point => (
           <g key={point.label}>

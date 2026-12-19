@@ -1,6 +1,6 @@
 import { PicnicHat, SeasonArt } from '@/components/season-art'
 import { useId } from 'react'
-import { InkTexture, ScoutHatDrawing, ScoutLogoDrawing } from '@/components/brand'
+import { ScoutHatDrawing, ScoutLogoDrawing } from '@/components/brand'
 import { PicnicLandscape } from '@/components/picnic-landscape'
 import { SkyToggle } from '@/components/sky-toggle'
 import { cn } from '@/lib/utils'
@@ -43,10 +43,10 @@ export function Daisies({ className, alternate = false }: MotifProps & { alterna
 }
 
 function PicnicDog() {
-  const ink = useId()
   const checks = useId()
   return (
     <svg
+      shapeRendering="geometricPrecision"
       aria-hidden="true"
       className="picnic-dog relative mb-[2%] max-h-[92%] w-[57%] self-end text-ink sm:mb-[1%] sm:h-[95%] sm:w-auto sm:max-w-[48%]"
       viewBox="0 0 340 166"
@@ -68,8 +68,7 @@ function PicnicDog() {
           <path d="M0 5H25M6 0V22" strokeWidth="12" className="stroke-petal" strokeOpacity=".69" />
         </pattern>
       </defs>
-      <InkTexture id={ink} large />
-      <g filter={`url(#${ink})`}>
+      <g>
         <path
           d="M56 96Q147 103 263 92L307 133Q286 131 261 137Q215 148 161 142T17 150Z"
           fill={`url(#${checks})`}

@@ -508,6 +508,41 @@ test('Passform und Beratungsfragen sind auch auf dem Handy und per Tastatur erre
   }
 })
 
+test('Hundemotive bleiben ohne Körnungsfilter und entsprechen den SVG-Dateien', async ({
+  page,
+  request,
+}) => {
+  // The standalone artwork uses the flower pin shown in spring.
+  await page.clock.setFixedTime(new Date('2026-04-10T12:00:00+02:00'))
+  await page.goto('/')
+  await expect(page.locator('header .nav-brand svg')).toHaveCSS('filter', 'none')
+  await expect(page.locator('.picnic-dog')).toBeVisible()
+  await expect(page.locator('svg :is(feTurbulence, feDisplacementMap)')).toHaveCount(0)
+
+  for (const [file, selector] of [
+    ['pfadfinder', 'header .nav-brand svg'],
+    ['pfadfinder-rudel', '.dog-pack'],
+    ['pfadfinder-maulkorb', 'section[aria-labelledby="muzzle-title"] svg[viewBox="0 0 500 360"]'],
+  ]) {
+    const response = await request.get('/' + file + '.svg')
+    expect(response.ok()).toBe(true)
+    const xml = await response.text()
+    expect(xml).not.toMatch(/feTurbulence|feDisplacementMap/)
+    const [rendered, exported] = await page.locator(selector).evaluate((element, source) => {
+      const standalone = new DOMParser().parseFromString(source, 'image/svg+xml')
+      return [element, standalone].map(root =>
+        Array.from(root.querySelectorAll('path'), path => path.getAttribute('d')),
+      )
+    }, xml)
+    expect(rendered.length).toBeGreaterThan(0)
+    expect(rendered).toEqual(exported)
+  }
+
+  await page.goto('/maulkorbberatung')
+  await expect(page.locator('#passform .ink-drawing')).toBeVisible()
+  await expect(page.locator('svg :is(feTurbulence, feDisplacementMap)')).toHaveCount(0)
+})
+
 test('Der Himmel folgt der Berliner Uhrzeit und die Wiese wechselt mit der Jahreszeit', async ({
   page,
 }) => {

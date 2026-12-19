@@ -148,16 +148,17 @@
   body {
     @apply bg-background text-foreground antialiased;
   }
-  /* A single tiled grain gives the flat inks a paper finish. */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 60;
-    background: url('/grain.svg') repeat;
-    opacity: 0.048;
-    mix-blend-mode: multiply;
+  /* The texture belongs to the paper, behind the illustrations and photos. */
+  body,
+  :where(main, section, footer):is(
+    .bg-background,
+    .bg-grass,
+    .bg-meadow,
+    .bg-secondary,
+    .bg-petal
+  ) {
+    background-image: url('/grain.svg');
+    background-blend-mode: multiply;
   }
   h1,
   h2 {

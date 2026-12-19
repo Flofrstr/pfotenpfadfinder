@@ -74,6 +74,7 @@ function ScoutHat() {
   return (
     <svg
       viewBox="5 6 96 53"
+      shapeRendering="geometricPrecision"
       aria-hidden="true"
       className="pointer-events-none absolute top-[1%] left-[3%] w-[90%] -rotate-[2deg] overflow-visible text-ink"
       stroke="currentColor"

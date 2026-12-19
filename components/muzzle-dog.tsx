@@ -1,5 +1,3 @@
-import { useId } from 'react'
-import { InkTexture } from '@/components/brand'
 import { cn } from '@/lib/utils'
 
 interface MuzzleDogProps {
@@ -209,9 +207,9 @@ export function MuzzleDrawing({ panting = false }: { panting?: boolean }) {
 }
 
 export function MuzzleDog({ className }: MuzzleDogProps) {
-  const ink = useId()
   return (
     <svg
+      shapeRendering="geometricPrecision"
       aria-hidden="true"
       viewBox="0 0 500 360"
       className={cn('text-ink', className)}
@@ -221,10 +219,7 @@ export function MuzzleDog({ className }: MuzzleDogProps) {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <InkTexture id={ink} large />
-      <g filter={`url(#${ink})`}>
-        <MuzzleDrawing />
-      </g>
+      <MuzzleDrawing />
     </svg>
   )
 }

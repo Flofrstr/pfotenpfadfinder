@@ -1,5 +1,3 @@
-import { useId } from 'react'
-import { InkTexture } from '@/components/brand'
 import { Eye, Nose } from '@/components/dog-features'
 import { MeadowEdge } from '@/components/picnic'
 
@@ -434,10 +432,10 @@ function SunBather() {
 }
 
 export function RetrieverGroup() {
-  const ink = useId()
   return (
     <div aria-hidden="true" className="relative bg-background">
       <svg
+        shapeRendering="geometricPrecision"
         className="ink-drawing mx-auto block w-[96%] max-w-[50rem] text-ink sm:w-[80%] lg:w-[72%]"
         viewBox="-12 0 1024 340"
         stroke="currentColor"
@@ -446,8 +444,7 @@ export function RetrieverGroup() {
         strokeLinejoin="round"
         strokeWidth="4.65"
       >
-        <InkTexture id={ink} large />
-        <g filter={`url(#${ink})`}>
+        <g>
           <SunBather />
           <TaggedRetriever />
           <UpturnedNose />

@@ -1,5 +1,4 @@
-import { useId } from 'react'
-import { ScoutBackpack, InkTexture, ScoutHead } from '@/components/brand'
+import { ScoutBackpack, ScoutHead } from '@/components/brand'
 import { Eye, Nose } from '@/components/dog-features'
 
 // The red merle at the very bottom right of the panorama, looking up.
@@ -405,9 +404,9 @@ function FinishingTouches() {
 }
 
 export function DogPack({ className }: { className?: string }) {
-  const ink = useId()
   return (
     <svg
+      shapeRendering="geometricPrecision"
       viewBox="0 0 500 285"
       aria-hidden="true"
       fill="none"
@@ -417,8 +416,7 @@ export function DogPack({ className }: { className?: string }) {
       strokeLinejoin="round"
       className={className}
     >
-      <InkTexture id={ink} large />
-      <g filter={`url(#${ink})`}>
+      <g>
         <BlueEyes />
         <ScoutWithPack />
         <ChocolateCurls />

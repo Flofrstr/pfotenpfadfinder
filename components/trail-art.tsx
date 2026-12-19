@@ -27,6 +27,7 @@ export function ScoutBadge() {
   return (
     <svg
       viewBox="0 0 152 152"
+      shapeRendering="geometricPrecision"
       aria-hidden="true"
       className="absolute -right-[8%] -bottom-[3%] w-[31%] rotate-[13deg] text-ink drop-shadow-sm"
     >

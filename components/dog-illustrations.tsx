@@ -1,5 +1,5 @@
-import { useId, type ReactNode } from 'react'
-import { ScoutBackpack, InkTexture, ScoutHead } from '@/components/brand'
+import type { ReactNode } from 'react'
+import { ScoutBackpack, ScoutHead } from '@/components/brand'
 import { Eye, Nose } from '@/components/dog-features'
 import { cn } from '@/lib/utils'
 
@@ -12,9 +12,9 @@ interface IllustrationProps extends DrawingProps {
 }
 
 function Illustration({ className, viewBox, children }: IllustrationProps) {
-  const ink = useId()
   return (
     <svg
+      shapeRendering="geometricPrecision"
       aria-hidden="true"
       className={cn('ink-drawing text-ink', className)}
       viewBox={viewBox}
@@ -24,8 +24,7 @@ function Illustration({ className, viewBox, children }: IllustrationProps) {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <InkTexture id={ink} large />
-      <g filter={`url(#${ink})`}>{children}</g>
+      {children}
     </svg>
   )
 }
