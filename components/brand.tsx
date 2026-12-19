@@ -10,6 +10,8 @@ interface ScoutProps {
 const outline = {
   scarf:
     'M24 79Q53 85 82 79L81 91C73 96.6 62.9 100.3 54.2 102.65Q53 103 51.8 102.7C42.6 100.5 31.7 96.2 24 92Z',
+  wrappedScarf:
+    'M25 72C26 81 71 85 81 73Q83 81 80 88C77 95 62 100 56 102Q53 103 50 102C38 99 24 95 22 89Q21 82 25 72Z',
   leftEar: 'M24 52C6 50-4 58-5 65.6Q-5.3 68 2 65Q7 71 14 72L21 66Z',
   rightEar: 'M82 52C99 50 109.6 58 110 65.6Q110.2 68.6 102 66Q98 70.5 91 72.7L84 66Z',
   face: 'M20 55C17 78 28 91 53 91C79 91 88 77 85 55Q59 40 20 55Z',
@@ -88,10 +90,18 @@ interface ScoutDrawingProps {
   hat?: ReactNode
 }
 
-export function ScoutHead({ hat }: ScoutDrawingProps) {
+interface ScoutHeadProps extends ScoutDrawingProps {
+  onBody?: boolean
+}
+
+export function ScoutHead({ hat, onBody = false }: ScoutHeadProps) {
   return (
     <g>
-      <path d={outline.scarf} className="fill-petal" strokeWidth="2.6" />
+      <path
+        d={onBody ? outline.wrappedScarf : outline.scarf}
+        className="fill-petal"
+        strokeWidth="2.6"
+      />
       <g className="fill-scout-coat" strokeWidth="2.5">
         <path d={outline.leftEar} />
         <path d={outline.rightEar} />

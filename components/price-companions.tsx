@@ -12,9 +12,9 @@ function FrontPaws() {
 function BlackLab() {
   return (
     <g data-puppy="" data-dog="rotes-halsband">
-      <path className="fill-coat-black" d="M25 79Q27 50 58 48Q94 47 96 81Z" />
-      <path className="fill-poppy" d="M25 59Q53 82 91 56L94 65Q61 94 25 69Z" />
-      <circle cx="60" cy="79" r="5" className="fill-honey" strokeWidth="2.3" />
+      <path className="fill-coat-black" d="M23 79Q31 67 30 55L83 38Q85 63 97 76Q62 87 23 79Z" />
+      <path className="fill-poppy" d="M28 59C43 76 72 73 88 55Q92 57 93 64C77 83 44 87 25 69Z" />
+      <circle cx="63" cy="83" r="5" className="fill-honey" strokeWidth="2.3" />
       <g transform="translate(-19 -13) scale(.8)" strokeWidth="3.9">
         <path
           className="fill-coat-night"
@@ -62,7 +62,7 @@ function BlackLab() {
 function AutumnLab() {
   return (
     <g data-puppy="" data-dog="herbstblatt">
-      <path className="fill-coat-wheat" d="M24 80L28 50L90 47L95 81Z" />
+      <path className="fill-coat-wheat" d="M23 80Q31 69 30 49L87 41Q87 64 96 80Q60 89 23 80Z" />
       <g transform="translate(9 1) scale(.55)" strokeWidth="5.6">
         <path
           className="fill-coat-chestnut"

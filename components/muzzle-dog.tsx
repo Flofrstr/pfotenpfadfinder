@@ -15,17 +15,17 @@ export function MuzzleDrawing({ panting = false }: { panting?: boolean }) {
         />
         <path d="M202 81Q216 45 231 33L226 81Z" fill="currentColor" strokeWidth="2.3" />
         <path
-          d="M124 92Q93 111 92 141L105 134Q79 169 77 191L91 184Q83 208 62 234L79 230L55 267Q76 291 116 315L132 327L146 325L167 337L173 330L207 348L210 339L228 340Q244 331 254 310L261 315Q275 292 271 266Q284 245 288 214L346 191L361 151L321 137Q300 132 301 113Q298 93 281 88Q258 62 212 61L219 55L196 58L196 52L163 65Z"
+          d="M346 191L361 151L321 137Q300 132 301 113Q298 93 281 88Q258 62 212 61L219 55L196 58L196 52L163 65L126 91Q106 105 99 133C93 153 77 165 73 190L82 184C80 201 69 214 61 227L72 222Q65 242 52 266Q74 295 116 315L132 327L146 325L167 337L173 330L207 348L210 339L228 340Q244 331 254 310L261 315C281 278 260 264 265 251"
           className="fill-sand"
           strokeWidth="5.2"
         />
         <path
-          d="M64 265L98 209L95 224L130 173Q148 172 158 192L169 179L211 206L166 318L126 317Q98 304 64 265Z"
+          d="M60 265Q77 240 91 206L91 218C110 198 116 168 139 155L168 170Q186 192 211 192L166 318L126 317Q90 300 60 265Z"
           className="fill-taupe"
           stroke="none"
         />
         <path
-          d="M98 274Q156 257 185 206L183 222Q195 218 214 197L217 206Q234 191 247 186L280 158L310 135L359 153L343 187L285 216Q278 246 268 265L258 256L268 278L265 303L257 294L247 318L245 308L227 337L207 334L206 345L171 326L167 333L147 318L130 324L77 275Z"
+          d="M92 271Q141 256 174 209L174 218Q189 213 198 201L247 186L280 158L310 135L359 153L343 187L285 216Q254 237 261 262L255 257Q268 284 261 301L257 294L247 318L245 308L227 337L207 334L206 345L171 326L167 333L147 318L130 324L77 275Z"
           className="fill-paper"
           stroke="none"
         />
@@ -40,7 +40,7 @@ export function MuzzleDrawing({ panting = false }: { panting?: boolean }) {
           stroke="none"
         />
         <path
-          d="M107 203l-15 29m18-17-10 20M199 192l13-10M207 197l7-6M212 308l0 15m10-15-2 11M239 298l-6 14M234 78l13 3M242 75l7 3"
+          d="M104 198q-4 14-13 25m18-14-6 15M199 192l13-10M207 197l7-6M212 308l0 15m10-15-2 11M239 298l-6 14M234 78l13 3M242 75l7 3"
           strokeWidth="2.55"
         />
         <path d="M244 101Q257 88 272 98Q259 98 249 107Z" className="fill-paper" stroke="none" />
@@ -54,11 +54,11 @@ export function MuzzleDrawing({ panting = false }: { panting?: boolean }) {
           <path d="M-12 11Q-6 15 0 14" strokeWidth="2.3" />
         </g>
         <path
-          d="M78 233Q134 281 262 267L271 290Q148 313 65 253Z"
+          d="M71 228C110 265 192 278 268 265Q272 276 269 290C183 304 104 290 60 252Z"
           className="fill-petal"
           strokeWidth="4.8"
         />
-        <path d="M85 246Q124 277 196 281M166 269L162 293M181 271L179 294" strokeWidth="2.55" />
+        <path d="M81 245Q124 277 196 281M166 269L162 293M181 271L179 294" strokeWidth="2.55" />
         <circle cx="208" cy="305" r="15" className="fill-honey" strokeWidth="3.9" />
         <path d="M208 284v13m-7 10 5 5 9-12" strokeWidth="2.9" />
       </g>
@@ -66,7 +66,7 @@ export function MuzzleDrawing({ panting = false }: { panting?: boolean }) {
       {panting ? (
         <g>
           <path
-            d="M264 255L262 182L350 203L336 246Q317 269 290 239L281 232Z"
+            d="M258 251L262 182L350 203L336 246Q317 269 290 239L281 232Z"
             className="fill-paper"
             stroke="none"
           />
@@ -82,7 +82,7 @@ export function MuzzleDrawing({ panting = false }: { panting?: boolean }) {
       ) : (
         <g>
           <path
-            d="M264 255L262 185L332 168L357 196Q356 221 321 222Q290 224 264 255"
+            d="M258 251L262 185L332 168L357 196Q356 221 321 222Q290 224 263 249"
             className="fill-paper"
             stroke="none"
           />
@@ -145,7 +145,7 @@ export function MuzzleDrawing({ panting = false }: { panting?: boolean }) {
           strokeWidth="2.1"
         />
         <path
-          d="M112 120L129 109L127 117Q146 109 160 115L156 121L169 125Q151 146 119 144L126 138L108 136L119 125Z"
+          d="M102 123Q117 111 130 106L127 114Q143 108 157 114L152 119Q162 119 169 125C155 141 134 147 115 143L123 139Q110 135 98 141Q101 131 109 126Z"
           className="fill-sand"
           strokeWidth="3.8"
         />
