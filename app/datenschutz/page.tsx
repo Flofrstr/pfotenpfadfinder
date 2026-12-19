@@ -720,9 +720,10 @@ export default function Datenschutz() {
               übermittelt. Bitte wählen Sie Fotos ohne erkennbare Personen aus.
             </p>
             <p className="mb-4 leading-relaxed text-foreground/70">
-              Für die automatische Eingangsbestätigung nutzen wir Gmail von Google. Dafür verwenden
-              wir die angegebene E-Mail-Adresse und die Art Ihrer Anfrage. Die Bestätigung enthält
-              weder Ihren Nachrichtentext noch die eingegebenen Maße oder hochgeladenen Fotos.
+              Über Gmail von Google erhalten wir eine Benachrichtigung mit Ihren Formularangaben und
+              bei der Maulkorbberatung mit Links zu den hochgeladenen Fotos. Die automatische
+              Eingangsbestätigung an Ihre E-Mail-Adresse enthält die Art der Anfrage, aber weder
+              Ihren Nachrichtentext noch die Maße oder Fotos.
             </p>
 
             <p className="mb-12 leading-relaxed text-foreground/70">

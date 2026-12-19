@@ -10,7 +10,12 @@ vi.mock('nodemailer', () => ({
 
 const deploy = { id: 'test', context: 'production', published: true }
 const inbox = 'post+test@example.org'
-function event(form = 'contact', email = inbox, spam = false) {
+function event(
+  form = 'contact',
+  email = inbox,
+  spam = false,
+  values: Record<string, unknown> = {},
+) {
   return new Request('https://example.org/.netlify/functions/submission-created', {
     method: 'POST',
     body: JSON.stringify({
@@ -25,6 +30,7 @@ function event(form = 'contact', email = inbox, spam = false) {
           zeitraum: 'PRIVATE_DATES',
           schnauzenlaenge: 'PRIVATE_VALUE',
           foto_vorne: 'https://example.org/PRIVATE_PHOTO',
+          ...values,
         },
       },
     }),
@@ -44,7 +50,7 @@ describe('Automatische Eingangsbestätigung', () => {
   it.each([
     ['contact', 'Hundebetreuung'],
     ['maulkorbberatung', 'Maulkorbberatung'],
-  ])('schickt für %s genau eine Bestätigung ohne Formulardetails', async (form, service) => {
+  ])('trennt für %s interne Daten und Kundenbestätigung', async (form, service) => {
     await onSubmission(event(form), { deploy })
     expect(createTransport).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -55,8 +61,20 @@ describe('Automatische Eingangsbestätigung', () => {
         disableUrlAccess: true,
       }),
     )
-    expect(sendMail).toHaveBeenCalledTimes(1)
-    const [mail] = sendMail.mock.calls[0]
+    expect(sendMail).toHaveBeenCalledTimes(2)
+    const [[mail], [internal]] = sendMail.mock.calls
+    expect(internal.to).toEqual({ name: SITE_DATA.owner, address: SITE_DATA.contact.email })
+    expect(internal.replyTo).toEqual({ name: '', address: inbox })
+    expect(internal.subject).toBe(service + ' · PRIVATE_NAME')
+    expect(internal.messageId).not.toEqual(mail.messageId)
+    expect(internal.attachments).toHaveLength(1)
+    expect(internal.html).toContain('PRIVATE_MESSAGE')
+    expect(internal.text).toContain('PRIVATE_MESSAGE')
+    expect(internal.html).not.toContain('PRIVATE_PHOTO')
+    for (const outgoing of [mail, internal]) {
+      expect(outgoing.cc).toBeUndefined()
+      expect(outgoing.bcc).toBeUndefined()
+    }
     expect(mail.to).toEqual({ address: inbox, name: '' })
     expect(mail.replyTo).toBe(SITE_DATA.contact.email)
     expect(mail.subject).toContain(service)
@@ -79,7 +97,84 @@ describe('Automatische Eingangsbestätigung', () => {
     await onSubmission(event(), { deploy: { ...deploy, published: false } })
     await onSubmission(event('contact', inbox, true), { deploy })
     await onSubmission(event('anderes'), { deploy })
+    await onSubmission(event('contact', inbox, false, { 'bot-field': 'nicht leer' }), { deploy })
     expect(createTransport).not.toHaveBeenCalled()
+  })
+
+  it('stellt Freitext als Text dar und übernimmt keine Steuerzeichen in den Betreff', async () => {
+    await onSubmission(
+      event('contact', inbox, false, {
+        name: 'Lisa\r\n& Max',
+        message: '<b>Hallo</b> & "Grüße"',
+        zeitraum: 'Mo < Di',
+        phone: '0800-TEST',
+        to: 'andere@example.org',
+        replyTo: 'andere@example.org',
+      }),
+      { deploy },
+    )
+    const [mail] = sendMail.mock.calls[1]
+    expect(mail.subject).toBe('Hundebetreuung · Lisa & Max')
+    expect(mail.replyTo).toEqual({ name: '', address: inbox })
+    expect(mail.to).toEqual({ name: SITE_DATA.owner, address: SITE_DATA.contact.email })
+    expect(mail.html).toContain('&lt;b&gt;Hallo&lt;/b&gt; &amp; &quot;Grüße&quot;')
+    expect(mail.html).toContain('Mo &lt; Di')
+    expect(mail.html).not.toContain('tel:')
+    expect(mail.text).toContain('<b>Hallo</b> & "Grüße"')
+    expect(mail.html).not.toContain('andere@example.org')
+  })
+
+  it('ordnet alle vier Maße und drei Bildlinks der internen Mail zu', async () => {
+    const base = 'https://d33wubrfki0l68.cloudfront.net/uploads/'
+    await onSubmission(
+      event('maulkorbberatung', inbox, false, {
+        phone: '+49 123 000000',
+        anlass: 'Bahnfahrt',
+        schnauzenlaenge: '8.5',
+        schnauzenbreite: '6',
+        kopfbreite: '12',
+        schnauzenumfang: '22,5',
+        foto_vorne: base + 'foto_vorne.jpg',
+        foto_oben: { url: base + 'foto_oben.jpg' },
+        foto_seite: base + 'foto_seite.jpg',
+      }),
+      { deploy },
+    )
+    const [[confirmation], [mail]] = sendMail.mock.calls
+    for (const value of [
+      '8,5 cm',
+      '6 cm',
+      '12 cm',
+      '22,5 cm',
+      'Bahnfahrt',
+      'foto_vorne.jpg',
+      'foto_oben.jpg',
+      'foto_seite.jpg',
+    ]) {
+      expect(mail.text).toContain(value)
+      expect(mail.html).toContain(value)
+      expect(confirmation.html).not.toContain(value)
+    }
+    expect(mail.html).toContain('href="tel:+49123000000"')
+    expect(mail.html).toContain('href="mailto:post%2Btest@example.org"')
+    expect(mail.html).not.toContain('Netlify Forms')
+    expect(mail.attachments).toHaveLength(1)
+  })
+
+  it('verweist bei unbekannten oder unsicheren Fotozielen nur auf das Netlify-Dashboard', async () => {
+    await onSubmission(
+      event('maulkorbberatung', inbox, false, {
+        foto_vorne: 'https://d33wubrfki0l68.cloudfront.net.example.org/fremd.jpg',
+        foto_seite: 'http://d33wubrfki0l68.cloudfront.net/fremd.jpg',
+        foto_oben: { url: 'https://test@d33wubrfki0l68.cloudfront.net/fremd.jpg' },
+      }),
+      { deploy },
+    )
+    const [mail] = sendMail.mock.calls[1]
+    for (const body of [mail.html, mail.text]) {
+      expect(body).not.toContain('fremd.jpg')
+      expect(body).toContain('https://app.netlify.com/projects/pfotenpfadfinder/forms')
+    }
   })
 
   it('akzeptiert weder Empfängerlisten noch die eigene Absenderadresse', async () => {
@@ -108,5 +203,14 @@ describe('Automatische Eingangsbestätigung', () => {
     await expect(onSubmission(event(), { deploy })).rejects.toThrow(
       /^Eingangsbestätigung konnte nicht versendet werden\.$/,
     )
+    expect(sendMail).toHaveBeenCalledTimes(2)
+  })
+
+  it('meldet den Fehler einer internen Mail getrennt von der Kundenbestätigung', async () => {
+    sendMail.mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error(inbox))
+    await expect(onSubmission(event(), { deploy })).rejects.toThrow(
+      /^Interne Benachrichtigung konnte nicht versendet werden\.$/,
+    )
+    expect(sendMail).toHaveBeenCalledTimes(2)
   })
 })
