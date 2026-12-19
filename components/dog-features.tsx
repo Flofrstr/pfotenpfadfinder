@@ -24,9 +24,9 @@ export function Eye({ x, y, r, angle = 0, rim, narrow = false }: EyeProps) {
       )}
       <ellipse
         cx="0"
-        cy="-.7"
-        rx={rim === 'blue' ? 3.45 : 4.7}
-        ry={rim === 'blue' ? 3.8 : 4.9}
+        cy={rim === 'blue' ? '0.25' : '-.7'}
+        rx={rim === 'blue' ? 2.95 : 4.7}
+        ry={rim === 'blue' ? 3.05 : 4.9}
         className="fill-muzzle-ink"
       />
       <path d="M-9 1Q-7-7 0-7Q6-7 10 1" stroke="currentColor" fill="none" strokeWidth="2" />

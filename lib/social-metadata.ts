@@ -3,7 +3,6 @@ import { SITE_DATA } from '@/lib/site-data'
 
 // Keep preview cards on the same deployment, without changing production canonicals.
 const origin = (isDeployPreview && process.env.DEPLOY_PRIME_URL) || SITE_DATA.url
-const version = '20261219-2'
 
 const cards = {
   home: {
@@ -19,6 +18,7 @@ export type SocialCard = keyof typeof cards
 
 export function socialImage(card: SocialCard) {
   const { path, alt } = cards[card]
+  const version = card === 'home' ? '20261219-3' : '20261219-2'
   const url = new URL(path + '/opengraph-image?v=' + version, origin)
   return { url: url.href, width: 1200, height: 630, alt }
 }
