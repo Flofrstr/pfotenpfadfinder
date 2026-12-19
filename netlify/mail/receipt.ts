@@ -1,38 +1,12 @@
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-
 import type { FormName } from '../../components/contact-form-fields'
 import { SITE_DATA } from '../../lib/site-data'
-
-const services = {
-  contact: 'Hundebetreuung',
-  maulkorbberatung: 'Maulkorbberatung',
-} satisfies Record<FormName, string>
+import { logoAttachments, logoId, mailColors, services } from './brand'
 
 const { name, url, owner, contact } = SITE_DATA
 const title = 'Vielen Dank für deine Anfrage!'
 const message =
   'Deine Nachricht ist bei uns angekommen. Wir melden uns so bald wie möglich bei dir.'
 const greeting = 'Liebe Grüße aus Gevelsberg'
-const logoId = 'pfotenpost@pfotenpfadfinder-hundebetreuung.de'
-
-// Mail clients need inline colours. Resolve the same light-theme tokens as the website.
-function mailColors() {
-  const css = readFileSync(join(process.cwd(), 'app/globals.css'), 'utf8')
-  const theme = css.match(/:root\s*\{([^}]+)\}/)?.[1] ?? ''
-  const color = (key: string) => {
-    const value = theme.match(new RegExp(`--${key}:\\s*(#[a-f0-9]{6});`))?.[1]
-    if (!value) throw new Error(`Missing mail colour: ${key}`)
-    return value
-  }
-  return {
-    ink: color('ink'),
-    cream: color('background'),
-    sage: color('grass'),
-    green: color('meadow'),
-    border: color('border'),
-  }
-}
 
 // Only the subject varies between forms. The receipt never echoes customer details.
 export function receipt(form: FormName) {
@@ -80,13 +54,6 @@ export function receipt(form: FormName) {
     headers: { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All' },
     text,
     html,
-    attachments: [
-      {
-        filename: 'pfotenpost.png',
-        content: readFileSync(join(process.cwd(), 'netlify/mail/pfotenpost.png')),
-        contentType: 'image/png',
-        cid: logoId,
-      },
-    ],
+    attachments: logoAttachments(),
   }
 }

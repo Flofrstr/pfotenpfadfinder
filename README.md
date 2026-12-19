@@ -25,6 +25,20 @@ Nach einer [verifizierten Formularübermittlung](https://docs.netlify.com/build/
 3. Nach dem Speichern einen Produktionsdeploy mit der Funktion veröffentlichen. Die bisherigen Formularbenachrichtigungen an Michelle bleiben separat. Ohne App-Passwort nimmt Netlify die Nachrichten weiterhin an und die Funktion protokolliert den fehlenden Zugang.
 4. Zur Abnahme mit einer eigenen, vom Absender abweichenden Adresse beide Formulare prüfen. Jeweils Eingang in Netlify Forms, passende Bestätigung im Postfach und Antwortadresse kontrollieren. Bei Fehlern die Funktionsprotokolle von `submission-created` prüfen. Für einen Austausch des Schlüssels den neuen Wert setzen, erneut deployen und das alte App-Passwort bei Google widerrufen.
 
+### Interne Benachrichtigung
+
+Für dieselbe verifizierte Übermittlung erstellt `netlify/mail/notification.tsx` eine separate
+Mail an die feste Adresse aus `SITE_DATA.contact.email`. Die geprüfte Kundenadresse dient dabei
+als Antwortadresse. Netlify-Uploads werden nur verlinkt. Bei einer unbekannten Upload-Adresse
+führt der Ersatzlink ins Netlify-Formulararchiv. Direkte Bildlinks vertraulich behandeln und beim
+Weiterleiten oder Antworten auf den zitierten Mailverlauf achten.
+
+Beim ersten Produktionsdeploy beide Formulare gegen das Postfach prüfen, insbesondere die drei
+Fotolinks einer echten Netlify-Übermittlung. Die bestehende Standardbenachrichtigung in Netlify
+läuft unabhängig weiter. Nach der Abnahme unter **Forms → Submission notifications** prüfen,
+ob die bisherige Benachrichtigung für alle Formulare noch für andere Zwecke benötigt wird,
+und Doppelzustellungen vermeiden.
+
 ## React Doctor
 
 `npm run doctor` prüft das gesamte Projekt mit der im Lockfile festgelegten CLI. Der gleichnamige GitHub-Workflow läuft bei Pull Requests, bei Pushes auf `main` und auf manuellen Aufruf. Er prüft Abhängigkeiten einschließlich der Entwicklungswerkzeuge mit `npm audit`. Der externe Socket-Scan, die Telemetrie und die Score-API sind deaktiviert. Der Job schlägt bei einem unvollständigen Scan, Fehlern, Sicherheitsbefunden oder einem hohen bzw. kritischen npm-Befund fehl. Sonstige Hinweise erscheinen im Protokoll.
