@@ -131,7 +131,7 @@ test('Preisübersicht, Rechner und Carousel sind verständlich bedienbar', async
   await expect(holidaySwitch).toBeChecked()
   await expect(careCard.locator('data')).toHaveText(['52,5', '60'])
   await expect(trialCard.locator('data')).toHaveText(['25', '45', '50'])
-  await expect(careCard.getByText('+5€', { exact: true })).toBeVisible()
+  await expect(careCard.getByText('+10€', { exact: true })).toBeVisible()
   await expect(prices.getByText('1,60 €', { exact: true })).toBeVisible()
   await twoDogs.focus()
   await twoDogs.press('Enter')
