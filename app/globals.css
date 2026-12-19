@@ -312,6 +312,10 @@ body:has(.panorama-hero) .site-header[data-scrolled='false'] {
   z-index: 1;
   grid-template-columns: minmax(0, 1fr);
 }
+/* Keep the edge and some of the hero visible below the sticky header on direct links. */
+#landschaft {
+  scroll-margin-top: min(52svh, 29rem);
+}
 /* The paper sits across the join, leaving the two source photos at their original ratio. */
 .panorama-hero::after,
 .panorama-copy::before {
@@ -372,6 +376,9 @@ body:has(.panorama-hero) .site-header[data-scrolled='false'] {
   }
   .panorama-copy::before {
     content: none;
+  }
+  #landschaft {
+    scroll-margin-top: min(14vw, 20svh, 16rem);
   }
   .panorama-photo {
     grid-area: 1/1;
@@ -456,6 +463,9 @@ body:has(.panorama-hero) .site-header[data-scrolled='false'] {
   }
 }
 @media (width >= 35rem) and (height <= 36rem) {
+  #landschaft {
+    scroll-margin-top: 8svh;
+  }
   .panorama-copy {
     padding: var(--header-height) 3vw 0.6rem;
   }
