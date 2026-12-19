@@ -16,6 +16,15 @@ Die Auswahl im Browser erlaubt JPG, PNG und WebP bis 25 MB je Original. An Netli
 
 Vor der Freigabe im Netlify-Deploy-Log die beiden Edge Functions und das [Anfragelimit](https://docs.netlify.com/manage/security/secure-access-to-sites/rate-limiting/) von sechs Anfragen pro IP und Domain in 60 Sekunden prüfen. Die Durchsetzung kann verzögert einsetzen. Prüfe die Erkennung beider Formulare und ihrer Honeypots im [Netlify-Dashboard](https://docs.netlify.com/manage/forms/spam-filters/). Bei der Versandabnahme müssen die Benachrichtigungen und alle drei Fotos ankommen. Bei einer 429-Antwort bleiben die Eingaben erhalten.
 
+## Eingangsbestätigungen
+
+Nach einer [verifizierten Formularübermittlung](https://docs.netlify.com/build/functions/trigger-on-events/) ruft Netlify `netlify/functions/submission-created.ts` auf. Die Funktion versendet aus dem veröffentlichten Produktionsdeploy je eine Eingangsbestätigung für `contact` oder `maulkorbberatung`. Die Vorlagen in `netlify/mail/receipt.ts` verwenden die Markenfarben und das eingebettete Briefmotiv aus der Website. Es gibt auch eine Textversion. Die Auswahl im Preisrechner ist keine Verfügbarkeitsprüfung.
+
+1. Für das in `SITE_DATA.contact.email` angegebene Gmail-Konto die Bestätigung in zwei Schritten aktivieren und ein eigenes [Google-App-Passwort](https://support.google.com/accounts/answer/185833?hl=de) für den Formularversand erstellen.
+2. Unter [Netlify → Environment variables](https://app.netlify.com/projects/pfotenpfadfinder/configuration/env) den Wert als Secret `PFOTEN_GMAIL_APP_PASSWORD` für **Production** und **Functions** speichern. Andere Kontexte leer lassen. Den Wert weder ins Repository noch in die öffentliche Next.js-Konfiguration eintragen.
+3. Nach dem Speichern einen Produktionsdeploy mit der Funktion veröffentlichen. Die bisherigen Formularbenachrichtigungen an Michelle bleiben separat. Ohne App-Passwort nimmt Netlify die Nachrichten weiterhin an und die Funktion protokolliert den fehlenden Zugang.
+4. Zur Abnahme mit einer eigenen, vom Absender abweichenden Adresse beide Formulare prüfen. Jeweils Eingang in Netlify Forms, passende Bestätigung im Postfach und Antwortadresse kontrollieren. Bei Fehlern die Funktionsprotokolle von `submission-created` prüfen. Für einen Austausch des Schlüssels den neuen Wert setzen, erneut deployen und das alte App-Passwort bei Google widerrufen.
+
 ## React Doctor
 
 `npm run doctor` prüft das gesamte Projekt mit der im Lockfile festgelegten CLI. Der gleichnamige GitHub-Workflow läuft bei Pull Requests, bei Pushes auf `main` und auf manuellen Aufruf. Er prüft Abhängigkeiten einschließlich der Entwicklungswerkzeuge mit `npm audit`. Der externe Socket-Scan, die Telemetrie und die Score-API sind deaktiviert. Der Job schlägt bei einem unvollständigen Scan, Fehlern, Sicherheitsbefunden oder einem hohen bzw. kritischen npm-Befund fehl. Sonstige Hinweise erscheinen im Protokoll.

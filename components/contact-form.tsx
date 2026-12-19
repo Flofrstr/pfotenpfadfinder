@@ -153,6 +153,7 @@ function ContactForm({ name }: ContactFormProps) {
                 <Input
                   disabled={isSubmitting}
                   id={name + '-' + field.name}
+                  aria-describedby={field.name === 'zeitraum' ? 'zeitraum-hinweis' : undefined}
                   name={field.name}
                   type={field.type}
                   placeholder={field.placeholder}
@@ -161,6 +162,12 @@ function ContactForm({ name }: ContactFormProps) {
                   required={field.required}
                   className="h-12 focus:border-accent"
                 />
+              )}
+              {field.name === 'zeitraum' && (
+                <p id="zeitraum-hinweis" className="text-sm text-pretty text-muted-foreground">
+                  Hier kannst du deinen Wunschzeitraum angeben. Ob ein Platz frei ist, prüfe ich
+                  persönlich.
+                </p>
               )}
             </div>
           ))}
@@ -220,7 +227,8 @@ function SubmissionFeedback({ status }: { status: SubmissionStatus }) {
         >
           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
           <p className="text-sm font-medium">
-            Vielen Dank! Deine Nachricht wurde erfolgreich gesendet.
+            Vielen Dank! Deine Nachricht wurde erfolgreich gesendet. Damit ist noch kein Termin
+            reserviert.
           </p>
         </div>
       )}

@@ -719,6 +719,11 @@ export default function Datenschutz() {
               Ihres Hundes erforderlich. Auch diese Angaben werden beim Absenden an Netlify
               übermittelt. Bitte wählen Sie Fotos ohne erkennbare Personen aus.
             </p>
+            <p className="mb-4 leading-relaxed text-foreground/70">
+              Für die automatische Eingangsbestätigung nutzen wir Gmail von Google. Dafür verwenden
+              wir die angegebene E-Mail-Adresse und die Art Ihrer Anfrage. Die Bestätigung enthält
+              weder Ihren Nachrichtentext noch die eingegebenen Maße oder hochgeladenen Fotos.
+            </p>
 
             <p className="mb-12 leading-relaxed text-foreground/70">
               Weitere Informationen zum Datenschutz bei Netlify finden Sie in der{' '}

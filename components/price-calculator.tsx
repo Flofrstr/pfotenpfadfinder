@@ -207,7 +207,8 @@ export function PriceCalculatorContent({
                 </h4>
               </div>
               <p className="mt-3 text-base leading-relaxed">
-                Der Kalender dient nur zur Preisberechnung. Auch belegte Tage sind auswählbar.
+                Der Kalender dient nur zur Preisberechnung und ist nicht mit meinem
+                Belegungskalender verbunden. Auch belegte Tage sind auswählbar.
               </p>
               <a
                 href={vacationDates ? '#urlaubszeiten' : '#kontakt'}
@@ -472,9 +473,15 @@ export function PriceCalculatorContent({
                     </a>
                   </div>
                 ) : (
-                  <Button asChild size="lg" variant="sunshine" className="mt-6 w-full">
-                    <a href="#kontakt">Verfügbarkeit anfragen</a>
-                  </Button>
+                  <>
+                    <p className="mt-5 text-sm font-medium text-pretty">
+                      Deine Auswahl reserviert keinen Platz. Ob ich noch einen frei habe, prüfe ich
+                      persönlich.
+                    </p>
+                    <Button asChild size="lg" variant="sunshine" className="mt-3 w-full">
+                      <a href="#kontakt">Verfügbarkeit anfragen</a>
+                    </Button>
+                  </>
                 ))}
               <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
                 Gemäß §19 UStG wird keine Umsatzsteuer berechnet.

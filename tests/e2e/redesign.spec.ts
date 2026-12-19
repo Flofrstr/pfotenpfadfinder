@@ -100,6 +100,9 @@ test('in der lokalen Vorschau verlässt keine Nachricht das Formular', async ({ 
       .evaluate((element: HTMLFormElement) => Object.fromEntries(new FormData(element)))
   await form.getByLabel('Name', { exact: true }).fill('Muster')
   await form.getByLabel('E-Mail', { exact: true }).fill('muster@example.org')
+  await expect(form.getByLabel(/Betreuungszeitraum/)).toHaveAccessibleDescription(
+    /Ob ein Platz frei ist, prüfe ich persönlich/,
+  )
   await form.getByLabel(/Betreuungszeitraum/).fill('Mitte Mai')
   await form.getByLabel('Nachricht', { exact: true }).fill('Vorschau')
   await form.getByRole('button', { name: 'Nachricht senden' }).click()
