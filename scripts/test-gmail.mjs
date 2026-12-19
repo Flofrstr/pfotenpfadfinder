@@ -4,8 +4,8 @@ import { createServer } from 'vite'
 // Temporary, build-only check. No browser route or form submission can invoke it.
 const { NETLIFY, CONTEXT, HEAD, REVIEW_ID, SITE_NAME } = process.env
 const testBranch = 'codex/gmail-versandtest-mxuo1kee'
-const approvedReview = ''
-const sendBefore = 0
+const approvedReview = '50'
+const sendBefore = Date.parse('2026-12-19T17:14:31.199Z')
 
 async function run() {
   const renderer = await createServer({
@@ -27,6 +27,7 @@ async function run() {
   }
   const mail = {
     ...message,
+    messageId: '<pfoten-test-pr50-mxuo1kee@pfotenpfadfinder-hundebetreuung.de>',
     to: { name: '', address: recipient },
     subject: '[Test] ' + message.subject,
   }
@@ -42,6 +43,14 @@ async function run() {
     const local = createTransport({ streamTransport: true, buffer: true })
     await local.sendMail(mail)
     console.log('Receipt rendered. SMTP disabled.')
+    console.log('Test guards', {
+      netlify: NETLIFY === 'true',
+      project: SITE_NAME === 'pfotenpfadfinder',
+      preview: CONTEXT === 'deploy-preview',
+      branch: HEAD === testBranch,
+      review: REVIEW_ID === approvedReview,
+      inTime: Date.now() < sendBefore,
+    })
     return
   }
 
