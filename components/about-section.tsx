@@ -126,7 +126,7 @@ export function AboutSection() {
         className="relative top-px mt-10 h-10 w-full fill-background md:h-16"
         aria-hidden="true"
       >
-        <path d="M0 25C305 100 492 -20 846 19S1205 78 1440 5V67H0Z" />
+        <path d="M0 25C305 100 492 -20 846 19S1205 78 1440 5V73H0Z" />
       </svg>
     </section>
   )

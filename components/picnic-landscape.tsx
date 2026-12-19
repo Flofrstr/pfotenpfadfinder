@@ -472,7 +472,7 @@ export function PicnicLandscape() {
       <Panorama>
         <path
           className="fill-grass"
-          d="M0 250Q112 212 307 244C579 286 794 234 1045 246T1440 232V270H0Z"
+          d="M0 250Q112 212 307 244C579 286 794 234 1045 246T1440 232V276H0Z"
         />
       </Panorama>
     </div>

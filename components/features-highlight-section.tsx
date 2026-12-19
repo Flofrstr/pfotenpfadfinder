@@ -68,7 +68,7 @@ export function FeaturesHighlightSection() {
         aria-hidden="true"
         className="absolute inset-x-0 -top-px h-10 w-full fill-background md:h-14"
       >
-        <path d="M0 0H1200V52Q1130 60 1080 28C940 -42 813 70 582 39C292 0 218 101 0 24Z" />
+        <path d="M0 -6H1200V52Q1130 60 1080 28C940 -42 813 70 582 39C292 0 218 101 0 24Z" />
       </svg>
       <div className="container pt-12">
         <h2 className="section-title text-center" id="care-title">

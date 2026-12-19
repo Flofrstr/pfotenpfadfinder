@@ -148,18 +148,6 @@
   body {
     @apply bg-background text-foreground antialiased;
   }
-  /* The texture belongs to the paper, behind the illustrations and photos. */
-  body,
-  :where(main, section, footer):is(
-    .bg-background,
-    .bg-grass,
-    .bg-meadow,
-    .bg-secondary,
-    .bg-petal
-  ) {
-    background-image: url('/grain.svg');
-    background-blend-mode: multiply;
-  }
   h1,
   h2 {
     font-family: var(--font-gluten), sans-serif;

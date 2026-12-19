@@ -89,7 +89,7 @@ export function DogDivider({ className, mail = false }: { className?: string; ma
           preserveAspectRatio="none"
           className="absolute bottom-0 left-1/2 h-1/4 w-full min-w-[66rem] -translate-x-1/2 fill-meadow"
         >
-          <path d="M0 37C180 78 310 0 490 0H950C1140 0 1240 69 1440 28V74H0Z" />
+          <path d="M0 37C180 78 310 0 490 0H950C1140 0 1240 69 1440 28V80H0Z" />
         </svg>
         <PostDog className="relative mx-auto w-[min(92%,clamp(20rem,31vw,26rem))]" />
       </div>
@@ -108,7 +108,7 @@ export function DogDivider({ className, mail = false }: { className?: string; ma
         preserveAspectRatio="none"
         className="absolute bottom-0 h-[55%] w-full fill-current"
       >
-        <path d="M0 37C220 68 387 3 620 27S1098 69 1440 16V74H0Z" />
+        <path d="M0 37C220 68 387 3 620 27S1098 69 1440 16V80H0Z" />
       </svg>
       <FetchDogs className="absolute bottom-[14%] left-1/2 h-[82%] max-w-[95%] -translate-x-1/2" />
     </div>

@@ -80,7 +80,7 @@ export function TestimonialsSection() {
         aria-hidden="true"
         className="-mb-px h-10 w-full fill-background md:h-16"
       >
-        <path d="M0 36Q280-20 603 29C880 69 1190 5 1440 38V68H0Z" />
+        <path d="M0 36Q280-20 603 29C880 69 1190 5 1440 38V74H0Z" />
       </svg>
     </section>
   )

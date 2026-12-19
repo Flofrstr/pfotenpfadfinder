@@ -205,7 +205,7 @@ export function MeadowEdge({ className }: MotifProps) {
         viewBox="0 0 1440 108"
         preserveAspectRatio="none"
       >
-        <path d="M0 50Q196 84 411 56C753 6 963 105 1222 50Q1364 23 1440 40V108H0Z" />
+        <path d="M0 50Q196 84 411 56C753 6 963 105 1222 50Q1364 23 1440 40V114H0Z" />
       </svg>
       <Daisies className="picnic-flowers absolute top-0 right-[10%] h-[78%] -scale-x-100" />
     </div>

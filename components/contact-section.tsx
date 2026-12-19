@@ -91,12 +91,8 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
                 </div>
               </div>
             </div>
-            <Card className="paper-card relative mt-5 min-w-0 self-center rounded-[2rem] border-0 text-foreground lg:col-start-2 lg:row-start-1">
-              <span
-                aria-hidden="true"
-                className="tape tape-check pointer-events-none -top-4 left-[33%] h-10 w-[34%] -rotate-3"
-              />
-              <CardContent className="p-5 pt-9 sm:p-9">
+            <Card className="paper-card relative min-w-0 self-center rounded-[2rem] border-0 text-foreground lg:col-start-2 lg:row-start-1">
+              <CardContent className="p-5 sm:p-9 sm:pt-6">
                 <ContactForms initialForm={initialForm} availability={availability} />
               </CardContent>
             </Card>
