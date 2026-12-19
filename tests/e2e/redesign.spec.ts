@@ -515,6 +515,7 @@ test('Der Himmel folgt der Berliner Uhrzeit und die Wiese wechselt mit der Jahre
   await page.clock.install({ time: new Date('2026-08-31T21:59:20Z') })
   await page.goto('/')
   const field = page.locator('.picnic')
+  await expect(page.locator('#landschaft fieldset')).toHaveCount(0)
   await expect(field.locator('[data-landscape]')).toHaveAttribute('data-landscape', 'summer')
   await expect(field.locator('[data-season=summer]')).toHaveCount(2)
   await expect(field.locator('.sky-toggle')).toHaveAttribute('data-sky', 'night')

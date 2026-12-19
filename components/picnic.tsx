@@ -2,8 +2,6 @@ import { PicnicHat, SeasonArt } from '@/components/season-art'
 import { useId } from 'react'
 import { InkTexture, ScoutHatDrawing, ScoutLogoDrawing } from '@/components/brand'
 import { PicnicLandscape } from '@/components/picnic-landscape'
-import { SeasonSwitcher } from '@/components/season-switcher'
-import { isDeployPreview } from '@/lib/deploy-preview'
 import { SkyToggle } from '@/components/sky-toggle'
 import { cn } from '@/lib/utils'
 
@@ -196,7 +194,6 @@ export function Picnic() {
           />
         </div>
       </div>
-      {(isDeployPreview || process.env.NODE_ENV === 'development') && <SeasonSwitcher />}
     </div>
   )
 }

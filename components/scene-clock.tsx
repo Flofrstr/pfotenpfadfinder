@@ -1,14 +1,9 @@
 'use client'
 
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { sceneTime } from '@/lib/scene-time'
 
 type Scene = ReturnType<typeof sceneTime>
-type SeasonChoice = Scene['season'] | 'christmas' | 'auto'
-const ChoiceContext = createContext<{
-  choice: SeasonChoice
-  setChoice: (choice: SeasonChoice) => void
-} | null>(null)
 
 const initial: Scene = {
   today: '',
@@ -21,7 +16,6 @@ const SceneContext = createContext<Scene>(initial)
 
 export function SceneClock({ children }: { children: ReactNode }) {
   const [scene, setScene] = useState(initial)
-  const [choice, setChoice] = useState<SeasonChoice>('auto')
   useEffect(() => {
     const update = () => {
       const next = sceneTime(new Date())
@@ -47,29 +41,9 @@ export function SceneClock({ children }: { children: ReactNode }) {
       document.removeEventListener('visibilitychange', update)
     }
   }, [])
-  const selection = useMemo(() => ({ choice, setChoice }), [choice])
-  const christmas = choice === 'christmas'
-  const current: Scene =
-    choice === 'auto'
-      ? scene
-      : {
-          today: scene.today,
-          season: christmas ? 'winter' : choice,
-          night: scene.night,
-          festive: christmas,
-          christmasHat: christmas,
-        }
-  return (
-    <ChoiceContext value={selection}>
-      <SceneContext value={current}>{children}</SceneContext>
-    </ChoiceContext>
-  )
+  return <SceneContext value={scene}>{children}</SceneContext>
 }
 
 export function useScene() {
   return useContext(SceneContext)
-}
-
-export function useSeasonChoice() {
-  return useContext(ChoiceContext)
 }
