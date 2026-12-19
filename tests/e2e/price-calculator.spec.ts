@@ -32,6 +32,23 @@ for (const width of [390, 1280]) {
     await expect(total).toHaveText('– €')
     await calculator.getByRole('button', { name: '5. Oktober 2026', exact: true }).click()
     await expect(total).toHaveText('140 €')
+    const compare = calculator.getByRole('button', { name: 'Gesamtpreis für 2 Hunde' })
+    if (width === 390) {
+      await total.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      const top = await total.evaluate(el => el.getBoundingClientRect().top)
+      await expect(compare).toBeInViewport({ ratio: 1 })
+      await compare.click()
+      await expect(total).toHaveText('245 €')
+      await expect(calculator.getByRole('button', { name: '2 Hunde auswählen' })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      )
+      expect(await total.evaluate(el => el.getBoundingClientRect().top)).toBeCloseTo(top, 0)
+      await calculator.getByRole('button', { name: 'Gesamtpreis für 1 Hund' }).click()
+      await expect(total).toHaveText('140 €')
+    } else {
+      await expect(compare).not.toBeVisible()
+    }
     await expect(availabilityNotice).toBeVisible()
     await expect(calculator.getByText(/^Übernachtung /)).toHaveCount(3)
     await expect(

@@ -184,9 +184,7 @@ test('Preisübersicht, Rechner und Carousel sind verständlich bedienbar', async
   assertNoBrowserErrors()
 })
 
-test('auf Mobilgeräten sind alle Preiskarten sichtbar und die Hundeauswahl bedienbar', async ({
-  page,
-}) => {
+test('mobil bleibt die Hundeauswahl beim Preisvergleich in Reichweite', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
@@ -209,6 +207,30 @@ test('auf Mobilgeräten sind alle Preiskarten sichtbar und die Hundeauswahl bedi
     '65',
     '75',
   ])
+  const trial = prices.getByRole('region', { name: 'Kennenlernen', exact: true })
+  const one = prices.getByRole('button', { name: '1 Hund auswählen' })
+  const three = prices.getByRole('button', { name: '3 Hunde auswählen' })
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [844, 390],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await trial.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    const top = await trial.evaluate(el => el.getBoundingClientRect().top)
+    const headerBottom = await page
+      .getByRole('banner')
+      .evaluate(el => el.getBoundingClientRect().bottom)
+    for (const button of [one, three]) {
+      await expect(button).toBeInViewport({ ratio: 1 })
+      expect((await button.boundingBox())?.y).toBeGreaterThanOrEqual(headerBottom - 1)
+      await button.click()
+      await expect(button).toHaveAttribute('aria-pressed', 'true')
+      expect(await trial.evaluate(el => el.getBoundingClientRect().top)).toBeCloseTo(top, 0)
+    }
+  }
+  await page.locator('#stimmen').evaluate(el => el.scrollIntoView({ behavior: 'instant' }))
+  await expect(one).not.toBeInViewport()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
 

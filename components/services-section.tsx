@@ -9,6 +9,7 @@ import {
   MapPin,
   type LucideIcon,
 } from 'lucide-react'
+import { DogCount } from '@/components/dog-count'
 import { PriceDogs } from '@/components/dog-illustrations'
 import dynamic from 'next/dynamic'
 import { useRef, useState, type ReactNode } from 'react'
@@ -18,6 +19,8 @@ import { AccessibleAnimatedNumber } from '@/components/ui/accessible-animated-nu
 import { getTieredPrice } from '@/lib/pricing'
 import { PRICING, SERVICE_AREAS } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
+
+const singleCareNote = 'Einzelbetreuung (auf Wunsch oder bei Unverträglichkeit) = Preis für 2 Hunde'
 
 const loadCompanions = () => import('@/components/price-companions')
 const PriceCompanions = dynamic(loadCompanions)
@@ -58,9 +61,9 @@ export function ServicesSection({ mascot }: ServicesSectionProps) {
   const openCalculator = () => changeView(true)
 
   return (
-    <section id="preise" className="bg-background pt-16 pb-10 md:pt-24 md:pb-16">
+    <section id="preise" className="bg-background pt-10 pb-8 sm:pt-14 md:pb-16 lg:pt-24">
       <div className="container">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-xl lg:max-w-6xl">
           {showCalculator ? (
             <>
               <button
@@ -91,78 +94,66 @@ export function ServicesSection({ mascot }: ServicesSectionProps) {
             </>
           ) : (
             <>
-              <div className="grid items-start gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-[6%]">
-                <div className="lg:sticky lg:top-32">
+              {/* On phones the two columns form a single price sheet with sticky controls. */}
+              <div className="flex flex-col lg:grid lg:grid-cols-[.8fr_1.2fr] lg:items-start lg:gap-[6%]">
+                <div className="contents lg:sticky lg:top-32 lg:block">
                   <h2
                     ref={focusHeading}
                     id="price-section-heading"
                     tabIndex={-1}
-                    className="section-title scroll-mt-5 focus:outline-none"
+                    className="section-title scroll-mt-5 focus:outline-none max-lg:text-center max-sm:text-[min(8.9vw,2.4rem)]"
                   >
                     Preise &amp; <span className="text-fern">Services</span>
                   </h2>
-                  <p className="copy mt-4">Transparente Preise für professionelle Hundebetreuung</p>
-                  <fieldset className="mt-7">
-                    <legend className="mb-3 text-sm font-bold">
-                      Anzahl Hunde aus einem Haushalt
-                    </legend>
-                    <div className="flex flex-wrap gap-2">
-                      {[1, 2, 3].map(count => {
-                        const label = count === 1 ? '1 Hund' : count + ' Hunde'
-                        return (
-                          <Button
-                            key={count}
-                            variant="choice"
-                            type="button"
-                            aria-label={label + ' auswählen'}
-                            aria-pressed={count === numberOfDogs}
-                            onClick={() => setNumberOfDogs(count)}
-                            onFocus={() => void loadCompanions()}
-                            onPointerEnter={() => void loadCompanions()}
-                            className="px-3 sm:px-5"
-                          >
-                            {label}
-                          </Button>
-                        )
-                      })}
-                    </div>
-                  </fieldset>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={showHolidayPricing}
-                    aria-label="Feiertagspreise anzeigen"
-                    aria-describedby="holiday-pricing-note"
-                    onClick={() => setShowHolidayPricing(current => !current)}
-                    className="mt-3 flex min-h-11 items-center gap-3 text-sm font-semibold"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'flex w-11 rounded-full p-1 transition-colors',
-                        showHolidayPricing ? 'bg-primary' : 'bg-foreground/55',
-                      )}
+                  <p className="copy mt-2 max-lg:text-center max-lg:leading-normal max-lg:text-balance max-sm:text-sm lg:mt-4">
+                    Transparente Preise für professionelle Hundebetreuung
+                  </p>
+                  <div className="sticky top-(--header-height) z-20 bg-card px-4 pt-3 max-lg:order-1 max-lg:border-x max-lg:border-b sm:px-8 lg:static lg:mt-7 lg:bg-transparent lg:p-0 max-lg:short-landscape:flex max-lg:short-landscape:items-center max-lg:short-landscape:gap-4 max-lg:short-landscape:px-3 max-lg:short-landscape:py-2">
+                    <fieldset className="min-w-0 max-lg:short-landscape:flex-1">
+                      <legend className="mb-2 text-[.8rem] font-bold lg:mb-3 lg:text-sm max-lg:short-landscape:sr-only">
+                        Anzahl Hunde aus einem Haushalt
+                      </legend>
+                      <DogCount
+                        value={numberOfDogs}
+                        onChange={setNumberOfDogs}
+                        onIntent={() => void loadCompanions()}
+                        className="lg:flex lg:flex-wrap lg:[&_button]:px-5"
+                      />
+                    </fieldset>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={showHolidayPricing}
+                      aria-label="Feiertagspreise anzeigen"
+                      aria-describedby="holiday-pricing-note"
+                      onClick={() => setShowHolidayPricing(current => !current)}
+                      className="mt-1 flex min-h-11 items-center gap-3 text-sm font-semibold max-lg:w-full max-lg:flex-row-reverse max-lg:justify-between max-sm:text-[.8rem] lg:mt-3 max-lg:short-landscape:mt-0 max-lg:short-landscape:w-auto max-lg:short-landscape:gap-2 max-lg:short-landscape:text-xs"
                     >
                       <span
+                        aria-hidden="true"
                         className={cn(
-                          'size-4 rounded-full bg-paper transition-transform',
-                          showHolidayPricing && 'translate-x-5 dark:bg-ink',
+                          'flex w-11 rounded-full p-1 transition-colors',
+                          showHolidayPricing ? 'bg-primary' : 'bg-foreground/55',
                         )}
-                      />
-                    </span>
-                    Feiertagspreise (+{holidaySurcharge} %)
-                  </button>
-                  <p
-                    id="holiday-pricing-note"
-                    className="text-sm leading-relaxed text-muted-foreground"
-                  >
-                    <span className="sr-only">
-                      {holidaySurcharge} % Zuschlag für Hundebetreuung an Feiertagen in NRW.
-                    </span>
-                    Einzelbetreuung (auf Wunsch oder bei Unverträglichkeit) = Preis für 2 Hunde
+                      >
+                        <span
+                          className={cn(
+                            'size-4 rounded-full bg-paper transition-transform',
+                            showHolidayPricing && 'translate-x-5 dark:bg-ink',
+                          )}
+                        />
+                      </span>
+                      Feiertagspreise (+{holidaySurcharge} %)
+                    </button>
+                  </div>
+                  <span id="holiday-pricing-note" className="sr-only">
+                    {holidaySurcharge} % Zuschlag für Hundebetreuung an Feiertagen in NRW.
+                  </span>
+                  <p className="hidden text-sm leading-relaxed text-muted-foreground lg:block">
+                    {singleCareNote}
                   </p>
-                  <div className="mt-6 border-t border-foreground/20 pt-6">
-                    <p className="mb-4 font-semibold lg:hidden">
+                  <div className="max-lg:order-3 max-lg:rounded-b-3xl max-lg:border max-lg:bg-secondary max-lg:px-4 max-lg:py-5 max-lg:text-center lg:mt-6 lg:border-t lg:border-foreground/20 lg:pt-6">
+                    <p className="mb-3 font-semibold text-balance lg:hidden">
                       Urlaub geplant? Gesamtpreis in 3 Schritten.
                     </p>
                     <h3 className="hidden font-bold lg:block">
@@ -174,6 +165,7 @@ export function ServicesSection({ mascot }: ServicesSectionProps) {
                     </p>
                     <Button
                       type="button"
+                      className="max-sm:w-full"
                       onClick={openCalculator}
                       onPointerEnter={() => void loadPriceCalculator()}
                       onFocus={() => void loadPriceCalculator()}
@@ -186,25 +178,26 @@ export function ServicesSection({ mascot }: ServicesSectionProps) {
                     </Button>
                   </div>
                 </div>
-                <div className="relative pt-10 lg:pt-12">
-                  <div className="pointer-events-none absolute top-10 right-[7%] z-10 w-[min(74%,15rem)] -translate-y-[77%] lg:top-12">
-                    <PriceDogs>
-                      {numberOfDogs > 1 && <PriceCompanions count={numberOfDogs} />}
-                      {mascot}
-                    </PriceDogs>
-                  </div>
-                  <Card className="paper-card overflow-hidden rounded-[2rem] border-border">
-                    <p
-                      aria-live="polite"
-                      className="bg-meadow px-5 py-4 text-sm font-bold text-paper sm:px-8"
-                    >
+                <div className="contents lg:block lg:pt-12">
+                  <div className="relative mt-14 rounded-t-3xl bg-meadow px-4 py-3 text-paper sm:px-8 lg:mt-0 lg:rounded-t-[2rem] lg:py-4">
+                    <div className="pointer-events-none absolute top-0 right-[6%] w-[10.5rem] -translate-y-[77%] sm:w-52 lg:w-60">
+                      <PriceDogs>
+                        {numberOfDogs > 1 && <PriceCompanions count={numberOfDogs} />}
+                        {mascot}
+                      </PriceDogs>
+                    </div>
+                    <p aria-live="polite" aria-atomic="true" className="text-sm font-bold">
                       {numberOfDogs === 1
                         ? 'Preis für 1 Hund'
                         : 'Gesamtpreis für ' + numberOfDogs + ' Hunde'}
-                      {showHolidayPricing && ' · inkl. Feiertagszuschlag'}
+                      {showHolidayPricing && (
+                        <span className="max-lg:sr-only"> · inkl. Feiertagszuschlag</span>
+                      )}
                     </p>
+                  </div>
+                  <Card className="paper-card overflow-hidden rounded-none border-y-0 border-border max-lg:order-2 max-lg:shadow-none lg:rounded-b-[2rem] lg:border-b">
                     <ServiceCard id="care-prices" title="Hundebetreuung" icon={Home}>
-                      <CardContent className="space-y-3.5 p-0">
+                      <CardContent className="space-y-3 p-0 lg:space-y-3.5">
                         <PriceItem
                           title="Tagesbetreuung"
                           subtitle="Max. 12 Stunden"
@@ -226,16 +219,19 @@ export function ServicesSection({ mascot }: ServicesSectionProps) {
                           +{PRICING.neverAlonePerBillingUnit}€
                         </span>
                       </CardFooter>
+                      <p className="mt-2 text-xs leading-relaxed text-muted-foreground lg:hidden">
+                        {singleCareNote}
+                      </p>
                     </ServiceCard>
                     <ServiceCard id="trial-prices" title="Kennenlernen" icon={Heart}>
-                      <CardContent className="space-y-3.5 p-0">
+                      <CardContent className="flex flex-col gap-3 p-0 lg:gap-3.5">
                         <PriceItem
                           title="Kennenlernen"
                           subtitle="60 Min. inkl. Gassirunde"
                           value={getTieredPrice(PRICING.meetAndGreet, numberOfDogs)}
                           perUnit="einmalig"
                         />
-                        <p className="rounded-sm bg-grass px-3 py-2 text-sm font-medium text-fern">
+                        <p className="rounded-sm bg-grass px-3 py-2 text-xs leading-relaxed font-medium text-fern max-lg:order-last sm:text-sm">
                           Den Kennenlerntermin bestätige ich dir nach Zahlungseingang.
                         </p>
                         <PriceItem
@@ -253,7 +249,7 @@ export function ServicesSection({ mascot }: ServicesSectionProps) {
                       </CardContent>
                     </ServiceCard>
 
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-6 sm:px-8">
+                    <div className="flex items-start justify-between gap-3 border-t px-4 py-4 sm:px-8 lg:items-center lg:py-6">
                       <div>
                         <h3 className="flex items-center gap-2 font-bold">
                           <MapPin aria-hidden="true" className="size-5 text-accent" /> Fahrtkosten
@@ -262,7 +258,7 @@ export function ServicesSection({ mascot }: ServicesSectionProps) {
                           {SERVICE_AREAS.join(', ')}
                         </p>
                       </div>
-                      <div className="flex items-baseline gap-2 sm:flex-col sm:items-end sm:gap-0">
+                      <div className="flex shrink-0 flex-col items-end">
                         <span className="text-lg font-bold">
                           {PRICING.travelPerKilometer.toLocaleString('de-DE', {
                             minimumFractionDigits: 2,
@@ -275,7 +271,7 @@ export function ServicesSection({ mascot }: ServicesSectionProps) {
                   </Card>
                 </div>
               </div>
-              <p className="mt-5 text-right text-xs text-muted-foreground">
+              <p className="mt-5 text-xs text-muted-foreground max-lg:text-center lg:text-right">
                 Gemäß §19 UStG wird keine Umsatzsteuer berechnet.
               </p>
             </>
@@ -295,15 +291,19 @@ interface ServiceCardProps {
 
 function ServiceCard({ id, title, icon: Icon, children }: ServiceCardProps) {
   return (
-    <div role="region" aria-labelledby={`${id}-heading`} className="border-t px-5 py-5 sm:px-8">
-      <CardHeader className="p-0 pb-4">
+    <div
+      role="region"
+      aria-labelledby={`${id}-heading`}
+      className="border-t px-4 py-4 first:border-t-0 sm:px-8 lg:py-5"
+    >
+      <CardHeader className="p-0 pb-3 lg:pb-4">
         <div className="flex items-center gap-3">
           <span className="text-accent">
             <Icon aria-hidden="true" className="size-5 text-accent" />
           </span>
           <h3
             id={`${id}-heading`}
-            className="font-gluten text-2xl leading-none font-bold tracking-tight"
+            className="font-gluten text-2xl leading-none font-bold tracking-tight max-[360px]:text-[1.375rem]"
           >
             {title}
           </h3>

@@ -10,6 +10,7 @@ import {
   Heart,
   Info,
 } from 'lucide-react'
+import { DogCount } from '@/components/dog-count'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { isNrwHoliday } from '@/lib/nrw-holidays'
@@ -82,6 +83,11 @@ export function PriceCalculatorContent({
     () => new Date(today.getFullYear(), today.getMonth(), 1),
   )
 
+  const changeDogCount = (count: number) => {
+    onNumberOfDogsChange(count)
+    setSingleCare(false)
+  }
+
   const billingDogs = singleCare && numberOfDogs === 1 ? 2 : numberOfDogs
   const overnightPrice = getTieredPrice(PRICING.overnight, billingDogs)
   const holidaySurcharge = Math.round((PRICING.holidayMultiplier - 1) * 100)
@@ -140,43 +146,30 @@ export function PriceCalculatorContent({
       <div className="grid items-start gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-8">
         <div className="min-w-0 space-y-5">
           <CalculatorStep number={1} title="Wie viele Hunde?">
-            <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
-              {[1, 2, 3].map(count => (
-                <Button
-                  key={count}
-                  type="button"
-                  variant="choice"
-                  aria-label={`${count} ${count === 1 ? 'Hund' : 'Hunde'} auswählen`}
-                  aria-pressed={numberOfDogs === count}
-                  onClick={() => {
-                    onNumberOfDogsChange(count)
-                    setSingleCare(false)
-                  }}
-                  className="px-2"
-                >
-                  {count} {count === 1 ? 'Hund' : 'Hunde'}
-                </Button>
-              ))}
-            </div>
+            <DogCount value={numberOfDogs} onChange={changeDogCount} className="mt-5 sm:gap-3" />
             <p className="mt-3 text-xs text-muted-foreground">
               Staffelpreise gelten für Hunde aus einem Haushalt.
             </p>
-            {numberOfDogs === 1 && (
-              <label className="mt-4 flex cursor-pointer items-start gap-3 border-t border-border pt-4 text-sm">
-                <input
-                  type="checkbox"
-                  checked={singleCare}
-                  onChange={event => setSingleCare(event.target.checked)}
-                  className="mt-0.5 size-4 shrink-0 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                />
-                <span>
-                  Einzelbetreuung gewünscht
-                  <span className="mt-1 block text-xs text-muted-foreground">
-                    Wird zum Preis für 2 Hunde berechnet.
-                  </span>
+            <label
+              className={cn(
+                'mt-4 flex items-start gap-3 border-t border-border pt-4 text-sm',
+                numberOfDogs === 1 ? 'cursor-pointer' : 'text-muted-foreground lg:hidden',
+              )}
+            >
+              <input
+                type="checkbox"
+                disabled={numberOfDogs !== 1}
+                checked={singleCare}
+                onChange={event => setSingleCare(event.target.checked)}
+                className="mt-0.5 size-4 shrink-0 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              />
+              <span>
+                Einzelbetreuung gewünscht
+                <span className="mt-1 block text-xs text-muted-foreground">
+                  Wird zum Preis für 2 Hunde berechnet.
                 </span>
-              </label>
-            )}
+              </span>
+            </label>
           </CalculatorStep>
 
           <CalculatorStep
@@ -418,14 +411,20 @@ export function PriceCalculatorContent({
                 )}
               </div>
             )}
-            <div className="mt-6 border-t border-accent/20 pt-6">
+            <div className="mt-5 border-t border-accent/20 pt-5 lg:mt-6 lg:pt-6">
+              {calculation && (
+                <fieldset className="mb-5 lg:hidden">
+                  <legend className="sr-only">Hundeanzahl für den Gesamtpreis</legend>
+                  <DogCount value={numberOfDogs} onChange={changeDogCount} comparison />
+                </fieldset>
+              )}
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="font-semibold">Gesamtpreis</p>
                 <output
                   aria-live="polite"
                   aria-atomic="true"
                   aria-label="Gesamtpreis"
-                  className="text-4xl font-bold tracking-tight tabular-nums dark:text-service-accent"
+                  className="text-4xl font-bold tracking-tight tabular-nums max-[380px]:text-[1.65rem] dark:text-service-accent"
                 >
                   {calculation ? currencyFormatter.format(calculation.total) : '– €'}
                 </output>
@@ -598,7 +597,7 @@ interface LineItemProps {
 
 function LineItem({ label, detail, price, highlight }: LineItemProps) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-border/70 pb-4">
+    <div className="flex items-start justify-between gap-3 border-b border-border/70 pb-4 max-lg:last-of-type:border-b-0 max-lg:last-of-type:pb-0 lg:gap-4">
       <div>
         <p className="text-sm font-medium">{label}</p>
         <p
@@ -610,7 +609,9 @@ function LineItem({ label, detail, price, highlight }: LineItemProps) {
           {detail}
         </p>
       </div>
-      <p className="shrink-0 text-base font-bold tabular-nums">{currencyFormatter.format(price)}</p>
+      <p className="shrink-0 text-right text-base font-bold tabular-nums max-lg:min-w-[4rem]">
+        {currencyFormatter.format(price)}
+      </p>
     </div>
   )
 }
