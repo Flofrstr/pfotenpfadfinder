@@ -4,24 +4,15 @@ import { join } from 'node:path'
 import type { FormName } from '../../components/contact-form-fields'
 import { SITE_DATA } from '../../lib/site-data'
 
-const copy = {
-  contact: {
-    service: 'Hundebetreuung',
-    intro:
-      'Danke für deine Anfrage zur Hundebetreuung! Ich schaue in meinen Kalender und melde mich persönlich bei dir.',
-    note: 'Deine Anfrage reserviert noch keinen Platz. Im Preisrechner sind auch Tage auswählbar, die schon belegt sind.',
-  },
-  maulkorbberatung: {
-    service: 'Maulkorbberatung',
-    intro:
-      'Danke für deine Anfrage zur Maulkorbberatung! Ich schaue mir die Maße und Fotos deines Hundes in Ruhe an und melde mich persönlich bei dir.',
-    note: 'Dein Termin für die Anprobe steht erst fest, wenn wir ihn gemeinsam vereinbart haben.',
-  },
-} satisfies Record<FormName, { service: string; intro: string; note: string }>
+const services = {
+  contact: 'Hundebetreuung',
+  maulkorbberatung: 'Maulkorbberatung',
+} satisfies Record<FormName, string>
 
 const { name, url, owner, contact } = SITE_DATA
-const title = 'Deine Nachricht ist\u00a0da!'
-const followUp = 'Möchtest du noch etwas ergänzen? Antworte einfach auf diese E-Mail.'
+const title = 'Vielen Dank für deine Anfrage!'
+const message =
+  'Deine Nachricht ist bei uns angekommen. Wir melden uns so bald wie möglich bei dir.'
 const greeting = 'Liebe Grüße aus Gevelsberg'
 const logoId = 'pfotenpost@pfotenpfadfinder-hundebetreuung.de'
 
@@ -39,21 +30,16 @@ function mailColors() {
     cream: color('background'),
     sage: color('grass'),
     green: color('meadow'),
-    rose: color('berry'),
-    gold: color('sunshine'),
-    white: color('paper'),
+    border: color('border'),
   }
 }
 
-// Only trusted site copy goes into the receipt, never free text or uploaded files.
+// Only the subject varies between forms. The receipt never echoes customer details.
 export function receipt(form: FormName) {
-  const { service, intro, note } = copy[form]
-  const { ink, cream, sage, green, rose, gold, white } = mailColors()
+  const { ink, cream, sage, green, border } = mailColors()
   const text = [
     title,
-    intro,
-    note,
-    followUp,
+    message,
     greeting + '\nMichelle',
     `${owner} · ${name}\n${contact.email}\n${url}`,
   ].join('\n\n')
@@ -65,26 +51,22 @@ export function receipt(form: FormName) {
   <title>${title}</title>
 </head>
 <body style="margin:0;padding:0;background:${sage};color:${ink}">
-  <div style="display:none;max-height:0;overflow:hidden">${intro}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${sage}">
-    <tr><td align="center" style="padding:24px 10px">
-      <table role="presentation" width="600" cellspacing="0" cellpadding="0" bgcolor="${cream}" style="width:100%;max-width:600px;border-radius:22px;overflow:hidden;font-family:'Trebuchet MS',Arial,sans-serif;color:${ink}">
-        <tr><td>
-          <img width="600" src="cid:${logoId}" alt="${name}" style="display:block;width:100%;max-width:600px;height:auto;border:0;color:${ink};font-size:24px;font-weight:bold">
+    <tr><td align="center" style="padding:24px 12px">
+      <table role="presentation" width="560" cellspacing="0" cellpadding="0" bgcolor="${cream}" style="width:100%;max-width:560px;border-radius:20px;font-family:'Trebuchet MS',Arial,sans-serif;color:${ink}">
+        <tr><td align="center" style="padding:30px 20px 24px">
+          <img width="192" height="60" src="cid:${logoId}" alt="${name}" style="display:block;width:192px;height:60px;border:0;color:${ink};font-size:20px;font-weight:bold">
         </td></tr>
-        <tr><td style="padding:14px 7% 32px;font-size:16px;line-height:1.55">
-          <p style="margin:0 0 8px;font-size:12px;font-weight:bold;letter-spacing:1.7px;text-transform:uppercase;color:${rose}">${service}</p>
-          <h1 style="margin:0 0 18px;font-size:30px;line-height:1.15;letter-spacing:-.7px;color:${ink}">${title}</h1>
-          <p style="margin:0 0 20px">${intro}</p>
-          <p style="margin:0 0 20px;padding:14px 18px;background:${sage};border-radius:12px;font-size:15px;line-height:1.5;color:${ink}">${note}</p>
-          <p style="margin:0 0 20px">${followUp}</p>
-          <p style="margin:0">${greeting}<br><strong style="font-size:20px;color:${green}">Michelle</strong></p>
+        <tr><td align="center" style="padding:0 7% 26px;font-size:16px;line-height:1.55">
+          <h1 style="margin:0 0 14px;font-size:26px;line-height:1.2;letter-spacing:-.5px;text-wrap:balance;color:${ink}">${title}</h1>
+          <p style="margin:0 auto 22px;max-width:370px;text-wrap:balance">${message}</p>
+          <p style="margin:0;color:${green}">${greeting}<br><strong>Michelle</strong></p>
         </td></tr>
-        <tr><td align="center" bgcolor="${green}" style="padding:20px;color:${white};line-height:1.7;font-size:13px">
-          <strong>${owner} · ${name}</strong><br>
-          <a style="color:${gold}" href="mailto:${contact.email}">${contact.email}</a><br>
-          <a style="color:${white}" href="${url}/impressum">Impressum</a> &nbsp;·&nbsp;
-          <a style="color:${white}" href="${url}/datenschutz">Datenschutz</a>
+        <tr><td align="center" style="border-top:1px solid ${border};padding:16px 10px 20px;line-height:1.65;font-size:13px;color:${green}">
+          ${owner} · ${name}<br>
+          <a style="color:${green}" href="mailto:${contact.email}">${contact.email}</a><br>
+          <a style="color:${green}" href="${url}/impressum">Impressum</a> &nbsp;·&nbsp;
+          <a style="color:${green}" href="${url}/datenschutz">Datenschutz</a>
         </td></tr>
       </table>
     </td></tr>
@@ -92,7 +74,7 @@ export function receipt(form: FormName) {
 </body></html>`
 
   return {
-    subject: `${name} – Deine Anfrage zur ${service} ist angekommen`,
+    subject: `${name} – Deine Anfrage zur ${services[form]} ist angekommen`,
     from: { name: 'Michelle · ' + name, address: contact.email },
     replyTo: contact.email,
     headers: { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All' },

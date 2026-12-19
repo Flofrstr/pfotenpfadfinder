@@ -42,36 +42,37 @@ describe('Automatische Eingangsbestätigung', () => {
   })
 
   it.each([
-    ['contact', 'Hundebetreuung', 'reserviert noch keinen Platz'],
-    ['maulkorbberatung', 'Maulkorbberatung', 'Termin für die Anprobe steht erst fest'],
-  ])(
-    'schickt für %s genau eine Bestätigung ohne Formulardetails',
-    async (form, service, notice) => {
-      await onSubmission(event(form), { deploy })
-      expect(createTransport).toHaveBeenCalledWith(
-        expect.objectContaining({
-          service: 'Gmail',
-          auth: { user: SITE_DATA.contact.email, pass: 'testonly' },
-          maxRecipients: 1,
-          disableFileAccess: true,
-          disableUrlAccess: true,
-        }),
-      )
-      expect(sendMail).toHaveBeenCalledTimes(1)
-      const [mail] = sendMail.mock.calls[0]
-      expect(mail.to).toEqual({ address: inbox, name: '' })
-      expect(mail.replyTo).toBe(SITE_DATA.contact.email)
-      expect(mail.subject).toContain(service)
-      expect(mail.text).toContain(notice)
-      expect(mail.html).toContain(notice)
-      expect(mail.html).not.toContain('PRIVATE_')
-      expect(mail.text).not.toContain('PRIVATE_')
-      expect(mail.attachments).toHaveLength(1)
-      const logo = mail.attachments?.[0]
-      expect(logo?.contentType).toBe('image/png')
-      expect(mail.html).toContain('cid:' + logo?.cid)
-    },
-  )
+    ['contact', 'Hundebetreuung'],
+    ['maulkorbberatung', 'Maulkorbberatung'],
+  ])('schickt für %s genau eine Bestätigung ohne Formulardetails', async (form, service) => {
+    await onSubmission(event(form), { deploy })
+    expect(createTransport).toHaveBeenCalledWith(
+      expect.objectContaining({
+        service: 'Gmail',
+        auth: { user: SITE_DATA.contact.email, pass: 'testonly' },
+        maxRecipients: 1,
+        disableFileAccess: true,
+        disableUrlAccess: true,
+      }),
+    )
+    expect(sendMail).toHaveBeenCalledTimes(1)
+    const [mail] = sendMail.mock.calls[0]
+    expect(mail.to).toEqual({ address: inbox, name: '' })
+    expect(mail.replyTo).toBe(SITE_DATA.contact.email)
+    expect(mail.subject).toContain(service)
+    for (const body of [mail.text, mail.html]) {
+      expect(body).toContain('Vielen Dank für deine Anfrage!')
+      expect(body).toContain('Deine Nachricht ist bei uns angekommen.')
+      expect(body).toContain('Wir melden uns so bald wie möglich bei dir.')
+      expect(body).not.toMatch(/PRIVATE_|Preisrechner|Anprobe|reserviert/)
+    }
+    expect(mail.attachments).toHaveLength(1)
+    const logo = mail.attachments?.[0]
+    expect(logo?.contentType).toBe('image/png')
+    expect(mail.html).toContain('cid:' + logo?.cid)
+    if (typeof mail.html !== 'string') throw new TypeError('HTML-Text fehlt')
+    expect(mail.html.match(/<img\b/g)).toHaveLength(1)
+  })
 
   it('ignoriert Vorschau, unveröffentlichte Deploys, Spam und fremde Formulare', async () => {
     await onSubmission(event(), { deploy: { ...deploy, context: 'deploy-preview' } })

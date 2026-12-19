@@ -18,7 +18,7 @@ Vor der Freigabe im Netlify-Deploy-Log die beiden Edge Functions und das [Anfrag
 
 ## Eingangsbestätigungen
 
-Nach einer [verifizierten Formularübermittlung](https://docs.netlify.com/build/functions/trigger-on-events/) ruft Netlify `netlify/functions/submission-created.ts` auf. Die Funktion versendet aus dem veröffentlichten Produktionsdeploy je eine Eingangsbestätigung für `contact` oder `maulkorbberatung`. Die Vorlagen in `netlify/mail/receipt.ts` verwenden die Markenfarben und das eingebettete Briefmotiv aus der Website. Es gibt auch eine Textversion. Die Auswahl im Preisrechner ist keine Verfügbarkeitsprüfung.
+Nach einer [verifizierten Formularübermittlung](https://docs.netlify.com/build/functions/trigger-on-events/) ruft Netlify `netlify/functions/submission-created.ts` auf. Im veröffentlichten Produktionsdeploy erhalten beide Formulare dieselbe kurze Eingangsbestätigung mit dem Logo und den Markenfarben. Nur der Betreff unterscheidet sich. Die HTML- und Textversion stehen in `netlify/mail/receipt.ts`. Die Auswahl im Preisrechner ist keine Verfügbarkeitsprüfung.
 
 1. Für das in `SITE_DATA.contact.email` angegebene Gmail-Konto die Bestätigung in zwei Schritten aktivieren und ein eigenes [Google-App-Passwort](https://support.google.com/accounts/answer/185833?hl=de) für den Formularversand erstellen.
 2. Unter [Netlify → Environment variables](https://app.netlify.com/projects/pfotenpfadfinder/configuration/env) den Wert als Secret `PFOTEN_GMAIL_APP_PASSWORD` für **Production** und **Functions** speichern. Andere Kontexte leer lassen. Den Wert weder ins Repository noch in die öffentliche Next.js-Konfiguration eintragen.
