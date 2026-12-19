@@ -84,7 +84,7 @@ export const PRICING = {
   trialDay: { firstDog: 45, additionalDogs: [10, 10] },
   trialOvernight: { firstDog: 50, additionalDogs: [15, 10] },
   holidayMultiplier: 1.5,
-  neverAlonePerBillingUnit: 5,
+  neverAlonePerBillingUnit: 10,
 } as const satisfies PricingConfig
 
 export const MUZZLE_PRICING = {

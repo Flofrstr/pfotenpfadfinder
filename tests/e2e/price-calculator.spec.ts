@@ -40,14 +40,15 @@ for (const width of [390, 1280]) {
 
     await calculator.getByRole('button', { name: 'Ab 12 Uhr + Tagesbetreuung' }).click()
     await expect(total).toHaveText('175 €')
+    await expect(calculator.getByText('Optional · +10 € pro Tag/Nacht')).toBeVisible()
     await calculator.getByRole('checkbox', { name: /Nie allein Pauschale/ }).check()
-    await expect(total).toHaveText('195 €')
+    await expect(total).toHaveText('215 €')
     await calculator.getByRole('checkbox', { name: /Einzelbetreuung gewünscht/ }).check()
-    await expect(total).toHaveText('325 €')
+    await expect(total).toHaveText('345 €')
     await calculator.getByRole('button', { name: '3 Hunde auswählen' }).click()
-    await expect(total).toHaveText('455 €')
+    await expect(total).toHaveText('475 €')
     await calculator.getByRole('button', { name: '1 Hund auswählen' }).click()
-    await expect(total).toHaveText('195 €')
+    await expect(total).toHaveText('215 €')
     await expect(
       calculator.getByRole('checkbox', { name: /Einzelbetreuung gewünscht/ }),
     ).not.toBeChecked()

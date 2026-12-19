@@ -83,8 +83,8 @@ describe('calculatePrice', () => {
       holidayDaycare: 1,
       overnightCost: 0,
       daycareCost: 52.5,
-      neverAloneCost: 5,
-      total: 57.5,
+      neverAloneCost: 10,
+      total: 62.5,
       holidayNames: ['1. Weihnachtstag'],
     })
   })
@@ -104,8 +104,8 @@ describe('calculatePrice', () => {
       holidayDaycare: 1,
       overnightCost: 100,
       daycareCost: 52.5,
-      neverAloneCost: 15,
-      total: 167.5,
+      neverAloneCost: 30,
+      total: 182.5,
       holidayNames: ['1. Weihnachtstag', '2. Weihnachtstag'],
     })
   })
