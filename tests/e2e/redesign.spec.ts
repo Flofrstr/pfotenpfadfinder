@@ -1,0 +1,752 @@
+import { expect, test } from '@playwright/test'
+
+test('das Album öffnet alle Fotos, reagiert auf Pfeiltasten und gibt den Fokus zurück', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const openButton = page.getByRole('button', { name: 'Alle 36 Fotos ansehen' })
+  await openButton.click()
+  const album = page.getByRole('dialog', { name: 'Fotoalbum' })
+  await expect(album).toBeVisible()
+  await expect(album.getByText('1 / 36')).toBeVisible()
+  await expect(album.getByRole('img')).toHaveAttribute('alt', /Zwei angeleinte Hunde/)
+  await page.keyboard.press('ArrowLeft')
+  await expect(album.getByText('36 / 36')).toBeVisible()
+  await expect(album.getByRole('img')).toHaveAttribute('alt', /Zwei Hundenasen/)
+  await page.keyboard.press('ArrowRight')
+  const sources = new Set<string>()
+  for (let i = 0; i < 36; i++) {
+    const image = album.getByRole('img')
+    await image.evaluate((img: HTMLImageElement) => img.decode())
+    sources.add(await image.evaluate((img: HTMLImageElement) => img.currentSrc))
+    await album.getByRole('button', { name: 'Nächstes Foto' }).click()
+  }
+  expect(sources.size).toBe(36)
+  await page.keyboard.press('Escape')
+  await expect(album).toBeHidden()
+  await expect(openButton).toBeFocused()
+})
+
+test('die Fotoabzüge haben keine Sprüche und lassen sich über ihre Bildbeschreibung öffnen', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const prints = page.locator('#einblicke button.print')
+  await expect(prints).toHaveCount(12)
+  for (const print of await prints.all()) {
+    await expect(print).toHaveText('')
+    await expect(print).toHaveAccessibleName(/Foto öffnen – .+/)
+  }
+  await prints.nth(2).click()
+  const album = page.getByRole('dialog', { name: 'Fotoalbum' })
+  await expect(album).toHaveText('3 / 36')
+  await expect(album.getByRole('img')).toHaveAttribute('alt', /ausgebreiteten Ohren/)
+  await page.keyboard.press('Escape')
+  await expect(prints.nth(2)).toBeFocused()
+})
+
+test('die Albumseiten zeigen alle 36 Motive und öffnen das richtige Bild auf dem Handy', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#einblicke')
+  const gallery = page.locator('#einblicke')
+  const next = gallery.getByRole('button', { name: 'Nächste Albumseite' })
+  const back = gallery.getByRole('button', { name: 'Vorherige Albumseite' })
+  const prints = gallery.locator('#album-photos button')
+  const photos = new Set<string>()
+  for (let i = 0; i < 3; i++) {
+    await expect(gallery.getByText('Albumseite ' + (i + 1) + ' / 3')).toBeVisible()
+    await expect(prints).toHaveCount(12)
+    for (const print of await prints.all()) {
+      await expect(print).toBeVisible()
+      photos.add((await print.locator('img').getAttribute('alt')) ?? '')
+    }
+    await prints.nth(2).click()
+    const album = gallery.getByRole('dialog')
+    await expect(album).toHaveText(i * 12 + 3 + ' / 36')
+    await page.keyboard.press('Escape')
+    await next.click()
+  }
+  expect(photos.size).toBe(36)
+  await expect(gallery.getByText('Albumseite 1 / 3')).toBeVisible()
+  await back.click()
+  await expect(gallery.getByText('Albumseite 3 / 3')).toBeVisible()
+  const grid = gallery.locator('#album-photos')
+  const finger = { identifier: 0, clientX: 240, clientY: 280 }
+  await grid.dispatchEvent('touchstart', { touches: [finger] })
+  await grid.dispatchEvent('touchend', {
+    changedTouches: [{ ...finger, clientX: 160, clientY: 90 }],
+  })
+  await expect(gallery.getByText('Albumseite 3 / 3')).toBeVisible()
+  await grid.dispatchEvent('touchstart', { touches: [finger] })
+  await grid.dispatchEvent('touchend', { changedTouches: [{ ...finger, clientX: 85 }] })
+  await expect(gallery.getByText('Albumseite 1 / 3')).toBeVisible()
+})
+
+test('in der lokalen Vorschau verlässt keine Nachricht das Formular', async ({ page }) => {
+  await page.goto('/')
+  const posts: string[] = []
+  await page.route('**/contact-form.html', async route => {
+    posts.push(route.request().method())
+    await route.abort()
+  })
+  const form = page.locator('#contact-panel')
+  const activePayload = () =>
+    page
+      .getByRole('form')
+      .evaluate((element: HTMLFormElement) => Object.fromEntries(new FormData(element)))
+  await form.getByLabel('Name', { exact: true }).fill('Muster')
+  await form.getByLabel('E-Mail', { exact: true }).fill('muster@example.org')
+  await form.getByLabel(/Betreuungszeitraum/).fill('Mitte Mai')
+  await form.getByLabel('Nachricht', { exact: true }).fill('Vorschau')
+  await form.getByRole('button', { name: 'Nachricht senden' }).click()
+  await expect(form.getByRole('status')).toContainText('Lokale Vorschau')
+  await expect(form.getByLabel('Nachricht', { exact: true })).toHaveValue('Vorschau')
+  await expect(page.locator('#faq')).not.toContainText('Noch Fragen?')
+  await expect(page.getByRole('form', { name: 'Betreuung', exact: true })).toBeVisible()
+  await expect(form.getByLabel(/Betreuungszeitraum/)).toBeVisible()
+  await page.getByRole('radio', { name: 'Betreuung', exact: true }).press('ArrowRight')
+  const muzzle = page.locator('#maulkorbberatung-panel')
+  await expect(form).toBeHidden()
+  await expect(page.getByRole('form', { name: 'Maulkorbberatung' })).toBeVisible()
+  await expect(page.getByText('Bis einschließlich Dezember ausgebucht')).toBeHidden()
+  await muzzle.getByLabel('Name', { exact: true }).fill('Muster')
+  await muzzle.getByLabel('E-Mail', { exact: true }).fill('muster@example.org')
+  await muzzle.getByLabel(/Wofür braucht ihr/).fill('Bahnfahrt')
+  await muzzle.getByLabel('Nachricht', { exact: true }).fill('Erster Korb')
+  const validate = muzzle.getByRole('button', { name: 'Nachricht senden' })
+  await validate.click()
+  await expect(muzzle.getByRole('status')).toHaveCount(0)
+  const measurements = muzzle.locator('input[name][inputmode=decimal]')
+  await expect(measurements).toHaveCount(4)
+  for (const field of await measurements.all()) {
+    await expect(field).toHaveAttribute('required', '')
+    await field.fill('12,5')
+  }
+  await validate.click()
+  await expect(muzzle.getByRole('status')).toHaveCount(0)
+  const photos = muzzle.locator('input[type=file]')
+  await expect(photos).toHaveCount(3)
+  for (const photo of await photos.all()) {
+    await expect(photo).toHaveAttribute('required', '')
+    await photo.setInputFiles('public/messanleitung/kopfbreite.png')
+  }
+  await expect(muzzle.getByRole('button', { name: /Foto entfernen/ })).toHaveCount(3)
+  const adviceData = await activePayload()
+  expect(adviceData).toMatchObject({
+    'form-name': 'maulkorbberatung',
+    anlass: 'Bahnfahrt',
+    message: 'Erster Korb',
+  })
+  expect(adviceData).not.toHaveProperty('zeitraum')
+  await muzzle.getByRole('button', { name: 'Nachricht senden' }).click()
+  await expect(muzzle.getByRole('status')).toContainText('Lokale Vorschau')
+  await page.getByText('Betreuung', { exact: true }).click()
+  await expect(form.getByLabel('Nachricht', { exact: true })).toHaveValue('Vorschau')
+  const careData = await activePayload()
+  expect(careData).toMatchObject({
+    'form-name': 'contact',
+    zeitraum: 'Mitte Mai',
+    message: 'Vorschau',
+  })
+  expect(careData).not.toHaveProperty('anlass')
+  expect(posts).toEqual([])
+})
+
+test('Kontakt und Terminanfrage öffnen direkt das Beratungsformular', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/maulkorbberatung')
+  await page.getByRole('banner').getByRole('link', { name: 'Kontakt', exact: true }).click()
+  await expect(page).toHaveURL('/maulkorbberatung#kontakt')
+  const advice = page.getByRole('form', { name: 'Maulkorbberatung' })
+  await expect(advice).toBeInViewport()
+  await page.locator('#kontakt').getByText('Betreuung', { exact: true }).click()
+  await expect(advice).toBeHidden()
+  await page.getByRole('link', { name: 'Termin anfragen', exact: true }).click()
+  await expect(advice).toBeInViewport()
+})
+
+test('das Panorama beginnt mobil unter dem Menü und nur am Desktop hinter der Navigation', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const header = page.getByRole('banner')
+  const photo = page.locator('.panorama-photo')
+  const contact = header.getByRole('link', { name: 'Kontakt', exact: true })
+  const mode = header.getByRole('switch', { name: 'Dunkelmodus' })
+  await expect(mode).toBeEnabled()
+  for (const [width, height] of [
+    [390, 844],
+    [844, 390],
+    [768, 1024],
+    [1024, 1366],
+    [1024, 768],
+    [1280, 844],
+  ]) {
+    await page.setViewportSize({ width, height })
+    const desktop = width >= 1024 && width >= height
+    const start = desktop ? 0 : await header.evaluate(el => el.getBoundingClientRect().bottom)
+    if (desktop) {
+      await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+      await expect(header).toHaveCSS('color', 'rgb(255, 252, 245)')
+    } else {
+      await expect(header).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+      expect(await photo.evaluate(el => getComputedStyle(el, '::before').content)).toBe('none')
+      const bottom = await photo.evaluate(el => el.getBoundingClientRect().bottom)
+      expect((await page.locator('.panorama-copy').boundingBox())?.y).toBeGreaterThanOrEqual(bottom)
+    }
+    const contactColor = await contact.evaluate(el => getComputedStyle(el).backgroundColor)
+    expect(contactColor).not.toBe('rgba(0, 0, 0, 0)')
+    await expect(contact).toHaveCSS('text-shadow', 'none')
+    await expect(mode.locator('svg')).toHaveCount(1)
+    await expect(mode).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    expect((await photo.boundingBox())?.y).toBeCloseTo(start, 1)
+    await page.evaluate(() => document.fonts.ready)
+    await photo
+      .locator('img')
+      .evaluateAll((images: HTMLImageElement[]) => Promise.all(images.map(image => image.decode())))
+    await test.info().attach('Header-' + width, {
+      body: await header.screenshot({
+        path: test.info().outputPath('Header-' + width + '.jpg'),
+        type: 'jpeg',
+        quality: 95,
+      }),
+      contentType: 'image/jpeg',
+    })
+    await page.evaluate(() => window.scrollTo(0, 100))
+    await expect(header).toHaveAttribute('data-scrolled', 'true')
+    await expect(header).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    await expect(contact).toHaveCSS('background-color', contactColor)
+    expect((await photo.boundingBox())?.y).toBeCloseTo(start - 100, 1)
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await expect(header).toHaveAttribute('data-scrolled', 'false')
+  }
+  await page.goto('/maulkorbberatung')
+  await expect(header).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+})
+
+test('Brief und Vorderpfoten reichen über die grüne Kontaktkante', async ({ page }) => {
+  await page.goto('/')
+  const divider = page.locator('.mail-divider')
+  for (const width of [320, 390, 940, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 })
+    const meadow = await divider.locator(':scope > svg').first().boundingBox()
+    const drawing = divider.locator(':scope > svg').last()
+    const box = await drawing.boundingBox()
+    if (!meadow || !box) throw new Error('Der Übergang zum Kontakt fehlt.')
+    expect(Math.abs(meadow.y - (box.y + box.height * 0.75))).toBeLessThan(1)
+    const paws = drawing.locator('g[transform^="translate("]')
+    await expect(paws).toHaveCount(4)
+    for (const paw of await paws.all()) {
+      const bounds = await paw.boundingBox()
+      if (!bounds) throw new Error('Pfote fehlt')
+      expect(bounds.y).toBeLessThan(meadow.y)
+      expect(bounds.y + bounds.height).toBeGreaterThan(meadow.y)
+    }
+    expect(box.x).toBeGreaterThanOrEqual(0)
+    expect(box.x + box.width).toBeLessThanOrEqual(width)
+    if (width === 940) {
+      await test.info().attach('Kontakt-Hunde', {
+        body: await divider.screenshot({
+          path: test.info().outputPath('Kontakt-Hunde.jpg'),
+          type: 'jpeg',
+          quality: 95,
+        }),
+        contentType: 'image/jpeg',
+      })
+    }
+  }
+})
+
+test('die wichtigsten Buttons behalten gemeinsame Ecken und Abstände ohne Schlagschatten', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const actions = page.locator(
+    'header .header-contact, .panorama-links a, #preise [data-slot="button"]:not([aria-pressed]), #kontakt button[type="submit"]:visible',
+  )
+  await expect(actions).toHaveCount(5)
+  for (const [width, height] of [
+    [320, 640],
+    [390, 844],
+    [480, 820],
+    [568, 320],
+    [768, 820],
+    [820, 390],
+    [1024, 768],
+    [1440, 900],
+  ]) {
+    await page.setViewportSize({ width, height })
+    const sizes = await actions.evaluateAll(nodes =>
+      nodes
+        .filter(el => el.clientHeight)
+        .map(el => {
+          const style = getComputedStyle(el)
+          return {
+            radius: style.borderRadius,
+            shadow: style.boxShadow,
+            height: el.getBoundingClientRect().height,
+            overflow: el.scrollWidth > el.clientWidth + 1,
+          }
+        }),
+    )
+    expect(sizes.length).toBeGreaterThanOrEqual(4)
+    for (const style of sizes) {
+      expect(style, 'Button bei ' + width + 'px').toMatchObject({
+        radius: '8px',
+        shadow: 'none',
+        overflow: false,
+      })
+      expect(style.height).toBeGreaterThanOrEqual(44)
+    }
+    expect((await page.locator('.panorama-links a').first().boundingBox())?.height).toBe(
+      (await page.locator('.panorama-links a').last().boundingBox())?.height,
+    )
+  }
+  await page.goto('/maulkorbberatung')
+  const appointment = page.getByRole('link', { name: 'Termin anfragen', exact: true })
+  await expect(appointment).toHaveCSS('border-radius', '8px')
+  await expect(appointment).toHaveCSS('box-shadow', 'none')
+})
+
+test('Startseite und Überschriften passen auf kleine Handys, Tablets und große Bildschirme', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  for (const width of [320, 360, 375, 390, 640, 768, 820, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 820 })
+    await page.evaluate(
+      () =>
+        new Promise<void>(resolve =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        ),
+    )
+    const overflowing = await page.evaluate(() =>
+      [document.documentElement, ...document.querySelectorAll('h1,h2,h3')]
+        .filter(e => e.scrollWidth > e.clientWidth + 1)
+        .map(e => e.id || e.tagName),
+    )
+    expect(overflowing, 'Ansicht bei ' + width + 'px').toEqual([])
+  }
+})
+
+test('im Collage-Entwurf reagiert das Motiv nur auf Zeigerbewegung', async ({ page }) => {
+  await page.setViewportSize({ width: 1152, height: 960 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/entwurf/0')
+  const picture = page.locator('#hero [role="img"]')
+  await expect(picture).toHaveAccessibleName(/Collage/)
+  await expect
+    .poll(() => picture.evaluate(el => el.getAnimations({ subtree: true }).length))
+    .toBe(0)
+  const box = await picture.boundingBox()
+  if (!box) throw new Error('Collage ist nicht sichtbar')
+  expect(box.x).toBe(0)
+  expect(box.width).toBe(1152)
+  const matrix = (layer: string) =>
+    picture.locator('[data-plane="' + layer + '"]').evaluate(el => {
+      const transform = new DOMMatrix(getComputedStyle(el).transform)
+      return { x: transform.m41, y: transform.m42, depth: transform.m13 }
+    })
+  const x = (layer: string) => matrix(layer).then(m => m.x)
+  await expect(page.getByRole('button', { name: 'Theme wechseln' })).toBeEnabled()
+  for (const [horizontal, vertical] of [
+    [1, 1],
+    [-1, 1],
+    [-1, -1],
+    [1, -1],
+  ]) {
+    await page.mouse.move(
+      box.x + box.width * (0.5 + 0.48 * horizontal),
+      box.y + box.height * (0.5 + 0.48 * vertical),
+    )
+    await expect.poll(async () => horizontal * (await x('collage'))).toBeGreaterThan(10)
+    await expect.poll(async () => vertical * (await matrix('collage')).y).toBeGreaterThan(6)
+    await expect(picture.locator('[data-plane="collage"]')).toBeInViewport({ ratio: 0.999 })
+    expect(horizontal * (await x('forest'))).toBeLessThan(0)
+    expect(horizontal * (await x('nearest'))).toBeGreaterThan(0)
+    expect(Math.abs((await matrix('collage')).depth)).toBeGreaterThan(0.01)
+  }
+  await page.mouse.move(50, 20)
+  await expect.poll(async () => Math.abs(await x('collage'))).toBeLessThan(0.05)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.mouse.move(box.x + box.width * 0.85, box.y + box.height * 0.2)
+  await page.evaluate(() => window.scrollTo({ top: 200, behavior: 'instant' }))
+  await expect.poll(async () => Math.abs(await x('collage'))).toBeLessThan(0.01)
+  const after = await picture.boundingBox()
+  expect(after?.y).toBeCloseTo(box.y - 200)
+  expect(after?.width).toBe(box.width)
+})
+
+test('der Film im Vergleichsentwurf spielt nur auf Wunsch und pausiert beim Schließen', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/entwurf/0')
+  const video = page.locator('video')
+  const trigger = page.getByRole('button', { name: /Film ab!/ })
+  await expect(video).toHaveJSProperty('paused', true)
+  await trigger.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('dialog', { name: 'Pfotenpfadfinder im Film' })).toBeVisible()
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0)
+  await expect(video).toHaveJSProperty('muted', true)
+  await page.keyboard.press('Escape')
+  await expect(video).toHaveJSProperty('paused', true)
+  await expect(trigger).toBeFocused()
+})
+
+test('die persönliche Geschichte bleibt erhalten und der frühere Gassi-Service entfällt', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/')
+  const about = page.locator('#about')
+  await expect(about).toContainText(
+    'Ich bin Michelle, 25 Jahre alt und Gründerin von Pfotenpfadfinder.',
+  )
+  await expect(about).toContainText('Schon seit meiner Kindheit begleiten mich Hunde durchs Leben.')
+  await expect(about).toContainText('Der Weg zur Selbstständigkeit')
+  await expect(about).toContainText(
+    'Mein großer Traum ist es, eines Tages eine eigene Hundetagesstätte zu eröffnen',
+  )
+  for (const path of ['/', '/maulkorbberatung', '/impressum', '/datenschutz', '/llms.txt']) {
+    const response = await request.get(path)
+    expect(await response.text()).not.toMatch(/Gassi-Service|Gassi gehen|walk-prices/i)
+  }
+  await page.getByRole('link', { name: 'Maulkorbberatung', exact: true }).click()
+  await expect(page).toHaveURL(/\/maulkorbberatung$/)
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Maulkorbberatung', exact: true }),
+  ).toBeVisible()
+  await expect(page.locator('main')).not.toContainText('In Planung')
+  await page.locator('summary').first().click()
+  await expect(page.locator('details[open] p')).toBeVisible()
+})
+
+test('Maulkorbberatung zeigt das aktuelle Angebot und die einzelnen Preise', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/')
+  await expect(page.getByRole('button', { name: 'Theme wechseln' })).toBeEnabled()
+  const service = page.getByRole('region', { name: 'Maulkorbberatung' })
+  await expect(service).toContainText('Individuelle Beratung ab 35 €')
+  await service.getByRole('link', { name: 'Zur Beratung und Preisliste' }).click()
+  await expect(page).toHaveURL(/\/maulkorbberatung$/)
+  // Next can briefly retain the previous head during client-side navigation.
+  await expect
+    .poll(() =>
+      page
+        .locator('head meta[name=description]')
+        .evaluateAll(nodes => nodes.map(node => node.getAttribute('content'))),
+    )
+    .toEqual([expect.stringMatching(/Maulkorbberatung.*35 €/)])
+  await expect(page.locator('head meta[name=description]')).not.toHaveAttribute(
+    'content',
+    /plant|Planung/,
+  )
+  await expect(
+    page.getByRole('banner').getByRole('link', { name: 'Preise', exact: true }),
+  ).toHaveAttribute('href', '/maulkorbberatung#preise')
+  await page.getByRole('link', { name: 'Zur Preisliste', exact: true }).click()
+  const prices = page.getByRole('region', { name: 'Preise', exact: true })
+  await expect(prices).toBeInViewport()
+  await expect(prices.locator('dt')).toHaveText([
+    'Individuelle Beratung',
+    'Hochwertiger Maulkorb',
+    'Nasenpolster',
+    'Nackenriemen',
+    'Kehlriemen',
+    'Fressschutz',
+  ])
+  await expect(prices.locator('dd')).toHaveText([
+    'ab 35 €',
+    'ab 35 €',
+    'ab 15 €',
+    'ab 20 €',
+    'ab 10 €',
+    'ab 20 €',
+  ])
+  await expect(prices.getByRole('link', { name: 'Termin anfragen' })).toHaveAttribute(
+    'href',
+    '#kontakt',
+  )
+  await expect(prices.locator('a[href^="tel:"]')).toHaveCount(1)
+  for (const path of ['/', '/maulkorbberatung', '/llms.txt']) {
+    const res = await request.get(path)
+    expect(res.ok()).toBe(true)
+    expect(await res.text()).not.toMatch(/In Planung|plant eine Maulkorbberatung|Was ich vorhabe/i)
+  }
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 })
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+  }
+})
+
+test('Passform und Beratungsfragen sind auch auf dem Handy und per Tastatur erreichbar', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto('/maulkorbberatung')
+  await expect(page.getByRole('button', { name: 'Theme wechseln' })).toBeEnabled()
+  const guide = page.getByRole('region', { name: 'Sitzt der Maulkorb richtig?' })
+  await page.getByRole('link', { name: 'Zur Passform' }).press('Enter')
+  await expect(page).toHaveURL(/\/maulkorbberatung#passform$/)
+  await expect(guide).toBeInViewport()
+  await expect(guide.getByRole('listitem')).toHaveCount(3)
+  await expect(guide.locator('svg text')).toHaveText(['1', '2', '3'])
+  await expect(guide).toContainText('Hecheln')
+  await expect(guide).toContainText('trinken')
+  await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).click()
+  await page.getByRole('dialog').getByRole('link', { name: 'FAQ', exact: true }).click()
+  await expect(page).toHaveURL(/\/maulkorbberatung#faq$/)
+  const faq = page.locator('#faq')
+  await expect(faq).toBeInViewport()
+  for (const [question, answer] of [
+    ['Was hilft dir bei meiner Anfrage?', 'Abstand'],
+    ['Was bringen Polster und Riemen?', 'Kehlriemen'],
+    ['Hilft ein Fressschutz beim Spaziergang?', 'trotzdem durchkommen'],
+    ['Wie fange ich mit der Gewöhnung an?', 'selbst hineinstecken'],
+  ]) {
+    const summary = faq.getByText(question, { exact: true })
+    await summary.press('Enter')
+    await expect(faq.locator('details[open] p')).toContainText(answer)
+    await summary.press('Space')
+    await expect(faq.locator('details[open]')).toHaveCount(0)
+  }
+})
+
+test('die Pfotenspur folgt der Scrollposition und lässt den Inhalt bedienbar', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 1280, height: 800 })
+  const trail = page.locator('.paw-trail')
+  const active = () =>
+    trail
+      .locator('span')
+      .evaluateAll(
+        nodes => nodes.filter(n => Number.parseFloat(getComputedStyle(n).opacity) > 0.15).length,
+      )
+  for (const path of ['/', '/maulkorbberatung']) {
+    await page.goto(path)
+    await expect(trail).toBeVisible()
+    await expect(trail).toHaveAttribute('aria-hidden', 'true')
+    await expect(trail).toHaveCSS('pointer-events', 'none')
+    await expect(trail.locator('span')).toHaveCount(20)
+    await page.evaluate(() => document.fonts.ready)
+    for (const [percent, steps] of [
+      [0, 1],
+      [52, 11],
+      [100, 20],
+      [22, 5],
+    ]) {
+      await page.evaluate(position => {
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight
+        window.scrollTo({ top: (height * position) / 100, behavior: 'instant' })
+      }, percent)
+      await expect.poll(active).toBe(steps)
+    }
+  }
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(trail).toBeHidden()
+})
+
+test('Hundemotive bleiben ohne Körnungsfilter und entsprechen den SVG-Dateien', async ({
+  page,
+  request,
+}) => {
+  // The standalone artwork uses the flower pin shown in spring.
+  await page.clock.setFixedTime(new Date('2026-04-10T12:00:00+02:00'))
+  await page.goto('/')
+  await expect(page.locator('header .nav-brand svg')).toHaveCSS('filter', 'none')
+  await expect(page.locator('.picnic-dog')).toBeVisible()
+  await expect(page.locator('svg :is(feTurbulence, feDisplacementMap)')).toHaveCount(0)
+
+  for (const [file, selector] of [
+    ['pfadfinder', 'header .nav-brand svg'],
+    ['pfadfinder-rudel', '.dog-pack'],
+    ['pfadfinder-maulkorb', 'section[aria-labelledby="muzzle-title"] svg[viewBox="0 0 500 360"]'],
+  ]) {
+    const response = await request.get('/' + file + '.svg')
+    expect(response.ok()).toBe(true)
+    const xml = await response.text()
+    expect(xml).not.toMatch(/feTurbulence|feDisplacementMap/)
+    const [rendered, exported] = await page.locator(selector).evaluate((element, source) => {
+      const standalone = new DOMParser().parseFromString(source, 'image/svg+xml')
+      return [element, standalone].map(root =>
+        Array.from(root.querySelectorAll('path'), path => path.getAttribute('d')),
+      )
+    }, xml)
+    expect(rendered.length).toBeGreaterThan(0)
+    expect(rendered).toEqual(exported)
+  }
+
+  await page.goto('/maulkorbberatung')
+  await expect(page.locator('#passform .ink-drawing')).toBeVisible()
+  await expect(page.locator('svg :is(feTurbulence, feDisplacementMap)')).toHaveCount(0)
+})
+
+test('Der Himmel folgt der Berliner Uhrzeit und die Wiese wechselt mit der Jahreszeit', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.clock.install({ time: new Date('2026-08-31T21:59:20Z') })
+  await page.goto('/')
+  const field = page.locator('.picnic')
+  await expect(page.locator('#landschaft fieldset')).toHaveCount(0)
+  await expect(field.locator('[data-landscape]')).toHaveAttribute('data-landscape', 'summer')
+  await expect(field.locator('[data-season=summer]')).toHaveCount(2)
+  await expect(field.locator('.sky-toggle')).toHaveAttribute('data-sky', 'night')
+  await page.clock.fastForward(61_000)
+  await expect(field.locator('[data-landscape]')).toHaveAttribute('data-landscape', 'autumn')
+  await expect(field.locator('[data-season=autumn]')).toHaveCount(2)
+  await page.clock.fastForward(12 * 60 * 60 * 1000)
+  await expect(field.locator('.sky-toggle')).toHaveAttribute('data-sky', 'day')
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await page.locator('header').getByRole('switch').click()
+  await expect(field.locator('.sky-toggle')).toHaveAttribute('data-sky', 'day')
+})
+
+test('Die Weihnachtsmütze verschwindet am 27. Dezember um Mitternacht, der Schnee bleibt', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date('2026-12-26T23:59:30+01:00') })
+  await page.goto('/')
+  const field = page.locator('.picnic')
+  const hat = field.locator('[data-hat=christmas]')
+  await expect(hat).toBeVisible()
+  await page.clock.fastForward(31_000)
+  await expect(hat).toHaveCount(0)
+  await expect(field.locator('[data-landscape=winter]')).toBeVisible()
+})
+
+test('Der Himmel wechselt an den Sonnenzeiten in Gevelsberg unabhängig vom Farbschema', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+  await page.clock.install({ time: new Date('2026-12-17T08:29:30+01:00') })
+  await page.goto('/')
+  const sky = page.locator('.picnic .sky-toggle')
+  await expect(sky).toHaveAttribute('data-sky', 'night')
+  await page.clock.fastForward(31_000)
+  await expect(sky).toHaveAttribute('data-sky', 'day')
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await page.getByRole('banner').getByRole('switch').click()
+  await expect(page.locator('html')).toHaveClass(/light/)
+  await page.clock.fastForward((7 * 60 + 52) * 60_000)
+  await expect(sky).toHaveAttribute('data-sky', 'day')
+  await page.clock.fastForward(60_000)
+  await expect(sky).toHaveAttribute('data-sky', 'night')
+  await page.getByRole('banner').getByRole('switch').click()
+  await expect(sky).toHaveAttribute('data-sky', 'night')
+})
+
+test('Sonne und Mond wechseln das Farbschema auf beiden Seiten auch per Tastatur', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' })
+  await page.goto('/')
+  const sun = page.getByRole('button', { name: 'Dunkles Farbschema einschalten' })
+  const moon = page.getByRole('button', { name: 'Helles Farbschema einschalten' })
+  await expect(sun).toBeEnabled()
+  await sun.press('Enter')
+  await expect(moon).toBeFocused()
+  await expect(page.locator('html')).toHaveClass(/\bdark\b/)
+  const dog = page.locator('.picnic-dog')
+  await dog.hover()
+  expect(await dog.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0)
+
+  await page
+    .getByRole('banner')
+    .getByRole('link', { name: 'Maulkorbberatung', exact: true })
+    .click()
+  await expect(page).toHaveURL('/maulkorbberatung')
+  await moon.click()
+  await expect(sun).toBeEnabled()
+  await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
+})
+
+test('der Schalter im Header folgt dem System und lässt den Logo-Hund unverändert', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+  await page.addInitScript(() => localStorage.setItem('theme', 'dark'))
+  await page.goto('/')
+  const header = page.getByRole('banner')
+  const control = header.getByRole('switch', { name: 'Dunkelmodus' })
+  await expect(page.locator('#hero').getByRole('switch')).toHaveCount(0)
+  const logo = header.locator('.nav-brand svg')
+  const logoStyle = () =>
+    logo.evaluate(el => {
+      const { width, height, padding, backgroundColor, color, filter } = getComputedStyle(el)
+      return { width, height, padding, backgroundColor, color, filter }
+    })
+  const root = page.locator('html')
+  await expect(control).toBeEnabled()
+  await expect(root).toHaveClass(/\blight\b/)
+  await expect(control).not.toBeChecked()
+  const lightLogo = await logoStyle()
+  expect(lightLogo).toMatchObject({ padding: '0px', backgroundColor: 'rgba(0, 0, 0, 0)' })
+  await control.press('Space')
+  await expect(control).toBeChecked()
+  await expect(root).toHaveClass(/\bdark\b/)
+  expect(await logoStyle()).toEqual(lightLogo)
+  await expect(page.getByRole('button', { name: 'Helles Farbschema einschalten' })).toBeEnabled()
+  await page.getByRole('button', { name: 'Theme wechseln' }).click()
+  await expect(page.getByRole('menuitemradio', { name: 'Dunkel' })).toBeChecked()
+  await page.getByRole('menuitemradio', { name: 'System' }).click()
+  await expect(control).not.toBeChecked()
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await expect(control).toBeChecked()
+  await control.click()
+  await expect(root).toHaveClass(/\blight\b/)
+  await page.reload()
+  await expect(control).toBeChecked()
+  await expect(root).toHaveClass(/\bdark\b/)
+  await page.evaluate(() => document.fonts.ready)
+  for (const [width, height] of [
+    [320, 568],
+    [366, 740],
+    [390, 844],
+    [480, 820],
+    [568, 320],
+    [640, 960],
+    [820, 390],
+    [1024, 768],
+    [1280, 800],
+    [1440, 900],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await expect(control).toBeInViewport({ ratio: 1 })
+    const box = await control.boundingBox()
+    expect(box?.height).toBeGreaterThanOrEqual(44)
+    const items = await header
+      .locator('a:visible,button:visible')
+      .evaluateAll(nodes => nodes.map(el => el.getBoundingClientRect().toJSON()))
+    for (const [i, item] of items.entries()) {
+      expect(item.left, 'Abstand bei ' + width + 'px').toBeGreaterThanOrEqual(
+        items[i - 1]?.right ?? 0,
+      )
+      expect(item.right).toBeLessThanOrEqual(width)
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+  }
+  await page.evaluate(() => window.scrollTo(0, 450))
+  await expect(header).toHaveAttribute('data-scrolled', 'true')
+  await expect(control).toBeInViewport({ ratio: 1 })
+  const darkLogo = await logoStyle()
+  await control.click()
+  await expect(root).toHaveClass(/\blight\b/)
+  expect(await logoStyle()).toEqual(darkLogo)
+  await header.getByRole('link', { name: 'Maulkorbberatung', exact: true }).click()
+  await expect(page).toHaveURL('/maulkorbberatung')
+  await expect(control).toBeInViewport({ ratio: 1 })
+  await expect(control).not.toBeChecked()
+})

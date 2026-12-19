@@ -1,29 +1,14 @@
 import type { Metadata } from 'next'
-import { AboutSection } from '@/components/about-section'
-import { ContactSection } from '@/components/contact-section'
-import { FAQSection } from '@/components/faq-section'
-import { FeaturesHighlightSection } from '@/components/features-highlight-section'
-import { HeroSection } from '@/components/hero-section'
-import { ScrollProgress } from '@/components/scroll-progress'
-import { ServicesSection } from '@/components/services-section'
-import { TestimonialsSection } from '@/components/testimonials-section'
+import { PanoramaHero } from '@/components/hero-variants'
+import { HomeContent } from '@/components/home-content'
+import { pageRobots } from '@/lib/deploy-preview'
 import { SITE_DATA } from '@/lib/site-data'
-import {
-  FAQ_STRUCTURED_DATA,
-  LOCAL_BUSINESS_STRUCTURED_DATA,
-  serializeStructuredData,
-  WEBSITE_STRUCTURED_DATA,
-} from '@/lib/structured-data'
+import { socialImage } from '@/lib/social-metadata'
 
-const title = 'Pfotenpfadfinder | Hundebetreuung Gevelsberg & Gassi-Service'
+const title = 'Pfotenpfadfinder | Hundebetreuung und Maulkorbberatung in Gevelsberg'
 const description =
-  'Hundebetreuung in Gevelsberg, Schwelm, Ennepetal und Hasslinghausen: Gassi-Service, Tagesbetreuung und Urlaubsbetreuung – liebevoll und zuverlässig.'
-const socialImage = {
-  url: '/opengraph-image?v=20260928',
-  width: 1200,
-  height: 630,
-  alt: 'Pfotenpfadfinder – liebevolle Hundebetreuung und Gassi-Service in Gevelsberg',
-}
+  'Hundebetreuung und Maulkorbberatung in Gevelsberg, Schwelm, Ennepetal und Hasslinghausen. Liebevolle Tagesbetreuung und Urlaubsbetreuung für deinen Hund.'
+const images = [socialImage('home')]
 
 export const metadata: Metadata = {
   title: {
@@ -34,11 +19,9 @@ export const metadata: Metadata = {
     canonical: SITE_DATA.url,
   },
   robots: {
-    index: true,
-    follow: true,
+    ...pageRobots,
     googleBot: {
-      index: true,
-      follow: true,
+      ...pageRobots,
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,
@@ -51,43 +34,16 @@ export const metadata: Metadata = {
     siteName: SITE_DATA.name,
     title,
     description,
-    images: [socialImage],
+    images,
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: [socialImage],
+    images,
   },
 }
 
 export default function Home() {
-  return (
-    <main id="main-content" tabIndex={-1} className="relative">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeStructuredData(LOCAL_BUSINESS_STRUCTURED_DATA),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeStructuredData(WEBSITE_STRUCTURED_DATA),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeStructuredData(FAQ_STRUCTURED_DATA) }}
-      />
-      <ScrollProgress />
-      <HeroSection />
-      <AboutSection />
-      <FeaturesHighlightSection />
-      <ServicesSection />
-      <TestimonialsSection />
-      <FAQSection />
-      <ContactSection />
-    </main>
-  )
+  return <HomeContent hero={<PanoramaHero />} />
 }

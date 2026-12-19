@@ -1,5 +1,5 @@
+import { RetrieverGroup } from '@/components/retriever-group'
 import { AnimatedTestimonials } from '@/components/ui/animated-testimonials'
-import { PawBackground } from '@/components/paw-background'
 import { GoogleReviews } from '@/components/google-reviews'
 
 export function TestimonialsSection() {
@@ -62,24 +62,26 @@ export function TestimonialsSection() {
   ]
 
   return (
-    <section className="relative w-full overflow-hidden bg-accent/5 py-12 md:py-24 lg:py-32">
-      <PawBackground variant="c" />
-
-      <div className="container px-4 md:px-6">
-        <div className="mb-12 flex flex-col items-center justify-center space-y-4 text-center">
-          <div className="space-y-2">
-            <h2 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-              Das sagen meine Kunden
-            </h2>
-            <p className="max-w-[700px] text-foreground/70 md:text-lg">
-              Erfahre, was Hundebesitzer über meinen Service denken
-            </p>
-          </div>
-        </div>
-
+    <section id="stimmen" aria-labelledby="testimonials-title" className="overflow-clip bg-grass">
+      <RetrieverGroup />
+      <div className="container pt-7 pb-16 md:pt-10 md:pb-20">
+        <h2 id="testimonials-title" className="section-title text-center">
+          Das sagen meine <span className="pen-mark">Kunden</span>
+        </h2>
+        <p className="copy mt-5 mb-12 text-center">
+          Erfahre, was Hundebesitzer über meinen Service denken
+        </p>
         <AnimatedTestimonials testimonials={testimonials} />
         <GoogleReviews />
       </div>
+      <svg
+        viewBox="0 0 1440 68"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="-mb-px h-10 w-full fill-background md:h-16"
+      >
+        <path d="M0 36Q280-20 603 29C880 69 1190 5 1440 38V74H0Z" />
+      </svg>
     </section>
   )
 }

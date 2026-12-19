@@ -6,7 +6,12 @@ const canonicalPages = [
   {
     path: '/',
     canonical: SITE_DATA.url,
-    title: 'Pfotenpfadfinder | Hundebetreuung Gevelsberg & Gassi-Service',
+    title: 'Pfotenpfadfinder | Hundebetreuung und Maulkorbberatung in Gevelsberg',
+  },
+  {
+    path: '/maulkorbberatung',
+    canonical: `${SITE_DATA.url}/maulkorbberatung`,
+    title: 'Maulkorbberatung | Pfotenpfadfinder',
   },
   {
     path: '/impressum',
@@ -101,6 +106,18 @@ test.describe('kanonische Seiten', () => {
       await expect(openGraph.url).toHaveAttribute('content', route.canonical)
       await expect(openGraph.image).toHaveAttribute('content', /^https:\/\/.+/)
       await expect(openGraph.imageAlt).not.toHaveAttribute('content', '')
+      const image = new URL((await openGraph.image.getAttribute('content')) ?? '')
+      expect(image.pathname).toBe((route.path === '/' ? '' : route.path) + '/opengraph-image')
+      expect(image.searchParams.get('v')).toBeTruthy()
+      await expect(page.locator('head meta[name="twitter:image"]')).toHaveAttribute(
+        'content',
+        image.href,
+      )
+      const png = await page.request.get(image.pathname + image.search)
+      expect(png.status()).toBe(200)
+      expect(png.headers()['content-type']).toContain('image/png')
+      const body = await png.body()
+      expect([body.readUInt32BE(16), body.readUInt32BE(20)]).toEqual([1200, 630])
 
       await expect(page.locator('head meta[name="twitter:card"]')).toHaveAttribute(
         'content',
@@ -112,7 +129,10 @@ test.describe('kanonische Seiten', () => {
       )
 
       const footerContact = page.locator('footer').getByRole('link', { name: 'Kontakt' })
-      await expect(footerContact).toHaveAttribute('href', '/#kontakt')
+      await expect(footerContact).toHaveAttribute(
+        'href',
+        route.path === '/maulkorbberatung' ? route.path + '#kontakt' : '/#kontakt',
+      )
       assertNoBrowserErrors()
     })
   }
@@ -141,8 +161,6 @@ test.describe('agentenlesbares initiales HTML', () => {
     const requiredPrices = [
       SITE_DATA.pricing.dayCare.firstDog,
       SITE_DATA.pricing.overnight.firstDog,
-      SITE_DATA.pricing.walk30.firstDog,
-      SITE_DATA.pricing.walk60.firstDog,
       SITE_DATA.pricing.meetAndGreet.firstDog,
       SITE_DATA.pricing.trialDay.firstDog,
       SITE_DATA.pricing.trialOvernight.firstDog,
@@ -152,7 +170,7 @@ test.describe('agentenlesbares initiales HTML', () => {
       expect(priceText).toMatch(new RegExp(`(?:^|\\D)${amount}(?:[,.]00)?\\s*€`))
     }
 
-    expect(priceText).toMatch(/0,60\s*€\s*(?:pro Kilometer|\/\s*km)/i)
+    expect(priceText).toMatch(/1,60\s*€\s*(?:pro Kilometer|\/\s*km)/i)
     expect(priceText).toContain('Gevelsberg, Schwelm, Ennepetal, Hasslinghausen')
 
     for (const amount of new Set(requiredPrices)) {
@@ -219,7 +237,7 @@ test.describe('Crawler- und Agenten-Routen', () => {
     expect(body).toContain(`Sitemap: ${SITE_DATA.url}/sitemap.xml`)
   })
 
-  test('sitemap.xml enthält ausschließlich die drei kanonischen Seiten', async ({ request }) => {
+  test('sitemap.xml enthält ausschließlich die vier kanonischen Seiten', async ({ request }) => {
     const response = await request.get('/sitemap.xml')
     expect(response.status()).toBe(200)
     expect(response.headers()['content-type']).toContain('xml')
@@ -233,10 +251,11 @@ test.describe('Crawler- und Agenten-Routen', () => {
 
     expect(urls).toEqual([
       SITE_DATA.url,
+      `${SITE_DATA.url}/maulkorbberatung`,
       `${SITE_DATA.url}/impressum`,
       `${SITE_DATA.url}/datenschutz`,
     ])
-    expect(body.match(/<lastmod>2026-08-25<\/lastmod>/g)).toHaveLength(3)
+    expect(body.match(/<lastmod>2026-12-19<\/lastmod>/g)).toHaveLength(4)
     expect(body).not.toMatch(/<(?:changefreq|priority)>/i)
 
     const homepageImages = [...urlEntries[0].matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(
@@ -244,7 +263,11 @@ test.describe('Crawler- und Agenten-Routen', () => {
     )
 
     expect(homepageImages).toEqual([
-      `${SITE_DATA.url}/pfotenpfadfinder.jpg`,
+      `${SITE_DATA.url}/album/links.jpeg`,
+      `${SITE_DATA.url}/album/rechts.jpeg`,
+      `${SITE_DATA.url}/pfoten/schlappohren.webp`,
+      `${SITE_DATA.url}/pfoten/wald.webp`,
+      `${SITE_DATA.url}/pfoten/tag.webp`,
       `${SITE_DATA.url}/ueber_mich_michelle-plus-hunde.jpeg`,
       `${SITE_DATA.url}/Wilma.jpeg`,
       `${SITE_DATA.url}/Pino.jpeg`,
@@ -267,11 +290,12 @@ test.describe('Crawler- und Agenten-Routen', () => {
 
     for (const area of SITE_DATA.serviceAreas) expect(body).toContain(area)
     for (const requirement of SITE_DATA.requirements) expect(body).toContain(requirement)
-    for (const link of ['#about', '#preise', '#faq', '#kontakt']) expect(body).toContain(link)
+    for (const link of ['#about', '#preise', '#faq', '#kontakt', '/maulkorbberatung'])
+      expect(body).toContain(link)
 
     expect(body).toMatch(/35,00\s*€/)
     expect(body).toMatch(/40,00\s*€/)
-    expect(body).toMatch(/0,60\s*€[^.]*Kilometer/i)
+    expect(body).toMatch(/1,60\s*€[^.]*Kilometer/i)
     expect(body).toContain(SITE_DATA.contact.email)
     expect(body).not.toContain('PetCareService')
   })
@@ -290,4 +314,47 @@ test.describe('Crawler- und Agenten-Routen', () => {
       expect(body).toMatch(new RegExp(`\\bname=["']${field}["']`))
     }
   })
+})
+
+test('Next liefert die Schutz-Header auf allen öffentlichen Seiten aus', async ({ request }) => {
+  for (const { path } of canonicalPages) {
+    const response = await request.get(path)
+    expect(response.status()).toBe(200)
+    expect(response.headers()).toMatchObject({
+      'content-security-policy': expect.stringContaining(
+        "base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'",
+      ),
+      'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+      'referrer-policy': 'strict-origin-when-cross-origin',
+      'x-content-type-options': 'nosniff',
+      'x-frame-options': 'DENY',
+    })
+    const policy = response.headers()['content-security-policy']
+    expect(policy).toContain("script-src-attr 'none'")
+    if (process.env.CI) {
+      expect(policy).toContain("connect-src 'self'")
+      expect(policy).toContain("frame-src 'none'")
+      expect(policy).not.toContain('app.netlify.com')
+    }
+    expect(response.headers()['x-robots-tag']).toBeUndefined()
+  }
+})
+
+test('Rechtstexte bleiben bei 320 Pixeln ohne seitliches Scrollen lesbar', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  for (const route of ['/datenschutz', '/impressum']) {
+    await page.goto(route)
+    await page.evaluate(() => document.fonts.ready)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  }
+})
+
+test('die Dezember-Auslastung endet um Mitternacht in Gevelsberg', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-31T23:59:30+01:00') })
+  await page.goto('/#kontakt')
+  const notice = page.getByText('Bis einschließlich Dezember ausgebucht')
+  await expect(notice).toBeVisible()
+  await page.clock.fastForward(60_000)
+  await expect(notice).toBeHidden()
+  await expect(page.getByRole('form', { name: 'Betreuung', exact: true })).toBeVisible()
 })

@@ -2,6 +2,24 @@
 
 Technische Basis der Pfotenpfadfinder-Website auf Next.js 16, React 19 und Tailwind CSS.
 
+## Vorschau
+
+Mit `npm run vorschau` startet die lokale [Website](http://127.0.0.1:3237/). Das [Beratungsformular](http://127.0.0.1:3237/maulkorbberatung#kontakt) erfordert vier Maße und drei Fotos.
+
+Netlify baut für Pull Requests und Branch-Deploys eine Vorschau mit `NEXT_PUBLIC_DEPLOY_PREVIEW=true`. Sie fordert Suchmaschinen zum Ausschluss der Seiten auf. Beide Formulare prüfen die Eingaben lokal und versenden keine Daten. Der Build erzeugt in der Vorschau keine Netlify-Formulare. Die direkten Kontaktlinks bleiben aktiv. Der Link zur Vorschau ist öffentlich.
+
+## Schutz der Formulare
+
+Auf Netlify nimmt die Edge Function `contact` Formular-POSTs unter `/contact-form.html` nur im veröffentlichten Produktionsdeploy entgegen. Sie prüft Herkunft, Größe und Feldschema, kontrolliert die JPEG-Kopfdaten und gibt die neu aufgebaute Anfrage an Netlify Forms weiter. Die zweite Edge Function `form-routes` lehnt Formular-POSTs auf anderen öffentlichen Seiten ab. Wer weitere Formulare oder Server Actions ergänzt, muss deren Pfade berücksichtigen. Bei einem Wechsel des Hosters brauchen diese Regeln eine entsprechende serverseitige Umsetzung.
+
+Die Auswahl im Browser erlaubt JPG, PNG und WebP bis 25 MB je Original. An Netlify gehen maximal drei neu kodierte JPEGs mit jeweils höchstens 1.600 Pixeln Kantenlänge und 2,4 MB. Die Größen- und Formatprüfung ist kein Virenscan. Behandle angehängte Dateien als fremde Inhalte und teile die direkten Downloadlinks nicht öffentlich.
+
+Vor der Freigabe im Netlify-Deploy-Log die beiden Edge Functions und das [Anfragelimit](https://docs.netlify.com/manage/security/secure-access-to-sites/rate-limiting/) von sechs Anfragen pro IP und Domain in 60 Sekunden prüfen. Die Durchsetzung kann verzögert einsetzen. Prüfe die Erkennung beider Formulare und ihrer Honeypots im [Netlify-Dashboard](https://docs.netlify.com/manage/forms/spam-filters/). Bei der Versandabnahme müssen die Benachrichtigungen und alle drei Fotos ankommen. Bei einer 429-Antwort bleiben die Eingaben erhalten.
+
+## React Doctor
+
+`npm run doctor` prüft das gesamte Projekt mit der im Lockfile festgelegten CLI. Der gleichnamige GitHub-Workflow läuft bei Pull Requests, bei Pushes auf `main` und auf manuellen Aufruf. Er prüft Abhängigkeiten einschließlich der Entwicklungswerkzeuge mit `npm audit`. Der externe Socket-Scan, die Telemetrie und die Score-API sind deaktiviert. Der Job schlägt bei einem unvollständigen Scan, Fehlern, Sicherheitsbefunden oder einem hohen bzw. kritischen npm-Befund fehl. Sonstige Hinweise erscheinen im Protokoll.
+
 ## Tech Stack
 
 - **Runtime:** Node.js 24 (at least 24.15.0) with npm 12.2.3
@@ -62,7 +80,7 @@ Enable selected `shadcn/*` rules in the `rules` object of `.oxlintrc.json`. See 
 ## Checks before production
 
 - Google reviews are a manually verified snapshot in `lib/google-reviews.ts`, with short excerpts, individual source links and a visible verification date. Update the rating, count, excerpts and date together after checking the Google profile; there is no automatic sync or third-party widget.
-- The hero photo is currently 1600 × 1200 pixels. Its responsive image sizes account for the portrait crop, and it uses quality 90. For more detail on large or high-density displays, replace `public/pfotenpfadfinder.jpg` with a higher-resolution original in the same 4:3 aspect ratio.
+- Check both panorama halves in `public/album` on desktop and mobile.
 
 - Verify in the Netlify dashboard whether Netlify Analytics is actually enabled. Its privacy text is intentionally unchanged until the operator confirms the dashboard state.
-- Use a Deploy Preview to check routes, image delivery, headers, caching and Netlify form detection. Only send a clearly marked form test with explicit operator approval.
+- Use a Deploy Preview to check routes, images, headers, caching and form validation. Test Netlify form detection separately before the production launch.

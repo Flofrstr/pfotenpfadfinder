@@ -16,7 +16,7 @@ function getFractionDigits(value: number) {
   return 2
 }
 
-const COUNT_UP_DURATION_MS = 1_500
+const COUNT_UP_DURATION_MS = 190
 
 const easeOutCubic = (progress: number) => 1 - (1 - progress) ** 3
 

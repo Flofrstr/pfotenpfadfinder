@@ -32,6 +32,23 @@ for (const width of [390, 1280]) {
     await expect(total).toHaveText('– €')
     await calculator.getByRole('button', { name: '5. Oktober 2026', exact: true }).click()
     await expect(total).toHaveText('140 €')
+    const compare = calculator.getByRole('button', { name: 'Gesamtpreis für 2 Hunde' })
+    if (width === 390) {
+      await total.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      const top = await total.evaluate(el => el.getBoundingClientRect().top)
+      await expect(compare).toBeInViewport({ ratio: 1 })
+      await compare.click()
+      await expect(total).toHaveText('245 €')
+      await expect(calculator.getByRole('button', { name: '2 Hunde auswählen' })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      )
+      expect(await total.evaluate(el => el.getBoundingClientRect().top)).toBeCloseTo(top, 0)
+      await calculator.getByRole('button', { name: 'Gesamtpreis für 1 Hund' }).click()
+      await expect(total).toHaveText('140 €')
+    } else {
+      await expect(compare).not.toBeVisible()
+    }
     await expect(availabilityNotice).toBeVisible()
     await expect(calculator.getByText(/^Übernachtung /)).toHaveCount(3)
     await expect(
@@ -40,14 +57,15 @@ for (const width of [390, 1280]) {
 
     await calculator.getByRole('button', { name: 'Ab 12 Uhr + Tagesbetreuung' }).click()
     await expect(total).toHaveText('175 €')
+    await expect(calculator.getByText('Optional · +10 € pro Tag/Nacht')).toBeVisible()
     await calculator.getByRole('checkbox', { name: /Nie allein Pauschale/ }).check()
-    await expect(total).toHaveText('195 €')
+    await expect(total).toHaveText('215 €')
     await calculator.getByRole('checkbox', { name: /Einzelbetreuung gewünscht/ }).check()
-    await expect(total).toHaveText('325 €')
+    await expect(total).toHaveText('345 €')
     await calculator.getByRole('button', { name: '3 Hunde auswählen' }).click()
-    await expect(total).toHaveText('455 €')
+    await expect(total).toHaveText('475 €')
     await calculator.getByRole('button', { name: '1 Hund auswählen' }).click()
-    await expect(total).toHaveText('195 €')
+    await expect(total).toHaveText('215 €')
     await expect(
       calculator.getByRole('checkbox', { name: /Einzelbetreuung gewünscht/ }),
     ).not.toBeChecked()
