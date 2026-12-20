@@ -4,9 +4,11 @@ interface EyeProps {
   y: number
   r: number
   angle?: number
-  rim?: 'amber' | 'blue'
+  rim?: 'amber' | 'blue' | 'brown'
   narrow?: boolean
 }
+
+const iris = { amber: 'fill-coat-ginger', blue: 'fill-ice-blue', brown: 'fill-coat-cocoa' }
 
 export function Eye({ x, y, r, angle = 0, rim, narrow = false }: EyeProps) {
   const size = r / 6
@@ -22,7 +24,7 @@ export function Eye({ x, y, r, angle = 0, rim, narrow = false }: EyeProps) {
       {rim && (
         <path
           d="M-6 0Q-5.7-5.8 0-5.8Q5.8-5.8 6.2.2Q5.2 5 0 5.2Q-5.2 5-6 0Z"
-          className={rim === 'blue' ? 'fill-ice-blue' : 'fill-coat-ginger'}
+          className={iris[rim]}
         />
       )}
       <ellipse
