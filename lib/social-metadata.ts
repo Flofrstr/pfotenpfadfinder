@@ -18,7 +18,7 @@ export type SocialCard = keyof typeof cards
 
 export function socialImage(card: SocialCard) {
   const { path, alt } = cards[card]
-  const version = card === 'home' ? '20261219-3' : '20261219-2'
+  const version = card === 'home' || card === 'muzzle' ? '20261219-4' : '20261219-2'
   const url = new URL(path + '/opengraph-image?v=' + version, origin)
   return { url: url.href, width: 1200, height: 630, alt }
 }

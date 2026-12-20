@@ -15,7 +15,7 @@ export function MuzzleDrawing({ panting = false }: { panting?: boolean }) {
         />
         <path d="M202 81Q216 45 231 33L226 81Z" fill="currentColor" strokeWidth="2.3" />
         <path
-          d="M346 191L361 151L321 137Q300 132 301 113Q298 93 281 88Q258 62 212 61L219 55L196 58L196 52L163 65L126 91Q106 105 99 133C93 153 77 165 73 190L82 184C80 201 69 214 61 227L72 222Q65 242 52 266Q74 295 116 315L132 327L146 325L167 337L173 330L207 348L210 339L228 340Q244 331 254 310L261 315C281 278 260 264 265 251"
+          d="M346 191L361 151L321 137Q300 132 301 113Q298 93 281 88Q258 62 212 61L219 55L196 58L196 52L163 65L126 91Q106 105 99 133C93 153 77 165 73 190L82 184C80 201 69 214 61 227L72 222Q65 242 52 266Q78 299 117 314L111 306Q133 322 157 326L150 319Q176 332 207 333L200 327C226 329 244 318 254 308L252 316Q273 300 263 267Q260 258 265 251"
           className="fill-sand"
           strokeWidth="5.2"
         />
@@ -25,7 +25,7 @@ export function MuzzleDrawing({ panting = false }: { panting?: boolean }) {
           stroke="none"
         />
         <path
-          d="M92 271Q141 256 174 209L174 218Q189 213 198 201L247 186L280 158L310 135L359 153L343 187L285 216Q254 237 261 262L255 257Q268 284 261 301L257 294L247 318L245 308L227 337L207 334L206 345L171 326L167 333L147 318L130 324L77 275Z"
+          d="M72 276Q141 256 174 209L174 218Q189 213 198 201L247 186L280 158L310 135L359 153L343 187L285 216Q254 237 261 262L255 257Q270 284 257 307L255 301Q242 321 222 324L225 319Q201 327 178 322L190 329L153 316L151 322Q130 317 111 302L111 308Q83 291 72 276Z"
           className="fill-paper"
           stroke="none"
         />
@@ -40,18 +40,22 @@ export function MuzzleDrawing({ panting = false }: { panting?: boolean }) {
           stroke="none"
         />
         <path
-          d="M104 198q-4 14-13 25m18-14-6 15M199 192l13-10M207 197l7-6M212 308l0 15m10-15-2 11M239 298l-6 14M234 78l13 3M242 75l7 3"
+          d="M104 198q-4 14-13 25m18-14-6 15M199 192l13-10M207 197l7-6M232 298q0 7-5 12M239 298l-6 14M234 78l13 3M242 75l7 3"
           strokeWidth="2.55"
         />
         <path d="M244 101Q257 88 272 98Q259 98 249 107Z" className="fill-paper" stroke="none" />
-        <path d="M247 103Q256 93 271 98" strokeWidth="3.1" />
+        <path d="M247 102Q256 93 269 97" strokeWidth="3.1" />
         <g transform="translate(264 116) scale(1.05 1.05)">
-          <path d="M-17 1Q-2-16 14-1Q3 16-17 1Z" className="fill-paper" strokeWidth="3.1" />
-          <circle cx="0" cy="0.3" r="10.5" className="fill-taupe" strokeWidth="2" />
-          <circle cx="2" cy="0" r="7.4" fill="currentColor" stroke="none" />
-          <circle cx="0" cy="-4" r="3.1" className="fill-paper" stroke="none" />
-          <path d="M-20 1Q-3-19 15-1" strokeWidth="3.8" />
-          <path d="M-12 11Q-6 15 0 14" strokeWidth="2.3" />
+          <path
+            d="M-17 1C-11-8.5 0-13 9-7Q13-4 14 0C11 9-4 11-17 1Z"
+            className="fill-paper"
+            strokeWidth="3.1"
+          />
+          <circle cx="0" cy="-.4" r="8.7" className="fill-taupe" strokeWidth="2" />
+          <circle cx="2" cy="-.6" r="6.3" fill="currentColor" stroke="none" />
+          <circle cx=".6" cy="-3.8" r="2.65" className="fill-paper" stroke="none" />
+          <path d="M-18 1C-11-8-4-11 4-10Q11-9 15-2" strokeWidth="3.8" />
+          <path d="M-10 10Q-4 14 1 12" strokeWidth="2.3" />
         </g>
         <path
           d="M71 228C110 265 192 278 268 265Q272 276 269 290C183 304 104 290 60 252Z"

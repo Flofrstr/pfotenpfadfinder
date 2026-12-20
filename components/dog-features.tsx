@@ -15,22 +15,30 @@ export function Eye({ x, y, r, angle = 0, rim, narrow = false }: EyeProps) {
       transform={`matrix(${size} 0 0 ${size * (narrow ? 0.76 : 1)} ${x} ${y}) rotate(${angle})`}
       stroke="none"
     >
-      <path d="M-9 1Q-7-7 0-7Q6-7 10 2Q5 7-2 6Q-8 5-9 1Z" className="fill-muzzle-ink" />
+      <path
+        d="M-8.4 1C-7.5-4-4.7-7 0-7C4.8-7 7.7-3.7 8.6 1.2Q6.3 6.4 0 6.4Q-6.1 6.4-8.4 1Z"
+        className="fill-muzzle-ink"
+      />
       {rim && (
         <path
-          d="M-6 0Q-5-5 0-5Q6-5 7 1Q5 5 0 5Q-5 5-6 0Z"
+          d="M-6 0Q-5.7-5.8 0-5.8Q5.8-5.8 6.2.2Q5.2 5 0 5.2Q-5.2 5-6 0Z"
           className={rim === 'blue' ? 'fill-ice-blue' : 'fill-coat-ginger'}
         />
       )}
       <ellipse
         cx="0"
         cy={rim === 'blue' ? '0.25' : '-.7'}
-        rx={rim === 'blue' ? 2.95 : 4.7}
-        ry={rim === 'blue' ? 3.05 : 4.9}
+        rx={rim === 'blue' ? 3.7 : 4.95}
+        ry={rim === 'blue' ? 3.85 : 5}
         className="fill-muzzle-ink"
       />
-      <path d="M-9 1Q-7-7 0-7Q6-7 10 1" stroke="currentColor" fill="none" strokeWidth="2" />
-      <circle cx="-2.7" cy="-2.2" r="1.6" className="fill-paper" />
+      <path
+        d="M-8.4 1C-7.3-4-4.4-7 0-7Q6.6-7 8.6 1.2"
+        stroke="currentColor"
+        fill="none"
+        strokeWidth="2"
+      />
+      <circle cx="-2.7" cy="-2.2" r="1.95" className="fill-paper" />
     </g>
   )
 }

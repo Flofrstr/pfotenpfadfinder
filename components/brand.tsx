@@ -94,6 +94,32 @@ interface ScoutHeadProps extends ScoutDrawingProps {
   onBody?: boolean
 }
 
+function ScoutEye({ sunlit = false }: { sunlit?: boolean }) {
+  return (
+    <g>
+      <path
+        d="M-5.3 1.1C-5-4 1.9-6.1 5.2.3Q4.6 3.5.4 3.7Q-3.4 3.7-5.3 1.1Z"
+        className="fill-muzzle-ink"
+      />
+      <ellipse
+        cx="0"
+        cy=".2"
+        rx="3.58"
+        ry="3.18"
+        className={sunlit ? 'fill-coat-cocoa' : 'fill-scout-coat'}
+      />
+      <circle cx=".18" cy="-.45" r="2.64" className="fill-muzzle-ink" />
+      <circle cx="1.25" cy="-1.45" r="1.03" className="fill-paper" />
+      <path
+        d="M-2.4 1.8Q-1.6 2.5-.3 2.5"
+        className={sunlit ? 'stroke-scout-tan' : 'stroke-coat-smoke'}
+        strokeWidth=".66"
+        fill="none"
+      />
+    </g>
+  )
+}
+
 export function ScoutHead({ hat, onBody = false }: ScoutHeadProps) {
   return (
     <g>
@@ -135,16 +161,30 @@ export function ScoutHead({ hat, onBody = false }: ScoutHeadProps) {
       <path d="M47.4 73Q49 70.7 53 71" className="stroke-paper" strokeWidth="1.52" />
       <path d="M53 80v2.2m-6.7.6q3.5 3.3 6.7-.6q3.5 3.6 6.8.4" strokeWidth="1.85" />
       <path d="M39 76h.05m2.8 4h.05m25-4.1h.05m-2.7 3.6h.05" strokeWidth="1.85" />
-      <polygon
-        className="scout-under-hat fill-paper"
-        points="46,52 45,39 59,39 59,52"
-        stroke="none"
-      />
-      <g className="scout-eyes" fill="currentColor" stroke="none">
-        <ellipse cx="34" cy="62.6" rx="2.7" ry="3.35" />
-        <ellipse cx="71" cy="62.6" rx="2.7" ry="3.35" />
-        <circle className="fill-paper" cx="33.2" cy="61.4" r=".82" />
-        <circle className="fill-paper" cx="70.2" cy="61.4" r=".82" />
+      {/* Only the part revealed by the raised brim changes. */}
+      <g className="scout-eyes" stroke="none" pointerEvents="none">
+        <path
+          className="fill-coat-night"
+          d="M20.4 52Q29 43 47 45L46 58Q41 61 39 66Q30 64 23 72Q20 65 20.4 52Z"
+        />
+        <path
+          className="fill-scout-fold"
+          d="M54 46Q71 42 84.4 52L84 63Q81 55 74 55L76 56.5Q65 55 62 62Z"
+        />
+        <path
+          className="fill-scout-tan"
+          d="M29 56.5Q32 52.3 36.3 53.1Q38.5 53.3 39.6 55.9Q36.3 54.7 34.8 56L34.9 55.2Q32.6 56.6 29 56.5ZM64.8 55.1Q68.3 50.2 73.1 52.2L72.4 52.6Q74.4 53 75.6 54.6Q73.9 54 72 54.1L72.7 54.8Q69.9 53.9 68.6 55.1Z"
+        />
+        <path
+          className="fill-paper"
+          d="M45 40C43 48 50 52 41.5 64L43 63L38 68L51 70L66 66C55 58 60 49 56 40Z"
+        />
+        <g transform="translate(36 61.3) rotate(-6)">
+          <ScoutEye />
+        </g>
+        <g transform="translate(69.7 60.1) rotate(3)">
+          <ScoutEye sunlit />
+        </g>
       </g>
       <g className="scout-hat">{hat ?? <ScoutHatDrawing />}</g>
     </g>

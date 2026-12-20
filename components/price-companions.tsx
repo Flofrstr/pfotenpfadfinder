@@ -3,9 +3,9 @@ import { Eye, Nose } from '@/components/dog-features'
 
 function FrontPaws() {
   return (
-    <g strokeWidth="3.1">
-      <path d="M14 85Q16 68 33 73C45 77 41 98 29 96Q14 98 14 85ZM79 83C81 66 105 68 106 84Q104 96 94 95Q79 97 79 83Z" />
-      <path d="M23 94v-7m8 7-1-8m59 7 1-7m7 7-1-7" strokeWidth="2.25" />
+    <g strokeWidth="2.8">
+      <path d="M12 86C12 77 17 71 26 71C36 70 42 78 42 87Q42 95 35 95Q30 99 23 96Q13 98 12 86ZM79 87C79 77 85 71 94 71C103 71 108 77 109 86Q109 97 99 96Q93 99 87 95Q79 96 79 87Z" />
+      <path d="M23 96q-2-3-1-8m13 7q-2-3-2-7M87 95q-1-4 1-7m11 8q1-4 0-8" strokeWidth="2.1" />
     </g>
   )
 }
@@ -14,45 +14,55 @@ function BlackLab() {
   return (
     <DogPortrait dog="rotes-halsband">
       <g data-puppy="">
-        <path className="fill-coat-black" d="M23 79Q31 67 30 55L83 38Q85 63 97 76Q62 87 23 79Z" />
-        <path className="fill-poppy" d="M28 59C43 76 72 73 88 55Q92 57 93 64C77 83 44 87 25 69Z" />
-        <circle cx="63" cy="83" r="5" className="fill-honey" strokeWidth="2.3" />
-        <g transform="translate(-19 -13) scale(.8)" strokeWidth="3.9">
+        <path
+          className="fill-coat-black"
+          d="M21 81Q28 64 34 52L85 42C83 64 99 64 101 81Q62 89 21 81Z"
+        />
+        <path className="fill-poppy" d="M29 64C44 77 74 75 88 55Q93 56 94 64C76 86 43 84 26 74Z" />
+        <circle cx="64" cy="82" r="5" className="fill-honey" strokeWidth="2.3" />
+        <g transform="rotate(-15 57 42)" strokeWidth="3.1">
           <path
             className="fill-coat-night"
-            d="M61 41C41 45 37 75 43 94Q44 103 76 103L82 81M113 28Q147 29 153 49Q160 65 146 82Q139 89 135 66L129 55"
+            d="M42 13C27 7 11 19 9 35Q6 54 15 62C21 67 28 57 31 45L33 33M76 11C89 6 107 17 110 33C113 44 112 57 106 60C96 64 90 49 87 39Z"
           />
           <path
             className="fill-coat-black"
-            d="M51 62C52 42 79 25 100 24Q129 20 132 55L132 75Q134 95 117 101L100 114Q83 119 75 104L66 91Q52 78 51 62Z"
+            d="M27 29C28 14 42 6 58 6C76 6 88 14 90 30Q92 43 83 55C79 65 74 75 58 75C46 75 38 68 35 57Q25 47 27 29Z"
           />
           <path
             className="fill-coat-night"
             stroke="none"
-            d="M92 32Q110 18 123 36L130 54L129 84Q128 95 109 103L114 81L104 65Q84 47 92 32Z"
+            d="M59 8Q79 7 86 23Q87 13 99 23L95 45Q85 38 82 48L68 62Q68 46 62 39Q68 27 59 8Z"
           />
           <path
             className="fill-coat-smoke"
             stroke="none"
-            d="M59 60Q59 45 82 34L75 42L88 43L77 50L83 57L78 78L68 70L61 70ZM72 84L84 77L101 97L95 107Q76 110 72 84Z"
+            d="M30 33C32 19 39 14 50 12Q42 17 42 22Q38 21 35 31L36 39ZM38 43Q40 36 49 36Q43 40 42 46Z"
           />
           <path
-            d="M49 85Q42 64 54 51M134 39q9 7 11 14M91 39L98 34M102 39Q108 35 113 37M57 53l7-6M83 65l13-6"
+            d="M17 45Q16 29 26 22M95 20q7 4 9 15M36 25q3-4 9-4M66 21q6-3 10 1"
             className="stroke-coat-smoke"
-            strokeWidth="3.1"
+            strokeWidth="2.3"
           />
-          <Eye x={65} y={58} r={5.5} narrow rim="amber" angle={8} />
-          <Eye x={106} y={46} r={6.4} rim="amber" angle={-17} />
+          <Eye x={41} y={31} r={4.5} rim="amber" angle={-6} />
+          <Eye x={73} y={29} r={4.8} rim="amber" angle={5} />
           <path
-            className="fill-coat-black"
-            d="M77 72Q84 67 95 66L111 73Q121 87 111 97L91 108Q80 108 75 97L72 88Z"
+            className="fill-coat-night"
+            d="M40 51C42 37 52 35 60 35C71 35 78 44 77 54Q76 70 58 69Q41 71 40 51Z"
             stroke="none"
           />
-          <path d="M85 96L89 101M77 100Q87 102 94 97L111 89M105 82h.1m3 4h.1" strokeWidth="3" />
-          <g transform="rotate(-15 88 81)">
-            <Nose x={88} y={81} scale={1.29} />
-          </g>
-          <path className="stroke-coat-shade" d="M84 107L88 109L97 106" strokeWidth="2.7" />
+          <path
+            d="M43 59Q49 65 58 61Q67 65 74 58M58 54V61"
+            className="stroke-muzzle-ink"
+            strokeWidth="2.1"
+          />
+          <path d="M52 68q6 3 12-1" className="stroke-coat-silver" strokeWidth="2" />
+          <path
+            d="M48 53h.1m-4 3h.1m23-4h.1m4 3h.1"
+            className="stroke-coat-smoke"
+            strokeWidth="1.7"
+          />
+          <Nose x={58} y={47} scale={0.92} />
         </g>
         <g className="fill-coat-black">
           <FrontPaws />
@@ -66,55 +76,40 @@ function AutumnLab() {
   return (
     <DogPortrait dog="herbstblatt">
       <g data-puppy="">
-        <path className="fill-coat-wheat" d="M23 80Q31 69 30 49L87 41Q87 64 96 80Q60 89 23 80Z" />
-        <g transform="translate(9 1) scale(.55)" strokeWidth="5.6">
+        <path className="fill-coat-wheat" d="M22 80Q31 70 30 47L88 43Q84 65 99 81Q59 88 22 80Z" />
+        <g transform="rotate(-5 60 50)" strokeWidth="3.1">
           <path
             className="fill-coat-chestnut"
-            d="M53 59C17 58 19 118 36 144L40 157L57 132M133 53Q167 54 162 89Q170 130 143 149L123 123Z"
+            d="M38 26C25 23 17 40 17 57Q15 78 28 80Q36 81 39 66M78 26Q91 22 99 38C105 51 102 76 94 80C86 84 81 74 79 65Z"
           />
           <path
             className="fill-coat-wheat"
-            d="M38 81Q38 50 65 35C88 22 119 23 140 52Q157 70 146 112L131 144Q128 155 116 150L74 148Q60 157 54 142Z"
+            d="M25 42C25 25 40 15 58 15C76 14 91 23 92 42Q92 56 84 66C79 75 75 83 58 83C42 83 36 76 32 64Q25 55 25 42Z"
           />
           <path
             className="fill-coat-ginger"
             stroke="none"
-            d="M46 69Q51 52 73 47L69 56L61 78L46 78ZM104 39Q132 35 140 63L129 82Q118 68 108 52Z"
+            d="M35 32Q39 25 49 28L44 33Q35 34 32 43ZM67 25Q77 24 83 34Q79 30 70 33Z"
           />
           <path
             className="fill-coat-cream"
             stroke="none"
-            d="M48 94Q54 77 78 77L110 70Q132 74 136 89L122 146L63 147Z"
+            d="M33 59Q36 46 50 45Q58 39 67 45C84 49 83 65 77 72Q68 85 49 80Q37 78 33 59Z"
           />
-          <path
-            d="M44 70Q47 107 52 116M144 62L150 76M50 54l12-9M111 41q9-2 17 6"
-            strokeWidth="3.7"
-          />
-          <Eye x={56} y={63} r={7.8} angle={-12} />
-          <Eye x={121} y={59} r={8.25} angle={6} />
+          <Eye x={39} y={40} r={4.3} rim="amber" angle={-4} />
+          <Eye x={75} y={39} r={4.7} rim="amber" angle={3} />
           <path
             className="fill-coat-smoke"
-            d="M58 93Q87 83 115 97Q116 108 122 130Q121 151 110 142Q89 131 68 142Q48 146 58 93Z"
             stroke="none"
+            d="M40 61Q41 48 57 48C71 48 78 57 75 68Q71 77 58 73Q48 78 42 71Z"
           />
           <path
-            d="M56 120Q55 132 61 141Q72 132 85 134Q100 130 118 140Q122 138 122 119M84 111L85 132M55 108h.1m3 8h.1m61-12h.1m-4 9h.1"
-            strokeWidth="4"
+            d="M42 69Q46 75 57 71Q68 75 74 68M57 63V71M40 61h.1m4 4h.1m30-5h.1m-4 5h.1"
+            strokeWidth="2.1"
           />
-          <path
-            className="fill-coat-night"
-            d="M55 94C57 79 76 74 92 77Q116 77 108 98Q101 114 84 114Q55 111 55 94Z"
-            strokeWidth="4.25"
-          />
-          <path d="M59 89Q74 73 104 85" className="stroke-rosewood" strokeWidth="5" />
-          <path
-            d="M62 93Q70 83 73 98M104 92Q95 84 94 97"
-            className="stroke-muzzle-ink"
-            strokeWidth="7.5"
-          />
-          <path d="M68 84l11-3" className="stroke-coat-cream" strokeWidth="3.3" />
+          <Nose x={57} y={55} scale={1.04} />
         </g>
-        <g transform="translate(0 3) rotate(-8 60 22)" strokeWidth="2.25">
+        <g transform="translate(0 1) rotate(-8 60 22)" strokeWidth="2.2">
           <path
             d="M59 21Q39 28 12 10Q33 15 47 13L44 10L55 13L63 19Q76 1 101 9L85 15L91 19Q82 22 70 21L78 25Q72 28 59 21Z"
             className="fill-sunshine"

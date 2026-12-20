@@ -26,7 +26,7 @@ function readPortraits(origin: SVGGElement) {
       if (!isDog(key)) throw new Error('Das Hundeporträt fehlt.')
       // In the group, the meadow and the dogs in front hide the ends of the retriever drawings.
       const retriever = Boolean(node.closest('#stimmen'))
-      const side = Math.max(width * 1.24, height * 0.89)
+      const side = width * 1.22
       return {
         ...portraits[key],
         preview: halves[portraits[key].side === 'links' ? 0 : 1]?.currentSrc,
@@ -34,7 +34,7 @@ function readPortraits(origin: SVGGElement) {
         wide: width > height * 1.6,
         id: node.firstElementChild?.id,
         bounds: retriever
-          ? [x + width / 2 - side / 2, y - 22, side, side].join(' ')
+          ? [x + (width - side) / 2, y - width * 0.135, side, side].join(' ')
           : [x - 7, y - 7, width + 14, height + 14].join(' '),
         stroke: getComputedStyle(node).strokeWidth,
       }
