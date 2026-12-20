@@ -263,7 +263,7 @@ export function GallerySection({ cover }: GalleryProps) {
                     : 'aspect-square',
                 )}
               >
-                <span className="relative block size-full bg-paper">
+                <span className="relative block size-full bg-paper [content-visibility:auto]">
                   <Image
                     src={'/pfoten/' + src + '.webp'}
                     alt={alt}
@@ -271,8 +271,8 @@ export function GallerySection({ cover }: GalleryProps) {
                     className={cn('object-cover', position)}
                     sizes={
                       featured
-                        ? '(min-width:1300px) 460px, (min-width:768px) 36vw, 60vw'
-                        : '(min-width:1300px) 216px, (min-width:768px) 18vw, 30vw'
+                        ? 'auto, (min-width:1300px) 460px, (min-width:768px) 36vw, 60vw'
+                        : 'auto, (min-width:1300px) 216px, (min-width:768px) 18vw, 30vw'
                     }
                   />
                 </span>

@@ -19,7 +19,7 @@ test('alle Einstiege sind aus der Vorschauleiste und über Direktlinks erreichba
     )
     await expect(page.locator('#hero')).toContainText('Professionelle Hundebetreuung in Gevelsberg')
     if (id === '2') {
-      await expect(page.locator('#hero .panorama-photo > img')).toHaveCount(2)
+      await expect(page.locator('#hero .panorama-photo img')).toHaveCount(2)
       await expect(page.locator('video, [data-plane]')).toHaveCount(0)
     } else {
       await expect(page.locator('[data-plane="forest"]')).toHaveCount(1)
@@ -70,10 +70,17 @@ for (const { id, name } of variants.filter(variant => variant.id !== '0')) {
 test('das Panorama füllt die komplette Breite und behält die Originalproportionen', async ({
   page,
 }) => {
+  const requests: string[] = []
+  page.on('request', request => {
+    const url = new URL(request.url())
+    const src = url.searchParams.get('url') ?? url.pathname
+    if (src === '/album/links.jpeg' || src === '/album/rechts.jpeg') requests.push(src)
+  })
   await page.goto('/')
   const picture = page.locator('#hero .panorama-photo')
-  const photos = picture.locator(':scope > img')
+  const photos = picture.locator('img')
   await expect(photos).toHaveCount(2)
+  expect(requests.toSorted()).toEqual(['/album/links.jpeg', '/album/rechts.jpeg'])
   await expect(photos.first()).toHaveAttribute('src', /links\.jpeg/)
   await expect(photos.last()).toHaveAttribute('src', /rechts\.jpeg/)
   for (const [width, height] of [
@@ -140,7 +147,9 @@ test('die Startseite liefert das statische Panorama ohne JavaScript oder Videost
     await expect(picture).toBeInViewport()
     await expect(picture.locator('img')).toHaveCount(2)
     await expect(page.locator('#hero .panorama-edge')).toHaveCount(0)
-    for (const image of await picture.locator(':scope > img').all()) {
+    for (const image of await picture.locator('img').all()) {
+      await expect(image).toHaveAttribute('fetchpriority', 'high')
+      await expect(image).toHaveAttribute('sizes', '50vw')
       await expect(image).toHaveJSProperty('complete', true)
       expect(await image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
     }

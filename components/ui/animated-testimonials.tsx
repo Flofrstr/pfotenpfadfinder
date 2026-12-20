@@ -21,7 +21,14 @@ export function AnimatedTestimonials({ testimonials }: { testimonials: Testimoni
       <div className="grid items-start gap-8 md:grid-cols-[.8fr_1.2fr] md:gap-16">
         <div className="print relative mx-auto w-[70%] max-w-[19rem] -rotate-[4deg] self-center p-3 pb-2 md:w-full">
           <div className="relative aspect-square">
-            <Image key={src} src={src} alt={alt} fill sizes="300px" className="object-cover" />
+            <Image
+              key={src}
+              src={src}
+              alt={alt}
+              fill
+              sizes="auto, 300px"
+              className="object-cover"
+            />
           </div>
           <span className="tape tape-check" aria-hidden="true" />
           <p className="pt-2 text-center font-note text-3xl font-bold">{name}</p>

@@ -71,7 +71,7 @@ const nextConfig = {
       '/pfoten/*.webp',
       '/messanleitung/*.png',
     ].map(pathname => ({ pathname, search: '' })),
-    imageSizes: [32, 48, 64, 96, 128, 160, 192, 256, 320, 384],
+    imageSizes: [32, 48, 64, 96, 128, 160, 192, 208, 256, 288, 320, 384, 400, 448],
     deviceSizes: [480, 640, 750, 828, 960, 1080, 1200, 1440, 1920, 2048, 3840],
     qualities: [50, 75, 90],
   },

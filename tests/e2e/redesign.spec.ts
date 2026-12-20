@@ -28,6 +28,22 @@ test('das Album öffnet alle Fotos, reagiert auf Pfeiltasten und gibt den Fokus 
   await expect(openButton).toBeFocused()
 })
 
+test('die Albumvorschau lädt die zwölf Fotos erst beim Annähern', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const thumbnails = page.locator('#album-photos img')
+  await expect(thumbnails).toHaveCount(12)
+  await page.evaluate(() => document.fonts.ready)
+  const loaded = () =>
+    thumbnails.evaluateAll(
+      (images: HTMLImageElement[]) => images.filter(i => i.naturalWidth > 0).length,
+    )
+  expect(await loaded()).toBe(0)
+  await page.locator('#album-photos').scrollIntoViewIfNeeded()
+  await expect.poll(loaded, { timeout: 10000 }).toBe(12)
+})
+
 test('die Fotoabzüge haben keine Sprüche und lassen sich über ihre Bildbeschreibung öffnen', async ({
   page,
 }) => {

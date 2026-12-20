@@ -85,7 +85,7 @@ export function FeaturesHighlightSection() {
                   src="/pfoten/sofa.webp"
                   alt="Zwei müde Hunde lassen die Nasen über die Sofakante hängen"
                   fill
-                  sizes="340px"
+                  sizes="auto, 340px"
                   className="object-cover object-[50%_42%]"
                 />
               </div>
@@ -98,7 +98,7 @@ export function FeaturesHighlightSection() {
                   src="/pfoten/urlaub.webp"
                   alt="Ein Hund legt den Kopf auf ein Knie, ein zweiter ruht auf dem Sofa"
                   fill
-                  sizes="320px"
+                  sizes="auto, 320px"
                   className="object-cover object-[50%_65%]"
                 />
               </div>
