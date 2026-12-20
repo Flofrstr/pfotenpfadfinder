@@ -51,7 +51,7 @@ describe('Automatische Eingangsbestätigung', () => {
     ['contact', 'Hundebetreuung'],
     ['maulkorbberatung', 'Maulkorbberatung'],
   ])('trennt für %s interne Daten und Kundenbestätigung', async (form, service) => {
-    await onSubmission(event(form), { deploy })
+    await onSubmission(event(form, inbox, false, { datenschutz_agb: 'gelesen' }), { deploy })
     expect(createTransport).toHaveBeenCalledWith(
       expect.objectContaining({
         service: 'Gmail',
@@ -71,6 +71,10 @@ describe('Automatische Eingangsbestätigung', () => {
     expect(internal.html).toContain('PRIVATE_MESSAGE')
     expect(internal.text).toContain('PRIVATE_MESSAGE')
     expect(internal.html).not.toContain('PRIVATE_PHOTO')
+    for (const body of [internal.html, internal.text]) {
+      expect(body).toContain('Im Formular angekreuzt')
+      expect(body).toContain('„Ich habe die Datenschutzerklärung und die AGB gelesen.“')
+    }
     for (const outgoing of [mail, internal]) {
       expect(outgoing.cc).toBeUndefined()
       expect(outgoing.bcc).toBeUndefined()
@@ -82,7 +86,9 @@ describe('Automatische Eingangsbestätigung', () => {
       expect(body).toContain('Vielen Dank für deine Anfrage!')
       expect(body).toContain('Deine Nachricht ist bei uns angekommen.')
       expect(body).toContain('Wir melden uns so bald wie möglich bei dir.')
-      expect(body).not.toMatch(/PRIVATE_|Preisrechner|Anprobe|reserviert/)
+      expect(body).not.toMatch(
+        /PRIVATE_|Preisrechner|Anprobe|reserviert|Im Formular angekreuzt|AGB gelesen/,
+      )
     }
     expect(mail.attachments).toHaveLength(1)
     const logo = mail.attachments?.[0]
@@ -91,6 +97,22 @@ describe('Automatische Eingangsbestätigung', () => {
     if (typeof mail.html !== 'string') throw new TypeError('HTML-Text fehlt')
     expect(mail.html.match(/<img\b/g)).toHaveLength(1)
   })
+
+  it.each([
+    ['contact', {}],
+    ['maulkorbberatung', { datenschutz: 'gelesen' }],
+    ['contact', { datenschutz_agb: 'nein' }],
+    ['maulkorbberatung', { datenschutz_agb: true }],
+  ] as const)(
+    'zeigt bei %s ohne gültigen gemeinsamen Haken keine Lesebestätigung',
+    async (form, data) => {
+      await onSubmission(event(form, inbox, false, data), { deploy })
+      const [internal] = sendMail.mock.calls[1]
+      for (const body of [internal.html, internal.text]) {
+        expect(body).not.toMatch(/Im Formular angekreuzt|AGB gelesen/)
+      }
+    },
+  )
 
   it('ignoriert Vorschau, unveröffentlichte Deploys, Spam und fremde Formulare', async () => {
     await onSubmission(event(), { deploy: { ...deploy, context: 'deploy-preview' } })

@@ -58,6 +58,10 @@ export function notification({ form, email, data }: Entry) {
   const phone = singleLine(data.phone, 30)
   const number = dialNumber(phone)
   const message = plain(data.message, 5000)
+  const readingConfirmation =
+    data.datenschutz_agb === 'gelesen'
+      ? '„Ich habe die Datenschutzerklärung und die AGB gelesen.“'
+      : undefined
   const muzzle = form === 'maulkorbberatung'
   const topic = muzzle ? 'Anlass' : 'Wunschzeitraum'
   const value = singleLine(muzzle ? data.anlass : data.zeitraum, 150) || 'Nicht angegeben'
@@ -256,6 +260,16 @@ export function notification({ form, email, data }: Entry) {
                   )}
                   <h2 style={heading}>Nachricht</h2>
                   <div style={{ whiteSpace: 'pre-wrap' }}>{message}</div>
+                  {readingConfirmation && (
+                    <div
+                      style={{ marginTop: 20, paddingTop: 14, borderTop: '1px solid ' + border }}
+                    >
+                      <h2 style={{ ...heading, margin: '0 0 4px', color: fern }}>
+                        <span aria-hidden="true">✓ </span>Im Formular angekreuzt
+                      </h2>
+                      <p style={{ margin: 0, fontSize: 14 }}>{readingConfirmation}</p>
+                    </div>
+                  )}
                 </td>
               </tr>
             </tbody>
@@ -272,6 +286,7 @@ export function notification({ form, email, data }: Entry) {
     ...sizes.map(size => size.label + ' · ' + size.value),
     ...links.map(photo => photo.label + ' · ' + (photo.href ?? dashboard)),
     '\nNachricht\n' + message,
+    readingConfirmation && '\nIm Formular angekreuzt\n' + readingConfirmation,
   ]
     .filter(Boolean)
     .join('\n')
