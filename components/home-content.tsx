@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { ScoutLogoDrawing } from '@/components/brand'
 import { AboutSection } from '@/components/about-section'
 import { ContactSection } from '@/components/contact-section'
+import { CaneCorso } from '@/components/dog-illustrations'
 import { FAQSection } from '@/components/faq-section'
 import { FeaturesHighlightSection } from '@/components/features-highlight-section'
 import { GallerySection } from '@/components/gallery-section'
@@ -43,7 +44,7 @@ export function HomeContent({ hero, albumCover }: HomeContentProps) {
       <ScrollProgress />
       {hero}
       <AboutSection />
-      <GallerySection cover={albumCover} />
+      <GallerySection cover={albumCover} mascot={<CaneCorso className="w-full" />} />
       <FeaturesHighlightSection />
       <MuzzleSection />
       <ServicesSection

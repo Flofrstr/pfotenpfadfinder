@@ -1,6 +1,7 @@
 // Square windows in the two original 1638 × 2048 photographs. The names describe the drawings.
 export const portraits = {
   rauchhaar: { title: 'Rauhaardackel', side: 'rechts', viewBox: '367 1564 365 365' },
+  'cane-corso': { title: 'Cane Corso', side: 'links', viewBox: '0 775 475 475' },
   schlappohren: { title: 'Schlappohren', side: 'links', viewBox: '79 428 570 570' },
   herbstblatt: { title: 'Herbstblatt', side: 'links', viewBox: '510 1194 369 369' },
   'rotes-halsband': { title: 'Rotes Halsband', side: 'links', viewBox: '322 31 309 309' },

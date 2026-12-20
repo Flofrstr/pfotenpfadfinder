@@ -166,6 +166,7 @@ const angles = [
 
 interface GalleryProps {
   cover?: ReactNode
+  mascot: ReactNode
 }
 
 function usePhotoSwipe(advance: (step: number) => void) {
@@ -189,7 +190,7 @@ function usePhotoSwipe(advance: (step: number) => void) {
   }
 }
 
-export function GallerySection({ cover }: GalleryProps) {
+export function GallerySection({ cover, mascot }: GalleryProps) {
   const [page, setPage] = useState(0)
   const start = page * printsPerPage
   const turn = (step: number) => setPage(current => (current + step + pageCount) % pageCount)
@@ -242,10 +243,13 @@ export function GallerySection({ cover }: GalleryProps) {
           id="album-photos"
           {...pageSwipe}
           className={cn(
-            'mx-auto grid max-w-6xl touch-pan-y touch-pinch-zoom grid-flow-dense auto-rows-fr grid-cols-3 gap-3 md:grid-cols-5 md:gap-4 lg:gap-5',
-            cover ? 'mt-20' : 'mt-10 sm:mt-14',
+            'relative mx-auto grid max-w-6xl touch-pan-y touch-pinch-zoom grid-flow-dense auto-rows-fr grid-cols-3 gap-3 md:grid-cols-5 md:gap-4 lg:gap-5',
+            cover ? 'mt-24 lg:mt-36' : 'mt-24 lg:mt-14',
           )}
         >
+          <div className="pointer-events-none absolute inset-x-0 bottom-full z-20 col-start-3 col-end-4 row-start-1 row-end-2 mx-auto w-[min(84%,6.5rem)] translate-y-[16%] rotate-3 md:col-start-5 md:col-end-6 lg:w-[72%]">
+            {mascot}
+          </div>
           {moments.slice(start, start + printsPerPage).map(({ src, alt, position }, i) => {
             const featured = i === 2
             return (

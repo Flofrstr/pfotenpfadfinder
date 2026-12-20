@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { portraits } from '../../lib/dog-portraits'
 
-test('Jede der 19 Zeichnungen öffnet ihr Original. Das Panorama wird nicht vorab ein zweites Mal geladen.', async ({
+test('Jede der 20 Zeichnungen öffnet ihr Original. Das Panorama wird nicht vorab ein zweites Mal geladen.', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -18,11 +18,12 @@ test('Jede der 19 Zeichnungen öffnet ihr Original. Das Panorama wird nicht vora
       await expect(page.locator('#preise [data-dog]')).toHaveCount(2)
       await expect(page.locator('#about [data-dog]')).toHaveAttribute('data-dog', 'langhaar')
       await expect(page.locator('#faq [data-dog="rauchhaar"]')).toBeVisible()
+      await expect(page.locator('#einblicke [data-dog="cane-corso"]')).toBeVisible()
       expect(originals).toEqual([])
     }
     const modal = page.getByRole('dialog', { name: 'Foto und Zeichnung' })
     const buttons = page.locator('main [data-dog]')
-    await expect(buttons).toHaveCount(path === '/' ? 17 : 2)
+    await expect(buttons).toHaveCount(path === '/' ? 18 : 2)
     for (const button of await buttons.all()) {
       const id = await button.getAttribute('data-dog')
       const entry = Object.entries(portraits).find(([key]) => key === id)

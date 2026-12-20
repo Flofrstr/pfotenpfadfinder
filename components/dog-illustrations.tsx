@@ -215,6 +215,89 @@ export function TrailScout({ className }: DrawingProps) {
   )
 }
 
+export function CaneCorso({ className }: DrawingProps) {
+  return (
+    <Illustration viewBox="0 0 208 178" className={className}>
+      <DogPortrait dog="cane-corso">
+        <path
+          className="fill-coat-black"
+          d="M37 151Q40 126 60 108L148 96Q154 117 168 126Q178 136 178 151Z"
+        />
+        <path
+          className="fill-coat-night"
+          stroke="none"
+          d="M62 112L142 105Q151 124 157 136Q134 145 106 144L79 143Z"
+        />
+        <path className="fill-paper" d="M95 149L104 145L111 136L117 145L131 149Z" stroke="none" />
+        <path className="fill-sage" d="M55 111Q93 153 153 108L160 119Q108 162 48 124Z" />
+        <path className="stroke-olive" strokeWidth="2.5" d="M137 123l3 5m4-9 3 5" />
+        <g transform="translate(-2 -9) rotate(-20 102 78)" strokeWidth="4">
+          <path
+            className="fill-coat-night"
+            d="M57 30C41 24 16 28 11 45C7 60 11 94 18 105C24 113 35 99 40 87L53 58M145 27C161 23 189 26 195 42C201 56 198 88 193 100Q188 111 177 97Q165 83 159 58"
+          />
+          <path
+            className="fill-coat-black"
+            d="M39 64C38 34 56 16 80 15Q93 14 103 16C123 11 150 14 161 33Q170 47 166 75C164 95 158 111 141 123Q120 139 87 134Q62 132 51 111C39 95 38 81 39 64Z"
+          />
+          <path
+            className="fill-coat-night"
+            stroke="none"
+            d="M132 18Q163 23 164 55C164 80 159 97 147 106L135 88L145 71Q121 69 122 54L139 43Q149 31 132 18ZM48 57Q59 45 80 55Q79 70 53 73Z"
+          />
+          <path
+            className="stroke-coat-smoke"
+            d="M20 79Q15 45 33 39M173 36Q188 44 188 68M54 43Q62 29 77 28M97 29L98 41M106 36L104 48M61 75L53 82M145 75L150 83"
+            strokeWidth="3"
+          />
+          <path
+            d="M50 53Q61 40 77 47M124 47Q136 38 149 47"
+            className="stroke-coat-smoke"
+            strokeWidth="3.3"
+          />
+          <Eye x={66} y={60} r={9.1} rim="amber" angle={-6} />
+          <Eye x={137} y={60} r={9.2} rim="amber" angle={5} />
+          <path d="M76 111Q76 147 104 144Q131 144 133 109Z" className="fill-coat-night" />
+          <path
+            d="M89 133Q100 124 117 133L113 134L115 136Q105 141 94 138L96 136Z"
+            className="fill-coat-shade"
+            stroke="none"
+          />
+          <path
+            className="fill-coat-smoke"
+            d="M61 94C63 79 78 69 86 68Q102 61 118 67C139 75 145 87 144 111Q144 135 134 137C122 140 117 123 103 124C91 125 86 140 73 137Q58 135 61 94Z"
+            strokeWidth="3.7"
+          />
+          <path
+            className="fill-coat-black"
+            d="M66 103Q70 73 100 73Q136 71 139 106L135 102Q138 119 131 126L130 122Q122 126 104 117Q92 119 75 128L77 121Q66 119 68 100Z"
+            stroke="none"
+          />
+          <path
+            d="M102 97L103 124M78 108h.1m-5 5h.1m9 2h.1M124 106h.1m6 5h.1m-10 3h.1"
+            strokeWidth="3.1"
+          />
+          <path
+            d="M66 111Q66 124 73 128M137 114l-2 9"
+            className="stroke-coat-silver"
+            strokeWidth="3"
+          />
+          <Nose x={101} y={91} scale={1.84} />
+        </g>
+        <g className="fill-coat-black" strokeWidth="4">
+          <path d="M28 153Q28 130 48 129C65 127 77 137 77 155Q78 167 66 167Q58 173 48 169Q28 171 28 153Z" />
+          <path d="M131 155C130 139 143 129 157 129Q180 128 181 153Q181 170 165 168Q157 173 146 168Q131 169 131 155Z" />
+        </g>
+        <path
+          d="M46 169q-4-5-2-14m20 13q-4-5-2-13M147 168q-2-6 1-13m17 13q-3-7 0-13"
+          strokeWidth="3.1"
+        />
+        <path d="M37 146q2-7 11-9m94 8q5-7 12-8" strokeWidth="3" className="stroke-coat-smoke" />
+      </DogPortrait>
+    </Illustration>
+  )
+}
+
 export function SleepyDog({ className }: DrawingProps) {
   return (
     <Illustration viewBox="0 0 258 121" className={className}>
