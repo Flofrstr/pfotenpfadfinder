@@ -38,5 +38,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_DATA.url}/datenschutz`,
       lastModified: LAST_SIGNIFICANT_UPDATE,
     },
+    { url: `${SITE_DATA.url}/agb`, lastModified: '2026-12-20' },
   ]
 }

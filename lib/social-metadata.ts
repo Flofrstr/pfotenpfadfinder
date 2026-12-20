@@ -16,6 +16,11 @@ const cards = {
     alt: 'Maulkorbberatung – Pfotenpfadfinder in Gevelsberg',
   },
   imprint: { version: '20261219-2', path: '/impressum', alt: 'Impressum – Pfotenpfadfinder' },
+  terms: {
+    version: '20261220-1',
+    path: '/agb',
+    alt: 'AGB für die Hundebetreuung – Pfotenpfadfinder',
+  },
   privacy: {
     version: '20261219-2',
     path: '/datenschutz',

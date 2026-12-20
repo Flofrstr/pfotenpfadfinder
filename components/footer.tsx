@@ -33,13 +33,16 @@ export function Footer({ children, initialYear }: FooterProps) {
         </Link>
         <nav
           aria-label="Rechtliches und Kontakt"
-          className="flex gap-4 font-semibold sm:gap-6 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center"
+          className="flex flex-wrap justify-center gap-x-4 gap-y-1 font-semibold max-[370px]:grid max-[370px]:grid-cols-2 max-[370px]:justify-items-center sm:gap-x-6 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center"
         >
           <Link prefetch={false} href="/impressum" className="hover:underline">
             Impressum
           </Link>
           <Link prefetch={false} href="/datenschutz" className="hover:underline">
             Datenschutz
+          </Link>
+          <Link prefetch={false} href="/agb" className="hover:underline">
+            AGB
           </Link>
           <Link
             prefetch={false}

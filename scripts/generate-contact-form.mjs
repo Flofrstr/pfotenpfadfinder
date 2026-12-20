@@ -6,6 +6,7 @@ function attributes(field) {
   return [
     `name="${field.name}"`,
     `autocomplete="${field.autoComplete}"`,
+    field.type === 'checkbox' && `value="${field.value}"`,
     field.maxLength && `maxlength="${field.maxLength}"`,
     field.required ? 'required' : undefined,
   ]

@@ -23,6 +23,12 @@ const designs = {
     size: 85,
     tint: 'ivory',
   },
+  terms: {
+    heading: 'AGB',
+    description: 'Allgemeine Geschäftsbedingungen für die Hundebetreuung',
+    size: 96,
+    tint: 'ivory',
+  },
   privacy: {
     heading: 'Datenschutz',
     description: 'Deine Daten in guten Händen.',
@@ -152,7 +158,7 @@ export async function createSocialImage(card: SocialCard) {
               />
             </g>
           )}
-          {card === 'privacy' && (
+          {(card === 'privacy' || card === 'terms') && (
             <g>
               <path d="M713 311L1074 311L1074 485Q896 494 713 485Z" fill={paper} strokeWidth="7" />
               <path

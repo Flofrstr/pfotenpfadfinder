@@ -54,6 +54,7 @@ async function validPhoto(file: File) {
 }
 
 function validText(field: (typeof fields)[number], value: string) {
+  if (field.type === 'checkbox') return value === field.value
   if (value.length > (field.maxLength ?? 0) || (field.required && !value.trim())) return false
   if (value.includes('\0') || (field.type !== 'textarea' && /[\r\n]/.test(value))) return false
   if (field.type === 'email') return /^[^\s@<>]+@[^\s@<>]+$/.test(value)

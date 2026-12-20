@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Plus, ChevronDown } from 'lucide-react'
 import { DogPack } from '@/components/dog-pack'
 import { FAQ_CATEGORIES } from '@/lib/site-data'
@@ -47,6 +48,14 @@ export function FAQSection() {
                     </summary>
                     <p className="pb-6 text-[.96rem] leading-relaxed whitespace-pre-line">
                       {item.answer}
+                      {'cancellationTerms' in item && item.cancellationTerms && (
+                        <Link
+                          className="mt-3 block font-semibold text-fern underline underline-offset-4"
+                          href="/agb#paragraf-8"
+                        >
+                          Stornofristen und Kosten je nach Betreuung (§ 8 AGB)
+                        </Link>
+                      )}
                     </p>
                   </details>
                 ))}

@@ -14,6 +14,7 @@ const common = {
   name: 'Beispiel',
   email: 'test@example.org',
   message: 'Hundebetreuung im Mai',
+  datenschutz_agb: 'gelesen',
 }
 
 function care() {
@@ -24,6 +25,8 @@ function advice() {
   const data = new FormData()
   for (const [key, value] of Object.entries(common)) data.set(key, value)
   data.set('form-name', 'maulkorbberatung')
+  data.delete('datenschutz_agb')
+  data.set('datenschutz', 'gelesen')
   for (const key of ['schnauzenlaenge', 'schnauzenbreite', 'kopfbreite', 'schnauzenumfang']) {
     data.set(key, '12,5')
   }
@@ -80,6 +83,7 @@ describe('Formularannahme am Netlify-Edge', () => {
       next: async forwarded => {
         expect(forwarded.headers.get('content-type')).toMatch(/^multipart\/form-data; boundary=/)
         const form = await forwarded.formData()
+        expect(form.get('datenschutz')).toBe('gelesen')
         expect(form.get('schnauzenlaenge')).toBe('12,5')
         for (const key of ['foto_vorne', 'foto_oben', 'foto_seite']) {
           expect(form.get(key)).toMatchObject({ name: key + '.jpg', type: 'image/jpeg' })
@@ -120,6 +124,21 @@ describe('Formularannahme am Netlify-Edge', () => {
     const data = care()
     data.set(key, value)
     await denied(request(data), 422)
+  })
+
+  it.each([
+    ['datenschutz_agb', care],
+    ['datenschutz', advice],
+  ] as const)('prüft das Pflichtfeld %s vor der Weitergabe', async (key, makeBody) => {
+    expect.hasAssertions()
+    const body = makeBody()
+    body.delete(key)
+    await denied(request(body), 422)
+    body.set(key, 'nein')
+    await denied(request(body), 422)
+    body.set(key, 'gelesen')
+    body.append(key, 'gelesen')
+    await denied(request(body), 422)
   })
 
   it('weist doppelte Felder zurück', async () => {

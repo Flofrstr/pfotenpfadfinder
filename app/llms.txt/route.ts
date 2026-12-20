@@ -66,6 +66,7 @@ Für Übernachtungsbetreuung sind vorab ein Kennenlernen, ein Probetag und eine 
 - [Kontakt](${SITE_DATA.url}/#kontakt)
 - [Impressum](${SITE_DATA.url}/impressum)
 - [Datenschutz](${SITE_DATA.url}/datenschutz)
+- [AGB für die Hundebetreuung](${SITE_DATA.url}/agb)
 `
 }
 

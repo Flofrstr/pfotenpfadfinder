@@ -20,6 +20,7 @@ export interface PricingConfig {
 type FAQIcon = 'shield' | 'euro' | 'graduation-cap' | 'clock' | 'check-circle'
 
 interface FAQItem {
+  cancellationTerms?: boolean
   question: string
   answer: string
 }
@@ -134,6 +135,7 @@ export const FAQ_CATEGORIES = [
       },
       {
         question: 'Wie läuft die Buchung für Neukunden ab?',
+        cancellationTerms: true,
         answer:
           'Buchungen sind nach einem Kennenlerntermin jederzeit möglich. Für alles, was mit Übernachtungen zu tun hat, bitte ich um möglichst viel Vorlauf, da vorab ein Kennenlernen sowie ein Probetag und eine Probeübernachtung stattfinden müssen. Absagen sollten mindestens 24 Stunden vorher erfolgen. Bei kurzfristigen Notfällen (z. B. Krankheit) finden wir natürlich immer eine Lösung.',
       },

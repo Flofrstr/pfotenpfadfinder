@@ -121,7 +121,14 @@ test('in der lokalen Vorschau verlässt keine Nachricht das Formular', async ({ 
   )
   await form.getByLabel(/Betreuungszeitraum/).fill('Mitte Mai')
   await form.getByLabel('Nachricht', { exact: true }).fill('Vorschau')
-  await form.getByRole('button', { name: 'Nachricht senden' }).click()
+  const confirmation = form.getByRole('checkbox', { name: /Datenschutzerklärung und die AGB/ })
+  await expect(confirmation).not.toBeChecked()
+  const send = form.getByRole('button', { name: 'Nachricht senden' })
+  await send.click()
+  await expect(confirmation).toBeFocused()
+  await expect(form.getByRole('status')).toHaveCount(0)
+  await confirmation.press('Space')
+  await send.click()
   await expect(form.getByRole('status')).toContainText('Lokale Vorschau')
   await expect(form.getByLabel('Nachricht', { exact: true })).toHaveValue('Vorschau')
   await expect(page.locator('#faq')).not.toContainText('Noch Fragen?')
@@ -154,9 +161,18 @@ test('in der lokalen Vorschau verlässt keine Nachricht das Formular', async ({ 
     await photo.setInputFiles('public/messanleitung/kopfbreite.png')
   }
   await expect(muzzle.getByRole('button', { name: /Foto entfernen/ })).toHaveCount(3)
+  const privacy = muzzle.getByRole('checkbox', {
+    name: 'Ich habe die Datenschutzerklärung gelesen.',
+  })
+  await expect(privacy).not.toBeChecked()
+  await validate.click()
+  await expect(privacy).toBeFocused()
+  await expect(muzzle.getByRole('status')).toHaveCount(0)
+  await privacy.check()
   const adviceData = await activePayload()
   expect(adviceData).toMatchObject({
     'form-name': 'maulkorbberatung',
+    datenschutz: 'gelesen',
     anlass: 'Bahnfahrt',
     message: 'Erster Korb',
   })
@@ -168,6 +184,7 @@ test('in der lokalen Vorschau verlässt keine Nachricht das Formular', async ({ 
   const careData = await activePayload()
   expect(careData).toMatchObject({
     'form-name': 'contact',
+    datenschutz_agb: 'gelesen',
     zeitraum: 'Mitte Mai',
     message: 'Vorschau',
   })

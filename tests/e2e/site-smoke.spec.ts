@@ -23,6 +23,11 @@ const canonicalPages = [
     canonical: `${SITE_DATA.url}/datenschutz`,
     title: 'Datenschutzerklärung | Pfotenpfadfinder',
   },
+  {
+    path: '/agb',
+    canonical: `${SITE_DATA.url}/agb`,
+    title: 'AGB für die Hundebetreuung | Pfotenpfadfinder',
+  },
 ] as const
 
 function monitorBrowserErrors(page: Page) {
@@ -237,7 +242,7 @@ test.describe('Crawler- und Agenten-Routen', () => {
     expect(body).toContain(`Sitemap: ${SITE_DATA.url}/sitemap.xml`)
   })
 
-  test('sitemap.xml enthält ausschließlich die vier kanonischen Seiten', async ({ request }) => {
+  test('sitemap.xml enthält ausschließlich die kanonischen Seiten', async ({ request }) => {
     const response = await request.get('/sitemap.xml')
     expect(response.status()).toBe(200)
     expect(response.headers()['content-type']).toContain('xml')
@@ -254,7 +259,9 @@ test.describe('Crawler- und Agenten-Routen', () => {
       `${SITE_DATA.url}/maulkorbberatung`,
       `${SITE_DATA.url}/impressum`,
       `${SITE_DATA.url}/datenschutz`,
+      `${SITE_DATA.url}/agb`,
     ])
+    expect(urlEntries.at(-1)).toContain('<lastmod>2026-12-20</lastmod>')
     expect(body.match(/<lastmod>2026-12-19<\/lastmod>/g)).toHaveLength(4)
     expect(body).not.toMatch(/<(?:changefreq|priority)>/i)
 
@@ -340,9 +347,51 @@ test('Next liefert die Schutz-Header auf allen öffentlichen Seiten aus', async 
   }
 })
 
+test('AGB sind per Footer erreichbar, verlinken alle Abschnitte und bieten das PDF an', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.locator('footer').getByRole('link', { name: 'AGB', exact: true }).click()
+  await expect(page).toHaveURL('/agb')
+  const main = page.getByRole('main')
+  await expect(main.getByRole('heading', { level: 2 })).toHaveCount(9)
+  const links = main.getByRole('navigation').getByRole('link')
+  await expect(links).toHaveCount(9)
+  for (const [i, link] of (await links.all()).entries()) {
+    await expect(link).toHaveAttribute('href', '#paragraf-' + (i + 1))
+  }
+  await links.nth(7).click()
+  await expect(page.locator('#paragraf-8 h2')).toBeInViewport()
+  await expect(main.getByRole('table')).toHaveCount(2)
+  await expect(main.getByRole('cell', { name: 'Kostenfrei' })).toHaveCount(2)
+  const downloading = page.waitForEvent('download')
+  await main.getByRole('link', { name: 'AGB als PDF herunterladen' }).click()
+  const file = await downloading
+  expect(file.suggestedFilename()).toBe('AGB Pfotenpfadfinder.pdf')
+  expect(await file.failure()).toBeNull()
+})
+
+test('Leselinks erhalten die Eingaben und bestätigen das Pflichtfeld nicht', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/#kontakt')
+  const form = page.getByRole('form', { name: 'Betreuung', exact: true })
+  const name = form.getByRole('textbox', { name: 'Name', exact: true })
+  await name.fill('Muster')
+  for (const path of ['/datenschutz', '/agb']) {
+    const popup = page.waitForEvent('popup')
+    await form.locator('a[href="' + path + '"]').click()
+    const info = await popup
+    await expect(info).toHaveURL(new URL(path, page.url()).href)
+    await info.close()
+    await expect(form.getByRole('checkbox')).not.toBeChecked()
+    await expect(name).toHaveValue('Muster')
+  }
+})
+
 test('Rechtstexte bleiben bei 320 Pixeln ohne seitliches Scrollen lesbar', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
-  for (const route of ['/datenschutz', '/impressum']) {
+  for (const route of ['/datenschutz', '/impressum', '/agb']) {
     await page.goto(route)
     await page.evaluate(() => document.fonts.ready)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)

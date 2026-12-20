@@ -70,6 +70,8 @@ describe.each(formNames)('statisches Netlify-Formular %s', name => {
       field.type === 'textarea' ? undefined : field.type,
     )
     expect(readAttribute(blueprintField.source, 'autocomplete')).toBe(field.autoComplete)
+    expect(readAttribute(blueprintField.source, 'value')).toBe(field.value)
+    expect(hasBooleanAttribute(blueprintField.source, 'checked')).toBe(false)
     expect(readAttribute(blueprintField.source, 'maxlength')).toBe(field.maxLength?.toString())
     expect(hasBooleanAttribute(blueprintField.source, 'required')).toBe(field.required)
   })

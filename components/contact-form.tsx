@@ -79,6 +79,7 @@ function useContactSubmission(isMuzzleForm: boolean) {
 
 function ContactForm({ name }: ContactFormProps) {
   const [resetCount, setResetCount] = useState(0)
+  const fields = contactFields(name)
   const isMuzzleForm = name === 'maulkorbberatung'
   const { status, handleSubmit, setStatus } = useContactSubmission(isMuzzleForm)
   const isSubmitting = status === 'submitting'
@@ -118,8 +119,8 @@ function ContactForm({ name }: ContactFormProps) {
           </label>
         </p>
 
-        {contactFields(name)
-          .filter(field => !field.measurement && field.type !== 'file')
+        {fields
+          .filter(field => !field.measurement && field.type !== 'file' && field.type !== 'checkbox')
           .map(field => (
             <div
               key={field.name}
@@ -178,6 +179,42 @@ function ContactForm({ name }: ContactFormProps) {
             <MuzzlePhotos key={'photos-' + resetCount} disabled={isSubmitting} />
           </>
         )}
+
+        {fields
+          .filter(field => field.type === 'checkbox')
+          .map(field => (
+            <div key={field.name} className="flex items-start gap-3 sm:col-span-2">
+              <input
+                id={name + '-' + field.name}
+                type="checkbox"
+                name={field.name}
+                value={field.value}
+                autoComplete={field.autoComplete}
+                required={field.required}
+                disabled={isSubmitting}
+                className="mt-0.5 size-5 shrink-0 cursor-pointer accent-fern focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-wait"
+              />
+              <label
+                htmlFor={name + '-' + field.name}
+                className="min-w-0 cursor-pointer text-sm leading-6 text-pretty wrap-anywhere [&_a]:font-semibold [&_a]:text-fern [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-accent"
+              >
+                Ich habe die{' '}
+                <a href="/datenschutz" target="_blank" rel="noopener noreferrer">
+                  Datenschutzerklärung
+                </a>
+                {!isMuzzleForm && (
+                  <>
+                    {' '}
+                    und die{' '}
+                    <a href="/agb" target="_blank" rel="noopener noreferrer">
+                      AGB für die Hundebetreuung
+                    </a>
+                  </>
+                )}{' '}
+                gelesen.
+              </label>
+            </div>
+          ))}
 
         {isDeployPreview && (
           <p className="text-sm font-semibold text-fern sm:col-span-2">

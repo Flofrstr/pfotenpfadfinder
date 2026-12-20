@@ -256,8 +256,8 @@ test('beide Kontaktformulare halten den Netlify-Vertrag ein, ohne zu senden', as
       const control = form.locator(`[name="${field.name}"]`)
       await expect(control).toHaveCount(1)
       await expect(control).toHaveAttribute('autocomplete', field.autoComplete)
-      if (field.type === 'file') {
-        await expect(control).toHaveAttribute('type', 'file')
+      if (field.type === 'file' || field.type === 'checkbox') {
+        await expect(control).toHaveAttribute('type', field.type)
         expect(await control.getAttribute('maxlength')).toBeNull()
       } else {
         await expect(control).toHaveAttribute('maxlength', String(field.maxLength))
