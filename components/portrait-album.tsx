@@ -91,7 +91,7 @@ export default function PortraitAlbum({ origin, onClose }: AlbumProps) {
         if (e.key === 'ArrowLeft') move(-1)
       }}
     >
-      <div className="relative px-5 pt-5 pb-5 sm:px-9 sm:pt-8 sm:pb-7">
+      <div className="relative px-5 pt-11 pb-5 sm:px-9 sm:pt-14 sm:pb-7 short-landscape:pt-7 short-landscape:pb-3">
         <Button
           type="button"
           className="absolute top-3 right-3 z-10 sm:top-5 sm:right-5"
@@ -102,22 +102,8 @@ export default function PortraitAlbum({ origin, onClose }: AlbumProps) {
         >
           <X />
         </Button>
-        <div className="pr-10" aria-live="polite" aria-atomic="true">
-          <p className="eyebrow mb-2 text-fern">Aus dem Rudel</p>
-          <h2
-            className={cn(
-              'flex min-h-[clamp(1.75rem,7vw,2.55rem)] items-center text-[clamp(1.63rem,6.6vw,2.4rem)] leading-[1.05] font-bold',
-              current.title.length > 15 && 'text-[clamp(1rem,5.25vw,2.4rem)]',
-            )}
-          >
-            {current.title}
-          </h2>
-          <span className="sr-only">
-            {index + 1} von {count}
-          </span>
-        </div>
         <div
-          className="relative mx-auto my-6 flex w-full max-w-[min(35rem,77dvh)] touch-pan-y touch-pinch-zoom items-end justify-between pb-3 select-none sm:my-8"
+          className="relative mx-auto mb-6 flex w-full max-w-[min(35rem,77dvh)] touch-pan-y touch-pinch-zoom items-end justify-between pb-3 select-none sm:mb-8 short-landscape:mb-5"
           onTouchStart={e => {
             const t = e.touches[0]
             touch.current = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null
@@ -137,7 +123,7 @@ export default function PortraitAlbum({ origin, onClose }: AlbumProps) {
           <div className="print relative w-[63%] -rotate-3 p-[2%] pb-[4%]">
             <svg
               role="img"
-              aria-label={'Originalfoto – ' + current.title}
+              aria-label={'Originalfoto – ' + current.description}
               className="aspect-square w-full bg-grass"
               viewBox={current.viewBox}
             >
@@ -175,7 +161,7 @@ export default function PortraitAlbum({ origin, onClose }: AlbumProps) {
           </svg>
           <svg
             viewBox={current.bounds}
-            aria-label={'Zeichnung – ' + current.title}
+            aria-label={'Zeichnung – ' + current.description}
             role="img"
             className={cn(
               'portrait-sticker absolute right-0 -bottom-[3%] h-[69%] w-[48%] overflow-visible text-ink',
@@ -204,8 +190,17 @@ export default function PortraitAlbum({ origin, onClose }: AlbumProps) {
             >
               <ArrowLeft />
             </Button>
-            <span className="min-w-[4rem] text-center font-note text-2xl font-bold tabular-nums">
-              {index + 1} / {count}
+            <span
+              aria-live="polite"
+              aria-atomic="true"
+              className="min-w-[4rem] text-center font-note text-2xl font-bold tabular-nums"
+            >
+              <span aria-hidden="true">
+                {index + 1} / {count}
+              </span>
+              <span className="sr-only">
+                {index + 1} von {count}
+              </span>
             </span>
             <Button
               type="button"

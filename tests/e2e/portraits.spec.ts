@@ -31,15 +31,17 @@ test('Jede der 20 Zeichnungen öffnet ihr Original. Das Panorama wird nicht vora
       const [key, dog] = entry
       await button.evaluate(n => n.scrollIntoView({ block: 'center', behavior: 'instant' }))
       await button.click()
-      await expect(modal.getByRole('heading')).toHaveText(dog.title)
+      await expect(modal.getByRole('heading')).toHaveCount(0)
+      await expect(modal).not.toContainText('Aus dem Rudel')
+      await expect(modal).not.toContainText(dog.description)
+      await expect(modal.getByRole('img', { name: 'Zeichnung – ' + dog.description })).toBeVisible()
       await expect(modal.locator('image').last()).toHaveAttribute(
         'href',
         '/album/' + dog.side + '.jpeg',
       )
-      await expect(modal.getByRole('img', { name: /Originalfoto/ })).toHaveAttribute(
-        'viewBox',
-        dog.viewBox,
-      )
+      await expect(
+        modal.getByRole('img', { name: 'Originalfoto – ' + dog.description }),
+      ).toHaveAttribute('viewBox', dog.viewBox)
       await expect(modal.locator('use')).toHaveAttribute(
         'href',
         '#' + (await button.locator(':scope > g').getAttribute('id')),
@@ -65,15 +67,15 @@ test('Mit Tastatur, Wischen und Schließen zurück zur gewählten Zeichnung', as
   const modal = page.getByRole('dialog', { name: 'Foto und Zeichnung' })
   await expect(modal).toBeVisible()
   await page.keyboard.press('ArrowRight')
-  await expect(modal.getByRole('heading')).toHaveText('Lockenkopf')
   const photo = modal.getByRole('img', { name: /Originalfoto/ })
+  await expect(photo).toHaveAttribute('viewBox', portraits.locken.viewBox)
   await photo.dispatchEvent('touchstart', {
     touches: [{ identifier: 0, clientX: 42, clientY: 106 }],
   })
   await photo.dispatchEvent('touchend', {
     changedTouches: [{ identifier: 0, clientX: 195, clientY: 112 }],
   })
-  await expect(modal.getByRole('heading')).toHaveText('Australian Shepherd')
+  await expect(photo).toHaveAttribute('viewBox', portraits['blaue-augen'].viewBox)
   expect(await modal.evaluate(e => e.scrollWidth <= e.clientWidth)).toBe(true)
   await modal.getByLabel('Porträt schließen').click()
   await expect(dog).toBeFocused()

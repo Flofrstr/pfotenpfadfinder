@@ -21,7 +21,7 @@ export function DogPortrait({ dog, children }: { dog: PortraitId; children: Reac
         className="portrait-trigger"
         tabIndex={0}
         role="button"
-        aria-label={portraits[dog].title + ' – Originalfoto ansehen'}
+        aria-label={portraits[dog].description + ' – Originalfoto ansehen'}
         aria-haspopup="dialog"
         onPointerEnter={() => void loadAlbum()}
         onFocus={() => void loadAlbum()}
