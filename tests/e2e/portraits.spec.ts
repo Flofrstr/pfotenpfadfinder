@@ -16,6 +16,8 @@ test('Jede der 19 Zeichnungen öffnet ihr Original. Das Panorama wird nicht vora
     if (path === '/') {
       await page.getByRole('button', { name: '3 Hunde auswählen' }).click()
       await expect(page.locator('#preise [data-dog]')).toHaveCount(2)
+      await expect(page.locator('#about [data-dog]')).toHaveAttribute('data-dog', 'langhaar')
+      await expect(page.locator('#faq [data-dog="rauchhaar"]')).toBeVisible()
       expect(originals).toEqual([])
     }
     const modal = page.getByRole('dialog', { name: 'Foto und Zeichnung' })

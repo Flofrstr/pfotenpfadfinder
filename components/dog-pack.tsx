@@ -365,97 +365,72 @@ function Tricolour() {
   )
 }
 
-function LongHairedDachshund() {
+function WireHairedDachshund() {
   return (
-    <DogPortrait dog="langhaar">
-      <path
-        className="fill-coat-black"
-        d="M450 207C465 195 476 184 470 169L475 173Q478 164 472 156C486 161 492 175 486 187L492 183Q482 212 454 222Z"
-      />
-      <path
-        className="fill-coat-cocoa"
-        d="M334 215Q326 224 331 239L330 251C318 257 319 266 328 266L343 266Q349 266 349 259L356 220ZM407 220C402 231 413 244 409 250C398 253 398 262 407 262L420 262Q426 262 426 256L436 227Z"
-      />
-      <path
-        className="fill-coat-chestnut"
-        strokeWidth="2.5"
-        d="M330 251Q340 248 349 254L349 259Q349 266 343 266H328C319 266 318 257 330 251ZM409 250Q418 248 427 253L426 256Q426 262 420 262H407C398 262 398 253 409 250Z"
-      />
-      <path
-        className="fill-coat-black"
-        d="M331 192C333 208 325 229 340 240Q350 251 370 244C393 244 408 241 427 237Q445 233 463 226C472 204 450 191 412 196Q392 199 382 174L350 161Z"
-      />
-      <path
-        className="fill-coat-cocoa"
-        stroke="none"
-        d="M333 219Q344 227 357 222Q352 229 355 235L349 233L345 241Q336 238 333 219Z"
-      />
-      <path
-        className="fill-coat-black"
-        d="M362 222Q365 235 364 245L364 255C353 259 352 273 364 273Q373 275 383 272Q388 270 387 262L389 240Q393 230 389 223M435 216C417 215 416 249 444 256C433 261 432 273 443 273L458 273Q470 273 466 261Q462 249 464 242Q468 230 464 219"
-      />
-      <path
-        d="M364 255Q375 252 387 259C389 269 385 275 377 274Q369 276 365 273C351 276 352 259 364 255ZM444 256Q453 261 464 255Q471 266 461 272Q453 276 447 273C432 275 431 260 444 256Z"
-        className="fill-coat-ginger"
-        strokeWidth="2.7"
-      />
-      <path
-        d="M328 265q0-4 2-7m6 7q0-4 2-6M365 272q-1-5 2-8m7 9q0-6 2-8M407 261q0-4 2-6m6 6q0-3 2-5M444 272q-1-4 2-8m7 8q-1-5 2-7"
-        strokeWidth="2.45"
-      />
-      <path
-        d="M403 204Q434 199 447 208M408 210l13-3M458 240q5-13-3-18M378 228q2 6 0 11M481 176q1 7-3 14"
-        className="stroke-coat-smoke"
-        strokeWidth="2.8"
-      />
-      <path
-        d="M333 204Q351 221 379 198L384 206Q361 232 332 216Z"
-        className="fill-sage"
-        strokeWidth="2.8"
-      />
-      <circle cx="345" cy="223" r="4.7" className="fill-honey" strokeWidth="2.1" />
-      <g transform="translate(309 127) scale(.52)" strokeWidth="7.15">
-        <path
-          d="M68 32C28 25 15 66 12 102Q8 135 18 153L21 146Q34 163 55 142L62 122M130 31Q177 34 183 92Q191 119 178 158L174 151Q151 174 129 157L121 124Z"
-          className="fill-coat-night"
-        />
-        <path
-          d="M50 53Q54 24 90 23L87 20Q127 15 146 38Q163 66 137 101L131 118L120 128Q99 149 77 139L60 128Q48 118 50 53Z"
-          className="fill-coat-black"
-        />
-        <path
-          d="M62 36Q49 59 50 86Q48 140 25 155M132 31Q158 39 167 79Q177 139 157 159L157 150Q149 160 140 161L143 150Q126 153 119 140Q147 113 142 83"
-          className="fill-coat-black"
-        />
-        <path
-          d="M40 60Q26 87 28 122M32 130L28 141M36 116l8-40M154 71q9 28-2 64M142 143l6-27M167 102l-4 40M75 41l-14 10"
-          className="stroke-coat-smoke"
-          strokeWidth="3.6"
-        />
+    <DogPortrait dog="rauchhaar">
+      <g transform="translate(491 133) scale(-1.78 1.78)" strokeWidth="2.1">
+        <path className="fill-coat-black" d="M25 51Q3 45 4 25Q9 21 11 31Q15 40 27 41Z" />
         <path
           className="fill-coat-cocoa"
+          d="M23 51Q24 62 32 68C32 78 39 77 43 76Q48 76 46 72Q45 69 41 68L38 53ZM56 49L52 72Q50 78 55 78H61C65 78 62 72 60 71L65 53Z"
+        />
+        <path
+          className="fill-coat-black"
+          d="M49 22Q51 35 41 37C29 38 19 35 14 46Q12 50 14 58L9 73Q6 81 23 78L30 64Q41 67 57 64Q65 67 72 76L82 72L72 58Q79 43 77 30Z"
+        />
+        <path
+          className="fill-coat-ginger"
+          d="M11 68Q17 69 23 71Q30 79 21 80Q17 82 12 80Q6 79 11 68ZM67 70Q74 66 81 70Q89 79 80 79Q72 82 69 76Z"
+        />
+        <path
+          d="M24 52Q34 52 28 65M17 49Q20 42 31 44"
+          className="stroke-coat-smoke"
+          strokeWidth="1.55"
+        />
+        <path
+          d="M20 79l-1-4m-4 4-1-3M42 76l-1-3M59 77l-1-3M82 78l-2-3m-3 4-1-4"
+          strokeWidth="1.35"
+        />
+        <path d="M43 40Q41 55 54 63M49 40L43 44" className="stroke-paper" strokeWidth="1.8" />
+        <path
+          className="fill-paper"
+          d="M55 39Q60 47 64 59L67 54L70 57Q75 51 74 40Z"
           stroke="none"
-          d="M66 37Q73 25 86 31L84 36Q76 34 66 37ZM117 39Q127 24 141 42L137 47Q130 39 117 39ZM61 84Q84 80 114 93L131 88Q131 111 112 123L96 136L71 123L56 115Z"
+        />
+      </g>
+      <g transform="translate(307 125) scale(.62)" strokeWidth="6">
+        <path
+          className="fill-coat-black"
+          d="M37 67Q39 35 65 32L59 27Q72 20 85 25L83 19L106 24Q140 19 151 43L150 95L131 129L59 129L40 95Z"
         />
         <path
-          className="fill-coat-smoke"
+          className="fill-coat-black"
+          d="M60 38C37 31 16 52 13 83Q7 118 25 114Q45 109 52 68M141 42C175 45 192 77 176 111C164 132 147 111 145 87L143 68"
+        />
+        <path
+          className="stroke-coat-smoke"
+          strokeWidth="5.6"
+          d="M22 93Q22 73 38 56M36 88l4-16M160 65Q174 84 163 103M112 41l-6 28M88 37l4 24"
+        />
+        <path
+          className="fill-coat-ginger"
+          d="M77 81L65 92L66 86Q48 99 50 119L47 126L54 124Q53 130 58 138L61 133Q62 142 72 147L76 143Q81 153 94 156L96 152Q103 157 111 156L110 149Q121 151 126 138L130 143Q136 136 135 126L140 130Q144 117 137 105L141 108Q131 83 117 82L106 97L82 98Z"
+          strokeWidth="5.4"
+        />
+        <path className="fill-coat-smoke" d="M80 82Q94 71 110 82L120 106L70 106Z" stroke="none" />
+        <path
+          className="fill-coat-wheat"
           stroke="none"
-          d="M56 96Q57 69 84 69C104 69 120 85 115 102Q100 128 64 111Z"
+          d="M52 50Q64 32 80 46L77 50Q66 48 59 55L59 51ZM114 48Q123 35 140 47L136 48L137 53Q124 47 114 50Z"
         />
-        <Eye x={73} y={51} r={9} rim="amber" angle={-10} />
-        <Eye x={128} y={61} r={9.1} rim="amber" angle={18} />
+        <Eye x={70} y={62} r={8.3} rim="amber" angle={-4} />
+        <Eye x={126} y={64} r={8.4} rim="amber" angle={4} />
         <path
-          d="M88 51l-5 9M96 62l-8 7M67 100l3 5M103 106l3-4"
-          className="stroke-coat-silver"
-          strokeWidth="3.6"
+          d="M67 106l-5 12m14-4-3 15m46-19 4 13m-10 5 1 11m-30-10-2 9M78 120Q94 125 111 121"
+          strokeWidth="4.3"
+          className="stroke-coat-cocoa"
         />
-        <path
-          d="M59 113Q68 120 84 118Q95 127 112 121M86 109L84 118M94 133Q87 134 82 131"
-          strokeWidth="4"
-        />
-        <g transform="rotate(10 86 91)">
-          <Nose x={86} y={91} scale={2.03} />
-        </g>
+        <Nose x={94} y={105} scale={1.6} />
       </g>
     </DogPortrait>
   )
@@ -469,7 +444,7 @@ function FinishingTouches() {
         className="fill-petal"
         strokeWidth="2.6"
       />
-      <path d="M480 228q2-6 6-8m-2 15 7-5M28 105l-9-5m14 0-5-10" strokeWidth="3" />
+      <path d="M481 164l3-10m-15 12-4-10M28 105l-9-5m14 0-5-10" strokeWidth="3" />
     </g>
   )
 }
@@ -495,7 +470,7 @@ export function DogPack({ className }: { className?: string }) {
         </ScoutGreeting>
         <ChocolateCurls />
         <Tricolour />
-        <LongHairedDachshund />
+        <WireHairedDachshund />
         <FinishingTouches />
       </g>
     </svg>

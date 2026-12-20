@@ -6,19 +6,27 @@ const origin = (isDeployPreview && process.env.DEPLOY_PRIME_URL) || SITE_DATA.ur
 
 const cards = {
   home: {
+    version: '20261220-1',
     path: '',
     alt: 'Pfotenpfadfinder – Hundebetreuung und Maulkorbberatung in Gevelsberg und Umgebung',
   },
-  muzzle: { path: '/maulkorbberatung', alt: 'Maulkorbberatung – Pfotenpfadfinder in Gevelsberg' },
-  imprint: { path: '/impressum', alt: 'Impressum – Pfotenpfadfinder' },
-  privacy: { path: '/datenschutz', alt: 'Datenschutzerklärung – Pfotenpfadfinder' },
+  muzzle: {
+    version: '20261219-4',
+    path: '/maulkorbberatung',
+    alt: 'Maulkorbberatung – Pfotenpfadfinder in Gevelsberg',
+  },
+  imprint: { version: '20261219-2', path: '/impressum', alt: 'Impressum – Pfotenpfadfinder' },
+  privacy: {
+    version: '20261219-2',
+    path: '/datenschutz',
+    alt: 'Datenschutzerklärung – Pfotenpfadfinder',
+  },
 }
 
 export type SocialCard = keyof typeof cards
 
 export function socialImage(card: SocialCard) {
-  const { path, alt } = cards[card]
-  const version = card === 'home' || card === 'muzzle' ? '20261219-4' : '20261219-2'
+  const { path, alt, version } = cards[card]
   const url = new URL(path + '/opengraph-image?v=' + version, origin)
   return { url: url.href, width: 1200, height: 630, alt }
 }
