@@ -525,16 +525,107 @@ body:has(.preview-switch) {
   --check: color-mix(in srgb, var(--petal) 58%, transparent);
   opacity: 0.94;
 }
+.portrait-trigger,
+.scout-trigger {
+  cursor: pointer;
+  pointer-events: visiblePainted;
+  touch-action: manipulation;
+  outline-offset: 3px;
+  transform-origin: center bottom;
+  transform-box: fill-box;
+}
+:is(.portrait-trigger, .scout-trigger):focus-visible {
+  outline: 3px dashed var(--berry);
+}
+:is(.portrait-trigger, .scout-trigger):focus:not(:focus-visible) {
+  outline: none;
+}
+.portrait-sticker {
+  filter: drop-shadow(2px 0 var(--paper)) drop-shadow(-2px 0 var(--paper))
+    drop-shadow(0 2px var(--paper)) drop-shadow(0 -2px var(--paper))
+    drop-shadow(0 6px 5px color-mix(in srgb, var(--ink) 16%, transparent));
+}
+body:has(.portrait-album[open]) {
+  overflow: hidden;
+}
+.scout-eyes,
+.scout-under-hat,
+.nose-flake {
+  opacity: 0;
+}
+.scout-hat {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.scout-ears {
+  transform-box: fill-box;
+  transform-origin: 79% 20%;
+}
+[data-greeting] .scout-hat {
+  transform: translateY(-10px) rotate(-5deg);
+}
+[data-greeting] :is(.scout-eyes, .scout-under-hat) {
+  opacity: 1;
+}
+.picnic:has([data-landscape='winter']) [data-greeting] .nose-flake {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-album[open][data-keyboard='false'] {
+    animation: portrait-in 190ms var(--ease-out);
+  }
+  .portrait-trigger {
+    transition: transform 150ms var(--ease-out);
+  }
+  .portrait-trigger:active {
+    transform: scale(0.97);
+  }
+  [data-greeting='peek'] .scout-hat {
+    animation: scout-tip 1250ms var(--ease-out) both;
+  }
+  [data-greeting='peek'] :is(.scout-eyes, .scout-under-hat) {
+    animation: scout-peek 1250ms ease both;
+  }
+  .picnic:has([data-landscape='winter']) .nose-flake {
+    filter: drop-shadow(0 0 1px var(--ink));
+    animation: nose-snow 14s ease-in-out infinite;
+  }
+  .picnic:has([data-landscape='winter']) [data-greeting='peek'] .nose-flake {
+    animation: greet-snow 1260ms ease-in-out both;
+  }
+  .picnic-breath {
+    transform-origin: 173px 127px;
+    animation: resting 4.8s ease-in-out infinite;
+  }
+  .picnic-tail {
+    transform-origin: 242px 103px;
+    animation: quiet-wag 9.5s ease-in-out infinite;
+  }
+  .trail-tail {
+    transform-origin: 130px 130px;
+  }
+  .scout-trigger[data-greeting='peek'] :is(.picnic-tail, .trail-tail) {
+    animation: tail-wag 415ms ease-in-out 3;
+  }
+}
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .nav-brand svg,
+  .portrait-trigger:hover {
+    transform: translateY(-2px) scale(1.025);
+  }
+  .portrait-trigger:active {
+    transform: scale(0.97);
+  }
+  .scout-trigger:hover .scout-ears,
+  a:hover .scout-logo .scout-ears {
+    animation: ear-flick 520ms ease-in-out;
+  }
+  :where(.scout-trigger):hover :is(.picnic-tail, .trail-tail) {
+    animation: tail-hello 580ms ease-in-out;
+  }
   .picnic-butterfly {
     transition: transform 240ms var(--ease-out);
     transform-origin: center bottom;
-  }
-  .nav-brand:hover svg {
-    transform: rotate(-7deg);
-  }
-  .picnic-butterfly {
     transform-box: fill-box;
   }
   .picnic:has(.picnic-dog:hover) .picnic-butterfly {
@@ -543,9 +634,131 @@ body:has(.preview-switch) {
   .sky-toggle:enabled:hover {
     transform: rotate(9deg);
   }
-  .picnic-dog:hover .picnic-tail {
-    transform-origin: 242px 103px;
-    animation: tail-wag 440ms ease-in-out 2;
+}
+
+@keyframes portrait-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.98);
+  }
+}
+@keyframes resting {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  44% {
+    transform: scaleY(1.065);
+  }
+}
+@keyframes tail-hello {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  31% {
+    transform: rotate(-9deg);
+  }
+  70% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes quiet-wag {
+  0%,
+  12%,
+  100% {
+    transform: rotate(0deg);
+  }
+  3%,
+  9% {
+    transform: rotate(-13deg);
+  }
+  6% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes ear-flick {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  26% {
+    transform: rotate(5.5deg);
+  }
+  48% {
+    transform: rotate(-2deg);
+  }
+  72% {
+    transform: rotate(2.4deg);
+  }
+}
+@keyframes scout-tip {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  17% {
+    transform: translateY(-12px) rotate(-6deg);
+  }
+  30%,
+  70% {
+    transform: translateY(-10px) rotate(-4deg);
+  }
+  89% {
+    transform: translateY(1px);
+  }
+}
+@keyframes scout-peek {
+  0%,
+  86%,
+  100% {
+    opacity: 0;
+  }
+  5%,
+  72% {
+    opacity: 1;
+  }
+}
+@keyframes nose-snow {
+  0%,
+  16%,
+  100% {
+    transform: translate(-28px, -89px);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  6% {
+    transform: translate(6px, -55px) rotate(45deg);
+  }
+  10%,
+  14% {
+    transform: translateY(0) rotate(130deg);
+    opacity: 1;
+  }
+  15.8% {
+    transform: translateY(2px) scale(0.5);
+    opacity: 0;
+  }
+}
+@keyframes greet-snow {
+  0% {
+    transform: translate(12px, -56px);
+    opacity: 0;
+  }
+  35% {
+    transform: translate(-10px, -24px) rotate(60deg);
+    opacity: 1;
+  }
+  56%,
+  84% {
+    transform: translateY(0) rotate(120deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(2px) scale(0.5);
+    opacity: 0;
   }
 }
 .picnic:has([data-sky='night']) :is(.picnic-dog, .picnic-flowers),

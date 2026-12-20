@@ -1,0 +1,105 @@
+import { expect, test } from '@playwright/test'
+import { portraits } from '../../lib/dog-portraits'
+
+test('Jede der 19 Zeichnungen öffnet ihr Original. Das Panorama wird nicht vorab ein zweites Mal geladen.', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const originals: string[] = []
+  page.on('request', req => {
+    const url = new URL(req.url())
+    if (/^\/album\/(links|rechts)\.jpeg$/.test(url.pathname)) originals.push(url.pathname)
+  })
+  const seen = new Set<string>()
+  for (const path of ['/', '/maulkorbberatung']) {
+    await page.goto(path)
+    if (path === '/') {
+      await page.getByRole('button', { name: '3 Hunde auswählen' }).click()
+      await expect(page.locator('#preise [data-dog]')).toHaveCount(2)
+      expect(originals).toEqual([])
+    }
+    const modal = page.getByRole('dialog', { name: 'Foto und Zeichnung' })
+    const buttons = page.locator('main [data-dog]')
+    await expect(buttons).toHaveCount(path === '/' ? 17 : 2)
+    for (const button of await buttons.all()) {
+      const id = await button.getAttribute('data-dog')
+      const entry = Object.entries(portraits).find(([key]) => key === id)
+      if (!entry) throw new Error('Unbekannter Hund')
+      const [key, dog] = entry
+      await button.evaluate(n => n.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      await button.click()
+      await expect(modal.getByRole('heading')).toHaveText(dog.title)
+      await expect(modal.locator('image').last()).toHaveAttribute(
+        'href',
+        '/album/' + dog.side + '.jpeg',
+      )
+      await expect(modal.getByRole('img', { name: /Originalfoto/ })).toHaveAttribute(
+        'viewBox',
+        dog.viewBox,
+      )
+      await expect(modal.locator('use')).toHaveAttribute(
+        'href',
+        '#' + (await button.locator(':scope > g').getAttribute('id')),
+      )
+      await expect
+        .poll(() => modal.locator('use').evaluate((n: SVGUseElement) => n.getBBox().width))
+        .toBeGreaterThan(0)
+      await page.keyboard.press('Escape')
+      await expect(modal).toBeHidden()
+      await expect(button).toBeFocused()
+      seen.add(key)
+    }
+  }
+  expect(seen).toEqual(new Set(Object.keys(portraits)))
+})
+
+test('Mit Tastatur, Wischen und Schließen zurück zur gewählten Zeichnung', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+  await page.goto('/#faq')
+  const dog = page.getByRole('button', { name: /Australian Shepherd – Originalfoto/ })
+  await dog.press('Enter')
+  const modal = page.getByRole('dialog', { name: 'Foto und Zeichnung' })
+  await expect(modal).toBeVisible()
+  await page.keyboard.press('ArrowRight')
+  await expect(modal.getByRole('heading')).toHaveText('Lockenkopf')
+  const photo = modal.getByRole('img', { name: /Originalfoto/ })
+  await photo.dispatchEvent('touchstart', {
+    touches: [{ identifier: 0, clientX: 42, clientY: 106 }],
+  })
+  await photo.dispatchEvent('touchend', {
+    changedTouches: [{ identifier: 0, clientX: 195, clientY: 112 }],
+  })
+  await expect(modal.getByRole('heading')).toHaveText('Australian Shepherd')
+  expect(await modal.evaluate(e => e.scrollWidth <= e.clientWidth)).toBe(true)
+  await modal.getByLabel('Porträt schließen').click()
+  await expect(dog).toBeFocused()
+  await dog.press('Space')
+  await expect(modal).toBeVisible()
+  await page.mouse.click(2, 2)
+  await expect(modal).toBeHidden()
+})
+
+test('Der Logo-Hund reagiert auf Klicks und respektiert reduzierte Bewegung', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-19T13:00:00+01:00'))
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/#landschaft')
+  const dog = page.locator('.picnic-dog .scout-trigger')
+  await expect(dog.locator('[data-hat="christmas"]')).toBeVisible()
+  await dog.hover()
+  await dog.click()
+  await expect(dog).toHaveAttribute('data-greeting', 'peek')
+  const names = await dog.evaluate(el =>
+    el
+      .getAnimations({ subtree: true })
+      .map(a => (a instanceof CSSAnimation ? a.animationName : '')),
+  )
+  expect(names).toEqual(expect.arrayContaining(['greet-snow', 'scout-tip', 'tail-wag', 'resting']))
+  await expect(dog).not.toHaveAttribute('data-greeting')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await dog.press('Enter')
+  await expect(dog.locator('.scout-eyes')).toHaveCSS('opacity', '1')
+  expect(await dog.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0)
+  await expect(dog.locator('.scout-eyes')).toHaveCSS('opacity', '0')
+  await expect(page.locator('header .nav-brand')).toHaveAttribute('href', '/#hero')
+})

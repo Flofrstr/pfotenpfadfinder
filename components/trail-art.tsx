@@ -77,7 +77,6 @@ export function DogDivider({ className, mail = false }: { className?: string; ma
   if (mail) {
     return (
       <div
-        aria-hidden="true"
         className={cn(
           'mail-divider pointer-events-none relative mt-5 overflow-clip bg-[linear-gradient(to_top,var(--meadow)_0_4px,transparent_4px)]',
           className,
@@ -85,6 +84,7 @@ export function DogDivider({ className, mail = false }: { className?: string; ma
       >
         {/* The flat centre aligns with the paws at 135/180 of the illustration. */}
         <svg
+          aria-hidden="true"
           viewBox="0 0 1440 74"
           preserveAspectRatio="none"
           className="absolute bottom-0 left-1/2 h-1/4 w-full min-w-[66rem] -translate-x-1/2 fill-meadow"
@@ -97,13 +97,13 @@ export function DogDivider({ className, mail = false }: { className?: string; ma
   }
   return (
     <div
-      aria-hidden="true"
       className={cn(
         'pointer-events-none relative mt-6 h-[clamp(7.5rem,11vw,12rem)] text-grass',
         className,
       )}
     >
       <svg
+        aria-hidden="true"
         viewBox="0 0 1440 74"
         preserveAspectRatio="none"
         className="absolute bottom-0 h-[55%] w-full fill-current"

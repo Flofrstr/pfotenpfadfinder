@@ -1,5 +1,6 @@
 'use client'
 
+import { useGreeting } from '@/components/scout-greeting'
 import { usePathname } from 'next/navigation'
 import { previewLink } from '@/lib/hero-variants'
 import Link from 'next/link'
@@ -16,6 +17,7 @@ interface FooterProps {
 
 export function Footer({ children, initialYear }: FooterProps) {
   const pathname = usePathname()
+  const greeting = useGreeting()
   const { today } = useScene()
   const currentYear = today.slice(0, 4) || initialYear
   return (
@@ -25,6 +27,7 @@ export function Footer({ children, initialYear }: FooterProps) {
           prefetch={false}
           href={previewLink(pathname, '/#hero')}
           aria-label="Pfotenpfadfinder – Startseite"
+          {...greeting}
         >
           {children}
         </Link>

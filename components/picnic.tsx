@@ -1,3 +1,4 @@
+import { ScoutGreeting } from '@/components/scout-greeting'
 import { PicnicHat, SeasonArt } from '@/components/season-art'
 import { useId } from 'react'
 import { ScoutHatDrawing, ScoutLogoDrawing } from '@/components/brand'
@@ -47,8 +48,9 @@ function PicnicDog() {
   return (
     <svg
       shapeRendering="geometricPrecision"
-      aria-hidden="true"
-      className="picnic-dog relative mb-[2%] max-h-[92%] w-[57%] self-end text-ink sm:mb-[1%] sm:h-[95%] sm:w-auto sm:max-w-[48%]"
+      role="group"
+      aria-label="Picknick"
+      className="picnic-dog relative mb-[2%] max-h-[92%] w-[57%] self-end overflow-visible text-ink sm:mb-[1%] sm:h-[95%] sm:w-auto sm:max-w-[48%]"
       viewBox="0 0 340 166"
       fill="none"
       stroke="currentColor"
@@ -78,55 +80,65 @@ function PicnicDog() {
           d="M25 149l-3 6m14-8-3 7m13-8-2 6m13-7-2 6m12-7v6m12-7v6m13-7v6m12-6v5m12-5v5m12-5v5m13-4v5m13-3v5m13-4v6m13-6v6m12-6 2 6m10-6 2 5m10-6 2 6m9-7 2 5m10-6 2 5m9-8 3 6m9-7 3 6m8-8 3 6m9-8 3 5m9-5 3 5"
           strokeWidth="2"
         />
-        <g className="picnic-tail">
-          <path
-            d="M229 86C260 104 278 89 292 69Q304 53 308 67C313 100 265 117 235 108Z"
-            className="fill-scout-coat"
-          />
-          <path
-            d="M279 87Q288 78 295 69Q303 56 307 69Q308 83 293 95L292 90L284 93L284 88Z"
-            className="fill-paper"
-            stroke="none"
-          />
-          <path
-            d="M276 91L286 84L285 88Q295 86 301 78Q299 94 283 99L284 94Z"
-            className="fill-scout-tan"
-            stroke="none"
-          />
-        </g>
-        <path
-          className="fill-scout-coat"
-          d="M87 98C107 72 133 65 163 73C192 80 226 53 251 78C282 108 248 128 221 127L158 126Q114 123 87 98Z"
-        />
-        <path
-          className="fill-scout-tan"
-          stroke="none"
-          d="M136 99Q147 102 154 96L153 103Q162 105 174 102L170 106Q185 106 199 96L205 121L194 125L149 125Z"
-        />
-        <path d="M154 102Q162 114 150 125" strokeWidth="2.4" />
-        <path
-          className="fill-paper"
-          d="M214 84Q186 93 194 112C161 106 164 129 182 128L228 126C252 120 259 100 245 86"
-          stroke="none"
-        />
-        <path
-          className="fill-scout-tan"
-          stroke="none"
-          d="M204 90C218 72 229 81 240 86L237 79Q250 81 257 98Q259 108 246 117Q230 126 217 111Q201 106 211 93Z"
-        />
-        <path
-          d="M194 112C161 106 164 129 182 128L228 126M194 112Q186 99 203 89M178 127l-1-6m8 6-1-5m43-1q17-4 18-17m-11 9 6-8M316 67l6-11m0 22 9-7"
-          strokeWidth="2.3"
-        />
-        <g transform="translate(49 10) scale(1.16)" strokeWidth="2.45">
-          <ScoutLogoDrawing
-            hat={
-              <PicnicHat>
-                <ScoutHatDrawing />
-              </PicnicHat>
-            }
-          />
-        </g>
+        <ScoutGreeting>
+          <g className="picnic-tail">
+            <path
+              d="M229 86C260 104 278 89 292 69Q304 53 308 67C313 100 265 117 235 108Z"
+              className="fill-scout-coat"
+            />
+            <path
+              d="M279 87Q288 78 295 69Q303 56 307 69Q308 83 293 95L292 90L284 93L284 88Z"
+              className="fill-paper"
+              stroke="none"
+            />
+            <path
+              d="M276 91L286 84L285 88Q295 86 301 78Q299 94 283 99L284 94Z"
+              className="fill-scout-tan"
+              stroke="none"
+            />
+          </g>
+          <g className="picnic-breath">
+            <path
+              className="fill-scout-coat"
+              d="M87 98C107 72 133 65 163 73C192 80 226 53 251 78C282 108 248 128 221 127L158 126Q114 123 87 98Z"
+            />
+            <path
+              className="fill-scout-tan"
+              stroke="none"
+              d="M136 99Q147 102 154 96L153 103Q162 105 174 102L170 106Q185 106 199 96L205 121L194 125L149 125Z"
+            />
+            <path d="M154 102Q162 114 150 125" strokeWidth="2.4" />
+            <path
+              className="fill-paper"
+              d="M214 84Q186 93 194 112C161 106 164 129 182 128L228 126C252 120 259 100 245 86"
+              stroke="none"
+            />
+            <path
+              className="fill-scout-tan"
+              stroke="none"
+              d="M204 90C218 72 229 81 240 86L237 79Q250 81 257 98Q259 108 246 117Q230 126 217 111Q201 106 211 93Z"
+            />
+            <path
+              d="M194 112C161 106 164 129 182 128L228 126M194 112Q186 99 203 89M178 127l-1-6m8 6-1-5m43-1q17-4 18-17m-11 9 6-8"
+              strokeWidth="2.3"
+            />
+          </g>
+          <path d="M316 67l6-11m0 22 9-7" strokeWidth="2.3" />
+          <g transform="translate(49 10) scale(1.16)" strokeWidth="2.45">
+            <ScoutLogoDrawing
+              hat={
+                <PicnicHat>
+                  <ScoutHatDrawing />
+                </PicnicHat>
+              }
+            />
+          </g>
+          <g transform="translate(110 95)" pointerEvents="none">
+            <g className="nose-flake" stroke="var(--paper)" strokeWidth="1.5">
+              <path d="M-5 0H5M-2.5 -4.33L2.5 4.33M2.5 -4.33L-2.5 4.33" />
+            </g>
+          </g>
+        </ScoutGreeting>
         <circle cx="271" cy="119" r="16" className="fill-honey" />
         <path d="M263 109q14 1 11 21M284 116q-9-4-10-9" className="stroke-paper" />
       </g>

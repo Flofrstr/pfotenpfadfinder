@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
+import { useGreeting } from '@/components/scout-greeting'
 import { usePathname } from 'next/navigation'
 import { Menu, X, Mail } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -25,6 +26,7 @@ export function HeaderClient({ children }: { children: ReactNode }) {
   const [scrolled, setScrolled] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
+  const greeting = useGreeting()
   useEffect(() => {
     const sections =
       pathname !== '/' && !isDraft(pathname)
@@ -61,6 +63,7 @@ export function HeaderClient({ children }: { children: ReactNode }) {
             prefetch={false}
             href={previewLink(pathname, '/#hero')}
             aria-label="Pfotenpfadfinder – Startseite"
+            {...greeting}
             className="nav-brand inline-flex shrink-0"
           >
             {children}

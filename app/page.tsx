@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { PanoramaHero } from '@/components/hero-variants'
+import { PanoramaHero } from '@/components/panorama-hero'
 import { HomeContent } from '@/components/home-content'
 import { pageRobots } from '@/lib/deploy-preview'
 import { SITE_DATA } from '@/lib/site-data'

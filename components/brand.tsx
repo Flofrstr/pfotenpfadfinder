@@ -102,16 +102,19 @@ export function ScoutHead({ hat, onBody = false }: ScoutHeadProps) {
         className="fill-petal"
         strokeWidth="2.6"
       />
-      <g className="fill-scout-coat" strokeWidth="2.5">
-        <path d={outline.leftEar} />
-        <path d={outline.rightEar} />
+      <g className="scout-ears">
+        <g className="fill-scout-coat" strokeWidth="2.5">
+          <path d={outline.leftEar} />
+          <path d={outline.rightEar} />
+        </g>
+        <path
+          d="M-1 63Q7 55 17 56L13 69M92 70L89 57Q98 55 105 63"
+          className="stroke-scout-fold"
+          strokeWidth="2.1"
+        />
+        <path d="M1 65l5-3m96 4-5-3" strokeWidth="1.7" />
       </g>
-      <path
-        d="M-1 63Q7 55 17 56L13 69M92 70L89 57Q98 55 105 63"
-        className="stroke-scout-fold"
-        strokeWidth="2.1"
-      />
-      <path d="M1 65l5-3m96 4-5-3" strokeWidth="1.7" />
+      <ellipse className="scout-under-hat fill-scout-coat" cx="52" cy="51" rx="33" ry="15" />
       <path d={outline.face} className="fill-scout-coat" stroke="none" />
       <path
         className="fill-scout-tan"
@@ -132,7 +135,18 @@ export function ScoutHead({ hat, onBody = false }: ScoutHeadProps) {
       <path d="M47.4 73Q49 70.7 53 71" className="stroke-paper" strokeWidth="1.52" />
       <path d="M53 80v2.2m-6.7.6q3.5 3.3 6.7-.6q3.5 3.6 6.8.4" strokeWidth="1.85" />
       <path d="M39 76h.05m2.8 4h.05m25-4.1h.05m-2.7 3.6h.05" strokeWidth="1.85" />
-      {hat ?? <ScoutHatDrawing />}
+      <polygon
+        className="scout-under-hat fill-paper"
+        points="46,52 45,39 59,39 59,52"
+        stroke="none"
+      />
+      <g className="scout-eyes" fill="currentColor" stroke="none">
+        <ellipse cx="34" cy="62.6" rx="2.7" ry="3.35" />
+        <ellipse cx="71" cy="62.6" rx="2.7" ry="3.35" />
+        <circle className="fill-paper" cx="33.2" cy="61.4" r=".82" />
+        <circle className="fill-paper" cx="70.2" cy="61.4" r=".82" />
+      </g>
+      <g className="scout-hat">{hat ?? <ScoutHatDrawing />}</g>
     </g>
   )
 }
@@ -157,7 +171,7 @@ export function Scout({ className }: ScoutProps) {
       aria-hidden="true"
       viewBox="-10 1 126 108"
       shapeRendering="geometricPrecision"
-      className={cn('text-ink', className)}
+      className={cn('scout-logo overflow-visible text-ink', className)}
       fill="none"
       stroke="currentColor"
       strokeWidth="2.45"
@@ -166,12 +180,16 @@ export function Scout({ className }: ScoutProps) {
     >
       <g className="fill-paper stroke-paper" strokeWidth="7.5">
         <path d={outline.scarf} />
-        <path d={outline.leftEar} />
-        <path d={outline.rightEar} />
+        <g className="scout-ears">
+          <path d={outline.leftEar} />
+          <path d={outline.rightEar} />
+        </g>
         <path d={outline.face} />
-        <path d={outline.crown} />
-        <path d={outline.band} />
-        <path d={outline.brim} />
+        <g className="scout-hat">
+          <path d={outline.crown} />
+          <path d={outline.band} />
+          <path d={outline.brim} />
+        </g>
         <path d={outline.paw} transform={leftPaw} />
         <path d={outline.paw} transform={rightPaw} />
       </g>

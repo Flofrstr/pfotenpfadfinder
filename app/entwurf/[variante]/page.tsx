@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation'
 import { HeroSection } from '@/components/hero-section'
 import { DogCollage } from '@/components/dog-collage'
 import { HomeContent } from '@/components/home-content'
-import { AlbumCover, PortraitHero, PanoramaHero, ScrapbookHero } from '@/components/hero-variants'
+import { PanoramaHero } from '@/components/panorama-hero'
+import { AlbumCover, PortraitHero, ScrapbookHero } from '@/components/hero-variants'
 import { variants } from '@/lib/hero-variants'
 
 export const metadata: Metadata = {

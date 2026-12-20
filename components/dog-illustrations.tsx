@@ -1,3 +1,5 @@
+import { ScoutGreeting } from '@/components/scout-greeting'
+import { DogPortrait } from '@/components/dog-portrait'
 import type { ReactNode } from 'react'
 import { ScoutBackpack, ScoutHead } from '@/components/brand'
 import { Eye, Nose } from '@/components/dog-features'
@@ -15,8 +17,9 @@ function Illustration({ className, viewBox, children }: IllustrationProps) {
   return (
     <svg
       shapeRendering="geometricPrecision"
-      aria-hidden="true"
-      className={cn('ink-drawing text-ink', className)}
+      role="group"
+      aria-label="Hundezeichnungen"
+      className={cn('ink-drawing overflow-visible text-ink', className)}
       viewBox={viewBox}
       fill="none"
       stroke="currentColor"
@@ -36,63 +39,71 @@ export function TrailScout({ className }: DrawingProps) {
   return (
     <Illustration viewBox="0 0 363 215" className={className}>
       <path d="M289 185h29" strokeWidth="2.8" />
-      <path className="fill-scout-coat" stroke="none" d={tail} />
-      <path
-        stroke="none"
-        className="fill-paper"
-        d="M97 118C93 108 103 98 108 111Q109 118 114 121Q107 120 103 126Q99 123 97 118Z"
-      />
-      <path d="M98 123Q100 119 105 120L111 123L104 129Z" className="fill-scout-tan" stroke="none" />
-      <path d={tail} fill="none" />
-      <path d="M89 114Q85 104 94 96M81 109q-1-8 5-15" strokeWidth="2.6" />
-      {/* Far legs pass behind the belly and the two nearer limbs. */}
-      <path
-        d="M151 145Q164 174 176 188C188 186 194 199 184 200H171Q165 200 161 193L133 161ZM226 141Q236 157 214 189C225 187 230 199 221 200H206Q198 200 201 193Q205 175 206 149Z"
-        className="fill-paper"
-      />
-      <path
-        className="fill-scout-tan"
-        stroke="none"
-        d="M142 166L155 153L168 179Q160 174 156 185ZM205 179L208 154L218 158L221 169Q210 169 205 179Z"
-      />
-      <path className="fill-paper" stroke="none" d={body} />
-      <path
-        className="fill-scout-tan"
-        stroke="none"
-        d="M116 162Q118 137 130 127L151 139L151 161Q140 169 126 172L121 170L109 172ZM158 143L197 116L211 119L222 152Q219 167 231 181Q214 170 204 160Q181 166 157 164Z"
-      />
-      <path
-        className="fill-scout-coat"
-        stroke="none"
-        d="M117 157Q118 120 147 111C175 102 199 109 206 77L234 84C225 104 229 125 213 143L209 139L201 148L189 141L184 151L165 141Q146 146 136 153L132 150Z"
-      />
-      <path d={body} fill="none" />
-      <path
-        d="M149 143Q158 160 137 172M202 143Q201 156 209 167M237 143L231 151M110 198l-2-4M182 199l-2-5M217 199l-1-4M262 193l-3-5"
-        strokeWidth="2.5"
-      />
-      {/* The breast strap crosses the chest above the front leg. The belly band sits behind it. */}
-      <g strokeWidth="2.65">
+      <ScoutGreeting>
+        <g className="trail-tail">
+          <path className="fill-scout-coat" stroke="none" d={tail} />
+          <path
+            stroke="none"
+            className="fill-paper"
+            d="M97 118C93 108 103 98 108 111Q109 118 114 121Q107 120 103 126Q99 123 97 118Z"
+          />
+          <path
+            d="M98 123Q100 119 105 120L111 123L104 129Z"
+            className="fill-scout-tan"
+            stroke="none"
+          />
+          <path d={tail} fill="none" />
+          <path d="M89 114Q85 104 94 96M81 109q-1-8 5-15" strokeWidth="2.6" />
+        </g>{' '}
+        {/* Far legs pass behind the belly and the two nearer limbs. */}
         <path
-          className="fill-rosewood"
-          d="M175 136L189 136Q188 152 194 165L182 167Q175 154 175 136Z"
+          d="M151 145Q164 174 176 188C188 186 194 199 184 200H171Q165 200 161 193L133 161ZM226 141Q236 157 214 189C225 187 230 199 221 200H206Q198 200 201 193Q205 175 206 149Z"
+          className="fill-paper"
         />
         <path
-          className="fill-rosewood"
-          d="M171 110C195 104 212 129 244 127L239 139C210 140 198 119 173 124Z"
+          className="fill-scout-tan"
+          stroke="none"
+          d="M142 166L155 153L168 179Q160 174 156 185ZM205 179L208 154L218 158L221 169Q210 169 205 179Z"
         />
-        <path className="fill-honey" d="M199 112L207 116L201 128L193 124Z" strokeWidth="2" />
-        <path d="M211 125l8 3m4 1 4 1" className="stroke-petal" strokeWidth="1.7" />
-      </g>
-      <g
-        transform="translate(162 126) rotate(-8) scale(.93) translate(-221 -171)"
-        strokeWidth="3.3"
-      >
-        <ScoutBackpack />
-      </g>
-      <g transform="translate(173 3) scale(1.13) rotate(4 53 73)" strokeWidth="2.7">
-        <ScoutHead onBody />
-      </g>
+        <path className="fill-paper" stroke="none" d={body} />
+        <path
+          className="fill-scout-tan"
+          stroke="none"
+          d="M116 162Q118 137 130 127L151 139L151 161Q140 169 126 172L121 170L109 172ZM158 143L197 116L211 119L222 152Q219 167 231 181Q214 170 204 160Q181 166 157 164Z"
+        />
+        <path
+          className="fill-scout-coat"
+          stroke="none"
+          d="M117 157Q118 120 147 111C175 102 199 109 206 77L234 84C225 104 229 125 213 143L209 139L201 148L189 141L184 151L165 141Q146 146 136 153L132 150Z"
+        />
+        <path d={body} fill="none" />
+        <path
+          d="M149 143Q158 160 137 172M202 143Q201 156 209 167M237 143L231 151M110 198l-2-4M182 199l-2-5M217 199l-1-4M262 193l-3-5"
+          strokeWidth="2.5"
+        />
+        {/* The breast strap crosses the chest above the front leg. The belly band sits behind it. */}
+        <g strokeWidth="2.65">
+          <path
+            className="fill-rosewood"
+            d="M175 136L189 136Q188 152 194 165L182 167Q175 154 175 136Z"
+          />
+          <path
+            className="fill-rosewood"
+            d="M171 110C195 104 212 129 244 127L239 139C210 140 198 119 173 124Z"
+          />
+          <path className="fill-honey" d="M199 112L207 116L201 128L193 124Z" strokeWidth="2" />
+          <path d="M211 125l8 3m4 1 4 1" className="stroke-petal" strokeWidth="1.7" />
+        </g>
+        <g
+          transform="translate(162 126) rotate(-8) scale(.93) translate(-221 -171)"
+          strokeWidth="3.3"
+        >
+          <ScoutBackpack />
+        </g>
+        <g transform="translate(173 3) scale(1.13) rotate(4 53 73)" strokeWidth="2.7">
+          <ScoutHead onBody />
+        </g>
+      </ScoutGreeting>{' '}
       <g transform="translate(10 0) rotate(-16 318 67)">
         <path
           className="fill-petal"
@@ -106,71 +117,77 @@ export function TrailScout({ className }: DrawingProps) {
         />
       </g>
       {/* The wiry black-and-tan dachshund from the bottom row of the panorama. */}
-      <g data-dog="rauchhaar" strokeWidth="3" transform="translate(4 126)">
-        <path className="fill-coat-black" d="M25 51Q3 45 4 25Q9 21 11 31Q15 40 27 41Z" />
-        <path d="M5 16L4 10M13 17L16 9" strokeWidth="2.3" />
-        <path
-          className="fill-coat-cocoa"
-          d="M23 51Q24 62 32 68C32 78 39 77 43 76Q48 76 46 72Q45 69 41 68L38 53ZM56 49L52 72Q50 78 55 78H61C65 78 62 72 60 71L65 53Z"
-        />
-        <path
-          className="fill-coat-black"
-          d="M49 22C52 54 34 31 19 42Q11 46 14 60L9 73Q6 81 23 78L30 64Q41 67 57 64Q65 67 72 76L82 72L72 58Q79 43 77 30Z"
-        />
-        <path
-          className="fill-coat-ginger"
-          d="M12 68L23 72Q30 79 21 80L9 79Q6 76 12 68ZM67 70Q75 66 82 70Q91 79 79 79L72 79Z"
-        />
-        <path
-          d="M24 52Q34 52 28 65M17 49Q20 42 31 44"
-          className="stroke-coat-smoke"
-          strokeWidth="2"
-        />
-        <path
-          d="M20 79l-1-4m-4 4-1-3M42 76l-1-3M59 77l-1-3M82 78l-2-3m-3 4-1-4"
-          strokeWidth="1.7"
-        />
-        <path d="M42 40Q41 55 54 65M51 40L42 46" className="stroke-paper" strokeWidth="2.4" />
-        <path
-          className="fill-paper"
-          d="M55 39Q60 47 64 59L67 54L70 57Q75 51 74 40Z"
-          stroke="none"
-        />
-        <g transform="translate(27 -11) scale(.38)" strokeWidth="7.5">
+      <DogPortrait dog="rauchhaar">
+        <g strokeWidth="3" transform="translate(4 126)">
+          <path className="fill-coat-black" d="M25 51Q3 45 4 25Q9 21 11 31Q15 40 27 41Z" />
+          <path d="M5 16L4 10M13 17L16 9" strokeWidth="2.3" />
           <path
-            className="fill-coat-black"
-            d="M37 67Q39 35 65 32L59 27Q72 20 85 25L83 19L106 24Q140 19 151 43L150 95L131 129L59 129L40 95Z"
+            className="fill-coat-cocoa"
+            d="M23 51Q24 62 32 68C32 78 39 77 43 76Q48 76 46 72Q45 69 41 68L38 53ZM56 49L52 72Q50 78 55 78H61C65 78 62 72 60 71L65 53Z"
           />
           <path
             className="fill-coat-black"
-            d="M60 38Q24 35 17 81Q5 119 23 110Q45 109 52 68M141 42C179 52 191 75 174 114Q151 132 145 87L143 68"
-          />
-          <path
-            className="stroke-coat-smoke"
-            strokeWidth="5.6"
-            d="M26 94Q22 73 38 56M36 88l4-16M160 65Q174 84 163 103M112 41l-6 28M88 37l4 24"
+            d="M49 22C52 54 34 31 19 42Q11 46 14 60L9 73Q6 81 23 78L30 64Q41 67 57 64Q65 67 72 76L82 72L72 58Q79 43 77 30Z"
           />
           <path
             className="fill-coat-ginger"
-            d="M77 81L64 94L65 86Q48 98 50 119L46 127L56 125L58 140L63 134L73 150L79 146L92 160L95 154L110 161L111 151L122 153L125 141L133 146L135 130L141 133L137 107L140 108Q131 83 117 82L106 97L82 98Z"
-            strokeWidth="5.4"
+            d="M12 68L23 72Q30 79 21 80L9 79Q6 76 12 68ZM67 70Q75 66 82 70Q91 79 79 79L72 79Z"
           />
-          <path className="fill-coat-smoke" d="M80 82Q94 71 110 82L120 106L70 106Z" stroke="none" />
           <path
-            className="fill-coat-wheat"
+            d="M24 52Q34 52 28 65M17 49Q20 42 31 44"
+            className="stroke-coat-smoke"
+            strokeWidth="2"
+          />
+          <path
+            d="M20 79l-1-4m-4 4-1-3M42 76l-1-3M59 77l-1-3M82 78l-2-3m-3 4-1-4"
+            strokeWidth="1.7"
+          />
+          <path d="M42 40Q41 55 54 65M51 40L42 46" className="stroke-paper" strokeWidth="2.4" />
+          <path
+            className="fill-paper"
+            d="M55 39Q60 47 64 59L67 54L70 57Q75 51 74 40Z"
             stroke="none"
-            d="M52 50Q64 31 80 46L77 50L66 48L56 54ZM114 48Q123 36 142 47L136 48L137 53L126 47Z"
           />
-          <Eye x={70} y={62} r={8.3} rim="amber" angle={-4} />
-          <Eye x={126} y={64} r={8.4} rim="amber" angle={4} />
-          <path
-            d="M67 106l-5 12m14-4-3 15m46-19 4 13m-10 5 1 11m-30-10-2 9M78 120Q94 125 111 121"
-            strokeWidth="4.3"
-            className="stroke-coat-cocoa"
-          />
-          <Nose x={94} y={105} scale={1.6} />
+          <g transform="translate(27 -11) scale(.38)" strokeWidth="7.5">
+            <path
+              className="fill-coat-black"
+              d="M37 67Q39 35 65 32L59 27Q72 20 85 25L83 19L106 24Q140 19 151 43L150 95L131 129L59 129L40 95Z"
+            />
+            <path
+              className="fill-coat-black"
+              d="M60 38Q24 35 17 81Q5 119 23 110Q45 109 52 68M141 42C179 52 191 75 174 114Q151 132 145 87L143 68"
+            />
+            <path
+              className="stroke-coat-smoke"
+              strokeWidth="5.6"
+              d="M26 94Q22 73 38 56M36 88l4-16M160 65Q174 84 163 103M112 41l-6 28M88 37l4 24"
+            />
+            <path
+              className="fill-coat-ginger"
+              d="M77 81L64 94L65 86Q48 98 50 119L46 127L56 125L58 140L63 134L73 150L79 146L92 160L95 154L110 161L111 151L122 153L125 141L133 146L135 130L141 133L137 107L140 108Q131 83 117 82L106 97L82 98Z"
+              strokeWidth="5.4"
+            />
+            <path
+              className="fill-coat-smoke"
+              d="M80 82Q94 71 110 82L120 106L70 106Z"
+              stroke="none"
+            />
+            <path
+              className="fill-coat-wheat"
+              stroke="none"
+              d="M52 50Q64 31 80 46L77 50L66 48L56 54ZM114 48Q123 36 142 47L136 48L137 53L126 47Z"
+            />
+            <Eye x={70} y={62} r={8.3} rim="amber" angle={-4} />
+            <Eye x={126} y={64} r={8.4} rim="amber" angle={4} />
+            <path
+              d="M67 106l-5 12m14-4-3 15m46-19 4 13m-10 5 1 11m-30-10-2 9M78 120Q94 125 111 121"
+              strokeWidth="4.3"
+              className="stroke-coat-cocoa"
+            />
+            <Nose x={94} y={105} scale={1.6} />
+          </g>
         </g>
-      </g>
+      </DogPortrait>
       <path strokeWidth="2.6" d="M93 204l41-1m140-4 14 2" />
     </Illustration>
   )
@@ -184,7 +201,7 @@ export function SleepyDog({ className }: DrawingProps) {
         className="fill-petal"
       />
       <path d="M19 97q2 5 10 5m199-1 8-3M86 104l39-1m5 0h8" strokeWidth="2.3" />
-      <g data-dog="schlappohren">
+      <DogPortrait dog="schlappohren">
         <path
           className="fill-coat-wheat"
           d="M72 76C100 27 171 10 219 46Q242 66 228 86C206 105 170 95 109 95Z"
@@ -274,7 +291,7 @@ export function SleepyDog({ className }: DrawingProps) {
           className="fill-paper"
         />
         <path d="M62 101q-2-5 2-8m6 8q-1-5 2-7" strokeWidth="2.4" />
-      </g>
+      </DogPortrait>
       <path d="M25 37l10-4-7 12 11-2M39 19l12-3-6 14 11-2M60 6l12 1-11 12 12 1" strokeWidth="3.1" />
     </Illustration>
   )
@@ -298,7 +315,7 @@ export function PostDog({ className }: DrawingProps) {
       {/* The top of the meadow is at y=135. The letter and paws hang over it. */}
       <g strokeWidth="3.4">
         {/* The pair on the left side of the panorama, nose to nose with the camera. */}
-        <g data-dog="weiss">
+        <DogPortrait dog="weiss">
           <path
             className="fill-paper"
             d="M60 135C58 118 67 106 75 101C84 94 87 80 87 66L149 58C147 79 150 89 161 97C180 105 187 118 188 135"
@@ -429,9 +446,9 @@ export function PostDog({ className }: DrawingProps) {
           </g>
           <LetterPaw transform="translate(78 136) rotate(-8)" />
           <LetterPaw transform="translate(174 135) rotate(9)" />
-        </g>
+        </DogPortrait>
 
-        <g data-dog="stehohren">
+        <DogPortrait dog="stehohren">
           <path
             className="fill-coat-chestnut"
             d="M234 135C236 118 244 112 249 104Q256 93 251 69L295 57C301 68 303 88 314 99Q335 110 334 135"
@@ -523,7 +540,7 @@ export function PostDog({ className }: DrawingProps) {
           </g>
           <LetterPaw transform="translate(246 136) rotate(-6) scale(.81)" />
           <LetterPaw transform="translate(316 136) rotate(7) scale(.83)" />
-        </g>
+        </DogPortrait>
         <path
           className="fill-petal"
           d="M200 31C195 27 185 21 186 14Q188 8 196 13C200 6 208 7 208 14Q208 22 200 31Z"
@@ -552,7 +569,7 @@ export function FetchDogs({ className }: DrawingProps) {
   return (
     <Illustration viewBox="0 0 560 158" className={className}>
       {/* The pair in the tilted print just above the dachshunds. */}
-      <g data-dog="wald">
+      <DogPortrait dog="wald">
         <path className="fill-coat-black" d="M92 80C52 66 66 32 41 36C51 49 34 83 84 96Z" />
         <path
           d="M49 61Q44 54 44 39Q53 37 57 53L54 50L55 60L52 57L52 63Z"
@@ -639,7 +656,7 @@ export function FetchDogs({ className }: DrawingProps) {
           />
           <Nose x={87} y={86} scale={1.08} />
         </g>
-      </g>
+      </DogPortrait>
       <g transform="rotate(-24 291 68)">
         <circle cx="291" cy="68" r="15" className="fill-honey" />
         <path
@@ -649,7 +666,7 @@ export function FetchDogs({ className }: DrawingProps) {
         />
       </g>
       <path d="M262 61l-7 4m10 7-7 6m14-34-4-10m21 5 1-11" strokeWidth="3.2" />
-      <g data-dog="fuchs">
+      <DogPortrait dog="fuchs">
         <path
           className="fill-coat-ginger"
           d="M475 64Q510 61 532 33L531 40L539 33Q547 54 531 64L539 63Q513 90 485 77Z"
@@ -731,7 +748,7 @@ export function FetchDogs({ className }: DrawingProps) {
           <path d="M101 90l1 7M84 90h.1M114 89h.1" strokeWidth="3" />
           <Nose x={102} y={85} scale={0.88} pink />
         </g>
-      </g>
+      </DogPortrait>
     </Illustration>
   )
 }

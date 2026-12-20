@@ -1,3 +1,4 @@
+import { ScoutGreeting } from '@/components/scout-greeting'
 import type { ReactNode } from 'react'
 import { ScoutLogoDrawing } from '@/components/brand'
 import { AboutSection } from '@/components/about-section'
@@ -48,7 +49,9 @@ export function HomeContent({ hero, albumCover }: HomeContentProps) {
       <ServicesSection
         mascot={
           <g data-puppy="" transform="translate(245 -1) scale(.96)" strokeWidth="2.45">
-            <ScoutLogoDrawing />
+            <ScoutGreeting>
+              <ScoutLogoDrawing />
+            </ScoutGreeting>
           </g>
         }
       />

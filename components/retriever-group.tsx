@@ -1,3 +1,4 @@
+import { DogPortrait } from '@/components/dog-portrait'
 import { Eye, Nose } from '@/components/dog-features'
 import { MeadowEdge } from '@/components/picnic'
 
@@ -435,8 +436,10 @@ function SunBather() {
 
 export function RetrieverGroup() {
   return (
-    <div aria-hidden="true" className="relative bg-background">
+    <div className="relative bg-background">
       <svg
+        role="group"
+        aria-label="Golden Retriever"
         shapeRendering="geometricPrecision"
         className="ink-drawing mx-auto block w-[96%] max-w-[50rem] text-ink sm:w-[80%] lg:w-[72%]"
         viewBox="-12 0 1024 340"
@@ -447,16 +450,30 @@ export function RetrieverGroup() {
         strokeWidth="4.65"
       >
         <g>
-          <SunBather />
-          <TaggedRetriever />
-          <UpturnedNose />
-          <HoneyRetriever />
-          <CreamRetriever />
-          <CopperRetriever />
-          <PinkNose />
+          <DogPortrait dog="sonne">
+            <SunBather />
+          </DogPortrait>
+          <DogPortrait dog="marke">
+            <TaggedRetriever />
+          </DogPortrait>
+          <DogPortrait dog="stups">
+            <UpturnedNose />
+          </DogPortrait>
+          <DogPortrait dog="honig">
+            <HoneyRetriever />
+          </DogPortrait>
+          <DogPortrait dog="creme">
+            <CreamRetriever />
+          </DogPortrait>
+          <DogPortrait dog="kupfer">
+            <CopperRetriever />
+          </DogPortrait>
+          <DogPortrait dog="rosa">
+            <PinkNose />
+          </DogPortrait>
         </g>
       </svg>
-      <MeadowEdge className="absolute inset-x-0 -bottom-1 h-[clamp(2rem,7vw,5.25rem)] [&_.picnic-flowers]:right-[4%] max-lg:[&_.picnic-flowers]:hidden" />
+      <MeadowEdge className="pointer-events-none absolute inset-x-0 -bottom-1 h-[clamp(2rem,7vw,5.25rem)] [&_.picnic-flowers]:right-[4%] max-lg:[&_.picnic-flowers]:hidden" />
     </div>
   )
 }

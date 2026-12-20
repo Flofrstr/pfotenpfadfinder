@@ -1,10 +1,12 @@
+import { ScoutGreeting } from '@/components/scout-greeting'
+import { DogPortrait } from '@/components/dog-portrait'
 import { ScoutBackpack, ScoutHead } from '@/components/brand'
 import { Eye, Nose } from '@/components/dog-features'
 
 // The red merle at the very bottom right of the panorama, looking up.
 function BlueEyes() {
   return (
-    <g data-dog="blaue-augen">
+    <DogPortrait dog="blaue-augen">
       <path
         className="fill-paper"
         d="M125 85C102 107 88 122 95 158L102 151Q97 165 101 179C78 191 86 228 115 228Q135 226 142 218Q161 209 180 218Q194 229 206 227Q229 227 234 200L222 166Q232 139 209 114L215 116Q208 99 193 86Z"
@@ -123,7 +125,7 @@ function BlueEyes() {
           />
         </g>
       </g>
-    </g>
+    </DogPortrait>
   )
 }
 
@@ -189,83 +191,85 @@ function ScoutWithPack() {
 
 function ChocolateCurls() {
   return (
-    <g data-dog="locken" transform="translate(-1 15)">
-      <path
-        className="fill-coat-cocoa"
-        d="M51 218C28 236 23 211 38 209C48 195 30 180 22 195Q8 194 11 210Q3 222 18 229Q22 243 38 240L62 238Z"
-      />
-      <path
-        className="fill-coat-cocoa"
-        d="M53 144Q55 155 48 165Q42 170 46 179Q38 181 43 192Q34 198 38 210C25 214 36 224 34 232Q33 247 50 245L57 246Q73 239 83 230Q87 233 90 230Q105 241 117 244Q124 247 126 237Q137 229 125 219Q134 208 123 203Q129 195 119 188Q125 176 114 171Q110 164 111 145Z"
-      />
-      <path d="M50 222q4-9 10-7M132 215q-10 8-7 14" strokeWidth="2.7" />
-      <path
-        className="fill-coat-cocoa"
-        d="M66 197Q57 204 61 214Q53 221 56 230C47 235 48 246 56 248Q59 255 68 252Q75 256 80 252Q86 251 84 241Q80 228 83 213M94 214Q97 226 93 237C86 248 94 257 103 253Q111 256 115 251Q128 251 121 236Q118 232 114 231Q118 220 111 213Q115 204 106 198"
-      />
-      <path d="M61 251q-1-5 2-8m7 10q-1-4 1-8m31 8q-1-5 1-9m9 8q1-4-1-8" strokeWidth="2.55" />
-      <path
-        className="fill-sage"
-        d="M49 161C65 173 98 165 111 153Q117 157 117 168C103 181 69 189 45 172Q45 166 49 161Z"
-      />
-      <circle cx="87" cy="181" r="6" className="fill-honey" strokeWidth="2.7" />
-      <g transform="translate(5 58) scale(.62)" strokeWidth="5.25">
-        {/* Off-centre muzzle, one eye under the fringe and a long curly ear. */}
+    <DogPortrait dog="locken">
+      <g transform="translate(-1 15)">
         <path
           className="fill-coat-cocoa"
-          d="M51 67Q34 61 24 79Q10 80 13 99Q-2 110 8 123Q5 146 26 143L41 136M154 55Q183 43 183 74Q205 85 194 104Q201 125 178 130Q180 152 151 156L134 152"
-        />
-        <path
-          className="fill-coat-chestnut"
-          d="M41 78Q32 61 52 50Q47 33 67 33Q66 14 88 14Q96 1 109 10Q132 2 141 21Q160 11 164 32Q180 33 177 55Q187 69 172 83Q177 101 157 111L161 126Q141 155 108 164L75 152L44 127Z"
+          d="M51 218C28 236 23 211 38 209C48 195 30 180 22 195Q8 194 11 210Q3 222 18 229Q22 243 38 240L62 238Z"
         />
         <path
           className="fill-coat-cocoa"
-          stroke="none"
-          d="M54 52Q74 37 102 63L122 67Q146 53 160 65Q176 95 147 113Q140 140 109 148L59 117L38 85Z"
+          d="M53 144Q55 155 48 165Q42 170 46 179Q38 181 43 192Q34 198 38 210C25 214 36 224 34 232Q33 247 50 245L57 246Q73 239 83 230Q87 233 90 230Q105 241 117 244Q124 247 126 237Q137 229 125 219Q134 208 123 203Q129 195 119 188Q125 176 114 171Q110 164 111 145Z"
         />
-        <path className="fill-ink" d="M111 71Q129 50 143 67Q151 83 126 86Z" stroke="none" />
-        <Eye x={135} y={73} r={8.9} rim="amber" angle={-11} />
-        <Eye x={71} y={60} r={6.6} angle={-15} />
+        <path d="M50 222q4-9 10-7M132 215q-10 8-7 14" strokeWidth="2.7" />
         <path
           className="fill-coat-cocoa"
-          d="M151 53Q167 61 161 85Q169 103 160 115Q171 130 155 144Q157 158 135 158L130 144L126 108"
+          d="M66 197Q57 204 61 214Q53 221 56 230C47 235 48 246 56 248Q59 255 68 252Q75 256 80 252Q86 251 84 241Q80 228 83 213M94 214Q97 226 93 237C86 248 94 257 103 253Q111 256 115 251Q128 251 121 236Q118 232 114 231Q118 220 111 213Q115 204 106 198"
         />
+        <path d="M61 251q-1-5 2-8m7 10q-1-4 1-8m31 8q-1-5 1-9m9 8q1-4-1-8" strokeWidth="2.55" />
         <path
-          className="fill-coat-cocoa"
-          d="M93 70Q71 57 59 71Q35 67 35 88Q20 97 37 113Q24 130 45 136Q45 159 64 154Q75 177 96 165Q109 178 123 161Q145 166 144 142Q159 129 145 115Q150 91 127 90Q122 70 93 70Z"
-          strokeWidth="4.1"
+          className="fill-sage"
+          d="M49 161C65 173 98 165 111 153Q117 157 117 168C103 181 69 189 45 172Q45 166 49 161Z"
         />
-        <path
-          className="fill-coat-chestnut"
-          d="M81 78Q97 72 102 85Q119 76 121 97Q135 98 133 119Q145 128 132 140Q126 160 114 143Q100 154 94 129Q83 123 87 108Z"
-          stroke="none"
-        />
-        <path
-          d="M54 56Q61 47 77 53Q81 38 98 51M105 34Q118 20 131 36Q143 31 152 42M113 61Q119 48 134 54M156 76l-3 15M27 92q-11 5-6 16M46 116L50 128M56 133l4 9m45-32 6 11m6-14 3 6M123 128q8 9 2 16M79 146q-1 6 6 8M138 118l4 11"
-          strokeWidth="3.6"
-          className="stroke-coat-ginger"
-        />
-        <path
-          d="M85 28q8-11 16-2M63 40q3-9 13-7M171 76q8 10 5 19M183 108l-6 12M107 74q0-12-10-12M107 96l7 6M81 108l-4 12M55 120Q66 115 76 118Q85 118 93 123M108 132l-2 9M91 130l1 7"
-          strokeWidth="3.9"
-        />
-        <g transform="rotate(13 76 92)">
-          <Nose x={76} y={92} scale={1.42} pink />
+        <circle cx="87" cy="181" r="6" className="fill-honey" strokeWidth="2.7" />
+        <g transform="translate(5 58) scale(.62)" strokeWidth="5.25">
+          {/* Off-centre muzzle, one eye under the fringe and a long curly ear. */}
+          <path
+            className="fill-coat-cocoa"
+            d="M51 67Q34 61 24 79Q10 80 13 99Q-2 110 8 123Q5 146 26 143L41 136M154 55Q183 43 183 74Q205 85 194 104Q201 125 178 130Q180 152 151 156L134 152"
+          />
+          <path
+            className="fill-coat-chestnut"
+            d="M41 78Q32 61 52 50Q47 33 67 33Q66 14 88 14Q96 1 109 10Q132 2 141 21Q160 11 164 32Q180 33 177 55Q187 69 172 83Q177 101 157 111L161 126Q141 155 108 164L75 152L44 127Z"
+          />
+          <path
+            className="fill-coat-cocoa"
+            stroke="none"
+            d="M54 52Q74 37 102 63L122 67Q146 53 160 65Q176 95 147 113Q140 140 109 148L59 117L38 85Z"
+          />
+          <path className="fill-ink" d="M111 71Q129 50 143 67Q151 83 126 86Z" stroke="none" />
+          <Eye x={135} y={73} r={8.9} rim="amber" angle={-11} />
+          <Eye x={71} y={60} r={6.6} angle={-15} />
+          <path
+            className="fill-coat-cocoa"
+            d="M151 53Q167 61 161 85Q169 103 160 115Q171 130 155 144Q157 158 135 158L130 144L126 108"
+          />
+          <path
+            className="fill-coat-cocoa"
+            d="M93 70Q71 57 59 71Q35 67 35 88Q20 97 37 113Q24 130 45 136Q45 159 64 154Q75 177 96 165Q109 178 123 161Q145 166 144 142Q159 129 145 115Q150 91 127 90Q122 70 93 70Z"
+            strokeWidth="4.1"
+          />
+          <path
+            className="fill-coat-chestnut"
+            d="M81 78Q97 72 102 85Q119 76 121 97Q135 98 133 119Q145 128 132 140Q126 160 114 143Q100 154 94 129Q83 123 87 108Z"
+            stroke="none"
+          />
+          <path
+            d="M54 56Q61 47 77 53Q81 38 98 51M105 34Q118 20 131 36Q143 31 152 42M113 61Q119 48 134 54M156 76l-3 15M27 92q-11 5-6 16M46 116L50 128M56 133l4 9m45-32 6 11m6-14 3 6M123 128q8 9 2 16M79 146q-1 6 6 8M138 118l4 11"
+            strokeWidth="3.6"
+            className="stroke-coat-ginger"
+          />
+          <path
+            d="M85 28q8-11 16-2M63 40q3-9 13-7M171 76q8 10 5 19M183 108l-6 12M107 74q0-12-10-12M107 96l7 6M81 108l-4 12M55 120Q66 115 76 118Q85 118 93 123M108 132l-2 9M91 130l1 7"
+            strokeWidth="3.9"
+          />
+          <g transform="rotate(13 76 92)">
+            <Nose x={76} y={92} scale={1.42} pink />
+          </g>
         </g>
+        <path
+          d="M49 197q-1-7 6-8M73 198q3-8 10-4M109 185q7-1 6 6M75 228q2-6 7-6M18 219q-4-8 4-11M98 206l3 2"
+          className="stroke-coat-ginger"
+          strokeWidth="2.6"
+        />
       </g>
-      <path
-        d="M49 197q-1-7 6-8M73 198q3-8 10-4M109 185q7-1 6 6M75 228q2-6 7-6M18 219q-4-8 4-11M98 206l3 2"
-        className="stroke-coat-ginger"
-        strokeWidth="2.6"
-      />
-    </g>
+    </DogPortrait>
   )
 }
 
 function Tricolour() {
   return (
-    <g data-dog="dreifarbig">
+    <DogPortrait dog="dreifarbig">
       <path
         className="fill-coat-black"
         d="M378 102C373 130 347 157 361 195Q336 223 373 228L451 222Q476 219 458 185C462 148 443 133 440 97Z"
@@ -339,13 +343,13 @@ function Tricolour() {
         />
         <Nose x={99} y={75} scale={1.6} />
       </g>
-    </g>
+    </DogPortrait>
   )
 }
 
 function LongHairedDachshund() {
   return (
-    <g data-dog="langhaar">
+    <DogPortrait dog="langhaar">
       <path
         className="fill-coat-black"
         d="M450 207Q470 193 470 173L475 178Q478 164 472 156C486 161 492 175 486 187L492 183Q482 212 454 222Z"
@@ -432,7 +436,7 @@ function LongHairedDachshund() {
           <Nose x={86} y={91} scale={2.03} />
         </g>
       </g>
-    </g>
+    </DogPortrait>
   )
 }
 
@@ -460,7 +464,8 @@ export function DogPack({ className }: { className?: string }) {
     <svg
       shapeRendering="geometricPrecision"
       viewBox="0 0 500 285"
-      aria-hidden="true"
+      role="group"
+      aria-label="Hundezeichnungen"
       fill="none"
       stroke="currentColor"
       strokeWidth="3.7"
@@ -470,7 +475,9 @@ export function DogPack({ className }: { className?: string }) {
     >
       <g>
         <BlueEyes />
-        <ScoutWithPack />
+        <ScoutGreeting>
+          <ScoutWithPack />
+        </ScoutGreeting>
         <ChocolateCurls />
         <Tricolour />
         <LongHairedDachshund />

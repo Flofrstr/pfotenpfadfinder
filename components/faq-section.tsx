@@ -21,6 +21,9 @@ export function FAQSection() {
           </p>
 
           <DogPack className="dog-pack mx-auto mt-7 w-full max-w-[23rem] text-ink md:mx-0" />
+          <p className="mx-auto mt-1 max-w-[23rem] text-center font-note text-[1.4rem] leading-tight font-bold text-fern md:mx-0">
+            Tipp auf die Hunde für ihre Fotos.
+          </p>
         </div>
         <div className="border-t border-foreground/30">
           {FAQ_CATEGORIES.map(category => (

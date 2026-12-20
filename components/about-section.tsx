@@ -55,6 +55,9 @@ export function AboutSection() {
               ))}
             </dl>
             <TrailScout className="mx-auto mt-10 w-[80%] max-w-[21rem] md:mt-16" />
+            <p className="mt-1 text-center font-note text-[1.4rem] leading-tight font-bold text-fern">
+              Tipp auf den Dackel für sein Foto!
+            </p>
           </div>
           <div className="space-y-9">
             {/* Geschichte */}
