@@ -201,16 +201,11 @@ function ContactForm({ name }: ContactFormProps) {
                 Ich habe die{' '}
                 <a href="/datenschutz" target="_blank" rel="noopener noreferrer">
                   Datenschutzerklärung
-                </a>
-                {!isMuzzleForm && (
-                  <>
-                    {' '}
-                    und die{' '}
-                    <a href="/agb" target="_blank" rel="noopener noreferrer">
-                      AGB für die Hundebetreuung
-                    </a>
-                  </>
-                )}{' '}
+                </a>{' '}
+                und die{' '}
+                <a href="/agb" target="_blank" rel="noopener noreferrer">
+                  AGB
+                </a>{' '}
                 gelesen.
               </label>
             </div>

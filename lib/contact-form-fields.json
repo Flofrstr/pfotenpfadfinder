@@ -127,18 +127,8 @@
     "required": true
   },
   {
-    "form": "contact",
     "name": "datenschutz_agb",
-    "label": "Datenschutzerklärung und AGB für die Hundebetreuung",
-    "type": "checkbox",
-    "value": "gelesen",
-    "autoComplete": "off",
-    "required": true
-  },
-  {
-    "form": "maulkorbberatung",
-    "name": "datenschutz",
-    "label": "Datenschutzerklärung",
+    "label": "Datenschutzerklärung und AGB",
     "type": "checkbox",
     "value": "gelesen",
     "autoComplete": "off",

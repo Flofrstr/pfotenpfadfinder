@@ -25,8 +25,6 @@ function advice() {
   const data = new FormData()
   for (const [key, value] of Object.entries(common)) data.set(key, value)
   data.set('form-name', 'maulkorbberatung')
-  data.delete('datenschutz_agb')
-  data.set('datenschutz', 'gelesen')
   for (const key of ['schnauzenlaenge', 'schnauzenbreite', 'kopfbreite', 'schnauzenumfang']) {
     data.set(key, '12,5')
   }
@@ -83,7 +81,7 @@ describe('Formularannahme am Netlify-Edge', () => {
       next: async forwarded => {
         expect(forwarded.headers.get('content-type')).toMatch(/^multipart\/form-data; boundary=/)
         const form = await forwarded.formData()
-        expect(form.get('datenschutz')).toBe('gelesen')
+        expect(form.get('datenschutz_agb')).toBe('gelesen')
         expect(form.get('schnauzenlaenge')).toBe('12,5')
         for (const key of ['foto_vorne', 'foto_oben', 'foto_seite']) {
           expect(form.get(key)).toMatchObject({ name: key + '.jpg', type: 'image/jpeg' })
@@ -127,10 +125,11 @@ describe('Formularannahme am Netlify-Edge', () => {
   })
 
   it.each([
-    ['datenschutz_agb', care],
-    ['datenschutz', advice],
-  ] as const)('prüft das Pflichtfeld %s vor der Weitergabe', async (key, makeBody) => {
+    ['Betreuung', care],
+    ['Maulkorbberatung', advice],
+  ] as const)('prüft die Lesebestätigung bei %s vor der Weitergabe', async (_, makeBody) => {
     expect.hasAssertions()
+    const key = 'datenschutz_agb'
     const body = makeBody()
     body.delete(key)
     await denied(request(body), 422)

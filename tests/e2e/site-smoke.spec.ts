@@ -372,22 +372,33 @@ test('AGB sind per Footer erreichbar, verlinken alle Abschnitte und bieten das P
   expect(await file.failure()).toBeNull()
 })
 
-test('Leselinks erhalten die Eingaben und bestätigen das Pflichtfeld nicht', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/#kontakt')
-  const form = page.getByRole('form', { name: 'Betreuung', exact: true })
-  const name = form.getByRole('textbox', { name: 'Name', exact: true })
-  await name.fill('Muster')
-  for (const path of ['/datenschutz', '/agb']) {
-    const popup = page.waitForEvent('popup')
-    await form.locator('a[href="' + path + '"]').click()
-    const info = await popup
-    await expect(info).toHaveURL(new URL(path, page.url()).href)
-    await info.close()
-    await expect(form.getByRole('checkbox')).not.toBeChecked()
-    await expect(name).toHaveValue('Muster')
-  }
-})
+for (const [service, url] of [
+  ['Betreuung', '/#kontakt'],
+  ['Maulkorbberatung', '/maulkorbberatung#kontakt'],
+] as const) {
+  test(`Leselinks bei ${service} erhalten die Eingaben und bestätigen das Pflichtfeld nicht`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(url)
+    const form = page.getByRole('form', { name: service, exact: true })
+    await expect(form.getByRole('link', { name: 'AGB', exact: true })).toHaveAttribute(
+      'href',
+      '/agb',
+    )
+    const name = form.getByRole('textbox', { name: 'Name', exact: true })
+    await name.fill('Muster')
+    for (const path of ['/datenschutz', '/agb']) {
+      const popup = page.waitForEvent('popup')
+      await form.locator('a[href="' + path + '"]').click()
+      const info = await popup
+      await expect(info).toHaveURL(new URL(path, page.url()).href)
+      await info.close()
+      await expect(form.getByRole('checkbox')).not.toBeChecked()
+      await expect(name).toHaveValue('Muster')
+    }
+  })
+}
 
 test('Rechtstexte bleiben bei 320 Pixeln ohne seitliches Scrollen lesbar', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
