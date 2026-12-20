@@ -47,9 +47,12 @@ export function Footer({ children, initialYear }: FooterProps) {
           </Link>
         </nav>
         <div className="flex flex-wrap items-center justify-center gap-3 text-center">
-          <span className="text-muted-foreground">
-            © {currentYear} Pfotenpfadfinder. Alle Rechte vorbehalten.
-          </span>
+          <div className="space-y-1 text-balance text-muted-foreground xl:text-left">
+            <p>© {currentYear} Pfotenpfadfinder. Alle Rechte vorbehalten.</p>
+            <p className="text-xs">
+              Google-Bewertungen: Stand <time dateTime="2026-12">Dezember 2026</time>
+            </p>
+          </div>
           <ModeToggle />
           <Button asChild size="icon" variant="outline">
             <a href="#main-content" aria-label="Zum Seitenanfang">
