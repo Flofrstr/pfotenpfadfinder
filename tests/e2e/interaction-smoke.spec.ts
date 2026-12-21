@@ -152,7 +152,7 @@ test('Preisübersicht, Rechner und Carousel sind verständlich bedienbar', async
   await expect(careCard.locator('data')).toHaveText(['52,5', '60'])
   await expect(trialCard.locator('data')).toHaveText(['25', '45', '50'])
   await expect(careCard.getByText('+10€', { exact: true })).toBeVisible()
-  await expect(prices.getByText('1,60 €', { exact: true })).toBeVisible()
+  await expect(prices).not.toContainText(/Fahrtkosten|1,60\s*€/i)
   await twoDogs.focus()
   await twoDogs.press('Enter')
   await expect(twoDogs).toHaveAttribute('aria-pressed', 'true')

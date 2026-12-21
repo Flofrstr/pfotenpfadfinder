@@ -2,6 +2,8 @@ import { expect, test, type Page } from '@playwright/test'
 
 import { FAQ_CATEGORIES, SITE_DATA } from '../../lib/site-data'
 
+const travelFee = /Fahrtkosten|Anfahrt|pro Kilometer|1,60\s*€/i
+
 const canonicalPages = [
   {
     path: '/',
@@ -175,8 +177,7 @@ test.describe('agentenlesbares initiales HTML', () => {
       expect(priceText).toMatch(new RegExp(`(?:^|\\D)${amount}(?:[,.]00)?\\s*€`))
     }
 
-    expect(priceText).toMatch(/1,60\s*€\s*(?:pro Kilometer|\/\s*km)/i)
-    expect(priceText).toContain('Gevelsberg, Schwelm, Ennepetal, Hasslinghausen')
+    expect(priceText).not.toMatch(travelFee)
 
     for (const amount of new Set(requiredPrices)) {
       expect(priceMarkup).toMatch(new RegExp(`<data\\b[^>]*\\bvalue=["']${amount}["']`, 'i'))
@@ -192,6 +193,7 @@ test.describe('agentenlesbares initiales HTML', () => {
     const initialHtml = await response.text()
     const faqMarkup = sectionFromInitialHtml(initialHtml, 'faq')
     const faqText = htmlToText(faqMarkup)
+    expect(faqText).not.toMatch(travelFee)
     const faqItems = FAQ_CATEGORIES.reduce<Array<{ question: string; answer: string }>>(
       (items, category) => {
         items.push(...category.items)
@@ -302,7 +304,7 @@ test.describe('Crawler- und Agenten-Routen', () => {
 
     expect(body).toMatch(/35,00\s*€/)
     expect(body).toMatch(/40,00\s*€/)
-    expect(body).toMatch(/1,60\s*€[^.]*Kilometer/i)
+    expect(body).not.toMatch(travelFee)
     expect(body).toContain(SITE_DATA.contact.email)
     expect(body).not.toContain('PetCareService')
   })

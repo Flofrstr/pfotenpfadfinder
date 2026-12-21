@@ -30,8 +30,6 @@ function createLlmsText(): string {
 
 ${SITE_DATA.serviceAreas.map(area => `- ${area}`).join('\n')}
 
-Die Anfahrt innerhalb des Servicegebiets kostet ${formatEuro(pricing.travelPerKilometer)} pro Kilometer.
-
 ## Leistungen und Preise
 
 - Tagesbetreuung bis 12 Stunden: ${formatEuro(pricing.dayCare.firstDog)}, jeder weitere Hund ${formatEuro(pricing.dayCare.additionalDogs[0])}

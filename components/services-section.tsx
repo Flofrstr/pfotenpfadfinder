@@ -1,14 +1,6 @@
 'use client'
 
-import {
-  ArrowLeft,
-  ArrowRight,
-  Calculator,
-  Heart,
-  Home,
-  MapPin,
-  type LucideIcon,
-} from 'lucide-react'
+import { ArrowLeft, ArrowRight, Calculator, Heart, Home, type LucideIcon } from 'lucide-react'
 import { DogCount } from '@/components/dog-count'
 import { PriceDogs } from '@/components/dog-illustrations'
 import dynamic from 'next/dynamic'
@@ -17,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { AccessibleAnimatedNumber } from '@/components/ui/accessible-animated-number'
 import { getTieredPrice } from '@/lib/pricing'
-import { PRICING, SERVICE_AREAS } from '@/lib/site-data'
+import { PRICING } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 
 const singleCareNote = 'Einzelbetreuung (auf Wunsch oder bei Unverträglichkeit) = Preis für 2 Hunde'
@@ -248,26 +240,6 @@ export function ServicesSection({ mascot }: ServicesSectionProps) {
                         />
                       </CardContent>
                     </ServiceCard>
-
-                    <div className="flex items-start justify-between gap-3 border-t px-4 py-4 sm:px-8 lg:items-center lg:py-6">
-                      <div>
-                        <h3 className="flex items-center gap-2 font-bold">
-                          <MapPin aria-hidden="true" className="size-5 text-accent" /> Fahrtkosten
-                        </h3>
-                        <p className="mt-1 text-xs text-muted-foreground">
-                          {SERVICE_AREAS.join(', ')}
-                        </p>
-                      </div>
-                      <div className="flex shrink-0 flex-col items-end">
-                        <span className="text-lg font-bold">
-                          {PRICING.travelPerKilometer.toLocaleString('de-DE', {
-                            minimumFractionDigits: 2,
-                          })}{' '}
-                          €
-                        </span>
-                        <span className="text-xs text-muted-foreground">pro Kilometer</span>
-                      </div>
-                    </div>
                   </Card>
                 </div>
               </div>

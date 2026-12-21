@@ -1,4 +1,4 @@
-export type ServiceArea = 'Gevelsberg' | 'Schwelm' | 'Ennepetal' | 'Hasslinghausen'
+type ServiceArea = 'Gevelsberg' | 'Schwelm' | 'Ennepetal' | 'Hasslinghausen'
 
 export interface TieredPrice {
   firstDog: number
@@ -7,7 +7,6 @@ export interface TieredPrice {
 
 export interface PricingConfig {
   currency: 'EUR'
-  travelPerKilometer: number
   dayCare: TieredPrice
   overnight: TieredPrice
   meetAndGreet: TieredPrice
@@ -78,7 +77,6 @@ export interface SiteData {
 
 export const PRICING = {
   currency: 'EUR',
-  travelPerKilometer: 1.6,
   dayCare: { firstDog: 35, additionalDogs: [25, 25] },
   overnight: { firstDog: 40, additionalDogs: [30, 30] },
   meetAndGreet: { firstDog: 25, additionalDogs: [0, 0] },
@@ -99,7 +97,7 @@ export const MUZZLE_PRICING = {
   ],
 } as const
 
-export const SERVICE_AREAS = [
+const SERVICE_AREAS = [
   'Gevelsberg',
   'Schwelm',
   'Ennepetal',
@@ -131,7 +129,7 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         question: 'Was kostet die Hundebetreuung?',
-        answer: `Meine Preise für einen Hund:\n\n• Tagesbetreuung (max. 12 Std): ${PRICING.dayCare.firstDog} € pro Tag\n• Urlaubsbetreuung mit Übernachtung: ${PRICING.overnight.firstDog} € pro Tag\n• Kennenlernen (ca. 60 Min inkl. Gassirunde): ${PRICING.meetAndGreet.firstDog} €\n• Probetag: ${PRICING.trialDay.firstDog} €\n• Probeübernachtung: ${PRICING.trialOvernight.firstDog} €\n• Fahrtkosten: ${PRICING.travelPerKilometer.toFixed(2).replace('.', ',')} € pro Kilometer\n\nBei mehreren Hunden aus einem Haushalt reduziert sich der Preis pro weiteren Hund. Alle Details und die interaktive Preisübersicht findest du in der Services-Sektion.`,
+        answer: `Meine Preise für einen Hund:\n\n• Tagesbetreuung (max. 12 Std): ${PRICING.dayCare.firstDog} € pro Tag\n• Urlaubsbetreuung mit Übernachtung: ${PRICING.overnight.firstDog} € pro Tag\n• Kennenlernen (ca. 60 Min inkl. Gassirunde): ${PRICING.meetAndGreet.firstDog} €\n• Probetag: ${PRICING.trialDay.firstDog} €\n• Probeübernachtung: ${PRICING.trialOvernight.firstDog} €\n\nBei mehreren Hunden aus einem Haushalt reduziert sich der Preis pro weiteren Hund. Alle Details und die interaktive Preisübersicht findest du in der Services-Sektion.`,
       },
       {
         question: 'Wie läuft die Buchung für Neukunden ab?',
