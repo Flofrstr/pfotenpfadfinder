@@ -158,6 +158,22 @@ test.describe('kanonische Seiten', () => {
 })
 
 test.describe('agentenlesbares initiales HTML', () => {
+  test('zeigt die acht Qualifikationen als Text, ohne die Originaldokumente einzubinden', async ({
+    request,
+  }) => {
+    const response = await request.get('/')
+    const markup = sectionFromInitialHtml(await response.text(), 'qualifikationen')
+    const text = htmlToText(markup)
+
+    expect(markup.match(/<li\b/g)).toHaveLength(8)
+    expect(text).toContain('Theoretische Prüfung bestanden')
+    expect(text).toContain('Landeshundegesetz NRW')
+    expect(text).toContain('Webinar-Aufzeichnung')
+    expect(text).toMatch(/Erste Hilfe am Hund.*Oktober 2024/)
+    expect(markup).not.toMatch(/\.pdf|<(?:iframe|object|embed|img|image)\b|data:application/i)
+    expect(text).not.toMatch(/Geburtsdatum|geboren|IBAN|Erlaubnis|zertifiziert/i)
+  })
+
   test('enthält die echten Preise bereits ohne Hydration', async ({ request }) => {
     const response = await request.get('/')
     expect(response.status()).toBe(200)
@@ -210,6 +226,25 @@ test.describe('agentenlesbares initiales HTML', () => {
       expect(faqText).toContain(normalizeText(item.answer))
     }
   })
+})
+
+test('Über mich und die FAQ führen zur Übersicht der Qualifikationen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#about')
+  const section = page.getByRole('region', { name: 'Meine Qualifikationen' })
+  await page.getByRole('link', { name: 'Zu meinen Qualifikationen' }).click()
+  await expect(page).toHaveURL('/#qualifikationen')
+  await expect(section.getByRole('heading', { level: 2 })).toBeInViewport()
+  await expect(section.getByRole('listitem')).toHaveCount(8)
+  expect(await section.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+
+  await page.goto('/#faq')
+  await page.getByText('Qualifikation & Erfahrung', { exact: true }).click()
+  await page.getByText('Welche Qualifikationen hast du als Hundesitter?', { exact: true }).click()
+  await page.getByRole('link', { name: 'Meine Lehrgänge und Seminare ansehen' }).click()
+  await expect(page).toHaveURL('/#qualifikationen')
+  await expect(section.getByRole('heading', { level: 2 })).toBeInViewport()
 })
 
 test.describe('Crawler- und Agenten-Routen', () => {

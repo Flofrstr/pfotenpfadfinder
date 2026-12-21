@@ -8,6 +8,7 @@ import { FAQSection } from '@/components/faq-section'
 import { FeaturesHighlightSection } from '@/components/features-highlight-section'
 import { GallerySection } from '@/components/gallery-section'
 import { MuzzleSection } from '@/components/muzzle-section'
+import { QualificationsSection } from '@/components/qualifications-section'
 import { ScrollProgress } from '@/components/scroll-progress'
 import { ServicesSection } from '@/components/services-section'
 import { TestimonialsSection } from '@/components/testimonials-section'
@@ -44,6 +45,7 @@ export function HomeContent({ hero, albumCover }: HomeContentProps) {
       <ScrollProgress />
       {hero}
       <AboutSection />
+      <QualificationsSection />
       <GallerySection cover={albumCover} mascot={<CaneCorso className="w-full" />} />
       <FeaturesHighlightSection />
       <MuzzleSection />

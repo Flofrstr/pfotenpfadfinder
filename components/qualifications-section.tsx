@@ -1,0 +1,197 @@
+import { GraduationCap, HeartPulse, PawPrint } from 'lucide-react'
+import { ScoutLogoDrawing } from '@/components/brand'
+import { cn } from '@/lib/utils'
+
+// Keep the originals private. Only the course information belongs on the site.
+const qualifications = [
+  {
+    title: 'Sachkunde Hundehaltung',
+    detail: 'Theoretische Prüfung bestanden (§ 11 TierSchG)',
+    provider: 'Kölner Hunde-Akademie',
+    date: '2025-03',
+    icon: GraduationCap,
+    color: 'bg-honey -rotate-6',
+  },
+  {
+    title: 'Sachkunde für große Hunde',
+    detail: 'Nachweis nach § 11 Landeshundegesetz NRW',
+    provider: 'Im Auftrag der Tierärztekammer Westfalen-Lippe',
+    date: '2025-01',
+    icon: PawPrint,
+    color: 'bg-sage rotate-6',
+  },
+  {
+    title: 'Erste Hilfe am Hund',
+    detail: 'Lehrgang mit vier Unterrichtseinheiten',
+    provider: 'DRK Kreisverband Wuppertal',
+    date: '2024-10',
+    icon: HeartPulse,
+    color: 'bg-petal -rotate-6',
+  },
+]
+
+const courses = [
+  {
+    title: 'Erfolgreich eine Hundepension führen – Von der Leidenschaft zum Beruf',
+    format: 'Online-Seminar',
+    provider: 'Ziemer & Falke',
+    date: '2026-07',
+  },
+  {
+    title: 'Gruppenspaziergang mit Hunden',
+    format: 'Webinar',
+    provider: 'Dogwalking Details',
+    date: '2026-02',
+  },
+  {
+    title: 'Angsthunden wirklich helfen!',
+    format: 'Fachwebinar',
+    provider: 'Ziemer & Falke',
+    date: '2026-02',
+  },
+  {
+    title: 'Frustrationstoleranz – starke Nerven, weniger Stress',
+    format: 'Webinar-Aufzeichnung',
+    provider: 'KOSMOS',
+    date: '2026-02',
+  },
+  {
+    title: 'Mehrhundehaltung – Stolpersteine und Lösungen',
+    format: 'Online-Seminar',
+    provider: 'KOSMOS',
+    date: '2025-09',
+  },
+]
+
+const monthYear = new Intl.DateTimeFormat('de-DE', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+function CourseDate({ date }: { date: string }) {
+  return (
+    <time className="block font-medium text-fern" dateTime={date}>
+      {monthYear.format(new Date(date))}
+    </time>
+  )
+}
+
+function ReadingScout() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 230 138"
+      className="ink-drawing mx-auto mt-5 w-36 text-ink lg:w-44"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      fill="none"
+    >
+      <path d="M14 128q88 3 202-1" className="stroke-coat-silver" />
+      <path
+        d="M30 90Q76 86 115 102Q150 84 201 90L209 124Q159 117 115 132Q76 118 21 124Z"
+        className="fill-sage"
+      />
+      <path
+        d="M34 84Q81 78 115 100Q154 78 196 85L202 117Q151 111 115 126Q81 111 29 117Z"
+        className="fill-paper"
+      />
+      <path d="M115 100v26m-75-16q32-3 50 3m46 2q20-8 51-6" className="stroke-coat-silver" />
+      <path d="M151 109l12-1 2 24-6-4-6 5Z" className="fill-petal" />
+      <g transform="translate(62 1)" strokeWidth="2.45">
+        <ScoutLogoDrawing />
+      </g>
+      <path d="M42 67l-10-4m17-5-7-10m146 14 9-7m-6 16 13-2" />
+    </svg>
+  )
+}
+
+export function QualificationsSection() {
+  return (
+    <section
+      id="qualifikationen"
+      aria-labelledby="qualifications-title"
+      className="overflow-clip bg-grass pt-14 md:pt-20"
+    >
+      <div className="container">
+        <h2
+          id="qualifications-title"
+          className="section-title text-center max-sm:text-[min(9.2vw,2.4rem)]"
+        >
+          Meine <span className="pen-mark text-fern">Qualifikationen</span>
+        </h2>
+        <div className="paper-card relative mx-auto mt-9 grid max-w-6xl rounded-3xl border border-foreground/10 bg-card md:mt-12 md:grid-cols-2">
+          <div className="flex flex-col px-5 pt-7 sm:px-9 sm:pt-10 md:border-r md:border-dashed md:border-foreground/25 md:pb-6 lg:px-12">
+            <h3 className="font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:text-3xl">
+              Sachkunde &amp; Erste Hilfe
+            </h3>
+            <ul className="mt-6 space-y-6">
+              {qualifications.map(({ title, detail, provider, date, icon: Icon, color }) => (
+                <li
+                  key={title}
+                  className="grid grid-cols-[auto_1fr] items-center gap-x-3 sm:gap-x-4"
+                >
+                  <span
+                    className={cn(
+                      'grid size-9 shrink-0 place-items-center rounded-full text-ink sm:size-11 lg:row-span-3 lg:self-start',
+                      color,
+                    )}
+                  >
+                    <Icon aria-hidden="true" className="size-5 sm:size-6" />
+                  </span>
+                  <h4 className="leading-snug font-bold text-pretty">{title}</h4>
+                  <p className="mt-1 text-sm leading-relaxed text-pretty max-lg:col-span-2 lg:col-start-2">
+                    {detail}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground max-lg:col-span-2 lg:col-start-2">
+                    {provider} <CourseDate date={date} />
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto">
+              <ReadingScout />
+            </div>
+          </div>
+          <div className="relative px-5 py-7 max-md:mt-5 max-md:border-t max-md:border-dashed max-md:border-foreground/25 sm:px-9 sm:py-10 lg:px-12">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 32 52"
+              className="absolute -top-1 right-6 w-6 fill-petal sm:right-9 sm:w-8"
+            >
+              <path d="M1 1H31V51L16 39L1 51Z" />
+              <path
+                d="M6 4V42L16 34L26 42V4"
+                strokeDasharray="3 3"
+                className="fill-none stroke-ink/50"
+              />
+            </svg>
+            <h3 className="pr-7 font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:text-3xl">
+              Seminare &amp; Webinare
+            </h3>
+            <ul className="mt-6 divide-y divide-foreground/15">
+              {courses.map(({ title, format, provider, date }) => (
+                <li key={title} className="py-3 first:pt-0 last:pb-0">
+                  <h4 className="leading-snug font-bold text-pretty">{title}</h4>
+                  <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">
+                    {provider} · {format} <CourseDate date={date} />
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+      <svg
+        viewBox="0 0 1440 67"
+        preserveAspectRatio="none"
+        className="relative top-px mt-10 h-10 w-full fill-background md:h-16"
+        aria-hidden="true"
+      >
+        <path d="M0 25C305 100 492 -20 846 19S1205 78 1440 5V73H0Z" />
+      </svg>
+    </section>
+  )
+}

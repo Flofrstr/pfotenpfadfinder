@@ -19,7 +19,7 @@ export interface PricingConfig {
 type FAQIcon = 'shield' | 'euro' | 'graduation-cap' | 'clock' | 'check-circle'
 
 interface FAQItem {
-  cancellationTerms?: boolean
+  relatedLink?: { href: string; label: string }
   question: string
   answer: string
 }
@@ -133,7 +133,10 @@ export const FAQ_CATEGORIES = [
       },
       {
         question: 'Wie läuft die Buchung für Neukunden ab?',
-        cancellationTerms: true,
+        relatedLink: {
+          href: '/agb#paragraf-8',
+          label: 'Stornofristen und Kosten je nach Betreuung (§ 8 AGB)',
+        },
         answer:
           'Buchungen sind nach einem Kennenlerntermin jederzeit möglich. Für alles, was mit Übernachtungen zu tun hat, bitte ich um möglichst viel Vorlauf, da vorab ein Kennenlernen sowie ein Probetag und eine Probeübernachtung stattfinden müssen. Absagen sollten mindestens 24 Stunden vorher erfolgen. Bei kurzfristigen Notfällen (z. B. Krankheit) finden wir natürlich immer eine Lösung.',
       },
@@ -151,6 +154,7 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         question: 'Welche Qualifikationen hast du als Hundesitter?',
+        relatedLink: { href: '#qualifikationen', label: 'Meine Lehrgänge und Seminare ansehen' },
         answer:
           'Ich bin mit Hunden aufgewachsen und habe dadurch viel Erfahrung im Umgang mit ihnen gesammelt. Ich verfüge über die erforderliche §11-Erlaubnis nach dem Tierschutzgesetz und bin in Erster Hilfe für Hunde geschult. Zudem bilde ich mich regelmäßig durch Seminare weiter und sammle bereits praktische Erfahrung durch Praktika. Seit Januar 2026 bin ich in Ausbildung zur Hundepsychologin und Hundetrainerin.',
       },

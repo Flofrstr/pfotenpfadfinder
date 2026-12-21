@@ -1,5 +1,6 @@
 import { TrailScout } from '@/components/dog-illustrations'
 import Image from 'next/image'
+import { ArrowDown } from 'lucide-react'
 import { HeartSketch, ScoutBadge } from '@/components/trail-art'
 
 export function AboutSection() {
@@ -21,6 +22,9 @@ export function AboutSection() {
           <p className="mt-3 font-medium text-balance lg:text-lg">
             Ich bin Michelle, 25 Jahre alt und Gründerin von Pfotenpfadfinder.
           </p>
+          <a href="#qualifikationen" className="text-link mt-2 text-sm text-fern">
+            Zu meinen Qualifikationen <ArrowDown aria-hidden="true" className="size-4" />
+          </a>
         </div>
         <div className="mx-auto grid max-w-6xl items-start gap-12 md:grid-cols-[.8fr_1.2fr] md:gap-[7%]">
           <div className="relative mx-auto w-[94%] max-w-md md:sticky md:top-32 md:mb-12">
@@ -123,14 +127,6 @@ export function AboutSection() {
           </div>
         </div>
       </div>
-      <svg
-        viewBox="0 0 1440 67"
-        preserveAspectRatio="none"
-        className="relative top-px mt-10 h-10 w-full fill-background md:h-16"
-        aria-hidden="true"
-      >
-        <path d="M0 25C305 100 492 -20 846 19S1205 78 1440 5V73H0Z" />
-      </svg>
     </section>
   )
 }
