@@ -1,12 +1,21 @@
-import { GraduationCap, HeartPulse, PawPrint } from 'lucide-react'
+import { GraduationCap, HeartPulse, PawPrint, ShieldCheck } from 'lucide-react'
 import { ScoutLogoDrawing } from '@/components/brand'
 import { cn } from '@/lib/utils'
 
-// Keep the originals private. Only the course information belongs on the site.
+// Keep the originals private. The operating permit is separate from the theory exam.
 const qualifications = [
+  {
+    title: 'Erlaubnis zum Betrieb einer Hundepension',
+    detail: 'Nach § 11 Abs. 1 Nr. 8 Buchstabe a TierSchG',
+    provider: 'Ennepe-Ruhr-Kreis',
+    date: '2025-08',
+    icon: ShieldCheck,
+    color: 'bg-sand rotate-6',
+  },
   {
     title: 'Sachkunde Hundehaltung',
     detail: 'Theoretische Prüfung bestanden (§ 11 TierSchG)',
+    person: 'Seminar mit Susanne Ronneberg',
     provider: 'Kölner Hunde-Akademie',
     date: '2025-03',
     icon: GraduationCap,
@@ -15,6 +24,7 @@ const qualifications = [
   {
     title: 'Sachkunde für große Hunde',
     detail: 'Nachweis nach § 11 Landeshundegesetz NRW',
+    person: 'Tierärztin Yvonne Hehlke',
     provider: 'Im Auftrag der Tierärztekammer Westfalen-Lippe',
     date: '2025-01',
     icon: PawPrint,
@@ -23,6 +33,7 @@ const qualifications = [
   {
     title: 'Erste Hilfe am Hund',
     detail: 'Lehrgang mit vier Unterrichtseinheiten',
+    person: 'Geleitet von Thomas Grethe',
     provider: 'DRK Kreisverband Wuppertal',
     date: '2024-10',
     icon: HeartPulse,
@@ -32,48 +43,75 @@ const qualifications = [
 
 const courses = [
   {
+    title: 'Gruppenspaziergang mit Hunden',
+    format: 'Praxisworkshop (12 Stunden)',
+    instructors: 'Theresa Möhn und Marielle Mertins',
+    provider: 'Dogwalking Details',
+    startDate: '2026-10-31',
+    date: '2026-11-01',
+  },
+  {
+    title: 'Von Hund zu Hund – Ausdrucksverhalten und Kommunikation',
+    format: 'Workshop und Webinar',
+    instructors: 'Theresa Möhn und Clara Wolf',
+    provider: 'Let the Dogs Out & Wolfshunde',
+    date: '2026-10',
+  },
+  {
     title: 'Erfolgreich eine Hundepension führen – Von der Leidenschaft zum Beruf',
     format: 'Online-Seminar',
+    instructors: 'Marion Lindhof',
     provider: 'Ziemer & Falke',
     date: '2026-07',
   },
   {
     title: 'Gruppenspaziergang mit Hunden',
     format: 'Webinar',
+    instructors: 'Theresa Möhn und Marielle Mertins',
     provider: 'Dogwalking Details',
     date: '2026-02',
   },
   {
     title: 'Angsthunden wirklich helfen!',
     format: 'Fachwebinar',
+    instructors: 'Jörg Ziemer',
     provider: 'Ziemer & Falke',
     date: '2026-02',
   },
   {
     title: 'Frustrationstoleranz – starke Nerven, weniger Stress',
     format: 'Webinar-Aufzeichnung',
+    instructors: 'Maren Grote',
     provider: 'KOSMOS',
     date: '2026-02',
   },
   {
     title: 'Mehrhundehaltung – Stolpersteine und Lösungen',
     format: 'Online-Seminar',
+    instructors: 'Sarah Kopmann',
     provider: 'KOSMOS',
     date: '2025-09',
   },
 ]
 
+const fullDate = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeZone: 'UTC' })
 const monthYear = new Intl.DateTimeFormat('de-DE', {
   month: 'long',
   year: 'numeric',
   timeZone: 'UTC',
 })
 
-function CourseDate({ date }: { date: string }) {
+function CourseDate({ date, startDate }: { date: string; startDate?: string }) {
   return (
-    <time className="block font-medium text-fern" dateTime={date}>
-      {monthYear.format(new Date(date))}
-    </time>
+    <span className="font-medium whitespace-nowrap text-fern">
+      {startDate && (
+        <>
+          <time dateTime={startDate}>{fullDate.format(new Date(startDate))}</time>
+          {' – '}
+        </>
+      )}
+      <time dateTime={date}>{(startDate ? fullDate : monthYear).format(new Date(date))}</time>
+    </span>
   )
 }
 
@@ -125,31 +163,37 @@ export function QualificationsSection() {
         <div className="paper-card relative mx-auto mt-9 grid max-w-6xl rounded-3xl border border-foreground/10 bg-card md:mt-12 md:grid-cols-2">
           <div className="flex flex-col px-5 pt-7 sm:px-9 sm:pt-10 md:border-r md:border-dashed md:border-foreground/25 md:pb-6 lg:px-12">
             <h3 className="font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:text-3xl">
-              Sachkunde &amp; Erste Hilfe
+              Erlaubnis &amp; Nachweise
             </h3>
-            <ul className="mt-6 space-y-6">
-              {qualifications.map(({ title, detail, provider, date, icon: Icon, color }) => (
-                <li
-                  key={title}
-                  className="grid grid-cols-[auto_1fr] items-center gap-x-3 sm:gap-x-4"
-                >
-                  <span
-                    className={cn(
-                      'grid size-9 shrink-0 place-items-center rounded-full text-ink sm:size-11 lg:row-span-3 lg:self-start',
-                      color,
-                    )}
+            <ul className="mt-6 flex grow flex-col justify-between gap-6">
+              {qualifications.map(
+                ({ title, detail, person, provider, date, icon: Icon, color }) => (
+                  <li
+                    key={title}
+                    className="grid grid-cols-[auto_1fr] items-center gap-x-3 sm:gap-x-4"
                   >
-                    <Icon aria-hidden="true" className="size-5 sm:size-6" />
-                  </span>
-                  <h4 className="leading-snug font-bold text-pretty">{title}</h4>
-                  <p className="mt-1 text-sm leading-relaxed text-pretty max-lg:col-span-2 lg:col-start-2">
-                    {detail}
-                  </p>
-                  <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground max-lg:col-span-2 lg:col-start-2">
-                    {provider} <CourseDate date={date} />
-                  </p>
-                </li>
-              ))}
+                    <span
+                      className={cn(
+                        'grid size-9 shrink-0 place-items-center rounded-full text-ink sm:size-11 lg:row-span-3 lg:self-start',
+                        color,
+                      )}
+                    >
+                      <Icon aria-hidden="true" className="size-5 sm:size-6" />
+                    </span>
+                    <h4 className="leading-snug font-bold text-pretty">{title}</h4>
+                    <p className="mt-1 text-sm leading-relaxed text-pretty max-lg:col-span-2 lg:col-start-2">
+                      {detail}
+                      {person && <span className="block">{person}</span>}
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground max-lg:col-span-2 lg:col-start-2">
+                      {provider}
+                      <span className="block">
+                        <CourseDate date={date} />
+                      </span>
+                    </p>
+                  </li>
+                ),
+              )}
             </ul>
             <div className="mt-auto">
               <ReadingScout />
@@ -169,14 +213,17 @@ export function QualificationsSection() {
               />
             </svg>
             <h3 className="pr-7 font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:text-3xl">
-              Seminare &amp; Webinare
+              Seminare &amp; Workshops
             </h3>
             <ul className="mt-6 divide-y divide-foreground/15">
-              {courses.map(({ title, format, provider, date }) => (
-                <li key={title} className="py-3 first:pt-0 last:pb-0">
+              {courses.map(({ title, format, instructors, provider, date, startDate }) => (
+                <li key={`${date}-${title}`} className="py-3 first:pt-0 last:pb-0">
                   <h4 className="leading-snug font-bold text-pretty">{title}</h4>
+                  <p className="mt-1 text-sm leading-relaxed text-pretty">
+                    {format} mit {instructors}
+                  </p>
                   <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">
-                    {provider} · {format} <CourseDate date={date} />
+                    {provider}&nbsp;· <CourseDate date={date} startDate={startDate} />
                   </p>
                 </li>
               ))}

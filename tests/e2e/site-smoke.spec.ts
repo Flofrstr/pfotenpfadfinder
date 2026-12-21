@@ -158,20 +158,44 @@ test.describe('kanonische Seiten', () => {
 })
 
 test.describe('agentenlesbares initiales HTML', () => {
-  test('zeigt die acht Qualifikationen als Text, ohne die Originaldokumente einzubinden', async ({
+  test('zeigt Erlaubnis, Nachweise und Kursleitungen ohne die Originaldokumente', async ({
     request,
   }) => {
     const response = await request.get('/')
     const markup = sectionFromInitialHtml(await response.text(), 'qualifikationen')
     const text = htmlToText(markup)
 
-    expect(markup.match(/<li\b/g)).toHaveLength(8)
-    expect(text).toContain('Theoretische Prüfung bestanden')
-    expect(text).toContain('Landeshundegesetz NRW')
-    expect(text).toContain('Webinar-Aufzeichnung')
-    expect(text).toMatch(/Erste Hilfe am Hund.*Oktober 2024/)
+    const entries = Array.from(markup.matchAll(/<li\b[^>]*>[\s\S]*?<\/li>/g), match =>
+      htmlToText(match[0]),
+    )
+    expect(entries).toHaveLength(11)
+    expect(entries).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(
+          /Erlaubnis zum Betrieb einer Hundepension.*Ennepe-Ruhr-Kreis.*August 2025/,
+        ),
+        expect.stringMatching(/Theoretische Prüfung bestanden.*Susanne Ronneberg/),
+        expect.stringMatching(/Landeshundegesetz NRW.*Yvonne Hehlke/),
+        expect.stringMatching(/Erste Hilfe am Hund.*Thomas Grethe.*Oktober 2024/),
+        expect.stringMatching(
+          /Gruppenspaziergang.*Praxisworkshop.*12 Stunden.*Theresa Möhn und Marielle Mertins.*31\.10\.2026 – 01\.11\.2026/,
+        ),
+        expect.stringMatching(
+          /Von Hund zu Hund.*Workshop und Webinar mit Theresa Möhn und Clara Wolf/,
+        ),
+        expect.stringMatching(/Hundepension führen.*Marion Lindhof/),
+        expect.stringMatching(
+          /Gruppenspaziergang.*Webinar mit Theresa Möhn und Marielle Mertins.*Februar 2026/,
+        ),
+        expect.stringMatching(/Angsthunden.*Jörg Ziemer/),
+        expect.stringMatching(/Frustrationstoleranz.*Webinar-Aufzeichnung mit Maren Grote/),
+        expect.stringMatching(/Mehrhundehaltung.*Sarah Kopmann/),
+      ]),
+    )
     expect(markup).not.toMatch(/\.pdf|<(?:iframe|object|embed|img|image)\b|data:application/i)
-    expect(text).not.toMatch(/Geburtsdatum|geboren|IBAN|Erlaubnis|zertifiziert/i)
+    expect(text).not.toMatch(
+      /Geburtsdatum|geboren|IBAN|Aktenzeichen|Gewerbeummeldung|zertifiziert/i,
+    )
   })
 
   test('enthält die echten Preise bereits ohne Hydration', async ({ request }) => {
@@ -236,7 +260,7 @@ test('Über mich und die FAQ führen zur Übersicht der Qualifikationen', async 
   await page.getByRole('link', { name: 'Zu meinen Qualifikationen' }).click()
   await expect(page).toHaveURL('/#qualifikationen')
   await expect(section.getByRole('heading', { level: 2 })).toBeInViewport()
-  await expect(section.getByRole('listitem')).toHaveCount(8)
+  await expect(section.getByRole('listitem')).toHaveCount(11)
   expect(await section.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
 
   // Keep the existing hash when scrolling down to the FAQ.
