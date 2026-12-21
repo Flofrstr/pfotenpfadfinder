@@ -2,16 +2,7 @@ import { DogPortrait } from '@/components/dog-portrait'
 import { Eye, Nose } from '@/components/dog-features'
 import { MeadowEdge } from '@/components/picnic'
 
-// Front-facing dogs share the same lip line. The chin and tongue move
-// together, while the nearer noses get bigger without stretching the jaw.
-interface MuzzleProps {
-  expression: 'open' | 'pant' | 'smile'
-  noseScale: number
-  warm?: boolean
-}
-
-function Muzzle({ expression, noseScale, warm }: MuzzleProps) {
-  const panting = expression === 'pant'
+function CreamMuzzle() {
   return (
     <g strokeWidth="3.8">
       <path
@@ -23,52 +14,29 @@ function Muzzle({ expression, noseScale, warm }: MuzzleProps) {
         stroke="none"
         d="M-34 34L-25 37Q-27 53-30 47ZM34 34L25 37Q27 52 30 47Z"
       />
-      {expression === 'open' ? (
-        <g>
-          <path
-            d="M-24 59Q-18 50 0 52Q16 49 24 59Q19 72 0 73Q-18 72-24 59Z"
-            className="fill-tongue"
-            stroke="none"
-          />
-          <path d="M0 52l1 6" className="stroke-rosewood" strokeWidth="3" />
-          <path
-            className="fill-paper"
-            stroke="none"
-            d="M-22 57Q-19 55-17 66Q-13 62-9 67Q-5 62 0 67Q5 62 9 67Q13 62 17 66Q19 55 22 57Q22 71 0 71Q-22 71-22 57Z"
-          />
-        </g>
-      ) : (
-        <g strokeWidth="3">
-          <path
-            d={
-              panting
-                ? 'M-24 53C-17 48-7 47 0 50Q17 45 24 53C24 68 20 90 2 90C-17 90-26 77-24 53Z'
-                : 'M-24 55Q-16 46-1 50Q16 46 24 54C23 71 15 79 1 79Q-21 79-24 55Z'
-            }
-            className="fill-tongue"
-          />
-          <path d="M0 50Q-2 57 0 64" className="stroke-rosewood" />
-          {panting && (
-            <path d="M4 75q1-5 4-4q3 3-1 9q-5 2-3-5" stroke="none" className="fill-rosewood" />
-          )}
-        </g>
-      )}
       <path
-        className={warm ? 'fill-coat-cream' : 'fill-paper'}
+        d="M-24 59Q-18 50 0 52Q16 49 24 59Q19 72 0 73Q-18 72-24 59Z"
+        className="fill-tongue"
+        stroke="none"
+      />
+      <path d="M0 52l1 6" className="stroke-rosewood" strokeWidth="3" />
+      <path
+        className="fill-paper"
+        stroke="none"
+        d="M-22 57Q-19 55-17 66Q-13 62-9 67Q-5 62 0 67Q5 62 9 67Q13 62 17 66Q19 55 22 57Q22 71 0 71Q-22 71-22 57Z"
+      />
+      <path
+        className="fill-paper"
         stroke="none"
         d="M-44 17C-43 7-26-16 0-18C26-16 43 7 44 17L37 29Q0 31-37 29Z"
       />
       <path
-        className={warm ? 'fill-coat-cream' : 'fill-paper'}
-        d={
-          expression === 'open'
-            ? 'M-46 17C-43 45-31 47-17 38Q0 27 17 38C31 47 43 45 46 17M0 33V14'
-            : 'M-45 18C-43 39-30 48-10 39Q0 34 10 39C29 47 44 40 45 18M0 36V14'
-        }
+        className="fill-paper"
+        d="M-46 17C-43 45-31 47-17 38Q0 27 17 38C31 47 43 45 46 17M0 33V14"
         strokeWidth="4.3"
       />
       <path d="M-28 18h.1m7 5h.1M28 18h.1m-7 5h.1" strokeWidth="3.2" />
-      <Nose x={0} y={0} scale={noseScale} />
+      <Nose x={0} y={0} scale={2.07} />
     </g>
   )
 }
@@ -117,7 +85,7 @@ function CreamRetriever() {
         <Eye rim="brown" r={6.95} x={79} y={55} angle={-6} />
         <Eye rim="brown" r={6.55} x={150} y={56} angle={9} />
         <g transform="translate(116 81) scale(1.055 1.01)">
-          <Muzzle expression="open" noseScale={2.07} />
+          <CreamMuzzle />
         </g>
       </g>
     </g>
@@ -295,54 +263,90 @@ function FlowerPortrait() {
 
 function HoneyRetriever() {
   return (
-    <g transform="translate(391 70)">
+    <g transform="translate(390 65)">
       <path
         className="fill-coat-cream"
-        d="M7 293Q-4 248 14 219L5 225Q8 208 25 187L19 190Q38 164 38 114H164Q160 156 185 186L177 181Q195 196 199 223L191 215Q211 241 200 293Z"
+        d="M7 298Q-4 248 14 219L5 225Q8 208 25 187L19 190Q38 164 38 114H164Q160 156 185 186L177 181Q195 196 199 223L191 215Q211 241 200 298Z"
       />
       <path
         className="fill-coat-wheat"
         stroke="none"
-        d="M26 201Q44 165 44 131L161 117Q158 156 175 191L159 177Q147 198 127 203L134 195Q108 216 78 204L86 202Q54 196 46 173Z"
+        d="M28 202Q44 168 42 129L161 117Q158 171 182 190L162 180Q152 198 139 201L143 193Q95 219 65 193L69 202Q51 195 44 175Z"
       />
       <path
         className="fill-paper"
         stroke="none"
-        d="M58 195Q84 208 103 230L100 219Q121 217 145 198L133 224L137 221Q123 248 95 264L101 253Q81 248 63 219L72 221Z"
+        d="M61 177Q103 198 146 174Q144 204 128 222L129 213Q120 235 96 249L103 237Q80 228 71 206L77 211Q65 196 61 177Z"
       />
       <path
-        d="M41 204Q31 218 31 229M45 218l-3 9M160 205l8 13"
+        d="M43 198q-13 12-12 26m15-14-4 12m119-26q10 9 10 20M92 202q6 10 15 13"
         className="stroke-coat-wheat"
-        strokeWidth="3.3"
+        strokeWidth="3.1"
       />
-      <g transform="rotate(6 100 100)">
+      <g transform="rotate(3 104 96)">
         <path
-          d="M36 87Q30 25 80 13L75 11Q96 6 104 11Q132 7 157 34Q178 62 163 99L166 96Q162 119 143 137Q126 174 100 174Q66 174 53 131L53 135Q35 116 36 87Z"
+          className="fill-coat-wheat"
+          d="M125 19C163 15 187 38 189 82Q189 109 201 131L194 128Q196 140 186 151L187 145Q164 159 154 131Z"
+        />
+        <path
           className="fill-coat-cream"
+          d="M42 70Q42 29 75 17Q89 8 110 12L106 10Q166 8 169 68Q168 87 173 101L168 97Q165 124 146 142L143 146Q133 179 110 180Q83 182 72 158Q44 142 42 112L39 117Q33 96 42 70Z"
         />
         <path
           className="fill-coat-wheat"
-          d="M56 30C27 26 12 53 11 78Q11 110 2 122L8 120Q8 134 3 138Q20 137 26 145C39 154 52 146 47 124Q38 81 50 51M147 29C174 27 188 52 189 84Q186 109 197 128L191 126Q190 138 178 146L180 141Q151 165 154 132C160 107 164 72 151 52"
+          d="M61 25C33 21 18 42 15 80Q14 103 5 118L11 114Q10 125 6 131Q17 132 25 139C42 150 53 136 48 119Q39 80 54 46"
         />
         <path
           className="stroke-coat-ginger"
-          d="M33 53Q22 66 23 88M33 93q-1 19-7 30M171 59Q182 84 172 110M182 110l-6 14"
-          strokeWidth="3.4"
+          strokeWidth="3.2"
+          d="M35 49Q25 65 26 81T21 116M36 97q2 15-3 28M175 58Q184 86 177 105M179 117q0 10 5 15"
         />
         <path
           className="fill-paper"
           stroke="none"
-          d="M49 73C57 45 80 42 88 61Q94 70 106 64C127 43 145 50 149 81L144 76Q154 118 130 145L133 136Q101 193 68 142L69 150Q50 127 54 96L48 104Z"
+          d="M49 95Q51 62 70 48Q85 38 94 61L102 70Q110 76 121 63Q141 34 159 70Q155 68 152 67Q166 91 148 126L150 119Q141 162 122 163L82 155Q51 130 58 100L53 110Q50 96 57 77Z"
         />
         <path
-          d="M56 49q6-7 16-6M127 44q10-2 17 7"
-          strokeWidth="3.6"
-          className="stroke-coat-wheat"
+          className="fill-coat-cream"
+          stroke="none"
+          d="M57 71Q68 48 85 64L92 76Q75 65 57 75ZM127 75Q141 52 156 68L158 77Q142 67 127 75Z"
         />
-        <Eye rim="brown" r={6.7} x={65} y={65} angle={-5} />
-        <Eye rim="brown" r={6.7} x={135} y={65} angle={5} />
-        <g transform="translate(100 92) scale(.87 .94)">
-          <Muzzle expression="open" noseScale={2.03} />
+        <path
+          className="stroke-coat-wheat"
+          strokeWidth="3.2"
+          d="M61 49q6-7 16-6M134 45q10-2 17 6"
+        />
+        <Eye rim="brown" x={73} y={62} r={7.2} angle={-6} />
+        <Eye rim="brown" x={139} y={62} r={6.95} angle={5} />
+        <g transform="translate(111 103)" strokeWidth="3.9">
+          <path className="fill-muzzle-ink" d="M-34 19C-33 50-30 70-4 70Q25 71 30 49L34 17Z" />
+          <path
+            className="fill-tongue"
+            stroke="none"
+            d="M-24 47Q-9 37 2 43Q14 34 23 43Q21 60 8 61Q-18 65-24 47Z"
+          />
+          <path d="M2 42Q-3 47 0 52" strokeWidth="3" className="stroke-rosewood" />
+          <path
+            className="fill-paper"
+            stroke="none"
+            d="M-25 43Q-23 42-17 56Q-13 52-9 58Q-5 53-2 58Q2 53 5 58Q10 53 13 56Q19 43 23 43Q21 60 12 60Q-10 65-20 58Q-25 53-25 43Z"
+          />
+          <path
+            className="fill-coat-shade"
+            stroke="none"
+            d="M-42 6C-42-10-25-30-4-30Q29-31 36-4L38 19Q30 46 10 35Q-5 30-19 38Q-39 40-42 6Z"
+          />
+          <path
+            className="fill-paper"
+            stroke="none"
+            d="M-43 7Q-41-12-26-13Q-16-3 1-3Q21-4 28-14Q40-3 37 14Q32 41 13 36Q-5 29-20 37Q-40 40-43 7Z"
+          />
+          <path
+            d="M-43 9C-42 32-32 42-16 37Q-4 30 11 36C26 43 36 33 37 12M-2 17L-3 33"
+            strokeWidth="4.25"
+          />
+          <path d="M-27 16h.1m7 6h.1M24 16h.1m-6 6h.1" strokeWidth="3.2" />
+          <Nose x={0} y={0} scale={2.03} />
         </g>
       </g>
     </g>
@@ -351,67 +355,95 @@ function HoneyRetriever() {
 
 function TrailRetriever() {
   return (
-    <g transform="translate(530 22)">
+    <g transform="translate(530 19)">
       <path
         className="fill-paper"
-        d="M-1 343Q-2 256 15 227L6 234Q8 212 24 181L19 186Q37 151 36 100L158 101Q161 154 182 190L177 187Q204 249 201 345Z"
+        d="M5 347Q0 268 13 228L7 236Q8 209 25 183L19 187Q36 151 36 95L157 95Q158 151 179 190L173 186Q198 226 198 347Z"
       />
       <path
-        d="M40 143Q61 171 105 170L155 127Q153 157 166 171L155 167Q139 191 96 191L102 187Q63 190 44 168Z"
         className="fill-coat-cream"
         stroke="none"
+        d="M35 134Q75 156 99 161L156 121Q156 160 168 175L154 170Q151 194 114 206L119 197Q67 203 44 175L47 182Q35 166 35 134Z"
       />
       <path
-        d="M25 181Q59 193 102 208Q136 201 175 179L180 192Q146 217 110 221L111 343H96L95 222Q53 211 21 194Z"
         className="fill-denim"
+        d="M24 176Q56 195 103 201Q147 192 172 171L178 184Q148 207 112 214L115 347H100L98 216Q50 206 20 190Z"
       />
       <path
-        d="M43 149Q68 183 97 177L92 172Q121 179 146 152Q146 184 131 194L136 188Q114 207 89 202L94 206Q53 200 43 169Z"
         className="fill-paper"
         stroke="none"
+        d="M43 149Q68 183 97 177L92 172Q121 179 146 152Q146 184 131 194L139 188Q114 215 89 208L94 212Q53 203 43 169Z"
       />
       <path
-        d="M71 181q8 11 23 14l-2-4q9 5 18 2m25-15-9 10"
+        d="M64 178q2 13 21 21l-2-6q11 8 21 6m25-10-10 11m26-41q8 6 6 16M38 228Q43 240 54 245"
         className="stroke-coat-shade"
-        strokeWidth="3.8"
+        strokeWidth="3.6"
       />
       <rect
-        x="95"
-        y="207"
+        x="98"
+        y="199"
         width="17"
         height="14"
         rx="4"
         className="fill-coat-black"
         strokeWidth="3.5"
       />
-      <path d="M100 212h6" strokeWidth="2.5" className="stroke-coat-shade" />
-      <g transform="rotate(-3 105 90)">
+      <path d="M103 204h6" strokeWidth="2.5" className="stroke-coat-shade" />
+      <g transform="rotate(-3 98 88)">
         <path
           className="fill-coat-cream"
-          d="M134 25Q175 18 189 61Q193 79 199 92L194 88Q197 105 185 118L186 111Q182 129 162 136L158 104Z"
+          d="M69 23C41 12 17 36 14 64L12 59Q10 82 2 99L7 96Q2 109 10 123L11 117Q15 134 30 134L29 129Q38 140 48 129L53 79Z"
         />
         <path
           className="fill-paper"
-          d="M40 81C38 57 53 24 79 16Q93 10 104 13Q144 4 165 44C175 63 182 105 153 139Q143 174 114 173Q87 175 70 151Q44 136 40 112L44 114Z"
+          d="M33 78C33 43 50 14 92 14Q126 10 144 25Q170 42 165 87L169 83Q169 107 151 133L153 127Q144 151 122 163L124 159Q100 178 66 164Q42 145 33 104L37 108Q32 95 33 78Z"
         />
         <path
-          d="M66 27C38 21 14 43 12 73Q10 90 2 103L9 99Q5 121 18 132L18 125C21 139 39 150 45 138Q50 132 45 118Q34 73 54 47"
           className="fill-coat-cream"
+          d="M132 20Q169 10 185 50L181 47Q186 63 198 73L193 72Q195 88 202 103L196 100Q196 118 186 124L187 117Q177 134 159 137Q144 137 151 113Q164 76 150 46"
         />
         <path
           className="stroke-coat-wheat"
-          strokeWidth="3"
-          d="M33 53Q22 65 21 94M32 98q-1 14 4 22M172 52q9 8 11 28M183 91l-4 12"
+          strokeWidth="3.1"
+          d="M30 46Q21 60 22 85M26 92l-4 12M164 39Q178 54 179 80M169 82q0 12-6 28M184 94l-2 12"
         />
         <path
           className="fill-coat-cream"
           stroke="none"
-          d="M53 72Q55 41 83 39L78 43Q87 40 95 50Q68 47 55 80ZM120 43Q142 33 155 51L140 47Q131 48 120 43Z"
+          d="M36 69Q45 33 65 35L59 39Q79 36 83 52Q66 44 50 58L45 68L46 60ZM108 46Q133 21 152 58L147 54Q152 62 151 72Q141 42 108 46Z"
         />
-        <Eye rim="brown" r={6.95} x={74} y={58} angle={-3} />
-        <Eye rim="brown" r={6.95} x={142} y={58} angle={5} />
-        <g transform="translate(108 84) scale(.94 1.02)">
-          <Muzzle expression="smile" noseScale={1.91} />
+        <path
+          className="fill-coat-shade"
+          stroke="none"
+          d="M40 86Q46 108 62 106L116 104Q139 101 146 80Q141 122 131 138L125 143L65 148Q47 141 40 86Z"
+        />
+        <Eye rim="brown" x={61} y={51} r={6.55} angle={-7} />
+        <Eye rim="brown" x={128} y={49} r={6.6} angle={5} />
+        <g transform="translate(95 81)" strokeWidth="3.95">
+          <path
+            className="fill-muzzle-ink"
+            d="M-39 19Q-36 68-22 76Q-5 90 17 78Q35 68 40 40L42 18Z"
+          />
+          <path
+            className="fill-paper"
+            stroke="none"
+            d="M-31 34Q-31 43-26 48L-23 37ZM33 34Q33 41 28 48L26 37Z"
+          />
+          <path
+            className="fill-tongue"
+            strokeWidth="2.9"
+            d="M-24 47Q-13 43-3 46Q12 43 25 46Q30 54 23 68C18 80-14 81-20 71Q-28 59-24 47Z"
+          />
+          <path className="stroke-rosewood" d="M-2 46q3 7 2 13" strokeWidth="3" />
+          <circle cx="-16" cy="55" r="2.3" stroke="none" className="fill-rosewood" />
+          <path
+            className="fill-paper"
+            stroke="none"
+            d="M-44 10C-43-13-19-24 2-23Q33-25 46 10Q44 44 15 35Q0 29-19 35Q-41 42-44 10Z"
+          />
+          <path d="M-44 11Q-41 44-17 36Q-1 29 14 35Q40 45 46 10M0 16V32" strokeWidth="4.3" />
+          <path d="M-26 16h.1m7 6h.1M28 15h.1m-6 6h.1" strokeWidth="3.2" />
+          <Nose x={0} y={0} scale={1.96} />
         </g>
       </g>
     </g>
@@ -420,7 +452,7 @@ function TrailRetriever() {
 
 function CopperRetriever() {
   return (
-    <g transform="translate(676 108) scale(.96)" strokeWidth="4.85">
+    <g transform="translate(677 103) scale(.96)" strokeWidth="4.85">
       <path
         className="fill-coat-wheat"
         d="M4 270Q-4 222 12 203L7 204Q12 184 29 164Q42 145 38 90L161 84Q157 149 180 173L176 172Q197 195 199 213L192 208Q206 228 198 272Z"
@@ -428,41 +460,71 @@ function CopperRetriever() {
       <path
         className="fill-coat-ginger"
         stroke="none"
-        d="M36 116L158 114Q157 161 176 184Q161 180 153 166Q147 195 105 213L109 205Q74 211 47 173L48 183L40 169L23 187Z"
+        d="M35 105L162 103Q156 148 173 178L161 167Q157 192 130 200L135 193Q95 215 54 191L54 198Q41 188 38 166L27 182Z"
       />
       <path
-        d="M29 193q-6 11-4 19m19-8-4 8M116 192q-6 12-13 13l6-1q-10 15-24 15m55-27q12-4 17-17"
-        className="stroke-coat-ginger"
-        strokeWidth="3.7"
+        d="M38 169Q43 187 68 189L62 184Q95 199 122 184L113 194Q146 186 157 166Q167 193 141 204L148 196Q132 213 99 224L109 216Q69 222 38 196L44 196Z"
+        className="fill-coat-wheat"
+        stroke="none"
       />
-      <g transform="rotate(-5 93 86)">
+      <path
+        d="M38 184q1 10-6 17M65 199q12 11 31 5l-7 6q28-2 42-16m21 2q-6 11-22 18"
+        className="stroke-coat-ginger"
+        strokeWidth="3.1"
+      />
+      <g transform="rotate(-5 97 88)">
         <path
-          d="M39 59C39 29 61 11 92 11Q135 7 151 39Q171 77 147 133Q131 168 95 168Q60 165 46 132L41 133Q29 107 39 59Z"
-          className="fill-coat-wheat"
+          className="fill-coat-ginger"
+          d="M54 32Q12 53 13 102Q16 125 4 151L9 148L8 156Q25 157 34 145L32 151Q55 132 51 115L59 63Z"
         />
         <path
-          d="M64 24C38 28 15 55 13 95Q17 120 4 142L12 138Q9 149 9 156Q26 153 35 138L34 145Q47 140 47 116C44 94 42 68 53 49M133 27Q176 24 188 63L183 60Q199 92 189 114Q185 130 194 148L187 143L188 154Q161 151 153 131L155 138Q142 134 147 109Q153 83 145 52"
+          className="fill-coat-wheat"
+          d="M32 79C33 45 60 11 92 14Q119 9 143 37C159 50 167 88 159 111L162 108Q159 129 139 142Q127 168 98 171Q61 172 49 136Q31 119 32 79Z"
+        />
+        <path
           className="fill-coat-ginger"
+          d="M143 39Q179 43 193 75L187 72Q198 90 190 113Q185 137 193 147L184 143Q181 151 171 153L174 149Q146 156 150 130Q157 92 143 62"
         />
         <path
           className="stroke-coat-chestnut"
           strokeWidth="3.4"
-          d="M36 58Q23 77 28 95Q32 114 24 127M36 101q3 10 0 17M164 50Q186 75 174 104Q171 121 178 134M164 97q-3 13 0 19"
+          d="M25 79Q20 91 23 103T19 136M164 61Q183 80 175 111Q172 127 180 138M165 104q-5 14 0 25"
         />
         <path
           className="fill-coat-cream"
           stroke="none"
-          d="M47 109Q49 91 67 83Q86 75 94 69Q108 76 122 76Q152 83 140 126L138 122Q137 152 98 157Q68 158 50 129L53 129Z"
+          d="M46 64Q49 40 77 41L71 44Q77 43 82 48Q61 43 46 64ZM111 45Q131 35 140 54Q129 45 111 45ZM45 101Q47 77 68 72Q76 70 84 62Q91 74 111 71C148 70 154 123 126 145L131 136Q101 156 72 147Q51 133 45 101Z"
         />
-        <path
-          className="fill-coat-cream"
-          stroke="none"
-          d="M53 57Q57 38 74 42L81 48Q65 44 53 57ZM112 46Q130 34 137 52Q128 44 112 46Z"
-        />
-        <Eye rim="brown" r={6.4} x={66} y={57} angle={-4} />
-        <Eye rim="brown" r={6.45} x={126} y={57} angle={5} />
-        <g transform="translate(94 86) scale(.97 1.02)">
-          <Muzzle expression="pant" noseScale={1.95} warm />
+        <Eye rim="brown" x={62} y={52} r={6.55} angle={-6} />
+        <Eye rim="brown" x={125} y={52} r={6.65} angle={6} />
+        <g transform="translate(92 82)" strokeWidth="4">
+          <path
+            className="fill-muzzle-ink"
+            d="M-39 17Q-36 64-24 76C-9 94 18 90 31 72Q41 59 44 18Z"
+          />
+          <path
+            className="fill-paper"
+            d="M-33 33Q-32 44-28 48L-25 34ZM37 30Q37 41 32 46L29 32Z"
+            stroke="none"
+          />
+          <path
+            className="fill-tongue"
+            strokeWidth="3.2"
+            d="M-24 50Q-14 46 0 49Q17 49 27 45C34 66 27 91 9 92C-15 95-25 76-24 50Z"
+          />
+          <path d="M0 50Q4 57 3 68" className="stroke-rosewood" strokeWidth="3" />
+          <path d="M4 80q1-6 4-5q3 4-1 10q-4 1-3-5" stroke="none" className="fill-rosewood" />
+          <path
+            className="fill-coat-cream"
+            stroke="none"
+            d="M-42 9Q-41-16-10-19Q33-25 49 9C47 27 38 38 16 32Q-1 27-16 37Q-38 42-42 9Z"
+          />
+          <path
+            d="M-42 14C-41 38-31 45-12 36Q-1 29 14 33C30 37 45 32 49 12M0 14L1 32"
+            strokeWidth="4.3"
+          />
+          <path d="M-26 16h.1m7 6h.1M28 15h.1m-6 6h.1" strokeWidth="3.2" />
+          <Nose x={0} y={0} scale={1.96} />
         </g>
       </g>
     </g>
@@ -471,72 +533,80 @@ function CopperRetriever() {
 
 function SofaRetriever() {
   return (
-    <g transform="translate(797 14)">
+    <g transform="translate(799 14)">
       <path
         className="fill-coat-ginger"
-        d="M4 350Q-6 268 19 226L10 233Q16 211 27 194L20 201Q39 154 35 103L159 91Q161 149 181 173L175 171Q193 191 198 220L192 212Q213 257 196 345Z"
+        d="M7 350Q-6 265 19 223L10 232Q12 212 31 189L23 195Q41 163 39 100L150 93Q156 148 179 172L171 171Q197 195 196 218L190 211Q208 253 197 346Z"
       />
       <path
         className="fill-coat-chestnut"
         stroke="none"
-        d="M35 107L156 91Q160 146 176 174L154 158Q159 183 130 192L134 182Q97 213 54 178L56 190Q34 174 35 107Z"
+        d="M39 101L152 92Q159 150 175 175L152 161Q159 182 136 193L139 185Q114 207 92 197L98 204Q59 201 43 159L40 168Q36 139 39 101Z"
       />
       <path
         className="fill-coat-wheat"
         stroke="none"
-        d="M73 174Q100 199 126 186L121 191Q139 186 148 179Q142 199 110 214L118 205Q85 211 73 174Z"
+        d="M90 184Q117 199 141 177L139 185Q154 182 157 174Q159 200 119 218L127 208Q109 210 97 202L106 201Q96 198 90 184Z"
       />
       <path
-        d="M117 225q16-2 22-13m14-18q-6 12 0 23m18-35q9 11 8 21M94 237q15 9 7 28l7-5q1 14-9 23m46-39q9 11 3 26"
+        d="M116 233q6-10 20-13l-6 7q28-10 21-27m16-13q11 13 8 32M128 249q-9 5-12 21l8-6q1 14-9 23m40-46q9 11 3 26"
         className="stroke-coat-chestnut"
         strokeWidth="3.6"
       />
-      <g transform="rotate(10 102 96)">
+      <g transform="rotate(3 104 89)">
         <path
           className="fill-coat-chestnut"
-          d="M132 28Q161 21 180 56Q185 82 198 94L193 93Q201 102 190 120L191 114Q185 132 166 130L149 101Z"
+          d="M138 28C173 34 174 61 197 87L191 84Q202 100 186 118L188 111Q180 134 153 126L141 86Z"
         />
+        <path d="M172 61q3 14 12 25m-8 7 3 9" className="stroke-coat-ginger" strokeWidth="3.2" />
         <path
           className="fill-coat-ginger"
-          d="M37 68Q39 38 60 24Q74 12 101 14L94 11Q148 7 162 47Q169 64 169 89Q178 127 151 141Q130 167 104 165Q78 165 61 147Q45 143 37 121L40 124Q26 99 37 68Z"
-        />
-        <path
-          className="fill-coat-wheat"
-          stroke="none"
-          d="M72 32Q102 11 128 22L120 24Q140 25 147 40Q130 36 122 42Q112 60 129 72Q142 77 158 93L123 123L79 105Q94 94 99 74L104 78Q114 54 98 43L105 44Q94 31 72 32Z"
+          d="M38 68Q42 35 67 22Q84 7 111 15Q137 10 151 29Q169 46 167 72Q176 93 164 112L166 107Q166 137 144 150Q130 164 104 162Q78 161 61 145L63 150Q24 129 38 68Z"
         />
         <path
           className="fill-coat-chestnut"
-          d="M69 27C48 20 24 40 19 63Q14 78 7 88L12 87Q2 103 8 119L9 114Q16 133 29 136L25 131C46 150 63 137 57 118C45 87 49 58 57 49"
-        />
-        <path
-          d="M35 56Q35 76 24 88Q18 99 21 110M39 91q-4 14 2 26M173 66q0 15 9 26"
-          className="stroke-coat-ginger"
-          strokeWidth="3.5"
-        />
-        <path
-          d="M66 48Q77 37 94 43M136 41Q148 36 155 46"
-          className="stroke-coat-chestnut"
-          strokeWidth="4.3"
-        />
-        <Eye rim="brown" x={81} y={59} r={7.1} angle={-6} />
-        <Eye rim="brown" x={146} y={54} r={6.3} angle={2} />
-        <path d="M89 108Q88 148 123 149Q151 150 161 100Z" className="fill-muzzle-ink" />
-        <path
-          d="M116 132Q124 126 137 129Q146 130 141 137Q127 149 119 141Q115 138 116 132Z"
-          className="fill-tongue"
           stroke="none"
+          d="M58 90Q54 59 72 43Q86 35 99 48Q82 42 71 61Q60 76 63 89ZM136 43Q152 32 162 60Q149 46 136 43Z"
         />
-        <path d="M103 130l2 3m40-5-2 2" strokeWidth="3" className="stroke-paper" />
         <path
           className="fill-coat-wheat"
           stroke="none"
-          d="M75 90Q84 73 115 73Q158 67 166 93Q173 122 143 118Q135 118 130 113Q83 144 75 90Z"
+          d="M82 25Q97 16 111 22Q125 17 141 29Q129 25 122 30L123 27Q105 25 99 32L101 26Q91 22 82 25Z"
         />
-        <path strokeWidth="4.3" d="M75 101C79 126 109 132 130 113Q163 128 167 99M130 113L130 93" />
-        <path d="M98 103h.1m9 6h.1m46-11h.1" strokeWidth="3.4" />
-        <g transform="translate(128 88) rotate(-10)">
-          <Nose x={0} y={0} scale={1.87} />
+        <path
+          className="fill-coat-chestnut"
+          d="M73 25Q41 24 23 62Q19 80 7 97L12 94C2 110 20 120 25 126L25 121Q39 138 54 127Q62 121 58 105Q49 74 62 49"
+        />
+        <path
+          d="M42 53Q31 65 29 82Q27 95 21 99M41 88q-6 10-2 23"
+          className="stroke-coat-ginger"
+          strokeWidth="3.6"
+        />
+        <Eye rim="brown" x={86} y={54} r={7.1} angle={-7} />
+        <Eye rim="brown" x={146} y={54} r={6.25} angle={7} />
+        <path className="fill-muzzle-ink" d="M83 106Q90 134 114 142Q149 154 158 115Z" />
+        <path
+          className="fill-tongue"
+          stroke="none"
+          d="M121 133Q130 125 138 130Q141 131 138 136Q129 140 122 136Z"
+        />
+        <path
+          className="fill-paper"
+          stroke="none"
+          d="M108 128Q111 134 114 130ZM149 127Q147 133 144 131Z"
+        />
+        <path
+          className="fill-coat-wheat"
+          stroke="none"
+          d="M81 107C86 84 108 79 120 65Q139 56 152 72Q176 89 165 118Q161 133 142 124Q134 120 124 127Q89 135 81 107Z"
+        />
+        <path
+          d="M82 106C92 133 104 135 123 128Q134 122 144 126Q165 132 167 101M135 100L135 125"
+          strokeWidth="4.3"
+        />
+        <path d="M102 104h.1m9 6h.1M158 106h.1" strokeWidth="3.4" />
+        <g transform="translate(135 87) rotate(-5)">
+          <Nose x={0} y={0} scale={1.89} />
         </g>
       </g>
     </g>
