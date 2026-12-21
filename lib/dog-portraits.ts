@@ -23,8 +23,8 @@ export const portraits = {
     photo: 'Heller Retriever mit Geschirr auf einem Waldweg',
   },
   stups: {
-    description: 'Retriever mit hochgereckter Schnauze',
-    photo: 'Heller Retriever mit hochgereckter Schnauze',
+    description: 'Heller Retriever mit leicht geneigtem Kopf',
+    photo: 'Heller Golden Retriever vor rosa Blüten',
   },
   honig: {
     description: 'Honigfarbener Retriever',
