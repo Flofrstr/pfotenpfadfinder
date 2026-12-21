@@ -24,11 +24,11 @@ export const portraits = {
   },
   stups: {
     description: 'Retriever mit hochgereckter Schnauze',
-    photo: 'Heller Retriever mit einer Pfote auf einem Knie',
+    photo: 'Heller Retriever mit hochgereckter Schnauze',
   },
   honig: {
     description: 'Honigfarbener Retriever',
-    photo: 'Heller Retriever mit einem Spielzeug im Maul',
+    photo: 'Honigfarbener Retriever in der Sonne',
   },
   creme: {
     description: 'Cremeweißer Retriever',
@@ -65,11 +65,11 @@ export const portraits = {
   },
   wald: {
     description: 'Schwarz-weißer Hund auf der Wiese',
-    photo: 'Schwarz-weißer Hund mit geschlossenen Augen auf der Wiese',
+    photo: 'Schwarz-weißer Hund mit offenem Maul auf der Wiese',
   },
   fuchs: {
     description: 'Rotbrauner Hund auf der Wiese',
-    photo: 'Rotbrauner Hund mit einer Blüte auf der Stirn',
+    photo: 'Rotbrauner Hund mit weißer Blesse auf der Wiese',
   },
 } as const
 
