@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import Image from 'next/image'
 import { ArrowLeft, ArrowRight, X } from 'lucide-react'
 import { portraits, type PortraitId } from '@/lib/dog-portraits'
 import { cn } from '@/lib/utils'
@@ -12,8 +13,6 @@ function isDog(key: string | undefined): key is PortraitId {
 // Keep the drawing and photograph together, including the currently selected price companions.
 function readPortraits(origin: SVGGElement) {
   const page = origin.closest('main, [role="dialog"]') ?? origin.ownerSVGElement
-  // Use the panorama already in the browser until its full-resolution half has loaded.
-  const halves = origin.ownerDocument.querySelectorAll<HTMLImageElement>('.panorama-photo img')
   const drawings = Array.from(
     page?.querySelectorAll<SVGGElement>('.portrait-trigger') ?? [origin],
   ).filter(node => node === origin || node.getClientRects().length > 0)
@@ -29,7 +28,7 @@ function readPortraits(origin: SVGGElement) {
       const side = width * 1.22
       return {
         ...portraits[key],
-        preview: halves[portraits[key].side === 'links' ? 0 : 1]?.currentSrc,
+        src: '/album/portraits/' + key + '.webp',
         retriever,
         wide: width > height * 1.6,
         id: node.firstElementChild?.id,
@@ -121,22 +120,17 @@ export default function PortraitAlbum({ origin, onClose }: AlbumProps) {
           }}
         >
           <div className="print relative w-[63%] -rotate-3 p-[2%] pb-[4%]">
-            <svg
-              role="img"
-              aria-label={'Originalfoto – ' + current.description}
+            <Image
+              key={current.src}
+              src={current.src}
+              alt={'Originalfoto – ' + current.photo}
+              width={800}
+              height={800}
+              unoptimized
+              loading="eager"
+              draggable={false}
               className="aspect-square w-full bg-grass"
-              viewBox={current.viewBox}
-            >
-              {current.preview && (
-                <image aria-hidden="true" href={current.preview} width="1638" height="2048" />
-              )}
-              <image
-                key={current.side}
-                href={'/album/' + current.side + '.jpeg'}
-                width="1638"
-                height="2048"
-              />
-            </svg>
+            />
             <span
               className="tape tape-check pointer-events-none -top-[4%] left-[31%] h-[10%] w-[38%] rotate-6"
               aria-hidden="true"

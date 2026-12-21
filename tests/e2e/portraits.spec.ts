@@ -1,17 +1,18 @@
 import { expect, test } from '@playwright/test'
 import { portraits } from '../../lib/dog-portraits'
 
-test('Jede der 20 Zeichnungen öffnet ihr Original. Das Panorama wird nicht vorab ein zweites Mal geladen.', async ({
+test('Jede der 20 Zeichnungen lädt erst beim Öffnen ihr eigenes Foto statt eines Panorama-Ausschnitts.', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const originals: string[] = []
   page.on('request', req => {
     const url = new URL(req.url())
-    if (/^\/album\/(links|rechts)\.jpeg$/.test(url.pathname)) originals.push(url.pathname)
+    if (url.pathname.startsWith('/album/portraits/')) originals.push(url.pathname)
   })
   const seen = new Set<string>()
   for (const path of ['/', '/maulkorbberatung']) {
+    originals.length = 0
     await page.goto(path)
     if (path === '/') {
       await page.getByRole('button', { name: '3 Hunde auswählen' }).click()
@@ -19,11 +20,11 @@ test('Jede der 20 Zeichnungen öffnet ihr Original. Das Panorama wird nicht vora
       await expect(page.locator('#about [data-dog]')).toHaveAttribute('data-dog', 'langhaar')
       await expect(page.locator('#faq [data-dog="rauchhaar"]')).toBeVisible()
       await expect(page.locator('#einblicke [data-dog="cane-corso"]')).toBeVisible()
-      expect(originals).toEqual([])
     }
     const modal = page.getByRole('dialog', { name: 'Foto und Zeichnung' })
     const buttons = page.locator('main [data-dog]')
     await expect(buttons).toHaveCount(path === '/' ? 18 : 2)
+    expect(originals).toEqual([])
     for (const button of await buttons.all()) {
       const id = await button.getAttribute('data-dog')
       const entry = Object.entries(portraits).find(([key]) => key === id)
@@ -35,13 +36,14 @@ test('Jede der 20 Zeichnungen öffnet ihr Original. Das Panorama wird nicht vora
       await expect(modal).not.toContainText('Aus dem Rudel')
       await expect(modal).not.toContainText(dog.description)
       await expect(modal.getByRole('img', { name: 'Zeichnung – ' + dog.description })).toBeVisible()
-      await expect(modal.locator('image').last()).toHaveAttribute(
-        'href',
-        '/album/' + dog.side + '.jpeg',
-      )
-      await expect(
-        modal.getByRole('img', { name: 'Originalfoto – ' + dog.description }),
-      ).toHaveAttribute('viewBox', dog.viewBox)
+      const photo = modal.getByRole('img', { name: 'Originalfoto – ' + dog.photo })
+      const src = '/album/portraits/' + key + '.webp'
+      await expect(photo).toHaveAttribute('src', src)
+      await photo.evaluate((img: HTMLImageElement) => img.decode())
+      expect(originals).toContain(src)
+      expect(
+        await photo.evaluate((img: HTMLImageElement) => img.naturalWidth === img.naturalHeight),
+      ).toBe(true)
       await expect(modal.locator('use')).toHaveAttribute(
         'href',
         '#' + (await button.locator(':scope > g').getAttribute('id')),
@@ -68,14 +70,14 @@ test('Mit Tastatur, Wischen und Schließen zurück zur gewählten Zeichnung', as
   await expect(modal).toBeVisible()
   await page.keyboard.press('ArrowRight')
   const photo = modal.getByRole('img', { name: /Originalfoto/ })
-  await expect(photo).toHaveAttribute('viewBox', portraits.locken.viewBox)
+  await expect(photo).toHaveAttribute('src', '/album/portraits/locken.webp')
   await photo.dispatchEvent('touchstart', {
     touches: [{ identifier: 0, clientX: 42, clientY: 106 }],
   })
   await photo.dispatchEvent('touchend', {
     changedTouches: [{ identifier: 0, clientX: 195, clientY: 112 }],
   })
-  await expect(photo).toHaveAttribute('viewBox', portraits['blaue-augen'].viewBox)
+  await expect(photo).toHaveAttribute('src', '/album/portraits/blaue-augen.webp')
   expect(await modal.evaluate(e => e.scrollWidth <= e.clientWidth)).toBe(true)
   await modal.getByLabel('Porträt schließen').click()
   await expect(dog).toBeFocused()
