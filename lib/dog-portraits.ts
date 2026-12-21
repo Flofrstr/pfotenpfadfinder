@@ -15,11 +15,11 @@ export const portraits = {
     photo: 'Schwarzer Hund mit rotem Halsband im Wald',
   },
   sonne: {
-    description: 'Golden Retriever mit geschlossenen Augen',
+    description: 'Dunkelgoldener Retriever mit leicht gedrehtem Kopf',
     photo: 'Golden Retriever mit den Vorderpfoten auf der Sofalehne',
   },
   marke: {
-    description: 'Heller Retriever mit Hundemarke',
+    description: 'Heller Retriever mit blauem Geschirr',
     photo: 'Heller Retriever mit Geschirr auf einem Waldweg',
   },
   stups: {
