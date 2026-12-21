@@ -239,7 +239,8 @@ test('Über mich und die FAQ führen zur Übersicht der Qualifikationen', async 
   await expect(section.getByRole('listitem')).toHaveCount(8)
   expect(await section.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
 
-  await page.goto('/#faq')
+  // Keep the existing hash when scrolling down to the FAQ.
+  await page.locator('#faq').scrollIntoViewIfNeeded()
   await page.getByText('Qualifikation & Erfahrung', { exact: true }).click()
   await page.getByText('Welche Qualifikationen hast du als Hundesitter?', { exact: true }).click()
   await page.getByRole('link', { name: 'Meine Lehrgänge und Seminare ansehen' }).click()

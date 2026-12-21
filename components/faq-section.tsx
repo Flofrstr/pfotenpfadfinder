@@ -3,6 +3,16 @@ import { Plus, ChevronDown } from 'lucide-react'
 import { DogPack } from '@/components/dog-pack'
 import { FAQ_CATEGORIES } from '@/lib/site-data'
 
+function RelatedLink({ href, label }: { href: string; label: string }) {
+  // A native fragment link also scrolls back when the URL already has this hash.
+  const Anchor = href.startsWith('#') ? 'a' : Link
+  return (
+    <Anchor className="mt-3 block font-semibold text-fern underline underline-offset-4" href={href}>
+      {label}
+    </Anchor>
+  )
+}
+
 export function FAQSection() {
   return (
     <section
@@ -48,14 +58,7 @@ export function FAQSection() {
                     </summary>
                     <p className="pb-6 text-[.96rem] leading-relaxed whitespace-pre-line">
                       {item.answer}
-                      {'relatedLink' in item && (
-                        <Link
-                          className="mt-3 block font-semibold text-fern underline underline-offset-4"
-                          href={item.relatedLink.href}
-                        >
-                          {item.relatedLink.label}
-                        </Link>
-                      )}
+                      {'relatedLink' in item && <RelatedLink {...item.relatedLink} />}
                     </p>
                   </details>
                 ))}
