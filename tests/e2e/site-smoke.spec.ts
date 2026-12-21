@@ -158,7 +158,7 @@ test.describe('kanonische Seiten', () => {
 })
 
 test.describe('agentenlesbares initiales HTML', () => {
-  test('zeigt Erlaubnis, Nachweise und Kursleitungen ohne die Originaldokumente', async ({
+  test('zeigt die Qualifikationen chronologisch und ohne Originaldokumente', async ({
     request,
   }) => {
     const response = await request.get('/')
@@ -168,30 +168,31 @@ test.describe('agentenlesbares initiales HTML', () => {
     const entries = Array.from(markup.matchAll(/<li\b[^>]*>[\s\S]*?<\/li>/g), match =>
       htmlToText(match[0]),
     )
-    expect(entries).toHaveLength(11)
-    expect(entries).toEqual(
-      expect.arrayContaining([
-        expect.stringMatching(
-          /Erlaubnis zum Betrieb einer Hundepension.*Ennepe-Ruhr-Kreis.*August 2025/,
-        ),
-        expect.stringMatching(/Theoretische Prüfung bestanden.*Susanne Ronneberg/),
-        expect.stringMatching(/Landeshundegesetz NRW.*Yvonne Hehlke/),
-        expect.stringMatching(/Erste Hilfe am Hund.*Thomas Grethe.*Oktober 2024/),
-        expect.stringMatching(
-          /Gruppenspaziergang.*Praxisworkshop.*12 Stunden.*Theresa Möhn und Marielle Mertins.*31\.10\.2026 – 01\.11\.2026/,
-        ),
-        expect.stringMatching(
-          /Von Hund zu Hund.*Workshop und Webinar mit Theresa Möhn und Clara Wolf/,
-        ),
-        expect.stringMatching(/Hundepension führen.*Marion Lindhof/),
-        expect.stringMatching(
-          /Gruppenspaziergang.*Webinar mit Theresa Möhn und Marielle Mertins.*Februar 2026/,
-        ),
-        expect.stringMatching(/Angsthunden.*Jörg Ziemer/),
-        expect.stringMatching(/Frustrationstoleranz.*Webinar-Aufzeichnung mit Maren Grote/),
-        expect.stringMatching(/Mehrhundehaltung.*Sarah Kopmann/),
-      ]),
-    )
+    expect(text).toContain('Erlaubnis & Weiteres')
+    expect(text).not.toMatch(/Nachweis/i)
+    expect(entries).toEqual([
+      expect.stringMatching(/Erste Hilfe am Hund.*Thomas Grethe.*Oktober 2024/),
+      expect.stringMatching(/Landeshundegesetz NRW.*Yvonne Hehlke.*Januar 2025/),
+      expect.stringMatching(/Theoretische Prüfung bestanden.*Susanne Ronneberg.*März 2025/),
+      expect.stringMatching(
+        /Erlaubnis zum Betrieb einer Hundepension.*Ennepe-Ruhr-Kreis.*August 2025/,
+      ),
+      expect.stringMatching(/Mehrhundehaltung.*Sarah Kopmann.*September 2025/),
+      expect.stringMatching(
+        /Frustrationstoleranz.*Webinar-Aufzeichnung mit Maren Grote.*Februar 2026/,
+      ),
+      expect.stringMatching(/Angsthunden.*Jörg Ziemer.*Februar 2026/),
+      expect.stringMatching(
+        /Gruppenspaziergang.*Webinar mit Theresa Möhn und Marielle Mertins.*Februar 2026/,
+      ),
+      expect.stringMatching(/Hundepension führen.*Marion Lindhof.*Juli 2026/),
+      expect.stringMatching(
+        /Von Hund zu Hund.*Workshop und Webinar mit Theresa Möhn und Clara Wolf.*Oktober 2026/,
+      ),
+      expect.stringMatching(
+        /Gruppenspaziergang.*Praxisworkshop.*12 Stunden.*Theresa Möhn und Marielle Mertins.*31\.10\.2026 – 01\.11\.2026/,
+      ),
+    ])
     expect(markup).not.toMatch(/\.pdf|<(?:iframe|object|embed|img|image)\b|data:application/i)
     expect(text).not.toMatch(
       /Geburtsdatum|geboren|IBAN|Aktenzeichen|Gewerbeummeldung|zertifiziert/i,

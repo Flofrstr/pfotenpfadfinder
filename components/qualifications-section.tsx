@@ -5,12 +5,22 @@ import { cn } from '@/lib/utils'
 // Keep the originals private. The operating permit is separate from the theory exam.
 const qualifications = [
   {
-    title: 'Erlaubnis zum Betrieb einer Hundepension',
-    detail: 'Nach § 11 Abs. 1 Nr. 8 Buchstabe a TierSchG',
-    provider: 'Ennepe-Ruhr-Kreis',
-    date: '2025-08',
-    icon: ShieldCheck,
-    color: 'bg-sand rotate-6',
+    title: 'Erste Hilfe am Hund',
+    detail: 'Lehrgang mit vier Unterrichtseinheiten',
+    person: 'Geleitet von Thomas Grethe',
+    provider: 'DRK Kreisverband Wuppertal',
+    date: '2024-10',
+    icon: HeartPulse,
+    color: 'bg-petal -rotate-6',
+  },
+  {
+    title: 'Sachkunde für große Hunde',
+    detail: 'Nach § 11 Landeshundegesetz NRW',
+    person: 'Tierärztin Yvonne Hehlke',
+    provider: 'Im Auftrag der Tierärztekammer Westfalen-Lippe',
+    date: '2025-01',
+    icon: PawPrint,
+    color: 'bg-sage rotate-6',
   },
   {
     title: 'Sachkunde Hundehaltung',
@@ -22,53 +32,28 @@ const qualifications = [
     color: 'bg-honey -rotate-6',
   },
   {
-    title: 'Sachkunde für große Hunde',
-    detail: 'Nachweis nach § 11 Landeshundegesetz NRW',
-    person: 'Tierärztin Yvonne Hehlke',
-    provider: 'Im Auftrag der Tierärztekammer Westfalen-Lippe',
-    date: '2025-01',
-    icon: PawPrint,
-    color: 'bg-sage rotate-6',
-  },
-  {
-    title: 'Erste Hilfe am Hund',
-    detail: 'Lehrgang mit vier Unterrichtseinheiten',
-    person: 'Geleitet von Thomas Grethe',
-    provider: 'DRK Kreisverband Wuppertal',
-    date: '2024-10',
-    icon: HeartPulse,
-    color: 'bg-petal -rotate-6',
+    title: 'Erlaubnis zum Betrieb einer Hundepension',
+    detail: 'Nach § 11 Abs. 1 Nr. 8 Buchstabe a TierSchG',
+    provider: 'Ennepe-Ruhr-Kreis',
+    date: '2025-08',
+    icon: ShieldCheck,
+    color: 'bg-sand rotate-6',
   },
 ]
 
 const courses = [
   {
-    title: 'Gruppenspaziergang mit Hunden',
-    format: 'Praxisworkshop (12 Stunden)',
-    instructors: 'Theresa Möhn und Marielle Mertins',
-    provider: 'Dogwalking Details',
-    startDate: '2026-10-31',
-    date: '2026-11-01',
-  },
-  {
-    title: 'Von Hund zu Hund – Ausdrucksverhalten und Kommunikation',
-    format: 'Workshop und Webinar',
-    instructors: 'Theresa Möhn und Clara Wolf',
-    provider: 'Let the Dogs Out & Wolfshunde',
-    date: '2026-10',
-  },
-  {
-    title: 'Erfolgreich eine Hundepension führen – Von der Leidenschaft zum Beruf',
+    title: 'Mehrhundehaltung – Stolpersteine und Lösungen',
     format: 'Online-Seminar',
-    instructors: 'Marion Lindhof',
-    provider: 'Ziemer & Falke',
-    date: '2026-07',
+    instructors: 'Sarah Kopmann',
+    provider: 'KOSMOS',
+    date: '2025-09',
   },
   {
-    title: 'Gruppenspaziergang mit Hunden',
-    format: 'Webinar',
-    instructors: 'Theresa Möhn und Marielle Mertins',
-    provider: 'Dogwalking Details',
+    title: 'Frustrationstoleranz – starke Nerven, weniger Stress',
+    format: 'Webinar-Aufzeichnung',
+    instructors: 'Maren Grote',
+    provider: 'KOSMOS',
     date: '2026-02',
   },
   {
@@ -79,18 +64,33 @@ const courses = [
     date: '2026-02',
   },
   {
-    title: 'Frustrationstoleranz – starke Nerven, weniger Stress',
-    format: 'Webinar-Aufzeichnung',
-    instructors: 'Maren Grote',
-    provider: 'KOSMOS',
+    title: 'Gruppenspaziergang mit Hunden',
+    format: 'Webinar',
+    instructors: 'Theresa Möhn und Marielle Mertins',
+    provider: 'Dogwalking Details',
     date: '2026-02',
   },
   {
-    title: 'Mehrhundehaltung – Stolpersteine und Lösungen',
+    title: 'Erfolgreich eine Hundepension führen – Von der Leidenschaft zum Beruf',
     format: 'Online-Seminar',
-    instructors: 'Sarah Kopmann',
-    provider: 'KOSMOS',
-    date: '2025-09',
+    instructors: 'Marion Lindhof',
+    provider: 'Ziemer & Falke',
+    date: '2026-07',
+  },
+  {
+    title: 'Von Hund zu Hund – Ausdrucksverhalten und Kommunikation',
+    format: 'Workshop und Webinar',
+    instructors: 'Theresa Möhn und Clara Wolf',
+    provider: 'Let the Dogs Out & Wolfshunde',
+    date: '2026-10',
+  },
+  {
+    title: 'Gruppenspaziergang mit Hunden',
+    format: 'Praxisworkshop (12 Stunden)',
+    instructors: 'Theresa Möhn und Marielle Mertins',
+    provider: 'Dogwalking Details',
+    startDate: '2026-10-31',
+    date: '2026-11-01',
   },
 ]
 
@@ -163,7 +163,7 @@ export function QualificationsSection() {
         <div className="paper-card relative mx-auto mt-9 grid max-w-6xl rounded-3xl border border-foreground/10 bg-card md:mt-12 md:grid-cols-2">
           <div className="flex flex-col px-5 pt-7 sm:px-9 sm:pt-10 md:border-r md:border-dashed md:border-foreground/25 md:pb-6 lg:px-12">
             <h3 className="font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:text-3xl">
-              Erlaubnis &amp; Nachweise
+              Erlaubnis &amp; Weiteres
             </h3>
             <ul className="mt-6 flex grow flex-col justify-between gap-6">
               {qualifications.map(
