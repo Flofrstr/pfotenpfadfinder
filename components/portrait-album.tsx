@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import { ArrowLeft, ArrowRight, X } from 'lucide-react'
 import { portraits, type PortraitId } from '@/lib/dog-portraits'
+import { prefetchPhoto } from '@/lib/photo-loading'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 
@@ -121,13 +122,15 @@ export default function PortraitAlbum({ origin, onClose }: AlbumProps) {
         >
           <div className="print relative w-[63%] -rotate-3 p-[2%] pb-[4%]">
             <Image
-              key={current.src}
               src={current.src}
               alt={'Originalfoto – ' + current.photo}
               width={800}
               height={800}
               unoptimized
               loading="eager"
+              onLoad={() => {
+                if (count > 1) prefetchPhoto(album.items[(index + 1) % count].src)
+              }}
               draggable={false}
               className="aspect-square w-full bg-grass"
             />

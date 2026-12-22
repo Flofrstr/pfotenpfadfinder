@@ -1,4 +1,12 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Locator } from '@playwright/test'
+
+function loadedPhotos(grid: Locator) {
+  return grid
+    .locator('img')
+    .evaluateAll(
+      (images: HTMLImageElement[]) => images.filter(image => image.naturalWidth > 0).length,
+    )
+}
 
 test('das Album öffnet alle Fotos, reagiert auf Pfeiltasten und gibt den Fokus zurück', async ({
   page,
@@ -31,17 +39,105 @@ test('das Album öffnet alle Fotos, reagiert auf Pfeiltasten und gibt den Fokus 
 test('die Albumvorschau lädt die zwölf Fotos erst beim Annähern', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
+  const requests: string[] = []
+  page.on('request', request => {
+    if (request.resourceType() === 'image') requests.push(decodeURIComponent(request.url()))
+  })
   await page.goto('/')
-  const thumbnails = page.locator('#album-photos img')
-  await expect(thumbnails).toHaveCount(12)
+  const grid = page.locator('#album-photos')
+  await expect(grid.locator('img')).toHaveCount(12)
   await page.evaluate(() => document.fonts.ready)
-  const loaded = () =>
-    thumbnails.evaluateAll(
-      (images: HTMLImageElement[]) => images.filter(i => i.naturalWidth > 0).length,
-    )
-  expect(await loaded()).toBe(0)
-  await page.locator('#album-photos').scrollIntoViewIfNeeded()
-  await expect.poll(loaded, { timeout: 10000 }).toBe(12)
+  expect(await loadedPhotos(grid)).toBe(0)
+  expect(requests.some(url => /freunde\.|neugier\.|regen\./.test(url))).toBe(false)
+  await grid.scrollIntoViewIfNeeded()
+  await expect.poll(() => loadedPhotos(grid), { timeout: 10000 }).toBe(12)
+  await expect.poll(() => requests.some(url => url.includes('neugier.'))).toBe(true)
+  expect(requests.some(url => url.includes('regen.'))).toBe(false)
+  expect(requests.some(url => /\/(freunde|neugier)\./.test(new URL(url).pathname))).toBe(false)
+})
+
+test('eine langsame Albumseite ersetzt die sichtbaren Fotos erst nach dem Laden', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const gate = Promise.withResolvers<void>()
+  await page.route(/neugier\./, async route => {
+    await gate.promise
+    await route.continue()
+  })
+  await page.goto('/#einblicke')
+  const grid = page.locator('#album-photos')
+  const next = page.getByRole('button', { name: 'Nächste Albumseite' })
+  const back = page.getByRole('button', { name: 'Vorherige Albumseite' })
+  const first = grid.locator('img').first()
+  await grid.scrollIntoViewIfNeeded()
+  await expect.poll(() => loadedPhotos(grid)).toBe(12)
+  try {
+    await next.click()
+    await expect(grid).toHaveAttribute('aria-busy', 'true')
+    await expect(first).toHaveAttribute('alt', /Zwei angeleinte Hunde/)
+    expect(await loadedPhotos(grid)).toBe(12)
+    await expect(page.getByRole('button', { name: /Foto öffnen –/ })).toHaveCount(12)
+    await back.click()
+    await expect(grid).toHaveAttribute('aria-busy', 'false')
+    await next.click()
+  } finally {
+    gate.resolve()
+  }
+  await expect(first).toHaveAttribute('alt', /Rauhaardackel/)
+  expect(await loadedPhotos(grid)).toBe(12)
+  await expect(grid).toHaveAttribute('aria-busy', 'false')
+})
+
+test('Datensparmodus lädt nur angeforderte Seiten und ein Bildfehler blockiert das Album nicht', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'connection', { value: { saveData: true } })
+  })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.route(/neugier\./, route => route.abort())
+  await page.goto('/#einblicke')
+  const grid = page.locator('#album-photos')
+  await grid.scrollIntoViewIfNeeded()
+  await expect.poll(() => loadedPhotos(grid)).toBe(12)
+  await expect(page.locator('#einblicke img')).toHaveCount(12)
+  const next = page.getByRole('button', { name: 'Nächste Albumseite' })
+  await next.click()
+  await expect(page.getByText('Albumseite 2 / 3')).toBeVisible()
+  await expect(grid.locator('img')).toHaveCount(11)
+  await expect(grid.locator('button').first()).toHaveAccessibleName(/Rauhaardackel/)
+  await next.click()
+  await expect(page.getByText('Albumseite 3 / 3')).toBeVisible()
+})
+
+test('die Großansicht zeigt die passende Vorschau, während das Original lädt', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const gate = Promise.withResolvers<void>()
+  await page.route(
+    url => /\/freunde\./.test(url.pathname),
+    async route => {
+      await gate.promise
+      await route.continue()
+    },
+  )
+  await page.goto('/#einblicke')
+  const print = page.locator('#album-photos button').first()
+  await print.scrollIntoViewIfNeeded()
+  const thumb = print.locator('img')
+  await expect
+    .poll(() => thumb.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0)
+  const src = await thumb.evaluate((image: HTMLImageElement) => image.currentSrc)
+  const large = page.getByRole('dialog', { name: 'Fotoalbum' }).getByRole('img')
+  try {
+    await print.click()
+    await expect(large).toHaveCSS('background-image', `url("${src}")`)
+    await expect(large).toHaveJSProperty('naturalWidth', 0)
+  } finally {
+    gate.resolve()
+  }
+  await large.evaluate((image: HTMLImageElement) => image.decode())
 })
 
 test('die Fotoabzüge haben keine Sprüche und lassen sich über ihre Bildbeschreibung öffnen', async ({

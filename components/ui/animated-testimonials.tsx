@@ -2,14 +2,14 @@
 
 import { Button } from '@/components/ui/button'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import Image from 'next/image'
+import Image, { type StaticImageData } from 'next/image'
 import { useState } from 'react'
 
 interface Testimonial {
   quote: string
   name: string
   designation: string
-  src: string
+  src: StaticImageData
   alt: string
 }
 
@@ -22,8 +22,9 @@ export function AnimatedTestimonials({ testimonials }: { testimonials: Testimoni
         <div className="print relative mx-auto w-[70%] max-w-[19rem] -rotate-[4deg] self-center p-3 pb-2 md:w-full">
           <div className="relative aspect-square">
             <Image
-              key={src}
+              key={src.src}
               src={src}
+              placeholder="blur"
               alt={alt}
               fill
               sizes="auto, 300px"

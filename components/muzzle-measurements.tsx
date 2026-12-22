@@ -8,6 +8,7 @@ import { contactFields, type ContactFormField } from '@/components/contact-form-
 import { Button } from '@/components/ui/button'
 import limits from '@/lib/contact-limits.json'
 import { Input } from '@/components/ui/input'
+import { prefetchPhoto } from '@/lib/photo-loading'
 
 const measures = contactFields('maulkorbberatung').filter(field => field.measurement)
 
@@ -76,6 +77,7 @@ interface MuzzleMeasurementsProps {
 
 export function MuzzleMeasurements({ disabled }: MuzzleMeasurementsProps) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const [previews, setPreviews] = useState<Record<string, string>>({})
   const [values, setValues] = useState<Record<string, string>>({})
   const [step, setStep] = useState(0)
   const current = measures[step]
@@ -142,6 +144,10 @@ export function MuzzleMeasurements({ disabled }: MuzzleMeasurementsProps) {
               >
                 <Image
                   src={'/messanleitung/' + field.name + '.png'}
+                  onLoad={({ currentTarget }) => {
+                    const src = currentTarget.currentSrc
+                    setPreviews(previous => ({ ...previous, [field.name]: src }))
+                  }}
                   alt=""
                   width={864}
                   height={596}
@@ -222,7 +228,16 @@ export function MuzzleMeasurements({ disabled }: MuzzleMeasurementsProps) {
             unoptimized
             alt=""
             key={current.name}
-            className="max-h-[42dvh] w-full object-contain mix-blend-multiply short-landscape:max-h-[88dvh]"
+            style={{
+              backgroundImage: previews[current.name]
+                ? `url("${previews[current.name]}")`
+                : undefined,
+            }}
+            onLoad={() => {
+              if (!last && dialog.current?.open)
+                prefetchPhoto('/messanleitung/' + measures[step + 1].name + '.png')
+            }}
+            className="max-h-[42dvh] w-full bg-contain bg-center bg-no-repeat object-contain mix-blend-multiply short-landscape:max-h-[88dvh]"
           />
         </div>
         <div className="flex flex-col justify-between px-4 pt-3 pb-5 sm:px-5">

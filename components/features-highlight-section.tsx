@@ -1,6 +1,8 @@
 import { Sparkles, Heart, Home, ShieldCheck, Cross, Settings, Handshake, Bell } from 'lucide-react'
 import { SleepyDog } from '@/components/dog-illustrations'
 import Image from 'next/image'
+import sofa from '@/public/pfoten/sofa.webp'
+import urlaub from '@/public/pfoten/urlaub.webp'
 import { Daisy } from '@/components/trail-art'
 import { cn } from '@/lib/utils'
 
@@ -82,7 +84,8 @@ export function FeaturesHighlightSection() {
             <div className="print relative mx-auto aspect-[1.07] w-[82%] rotate-[7deg] p-[3.5%]">
               <div className="relative size-full">
                 <Image
-                  src="/pfoten/sofa.webp"
+                  src={sofa}
+                  placeholder="blur"
                   alt="Zwei müde Hunde lassen die Nasen über die Sofakante hängen"
                   fill
                   sizes="auto, 340px"
@@ -95,7 +98,8 @@ export function FeaturesHighlightSection() {
             <div className="print relative mx-auto -mt-[10%] aspect-square w-[78%] -translate-x-[5%] -rotate-[8deg] p-[3.5%]">
               <div className="relative size-full">
                 <Image
-                  src="/pfoten/urlaub.webp"
+                  src={urlaub}
+                  placeholder="blur"
                   alt="Ein Hund legt den Kopf auf ein Knie, ein zweiter ruht auf dem Sofa"
                   fill
                   sizes="auto, 320px"

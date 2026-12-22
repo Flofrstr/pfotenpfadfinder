@@ -1,5 +1,6 @@
 import { TrailScout } from '@/components/dog-illustrations'
 import Image from 'next/image'
+import michelle from '@/public/ueber_mich_michelle-plus-hunde.jpeg'
 import { ArrowDown } from 'lucide-react'
 import { HeartSketch, ScoutBadge } from '@/components/trail-art'
 
@@ -31,7 +32,8 @@ export function AboutSection() {
             <div className="print relative mx-auto w-[94%] -rotate-3 p-[3.6%]">
               <div className="relative aspect-[.98] overflow-hidden">
                 <Image
-                  src="/ueber_mich_michelle-plus-hunde.jpeg"
+                  src={michelle}
+                  placeholder="blur"
                   alt="Frau mit Brille sitzt auf Baumstamm im Wald mit drei Hunden"
                   fill
                   sizes="(min-width: 1280px) 360px, (min-width: 768px) 30vw, (min-width: 480px) 392px, 78vw"

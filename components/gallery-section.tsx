@@ -1,154 +1,19 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode, TouchEvent } from 'react'
 import Image from 'next/image'
-import { ArrowLeft, ArrowRight, Images, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Images, LoaderCircle, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Daisy, HeartSketch } from '@/components/trail-art'
-
-interface AlbumPhoto {
-  src: string
-  alt: string
-  position?: string
-}
-
-const moments: AlbumPhoto[] = [
-  {
-    src: 'freunde',
-    alt: 'Zwei angeleinte Hunde sitzen Seite an Seite im Wald.',
-    position: 'object-[50%_62%]',
-  },
-  {
-    src: 'eingerollt',
-    alt: 'Zwei braune Hunde schlafen eng aneinandergekuschelt an der Terrassentür.',
-  },
-  {
-    src: 'schlappohren',
-    alt: 'Ein brauner Hund blinzelt mit ausgebreiteten Ohren in der Sonne.',
-    position: 'object-[50%_41%]',
-  },
-  { src: 'tag', alt: 'Ein Hund zwischen rosa Blüten.', position: 'object-[50%_40%]' },
-  {
-    src: 'sofalehne',
-    alt: 'Ein Retriever legt beide Vorderpfoten über die Sofalehne.',
-    position: 'object-[50%_53%]',
-  },
-  {
-    src: 'rudel',
-    alt: 'Drei Hunde schauen auf der Wiese nach oben.',
-    position: 'object-[50%_32%]',
-  },
-  {
-    src: 'kraulen',
-    alt: 'Ein kleiner schwarzer Hund wird am Bauch gekrault.',
-    position: 'object-[50%_8%]',
-  },
-  {
-    src: 'schnee',
-    alt: 'Ein paar Schneeflocken auf einer Hundenase.',
-    position: 'object-[50%_10%]',
-  },
-  {
-    src: 'dackel',
-    alt: 'Ein kleiner Hund mit braunem Bart auf der Wiese.',
-    position: 'object-[50%_62%]',
-  },
-  {
-    src: 'schlaf',
-    alt: 'Ein lockiger Hund ruht mit dem Kopf auf den Pfoten.',
-    position: 'object-[50%_60%]',
-  },
-  { src: 'runde', alt: 'Zwei Hunde mit flauschigen Ohren sitzen auf dem Weg.' },
-  { src: 'zuhause', alt: 'Ein heller Hund legt Kopf und Pfote auf einen Schoß.' },
-
-  {
-    src: 'neugier',
-    alt: 'Ein kleiner Rauhaardackel schaut vor rosa Blumen neugierig nach oben.',
-    position: 'object-[50%_62%]',
-  },
-  {
-    src: 'sonne',
-    alt: 'Zwei Hunde ruhen auf der sonnigen Terrasse.',
-    position: 'object-[50%_53%]',
-  },
-  {
-    src: 'garten',
-    alt: 'Drei Hunde ruhen hintereinander im sonnigen Gras.',
-    position: 'object-[50%_14%]',
-  },
-  { src: 'bett', alt: 'Ein heller Hund schaut unter der Bettdecke hervor.' },
-  {
-    src: 'spaziergang',
-    alt: 'Ein heller Hund auf einem schattigen Waldweg.',
-    position: 'object-[50%_43%]',
-  },
-  {
-    src: 'kissen',
-    alt: 'Ein kleiner braun-weißer Hund streckt im Körbchen alle vier Pfoten in die Luft.',
-  },
-  {
-    src: 'wasserratte',
-    alt: 'Ein nasser Retriever sitzt mit heraushängender Zunge neben dem Wassernapf.',
-    position: 'object-[50%_56%]',
-  },
-  {
-    src: 'entdecker',
-    alt: 'Ein kleiner Hund mit Stehohren und ein großer weißer Hund beim Spaziergang.',
-  },
-  { src: 'lieblingsplatz', alt: 'Ein heller Retriever sitzt aufrecht im grünen Sessel.' },
-  { src: 'sommer', alt: 'Ein brauner Hund liegt mit ausgestreckten Pfoten im Gras.' },
-  {
-    src: 'halstuch',
-    alt: 'Ein kleiner weißer Hund trägt ein rosafarbenes Halstuch.',
-    position: 'object-[50%_23%]',
-  },
-  {
-    src: 'beisammen',
-    alt: 'Ein Retriever lehnt sich an ein Bein, daneben liegt ein schwarzer Hund auf der Terrasse.',
-    position: 'object-contain',
-  },
-
-  { src: 'regen', alt: 'Ein kleiner Hund im gelben Regenmantel.' },
-  {
-    src: 'doesen',
-    alt: 'Ein schwarz-brauner Hund döst mit geschlossenen Augen auf dem Sofa.',
-    position: 'object-[50%_32%]',
-  },
-  { src: 'wald', alt: 'Ein heller Retriever auf dem Waldweg.' },
-  {
-    src: 'blueten',
-    alt: 'Drei Hunde sitzen vor blühenden Hortensien.',
-    position: 'object-[50%_37%]',
-  },
-  {
-    src: 'ausruhen',
-    alt: 'Ein schwarzer Hund liegt lang ausgestreckt auf dem Boden.',
-    position: 'object-[50%_45%]',
-  },
-  {
-    src: 'sonnenweg',
-    alt: 'Ein großer und ein kleiner Hund schauen auf dem sonnigen Gehweg zurück.',
-  },
-  { src: 'pfote', alt: 'Ein Hund liegt auf dem Rücken im Gras.' },
-  { src: 'urlaub', alt: 'Ein Hund lehnt sich an ein Bein, dahinter liegt ein Hund auf dem Sofa.' },
-  {
-    src: 'wiese',
-    alt: 'Vier Hunde liegen nebeneinander auf der Wiese.',
-    position: 'object-contain',
-  },
-  { src: 'fellnase', alt: 'Ein wuscheliger Hund schaut vom Schoß auf.' },
-  {
-    src: 'pause',
-    alt: 'Die beiden Hunde schlafen zusammen in einem Körbchen.',
-    position: 'object-[50%_65%]',
-  },
-  { src: 'sofa', alt: 'Zwei Hundenasen über dem Rand des Sofas.' },
-]
+import { moments, type AlbumPhoto } from '@/lib/album-photos'
+import { canPrefetchPhotos, prefetchPhoto } from '@/lib/photo-loading'
 
 const printsPerPage = 12
-const pageCount = Math.ceil(moments.length / printsPerPage)
+const pages = Array.from({ length: Math.ceil(moments.length / printsPerPage) }, (_, i) =>
+  moments.slice(i * printsPerPage, (i + 1) * printsPerPage),
+)
 const angles = [
   '-rotate-2',
   'rotate-1',
@@ -190,18 +55,156 @@ function usePhotoSwipe(advance: (step: number) => void) {
   }
 }
 
-export function GallerySection({ cover, mascot }: GalleryProps) {
-  const [page, setPage] = useState(0)
-  const start = page * printsPerPage
-  const turn = (step: number) => setPage(current => (current + step + pageCount) % pageCount)
-  const dialog = useRef<HTMLDialogElement>(null)
-  const [index, setIndex] = useState<number | null>(null)
-  const current = moments[index ?? 0]
-  const open = (i: number) => {
-    setIndex(i)
-    dialog.current?.showModal()
+interface SheetProps {
+  photos: AlbumPhoto[]
+  active: boolean
+  requested: boolean
+  onReady: () => void
+  onOpen: (index: number) => void
+  children: ReactNode
+}
+
+// Next calls onLoad after decoding. Reveal the actual responsive images together
+// so the counter, open buttons and photos all change in the same frame.
+function AlbumSheet({ photos, active, requested, onReady, onOpen, children }: SheetProps) {
+  const settled = useRef(new Set<string>())
+  const [failed, setFailed] = useState(() => new Set<string>())
+  function finish(src: string) {
+    if (settled.current.has(src)) return
+    settled.current.add(src)
+    if (settled.current.size === photos.length) onReady()
   }
-  const move = (step: number) => setIndex(i => ((i ?? 0) + step + moments.length) % moments.length)
+
+  return (
+    <div
+      id={active ? 'album-photos' : undefined}
+      aria-busy={active && !requested}
+      aria-hidden={!active}
+      inert={!active}
+      className={cn(
+        'grid grid-flow-dense auto-rows-fr grid-cols-3 gap-3 md:grid-cols-5 md:gap-4 lg:gap-5',
+        active ? 'relative' : 'pointer-events-none absolute inset-0 opacity-0',
+      )}
+    >
+      <div className="pointer-events-none absolute inset-x-0 bottom-full z-20 col-start-3 col-end-4 row-start-1 row-end-2 mx-auto w-[min(84%,6.5rem)] translate-y-[16%] rotate-3 md:col-start-5 md:col-end-6 lg:w-[72%]">
+        {children}
+      </div>
+      {photos.map(({ image, alt, position }, i) => {
+        const { src } = image
+        const featured = i === 2
+        return (
+          <button
+            key={src}
+            type="button"
+            onClick={() => onOpen(i)}
+            aria-label={'Foto öffnen – ' + alt}
+            aria-haspopup="dialog"
+            className={cn(
+              active && 'print',
+              'relative w-full p-[clamp(.24rem,.55vw,.5rem)] hover:z-10 focus-visible:z-10 focus-visible:outline-foreground motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:active:scale-[.98] motion-safe:pointer-fine:hover:scale-[1.04] motion-safe:pointer-fine:hover:rotate-0',
+              angles[i],
+              featured
+                ? 'col-span-2 col-start-1 row-span-2 row-start-2 md:col-start-3 md:row-start-1'
+                : 'aspect-square',
+            )}
+          >
+            <span className="relative block size-full bg-paper">
+              {failed.has(src) ? (
+                <span className="grid size-full place-items-center bg-grass text-fern">
+                  <Images aria-hidden="true" />
+                </span>
+              ) : (
+                <Image
+                  data-photo={src}
+                  fetchPriority={active || requested ? 'auto' : 'low'}
+                  onLoad={() => finish(src)}
+                  onError={() => {
+                    setFailed(previous => new Set(previous).add(src))
+                    finish(src)
+                  }}
+                  src={image}
+                  placeholder="blur"
+                  alt={alt}
+                  fill
+                  className={cn('object-cover', position)}
+                  sizes={
+                    featured
+                      ? 'auto, (min-width:1300px) 460px, (min-width:768px) 36vw, 60vw'
+                      : 'auto, (min-width:1300px) 216px, (min-width:768px) 18vw, 30vw'
+                  }
+                />
+              )}
+            </span>
+            {featured && (
+              <span
+                className="tape tape-check pointer-events-none -top-[4%] left-[34%] h-[8%] w-[32%] rotate-3"
+                aria-hidden="true"
+              />
+            )}
+            {i === 7 && (
+              <span
+                className="tape pointer-events-none -top-[6%] -left-[8%] w-[44%] -rotate-[28deg]"
+                aria-hidden="true"
+              />
+            )}
+            {i === 11 && (
+              <Daisy className="pointer-events-none absolute -right-[8%] -bottom-[8%] w-[29%] rotate-12" />
+            )}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+export function GallerySection({ cover, mascot }: GalleryProps) {
+  const sheets = useRef<HTMLDivElement>(null)
+  const pagination = useRef<HTMLDivElement>(null)
+  const [near, setNear] = useState(false)
+  const [{ page, target, ready }, setAlbum] = useState({
+    page: 0,
+    target: 0,
+    ready: new Set<number>(),
+  })
+  const start = page * printsPerPage
+
+  useEffect(() => {
+    const controls = pagination.current
+    if (!controls || !canPrefetchPhotos() || !('IntersectionObserver' in window)) return undefined
+    const observer = new IntersectionObserver(([entry]) => setNear(entry.isIntersecting), {
+      rootMargin: '480px',
+    })
+    observer.observe(controls)
+    return () => observer.disconnect()
+  }, [])
+
+  function turn(step: number) {
+    setAlbum(state => {
+      const next = (state.target + step + pages.length) % pages.length
+      return { ...state, target: next, page: state.ready.has(next) ? next : state.page }
+    })
+  }
+
+  function markReady(number: number) {
+    setAlbum(state => ({
+      ...state,
+      ready: new Set(state.ready).add(number),
+      page: state.target === number ? number : state.page,
+    }))
+  }
+
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [selection, setSelection] = useState<{ index: number; preview?: string } | null>(null)
+  const index = selection?.index ?? 0
+  const current = moments[index]
+  function open(i: number) {
+    const thumb = sheets.current?.querySelector<HTMLImageElement>(
+      `img[data-photo="${moments[i].image.src}"]`,
+    )
+    setSelection({ index: i, preview: thumb?.naturalWidth ? thumb.currentSrc : undefined })
+    if (!dialog.current?.open) dialog.current?.showModal()
+  }
+  const move = (step: number) => open((index + step + moments.length) % moments.length)
   const pageSwipe = usePhotoSwipe(turn)
   const photoSwipe = usePhotoSwipe(move)
   return (
@@ -240,67 +243,38 @@ export function GallerySection({ cover, mascot }: GalleryProps) {
         </div>
 
         <div
-          id="album-photos"
+          ref={sheets}
           {...pageSwipe}
           className={cn(
-            'relative mx-auto grid max-w-6xl touch-pan-y touch-pinch-zoom grid-flow-dense auto-rows-fr grid-cols-3 gap-3 md:grid-cols-5 md:gap-4 lg:gap-5',
+            'relative mx-auto max-w-6xl touch-pan-y touch-pinch-zoom',
             cover ? 'mt-24 lg:mt-36' : 'mt-24 lg:mt-14',
           )}
         >
-          <div className="pointer-events-none absolute inset-x-0 bottom-full z-20 col-start-3 col-end-4 row-start-1 row-end-2 mx-auto w-[min(84%,6.5rem)] translate-y-[16%] rotate-3 md:col-start-5 md:col-end-6 lg:w-[72%]">
-            {mascot}
-          </div>
-          {moments.slice(start, start + printsPerPage).map(({ src, alt, position }, i) => {
-            const featured = i === 2
+          {pages.map((photos, number) => {
+            const active = page === number
+            const requested = target === number
+            const preload =
+              near && page === target && ready.has(page) && number === (page + 1) % pages.length
+            if (!active && !requested && !ready.has(number) && !preload) return null
             return (
-              <button
-                key={src}
-                type="button"
-                onClick={() => open(start + i)}
-                aria-label={'Foto öffnen – ' + alt}
-                aria-haspopup="dialog"
-                className={cn(
-                  'print relative w-full p-[clamp(.24rem,.55vw,.5rem)] hover:z-10 focus-visible:z-10 focus-visible:outline-foreground motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:active:scale-[.98] motion-safe:pointer-fine:hover:scale-[1.04] motion-safe:pointer-fine:hover:rotate-0',
-                  angles[i],
-                  featured
-                    ? 'col-span-2 col-start-1 row-span-2 row-start-2 md:col-start-3 md:row-start-1'
-                    : 'aspect-square',
-                )}
+              <AlbumSheet
+                key={photos[0].image.src}
+                photos={photos}
+                active={active}
+                requested={requested}
+                onReady={() => markReady(number)}
+                onOpen={i => open(number * printsPerPage + i)}
               >
-                <span className="relative block size-full bg-paper [content-visibility:auto]">
-                  <Image
-                    src={'/pfoten/' + src + '.webp'}
-                    alt={alt}
-                    fill
-                    className={cn('object-cover', position)}
-                    sizes={
-                      featured
-                        ? 'auto, (min-width:1300px) 460px, (min-width:768px) 36vw, 60vw'
-                        : 'auto, (min-width:1300px) 216px, (min-width:768px) 18vw, 30vw'
-                    }
-                  />
-                </span>
-                {featured && (
-                  <span
-                    className="tape tape-check pointer-events-none -top-[4%] left-[34%] h-[8%] w-[32%] rotate-3"
-                    aria-hidden="true"
-                  />
-                )}
-                {i === 7 && (
-                  <span
-                    className="tape pointer-events-none -top-[6%] -left-[8%] w-[44%] -rotate-[28deg]"
-                    aria-hidden="true"
-                  />
-                )}
-                {i === 11 && (
-                  <Daisy className="pointer-events-none absolute -right-[8%] -bottom-[8%] w-[29%] rotate-12" />
-                )}
-              </button>
+                {active && mascot}
+              </AlbumSheet>
             )
           })}
         </div>
 
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 sm:mt-12">
+        <div
+          ref={pagination}
+          className="mt-9 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 sm:mt-12"
+        >
           <div className="flex items-center gap-4">
             <Button
               type="button"
@@ -314,12 +288,18 @@ export function GallerySection({ cover, mascot }: GalleryProps) {
               <ArrowLeft aria-hidden="true" />
             </Button>
             <span
-              className="font-note text-2xl font-bold tabular-nums"
+              className="relative font-note text-2xl font-bold tabular-nums"
               aria-live="polite"
               aria-atomic="true"
             >
               <span className="sr-only">Albumseite </span>
-              {page + 1} / {pageCount}
+              {page + 1} / {pages.length}
+              {page !== target && (
+                <span className="absolute inset-x-0 bottom-full grid place-items-center text-fern">
+                  <LoaderCircle aria-hidden="true" className="size-4 motion-safe:animate-spin" />
+                  <span className="sr-only">Seite {target + 1} wird geladen</span>
+                </span>
+              )}
             </span>
             <Button
               type="button"
@@ -346,7 +326,7 @@ export function GallerySection({ cover, mascot }: GalleryProps) {
       <dialog
         ref={dialog}
         aria-label="Fotoalbum"
-        onClose={() => setIndex(null)}
+        onClose={() => setSelection(null)}
         onKeyDown={event => {
           if (event.key === 'ArrowRight') move(1)
           if (event.key === 'ArrowLeft') move(-1)
@@ -356,7 +336,7 @@ export function GallerySection({ cover, mascot }: GalleryProps) {
         <div className="flex h-dvh w-screen flex-col items-center gap-3 p-4">
           <div className="flex w-full max-w-5xl shrink-0 items-center justify-between gap-5">
             <p aria-live="polite" aria-atomic="true" className="text-sm font-bold tabular-nums">
-              {(index ?? 0) + 1} / {moments.length}
+              {index + 1} / {moments.length}
             </p>
             <Button
               type="button"
@@ -369,18 +349,25 @@ export function GallerySection({ cover, mascot }: GalleryProps) {
               <X />
             </Button>
           </div>
-          {index !== null && (
+          {selection && (
             <div
               className="relative min-h-0 w-full max-w-5xl flex-1 touch-pan-y touch-pinch-zoom"
               {...photoSwipe}
             >
               <Image
-                src={'/pfoten/' + current.src + '.webp'}
+                key={current.image.src}
+                src={current.image}
                 alt={current.alt}
                 fill
                 unoptimized
-                className="object-contain"
+                placeholder={selection.preview ? 'empty' : 'blur'}
+                style={{
+                  objectFit: 'contain',
+                  backgroundImage: selection.preview ? `url("${selection.preview}")` : undefined,
+                }}
+                className="bg-contain bg-center bg-no-repeat"
                 loading="eager"
+                onLoad={() => prefetchPhoto(moments[(index + 1) % moments.length].image.src)}
               />
             </div>
           )}
