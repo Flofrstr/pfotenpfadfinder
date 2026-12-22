@@ -24,7 +24,11 @@ function PhotoPlane({ layer, prefix }: PhotoPlaneProps) {
 
 const drift = { stiffness: 116, damping: 21, mass: 0.78 }
 
-function Portrait() {
+interface PortraitProps {
+  inAlbum?: boolean
+}
+
+function Portrait({ inAlbum }: PortraitProps) {
   const prefix = useId()
   const prefersStill = useRef(true)
   const x = useMotionValue(0)
@@ -117,7 +121,7 @@ function Portrait() {
               width={680}
               height={510}
               className="absolute top-[11%] left-[9.61%] h-[96.6%] w-[80.52%]"
-              loading="eager"
+              loading="lazy"
               unoptimized
             />
             <PhotoPlane layer="portrait" prefix={prefix} />
@@ -140,17 +144,17 @@ function Portrait() {
           <PhotoPlane layer="frontRow" prefix={prefix} />
         </m.div>
         <m.div className="absolute inset-0 flex" style={{ opacity: still }}>
-          <CollagePhoto />
+          <CollagePhoto eager={!inAlbum} />
         </m.div>
       </m.div>
     </div>
   )
 }
 
-export function DepthPortrait() {
+export function DepthPortrait(props: PortraitProps) {
   return (
     <MotionProvider>
-      <Portrait />
+      <Portrait {...props} />
     </MotionProvider>
   )
 }

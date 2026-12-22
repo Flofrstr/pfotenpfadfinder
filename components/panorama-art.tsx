@@ -35,13 +35,14 @@ function avifSources(src: string) {
     .join(', ')
 }
 
-export function CollagePhoto() {
+export function CollagePhoto({ eager = false }: { eager?: boolean }) {
   return halves.map(src => (
     <Image
       {...halfProps}
       key={src}
       src={src}
       alt=""
+      loading={eager ? 'eager' : 'lazy'}
       sizes="(max-width: 1024px) 50vw, (max-width: 1600px) 28vw, 448px"
     />
   ))
@@ -52,7 +53,7 @@ export function PanoramaArt() {
     <div
       role="img"
       aria-label="Michelle sitzt mit vier Hunden im Wald, umrahmt von einer Collage aus Hundeporträts."
-      className="panorama-photo pointer-events-none relative flex aspect-[1638/1024] w-full select-none"
+      className="panorama-photo pointer-events-none relative flex aspect-[1638/1024] w-full bg-meadow select-none"
     >
       {halves.map(src => (
         <picture key={src} className="contents">

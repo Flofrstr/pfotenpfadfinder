@@ -4,6 +4,15 @@ import michelle from '@/public/ueber_mich_michelle-plus-hunde.jpeg'
 import { ArrowDown } from 'lucide-react'
 import { HeartSketch, ScoutBadge } from '@/components/trail-art'
 
+const portraitSizes =
+  'auto, (min-width: 1280px) 360px, (min-width: 768px) 30vw, (min-width: 480px) 392px, 78vw'
+const portraitSources = [256, 320, 384, 480, michelle.width]
+  .map(
+    width =>
+      `/.netlify/images?url=${encodeURIComponent(michelle.src)}&w=${width}&fm=avif&q=50 ${width}w`,
+  )
+  .join(', ')
+
 export function AboutSection() {
   return (
     <section
@@ -30,16 +39,20 @@ export function AboutSection() {
         <div className="mx-auto grid max-w-6xl items-start gap-12 md:grid-cols-[.8fr_1.2fr] md:gap-[7%]">
           <div className="relative mx-auto w-[94%] max-w-md md:sticky md:top-32 md:mb-12">
             <div className="print relative mx-auto w-[94%] -rotate-3 p-[3.6%]">
-              <div className="relative aspect-[.98] overflow-hidden">
+              <picture className="relative block aspect-[.98] overflow-hidden">
+                {process.env.NETLIFY === 'true' && (
+                  <source type="image/avif" srcSet={portraitSources} sizes={portraitSizes} />
+                )}
                 <Image
                   src={michelle}
                   placeholder="blur"
                   alt="Frau mit Brille sitzt auf Baumstamm im Wald mit drei Hunden"
                   fill
-                  sizes="(min-width: 1280px) 360px, (min-width: 768px) 30vw, (min-width: 480px) 392px, 78vw"
+                  sizes={portraitSizes}
+                  fetchPriority="low"
                   className="object-cover object-[center_55%]"
                 />
-              </div>
+              </picture>
               <span className="tape tape-check" aria-hidden="true" />
               <ScoutBadge />
               <p className="flex items-center justify-center gap-2 pt-3 pr-[10%] font-note text-[clamp(1.45rem,6.2vw,2.1rem)] font-bold md:text-[min(2.6vw,2.12rem)]">

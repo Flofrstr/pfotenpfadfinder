@@ -4,12 +4,16 @@ import { DogPack } from '@/components/dog-pack'
 import { FAQ_CATEGORIES } from '@/lib/site-data'
 
 function RelatedLink({ href, label }: { href: string; label: string }) {
-  // A native fragment link also scrolls back when the URL already has this hash.
-  const Anchor = href.startsWith('#') ? 'a' : Link
-  return (
-    <Anchor className="mt-3 block font-semibold text-fern underline underline-offset-4" href={href}>
+  const className =
+    'mt-2 inline-flex min-h-11 items-center font-semibold text-fern underline underline-offset-4'
+  return href.startsWith('#') ? (
+    <a className={className} href={href}>
       {label}
-    </Anchor>
+    </a>
+  ) : (
+    <Link prefetch={false} className={className} href={href}>
+      {label}
+    </Link>
   )
 }
 

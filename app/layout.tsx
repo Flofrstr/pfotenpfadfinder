@@ -14,13 +14,14 @@ const montserrat = localFont({
   weight: '100 900',
   variable: '--font-montserrat',
 })
+// German display subsets. Keep the full fonts and their licenses in public/fonts.
 const gluten = localFont({
-  src: '../public/fonts/gluten.woff2',
+  src: './fonts/gluten-de.woff2',
   weight: '100 900',
   variable: '--font-gluten',
 })
 const caveat = localFont({
-  src: '../public/fonts/caveat.woff2',
+  src: './fonts/caveat-de.woff2',
   weight: '400 700',
   variable: '--font-caveat',
   preload: false,

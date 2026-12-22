@@ -1,5 +1,33 @@
 import { expect, test } from '@playwright/test'
 
+test('Kalender hat einen Tabstopp und funktioniert per Tastatur über den Monatswechsel', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.clock.setFixedTime(new Date('2026-10-30T12:00:00Z'))
+  await page.goto('/#preise')
+  await page.getByRole('button', { name: 'Gesamtpreis berechnen' }).press('Enter')
+  const calendar = page.getByRole('region', { name: 'Zeitraum für die Preisberechnung' })
+  const day = (label: RegExp) => calendar.getByRole('button', { name: label })
+  await calendar.getByRole('button', { name: 'Nächster Monat' }).press('Tab')
+  await expect(day(/^30\. Oktober/)).toBeFocused()
+  await page.keyboard.press('ArrowLeft')
+  await expect(day(/^30\. Oktober/)).toBeFocused()
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('ArrowRight')
+  await expect(day(/^1\. November/)).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await expect(day(/^8\. November/)).toBeFocused()
+  await page.keyboard.press('Home')
+  await expect(day(/^2\. November/)).toBeFocused()
+  await page.keyboard.press('Space')
+  await expect(calendar.getByText('2 Nächte')).toBeVisible()
+  await expect(calendar.locator('button[tabindex="0"]')).toHaveCount(1)
+  await page.keyboard.press('Tab')
+  await expect(day(/^2\. November/)).not.toBeFocused()
+})
+
 for (const width of [390, 1280]) {
   test(`Preisrechner: Feiertage, Optionen und Tagesbetreuung bei ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })

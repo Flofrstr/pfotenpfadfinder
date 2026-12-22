@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
+import { getImageProps } from 'next/image'
 import { ScoutHatDrawing } from '@/components/brand'
 import { HeartSketch } from '@/components/trail-art'
 import { cn } from '@/lib/utils'
@@ -46,6 +47,13 @@ function DogSticker({
   dog: Pick<(typeof pack)[number], 'image'> & { box: string; cut: string }
 }) {
   const id = useId()
+  // SVG <image> has no srcset. Use the optimized 2x rendition for the sticker.
+  const { props } = getImageProps({
+    src: '/pfoten/' + dog.image + '.webp',
+    alt: '',
+    width: 400,
+    height: 533,
+  })
   return (
     <svg viewBox={dog.box} aria-hidden="true" className="block w-full overflow-visible">
       <defs>
@@ -60,7 +68,7 @@ function DogSticker({
         strokeWidth={dog.image === 'wald' ? 12 : 20}
       />
       <image
-        href={'/pfoten/' + dog.image + '.webp'}
+        href={props.src}
         width="480"
         height="640"
         preserveAspectRatio="none"

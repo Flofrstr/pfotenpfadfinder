@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useCallback, type ReactNode } from 'react'
+import { useState, useMemo, useCallback, useRef, type KeyboardEvent, type ReactNode } from 'react'
 import {
   ArrowRight,
   CalendarDays,
@@ -72,7 +72,6 @@ export function PriceCalculatorContent({
 }: PriceCalculatorContentProps) {
   const [startDate, setStartDate] = useState<Date | null>(null)
   const [endDate, setEndDate] = useState<Date | null>(null)
-  const [hoverDate, setHoverDate] = useState<Date | null>(null)
   const [departureTime, setDepartureTime] = useState<DepartureTime>('vor12')
   const [includeNieAllein, setIncludeNieAllein] = useState(false)
   const [singleCare, setSingleCare] = useState(false)
@@ -102,7 +101,6 @@ export function PriceCalculatorContent({
   const handleDayClick = useCallback(
     (date: Date) => {
       if (isBeforeDay(date, today)) return
-      setHoverDate(null)
       if (!startDate || endDate || isBeforeDay(date, startDate)) {
         setStartDate(date)
         setEndDate(null)
@@ -144,8 +142,6 @@ export function PriceCalculatorContent({
   }, [startDate, endDate, overnightPrice])
 
   const canGoPrev = viewMonth > new Date(today.getFullYear(), today.getMonth(), 1)
-  const visualEnd =
-    endDate ?? (startDate && hoverDate && !isBeforeDay(hoverDate, startDate) ? hoverDate : null)
 
   return (
     <div>
@@ -188,7 +184,6 @@ export function PriceCalculatorContent({
                   onClick={() => {
                     setStartDate(null)
                     setEndDate(null)
-                    setHoverDate(null)
                   }}
                   className="min-h-11 rounded-md text-xs font-medium text-foreground/70 underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
@@ -285,10 +280,9 @@ export function PriceCalculatorContent({
               viewMonth={viewMonth}
               startDate={startDate}
               endDate={endDate}
-              visualEnd={visualEnd}
               today={today}
               onDayClick={handleDayClick}
-              onDayHover={setHoverDate}
+              onMonthChange={setViewMonth}
             />
             <div aria-live="polite" aria-atomic="true">
               {vacationDates && (
@@ -531,36 +525,85 @@ interface CalendarGridProps {
   viewMonth: Date
   startDate: Date | null
   endDate: Date | null
-  visualEnd: Date | null
   today: Date
   onDayClick: (date: Date) => void
-  onDayHover: (date: Date | null) => void
+  onMonthChange: (date: Date) => void
 }
 
 function CalendarGrid({
   viewMonth,
   startDate,
   endDate,
-  visualEnd,
   today,
   onDayClick,
-  onDayHover,
+  onMonthChange,
 }: CalendarGridProps) {
   const year = viewMonth.getFullYear()
   const month = viewMonth.getMonth()
-  const daysInMonth = new Date(year, month + 1, 0).getDate()
-  const firstDayOfWeek = (new Date(year, month, 1).getDay() + 6) % 7
-  const cells: (Date | null)[] = Array.from({ length: firstDayOfWeek }, () => null)
-  for (let day = 1; day <= daysInMonth; day++) cells.push(new Date(year, month, day))
+  const [hover, setHover] = useState<Date | null>(null)
+  const [cursor, setCursor] = useState<Date | null>(null)
+  const moveFocus = useRef(false)
+  const inMonth = (date: Date | null) => date?.getFullYear() === year && date.getMonth() === month
+  const tabStop = [cursor, endDate, startDate, today].find(inMonth) ?? viewMonth
+  const choosingEnd = startDate && !endDate
+  const visualEnd =
+    endDate ?? (choosingEnd && hover && inMonth(hover) && hover >= startDate ? hover : null)
+  const monthLabel = calendarDate(viewMonth, monthFormatter)
+  const cells = useMemo(() => {
+    const days = new Date(year, month + 1, 0).getDate()
+    const offset = (new Date(year, month, 1).getDay() + 6) % 7
+    return Array.from({ length: offset + days }, (_, i) => {
+      if (i < offset) return null
+      const date = new Date(year, month, i - offset + 1)
+      const isPast = isBeforeDay(date, today)
+      return {
+        date,
+        isPast,
+        holiday: isNrwHoliday(date),
+        vacation: !isPast && vacationsDuring(toLocalDateKey(date)).length > 0,
+      }
+    })
+  }, [year, month, today])
+
+  function navigate(event: KeyboardEvent<HTMLButtonElement>, date: Date) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return
+    const weekday = (date.getDay() + 6) % 7
+    const offsets: Record<string, number> = {
+      ArrowLeft: -1,
+      ArrowRight: 1,
+      ArrowUp: -7,
+      ArrowDown: 7,
+      Home: -weekday,
+      End: 6 - weekday,
+    }
+    let next: Date
+    if (event.key === 'PageUp' || event.key === 'PageDown') {
+      const destination = month + (event.key === 'PageUp' ? -1 : 1)
+      const last = new Date(year, destination + 1, 0).getDate()
+      next = new Date(year, destination, Math.min(last, date.getDate()))
+    } else if (Object.hasOwn(offsets, event.key)) {
+      next = new Date(year, month, date.getDate() + offsets[event.key])
+    } else return
+    event.preventDefault()
+    if (next < today) next = today
+    if (isSameDay(next, date)) return
+    moveFocus.current = true
+    if (choosingEnd) setHover(next)
+    setCursor(next)
+    if (!inMonth(next)) onMonthChange(new Date(next.getFullYear(), next.getMonth(), 1))
+  }
 
   return (
-    <div className="grid grid-cols-7 gap-y-1" onMouseLeave={() => onDayHover(null)}>
-      {cells.map((date, index) => {
-        if (!date) return <div key={`empty-${index}`} className="h-11" />
-        const isPast = isBeforeDay(date, today)
+    <div
+      role="group"
+      aria-label={monthLabel + ' – mit Pfeiltasten navigieren'}
+      className="grid grid-cols-7 gap-y-1"
+    >
+      {cells.map((cell, index) => {
+        if (!cell) return <div key={`empty-${index}`} className="h-11" />
+        const { date, isPast, holiday, vacation } = cell
+        const focusable = isSameDay(date, tabStop)
         const isToday = isSameDay(date, today)
-        const holiday = isNrwHoliday(date)
-        const vacation = !isPast && vacationsDuring(toLocalDateKey(date)).length > 0
         const isStart = startDate && isSameDay(date, startDate)
         const isEnd = endDate && isSameDay(date, endDate)
         const isVisualEnd = visualEnd && isSameDay(date, visualEnd)
@@ -569,10 +612,23 @@ function CalendarGrid({
           <button
             type="button"
             key={date.getTime()}
-            onClick={() => onDayClick(date)}
-            onMouseEnter={() => onDayHover(date)}
+            tabIndex={focusable ? 0 : -1}
+            ref={button => {
+              if (button && focusable && moveFocus.current) {
+                moveFocus.current = false
+                button.focus()
+              }
+            }}
+            onKeyDown={event => navigate(event, date)}
+            onFocus={() => setCursor(date)}
+            onClick={() => {
+              setHover(null)
+              onDayClick(date)
+            }}
+            onMouseEnter={choosingEnd ? () => setHover(date) : undefined}
+            onMouseLeave={choosingEnd ? () => setHover(null) : undefined}
             disabled={isPast}
-            aria-label={`${date.getDate()}. ${calendarDate(date, monthFormatter)}${holiday ? ' (Feiertag)' : ''}${vacation ? ' (Urlaub, keine Betreuung)' : ''}`}
+            aria-label={`${date.getDate()}. ${monthLabel}${holiday ? ' (Feiertag)' : ''}${vacation ? ' (Urlaub, keine Betreuung)' : ''}`}
             aria-pressed={Boolean(isStart || isEnd)}
             aria-current={isToday ? 'date' : undefined}
             className={cn(

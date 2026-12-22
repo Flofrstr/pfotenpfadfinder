@@ -53,7 +53,7 @@ export function AlbumCover() {
   return (
     <div className="relative">
       <div className="print relative mx-auto w-[94%] rotate-3 p-[2.4%]">
-        <DepthPortrait />
+        <DepthPortrait inAlbum />
         <span className="tape pointer-events-none left-[32%] h-[9%] w-[36%]" aria-hidden="true" />
       </div>
       <div className="absolute -right-[1%] -bottom-[8%] -rotate-[6deg]">

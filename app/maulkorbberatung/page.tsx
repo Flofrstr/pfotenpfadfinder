@@ -71,6 +71,7 @@ export default function Maulkorbberatung() {
       <ScrollProgress />
       <div className="container">
         <Link
+          prefetch={false}
           href="/#warum-ich"
           className="my-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline"
         >
@@ -153,6 +154,7 @@ export default function Maulkorbberatung() {
               </details>
             ))}
             <Link
+              prefetch={false}
               href="/#einblicke"
               className="mt-12 inline-flex min-h-11 items-center gap-3 font-semibold hover:underline"
             >

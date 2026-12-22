@@ -142,8 +142,14 @@
     @apply motion-safe:scroll-smooth;
     --header-height: 4.7rem;
     scroll-padding-top: var(--header-height);
+    &[data-instant-anchor] {
+      scroll-behavior: auto;
+    }
     @media (width >= 40rem) {
       --header-height: 5.75rem;
+    }
+    @media (35rem <= width < 64rem) and (height <= 36rem) {
+      --header-height: 4.25rem;
     }
   }
   body {
@@ -222,6 +228,16 @@
 }
 body:has(dialog[open]) {
   overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mobile-navigation-dialog[open][data-keyboard='false'] {
+    animation: menu-in 210ms var(--ease-out);
+  }
+}
+@keyframes menu-in {
+  from {
+    transform: translateX(100%);
+  }
 }
 @keyframes greeting {
   0%,

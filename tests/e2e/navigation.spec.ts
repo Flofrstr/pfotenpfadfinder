@@ -1,0 +1,90 @@
+import { expect, test, type Page } from '@playwright/test'
+
+async function expectSectionAtTop(page: Page, id: string) {
+  await expect
+    .poll(() =>
+      page.locator('#' + id).evaluate(section => {
+        const top = section.getBoundingClientRect().top
+        const header = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0
+        return window.scrollY === 0 && section.id === 'hero' ? 0 : Math.abs(top - header)
+      }),
+    )
+    .toBeLessThan(2)
+}
+
+for (const mobile of [false, true]) {
+  test.describe(mobile ? 'Mobilmenü' : 'Desktopmenü', () => {
+    test.use({
+      viewport: mobile ? { width: 375, height: 760 } : { width: 1366, height: 820 },
+      hasTouch: mobile,
+      isMobile: mobile,
+      reducedMotion: 'reduce',
+    })
+
+    for (const [path, ids] of [
+      ['/', ['about', 'einblicke', 'warum-ich', 'preise', 'faq', 'kontakt', 'hero']],
+      ['/maulkorbberatung', ['preise', 'faq', 'kontakt']],
+    ] as const) {
+      test(`Wiederholte Ankersprünge auf ${path} behalten Formular und Seite`, async ({ page }) => {
+        await page.goto(path)
+        await page.evaluate(() => document.fonts.ready)
+        const name = page.locator('form:visible input[name="name"]')
+        await name.fill('Muster')
+        const requests: string[] = []
+        page.on('request', request => {
+          if (request.resourceType() === 'document' || request.headers().rsc === '1') {
+            requests.push(request.url())
+          }
+        })
+        for (const id of ids) {
+          for (let attempt = 0; attempt < 2; attempt++) {
+            if (attempt === 1) {
+              await page.evaluate(() =>
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }),
+              )
+            }
+            const menu = mobile && id !== 'hero'
+            if (menu) await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).tap()
+            const link = page
+              .locator(menu ? '#mobile-navigation-dialog' : 'header')
+              .locator(`a[href="${path}#${id}"]`)
+            if (mobile) await link.tap()
+            else await link.click()
+            await expect(page).toHaveURL(path + '#' + id)
+            await expectSectionAtTop(page, id)
+          }
+        }
+        await expect(name).toHaveValue('Muster')
+        expect(requests).toEqual([])
+      })
+    }
+  })
+}
+
+test('Kontakt in Kopf- und Fußzeile behält Suchparameter und den Verlauf', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?quelle=test')
+  const contact = page.locator('header .header-contact')
+  await contact.click()
+  await expect(page).toHaveURL('/?quelle=test#kontakt')
+  await expectSectionAtTop(page, 'kontakt')
+  const count = await page.evaluate(() => history.length)
+  await page.locator('footer').getByRole('link', { name: 'Kontakt', exact: true }).click()
+  await expectSectionAtTop(page, 'kontakt')
+  expect(await page.evaluate(() => history.length)).toBe(count)
+  await page.locator('header .nav-brand').click()
+  await expectSectionAtTop(page, 'hero')
+  await page.goBack()
+  await expect(page).toHaveURL('/?quelle=test#kontakt')
+})
+
+test('im kurzen Querformat sind alle Menüpunkte direkt erreichbar', async ({ page }) => {
+  await page.setViewportSize({ width: 568, height: 320 })
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).press('Enter')
+  const menu = page.getByRole('dialog')
+  await expect(menu.getByRole('button', { name: 'Mobiles Menü schließen' })).toBeFocused()
+  await expect(menu.getByRole('link', { name: 'Kontakt' })).toBeInViewport({ ratio: 1 })
+  await expect(menu.getByRole('button', { name: 'Auto' })).toBeInViewport({ ratio: 1 })
+})
