@@ -1,188 +1,106 @@
 'use client'
 
-import { AnimatePresence, m as motion } from 'motion/react'
 import { Monitor, Moon, Sun, X } from 'lucide-react'
-import Image from 'next/image'
-import Link from 'next/link'
-import { useTheme } from 'next-themes'
-import { useEffect, useRef } from 'react'
-
-import { MotionProvider } from '@/components/ui/motion-provider'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { SiteLink } from '@/components/site-link'
+import { useTheme } from '@/components/theme-provider'
+import { NAVIGATION } from '@/lib/navigation'
 
 interface MobileMenuDrawerProps {
-  isOpen: boolean
-  onClose: (returnFocus?: boolean) => void
+  keyboard: boolean
+  onClose: () => void
+  logo: ReactNode
+  dog: ReactNode
 }
 
-const NAVIGATION = [
-  { href: '/#about', label: 'Über mich' },
-  { href: '/#warum-ich', label: 'Mein Service' },
-  { href: '/#preise', label: 'Preise' },
-  { href: '/#faq', label: 'FAQ' },
-  { href: '/#kontakt', label: 'Kontakt' },
-] as const
-
-const FOCUSABLE_SELECTOR =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-
-export default function MobileMenuDrawer(props: MobileMenuDrawerProps) {
-  return (
-    <MotionProvider>
-      <MobileMenuDrawerContent {...props} />
-    </MotionProvider>
-  )
-}
-
-function MobileMenuDrawerContent({ isOpen, onClose }: MobileMenuDrawerProps) {
+export default function MobileMenuDrawer({ keyboard, onClose, logo, dog }: MobileMenuDrawerProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null)
   const { setTheme, theme } = useTheme()
-  const dialogRef = useRef<HTMLDivElement>(null)
-  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const close = () => dialogRef.current?.close()
 
-  useEffect(() => {
-    if (!isOpen) return undefined
-
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return undefined
     const desktop = window.matchMedia('(min-width: 64rem)')
     const closeOnDesktop = () => {
-      if (desktop.matches) onClose(false)
+      if (desktop.matches) dialog.close()
     }
+    dialog.showModal()
     closeOnDesktop()
     desktop.addEventListener('change', closeOnDesktop)
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const focusFrame = requestAnimationFrame(() => closeButtonRef.current?.focus())
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault()
-        onClose()
-        return
-      }
-
-      if (event.key !== 'Tab' || !dialogRef.current) return
-      const focusableElements = Array.from(
-        dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-      )
-      const first = focusableElements.at(0)
-      const last = focusableElements.at(-1)
-      if (!first || !last) return
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault()
-        last.focus()
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault()
-        first.focus()
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-    return () => {
-      cancelAnimationFrame(focusFrame)
-      desktop.removeEventListener('change', closeOnDesktop)
-      document.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = previousOverflow
-    }
-  }, [isOpen, onClose])
+    return () => desktop.removeEventListener('change', closeOnDesktop)
+  }, [])
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 bg-black/50 lg:hidden"
-            onClick={() => onClose()}
-            aria-hidden="true"
-          />
-
-          <motion.div
-            ref={dialogRef}
-            id="mobile-navigation-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="mobile-navigation-title"
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="fixed top-0 right-0 z-50 h-dvh w-full bg-background shadow-xl lg:hidden"
+    <dialog
+      ref={dialogRef}
+      id="mobile-navigation-dialog"
+      aria-modal="true"
+      aria-labelledby="mobile-navigation-title"
+      data-keyboard={keyboard}
+      onClose={onClose}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-background p-0 text-foreground shadow-xl backdrop:bg-ink/50"
+    >
+      <div className="flex h-full flex-col">
+        <div className="flex h-20 shrink-0 items-center border-b px-4 [@media(max-height:41rem)]:h-16">
+          <div className="flex flex-1 items-center gap-2">
+            <div id="mobile-navigation-title">{logo}</div>
+          </div>
+          <button
+            type="button"
+            onClick={close}
+            className="grid size-11 shrink-0 place-items-center rounded-sm transition-colors hover:bg-accent/10"
+            aria-label="Mobiles Menü schließen"
           >
-            <div className="flex h-full flex-col">
-              <div className="flex h-16 shrink-0 items-center border-b px-4">
-                <div className="flex flex-1 items-center gap-2">
-                  <Image
-                    src="/womenWithDogs.svg"
-                    alt=""
-                    width={40}
-                    height={40}
-                    className="h-8 w-auto"
-                  />
-                  <span
-                    id="mobile-navigation-title"
-                    className="font-gluten text-lg font-bold min-[23rem]:text-xl"
-                  >
-                    PFOTENPFADFINDER
-                  </span>
-                </div>
-                <button
-                  ref={closeButtonRef}
-                  type="button"
-                  onClick={() => onClose()}
-                  className="rounded-md p-2 transition-colors hover:bg-accent/10"
-                  aria-label="Mobiles Menü schließen"
-                >
-                  <X className="h-6 w-6" aria-hidden="true" />
-                </button>
-              </div>
+            <X className="h-6 w-6" aria-hidden="true" />
+          </button>
+        </div>
 
-              <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-6 py-8">
-                <div className="flex flex-col gap-3">
-                  <span className="text-sm text-muted-foreground">Design</span>
-                  <div className="flex gap-3" role="group" aria-label="Farbschema auswählen">
-                    <ThemeButton
-                      label="Hell"
-                      selected={theme === 'light'}
-                      onClick={() => setTheme('light')}
-                      icon={Sun}
-                    />
-                    <ThemeButton
-                      label="Dunkel"
-                      selected={theme === 'dark'}
-                      onClick={() => setTheme('dark')}
-                      icon={Moon}
-                    />
-                    <ThemeButton
-                      label="Auto"
-                      selected={theme === 'system'}
-                      onClick={() => setTheme('system')}
-                      icon={Monitor}
-                    />
-                  </div>
-                </div>
-
-                <div className="flex-1" />
-
-                <nav aria-label="Mobile Hauptnavigation" className="mb-16 flex flex-col gap-6">
-                  {NAVIGATION.map(item => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="w-full py-4 text-center text-2xl font-medium transition-colors hover:text-primary"
-                      onClick={() => onClose(false)}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </nav>
-              </div>
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 py-8 min-[375px]:px-6 [@media(max-height:41rem)]:py-2">
+          <nav
+            aria-label="Mobile Hauptnavigation"
+            className="my-auto grid shrink-0 gap-2 pb-6 short-landscape:grid-cols-2 [@media(max-height:41rem)]:gap-y-0 [@media(max-height:41rem)]:pb-2"
+          >
+            {[...NAVIGATION, { href: '/#kontakt', label: 'Kontakt' }].map(item => (
+              <SiteLink
+                key={item.href}
+                href={item.href}
+                className="grid min-h-11 w-full place-items-center py-2 text-center font-gluten text-[min(7.5vw,1.875rem)] leading-[1.2] font-bold wrap-anywhere transition-colors hover:text-primary short-landscape:text-[min(3.9vw,1.6rem)] [@media(max-height:41rem)]:py-1"
+                onClick={close}
+              >
+                {item.label}
+              </SiteLink>
+            ))}
+          </nav>
+          {dog}
+          <div className="mx-auto flex w-full max-w-sm flex-col gap-3 border-t pt-5 text-center [@media(max-height:41rem)]:pt-2">
+            <span className="text-sm text-muted-foreground short-landscape:sr-only">
+              Farbschema
+            </span>
+            <div className="flex gap-2" role="group" aria-label="Farbschema auswählen">
+              <ThemeButton
+                label="Hell"
+                selected={theme === 'light'}
+                onClick={() => setTheme('light')}
+                icon={Sun}
+              />
+              <ThemeButton
+                label="Dunkel"
+                selected={theme === 'dark'}
+                onClick={() => setTheme('dark')}
+                icon={Moon}
+              />
+              <ThemeButton
+                label="Auto"
+                selected={theme === 'system'}
+                onClick={() => setTheme('system')}
+                icon={Monitor}
+              />
             </div>
-          </motion.div>
-        </>
-      )}
-    </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    </dialog>
   )
 }
 
@@ -199,7 +117,7 @@ function ThemeButton({ label, selected, onClick, icon: Icon }: ThemeButtonProps)
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`flex flex-1 items-center justify-center gap-2 rounded-lg border py-3 transition-colors ${
+      className={`flex flex-1 items-center justify-center gap-2 rounded-sm border py-3 transition-colors ${
         selected
           ? 'border-primary bg-primary/10 text-primary'
           : 'border-border hover:border-primary hover:bg-primary/10'

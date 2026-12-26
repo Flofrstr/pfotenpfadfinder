@@ -1,22 +1,30 @@
 import type React from 'react'
 import type { Metadata } from 'next'
-import { Gluten, Montserrat } from 'next/font/google'
+import localFont from 'next/font/local'
+import { ThemeProvider } from '@/components/theme-provider'
+import { SceneClock } from '@/components/scene-clock'
 import './globals.css'
 import { Footer } from '@/components/footer'
+import { Wordmark } from '@/components/brand'
 import { Header } from '@/components/header'
 import { SITE_DATA } from '@/lib/site-data'
 
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  preload: false,
+const montserrat = localFont({
+  src: '../public/fonts/montserrat.woff2',
+  weight: '100 900',
   variable: '--font-montserrat',
 })
-
-const gluten = Gluten({
-  subsets: ['latin'],
-  weight: '700',
-  preload: false,
+// German display subsets. Keep the full fonts and their licenses in public/fonts.
+const gluten = localFont({
+  src: './fonts/gluten-de.woff2',
+  weight: '100 900',
   variable: '--font-gluten',
+})
+const caveat = localFont({
+  src: './fonts/caveat-de.woff2',
+  weight: '400 700',
+  variable: '--font-caveat',
+  preload: false,
 })
 
 export const metadata: Metadata = {
@@ -36,15 +44,17 @@ export const metadata: Metadata = {
   },
 }
 
+const buildYear = new Date().getFullYear()
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
   return (
-    <html lang="de" suppressHydrationWarning>
+    <html lang="de" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
-        className={`${montserrat.variable} ${gluten.variable} bg-background font-sans text-foreground`}
+        className={`${montserrat.variable} ${gluten.variable} ${caveat.variable} bg-background font-sans text-foreground`}
       >
         <a
           href="#main-content"
@@ -52,9 +62,20 @@ export default function RootLayout({
         >
           Zum Hauptinhalt springen
         </a>
-        <Header />
-        {children}
-        <Footer />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <SceneClock>
+            <Header />
+            {children}
+            <Footer initialYear={buildYear}>
+              <Wordmark />
+            </Footer>
+          </SceneClock>
+        </ThemeProvider>
       </body>
     </html>
   )

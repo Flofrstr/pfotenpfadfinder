@@ -1,6 +1,5 @@
 'use client'
 
-import { useReducedMotion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 interface MotionAnimatedNumberProps {
@@ -16,12 +15,11 @@ function getFractionDigits(value: number) {
   return 2
 }
 
-const COUNT_UP_DURATION_MS = 1_500
+const COUNT_UP_DURATION_MS = 190
 
 const easeOutCubic = (progress: number) => 1 - (1 - progress) ** 3
 
 export function MotionAnimatedNumber({ value, className }: MotionAnimatedNumberProps) {
-  const shouldReduceMotion = useReducedMotion()
   const elementRef = useRef<HTMLSpanElement>(null)
   const renderedValueRef = useRef(value)
   const [renderedValue, setRenderedValue] = useState(value)
@@ -43,7 +41,10 @@ export function MotionAnimatedNumber({ value, className }: MotionAnimatedNumberP
       }
     }
 
-    if (shouldReduceMotion || renderedValueRef.current === value) {
+    if (
+      renderedValueRef.current === value ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       renderedValueRef.current = value
       setRenderedValue(value)
       setAnimationState(false)
@@ -77,7 +78,7 @@ export function MotionAnimatedNumber({ value, className }: MotionAnimatedNumberP
     animationFrame = window.requestAnimationFrame(updateValue)
 
     return () => window.cancelAnimationFrame(animationFrame)
-  }, [shouldReduceMotion, value])
+  }, [value])
 
   return (
     <span

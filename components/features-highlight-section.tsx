@@ -1,5 +1,10 @@
 import { Sparkles, Heart, Home, ShieldCheck, Cross, Settings, Handshake, Bell } from 'lucide-react'
-import { PawBackground } from '@/components/paw-background'
+import { SleepyDog } from '@/components/dog-illustrations'
+import Image from 'next/image'
+import sofa from '@/public/pfoten/sofa.webp'
+import urlaub from '@/public/pfoten/urlaub.webp'
+import { Daisy } from '@/components/trail-art'
+import { cn } from '@/lib/utils'
 
 export function FeaturesHighlightSection() {
   const features = [
@@ -19,7 +24,7 @@ export function FeaturesHighlightSection() {
       icon: Home,
       title: 'Wie Zuhause',
       description:
-        'Auf die Couch? Ins Bett? Was dein Hund zuhause darf, darf er auch bei mir. Keine neuen Regeln – dein Liebling soll sich genauso wohlfühlen wie daheim.',
+        'Auf die Couch? Ins Bett? Was dein Hund zuhause darf, darf er auch bei mir. So fällt ihm das Einleben leichter.',
     },
     {
       icon: ShieldCheck,
@@ -37,7 +42,7 @@ export function FeaturesHighlightSection() {
       icon: Settings,
       title: 'Individuelle Betreuung',
       description:
-        'Maximal 2-3 Hunde gleichzeitig. Auf Wunsch auch exklusive Einzelbetreuung für deinen Liebling.',
+        'Ich betreue höchstens zwei bis drei Hunde gleichzeitig. Auf Wunsch hat dein Hund mich ganz für sich.',
     },
     {
       icon: Handshake,
@@ -49,90 +54,84 @@ export function FeaturesHighlightSection() {
       icon: Bell,
       title: 'Regelmäßige Updates',
       description:
-        'Du erhältst Foto-Updates per WhatsApp, so weißt du immer, wie es deinem Liebling geht.',
+        'Ich schicke dir Fotos per WhatsApp. So siehst du, wie es deinem Vierbeiner geht.',
     },
   ]
 
   return (
     <section
       id="warum-ich"
-      className="relative w-full overflow-hidden bg-accent/5 py-12 md:py-24 lg:py-32"
+      aria-labelledby="care-title"
+      className="relative overflow-clip bg-secondary pt-12 pb-20 md:pt-14 md:pb-28"
     >
-      <PawBackground variant="b" />
-
-      {/* Decorative background elements */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-40 left-1/4 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
-        <div className="absolute right-1/4 bottom-20 h-[400px] w-[400px] translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
-      </div>
-
-      <div className="relative container px-4 md:px-6">
-        <div className="mx-auto max-w-7xl">
-          {/* Header */}
-          <div className="mb-16 text-center">
-            <h2 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-              Was meinen Service ausmacht
-            </h2>
-            <p className="mx-auto max-w-[700px] text-foreground/70 md:text-lg">
-              Darauf lege ich bei der Hundebetreuung besonders viel Wert
-            </p>
+      <svg
+        viewBox="0 0 1200 58"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="absolute inset-x-0 -top-px h-10 w-full fill-background md:h-14"
+      >
+        <path d="M0 -6H1200V52Q1130 60 1080 28C940 -42 813 70 582 39C292 0 218 101 0 24Z" />
+      </svg>
+      <div className="container pt-12">
+        <h2 className="section-title text-center" id="care-title">
+          Was meinen Service ausmacht
+        </h2>
+        <p className="copy mt-4 text-center">
+          Darauf lege ich bei der Hundebetreuung besonders viel Wert
+        </p>
+        <div className="mx-auto mt-12 grid max-w-7xl grid-cols-1 items-start gap-9 sm:grid-cols-2 md:mt-16 lg:grid-cols-[1fr_.85fr_1fr] lg:gap-x-[3%]">
+          <div className="relative order-1 mx-auto my-6 w-full max-w-[25rem] self-center pt-[min(17%,5rem)] sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-span-4 lg:row-start-1">
+            <div className="print relative mx-auto aspect-[1.07] w-[82%] rotate-[7deg] p-[3.5%]">
+              <div className="relative size-full">
+                <Image
+                  src={sofa}
+                  placeholder="blur"
+                  alt="Zwei müde Hunde lassen die Nasen über die Sofakante hängen"
+                  fill
+                  sizes="auto, 340px"
+                  className="object-cover object-[50%_42%]"
+                />
+              </div>
+              <span className="tape" aria-hidden="true" />
+              <SleepyDog className="absolute bottom-[94%] -left-[4%] w-[67%] -rotate-3" />
+            </div>
+            <div className="print relative mx-auto -mt-[10%] aspect-square w-[78%] -translate-x-[5%] -rotate-[8deg] p-[3.5%]">
+              <div className="relative size-full">
+                <Image
+                  src={urlaub}
+                  placeholder="blur"
+                  alt="Ein Hund legt den Kopf auf ein Knie, ein zweiter ruht auf dem Sofa"
+                  fill
+                  sizes="auto, 320px"
+                  className="object-cover object-[50%_65%]"
+                />
+              </div>
+              <Daisy className="absolute -top-[14%] -right-[13%] w-[33%] rotate-6" />
+            </div>
           </div>
-
-          {/* Features Grid */}
-          <div className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {features.map((feature, index) => {
-              const Icon = feature.icon
-              // Verschiedene Verschiebungen für jede Karte - nur auf Desktop
-              const offsets = [
-                'md:translate-y-0',
-                'md:translate-y-4',
-                'md:-translate-y-2',
-                'md:translate-y-2',
-                'md:-translate-y-3',
-                'md:translate-y-3',
-                'md:translate-y-1',
-                'md:-translate-y-1',
-              ]
-              const rotations = [
-                'md:rotate-0',
-                'md:rotate-1',
-                'md:-rotate-1',
-                'md:rotate-0',
-                'md:rotate-1',
-                'md:-rotate-1',
-                'md:rotate-0',
-                'md:rotate-1',
-              ]
-              return (
-                <div
-                  key={index}
-                  className={`group relative transition-transform duration-300 hover:-translate-y-1 md:hover:rotate-0 ${offsets[index]} ${rotations[index]}`}
-                >
-                  {/* Card */}
-                  <div className="relative h-full overflow-hidden rounded-2xl border border-accent/20 bg-card p-6 shadow-sm transition-all duration-300 hover:border-accent/40 hover:shadow-md">
-                    {/* Gradient overlay on hover */}
-                    <div className="absolute inset-0 bg-linear-to-br from-accent/5 to-accent/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-                    {/* Content */}
-                    <div className="relative space-y-4">
-                      {/* Icon */}
-                      <div className="inline-flex items-center justify-center rounded-xl bg-accent/10 p-3 transition-colors duration-300 group-hover:bg-accent/20">
-                        <Icon className="h-6 w-6 text-accent" strokeWidth={2} />
-                      </div>
-
-                      {/* Text */}
-                      <div className="space-y-2">
-                        <h3 className="text-lg leading-tight font-bold">{feature.title}</h3>
-                        <p className="text-sm leading-relaxed text-foreground/70">
-                          {feature.description}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
+          {features.map(({ icon: Icon, title, description }, i) => (
+            <article key={title} className={cn('flex items-start gap-4', i >= 4 && 'order-2')}>
+              <span
+                className={cn(
+                  'grid size-12 shrink-0 place-items-center rounded-[39%_61%_55%_45%/58%_44%_56%_42%] text-ink',
+                  [
+                    '-rotate-[8deg] bg-petal',
+                    'rotate-6 bg-honey',
+                    'rotate-3 bg-sage',
+                    '-rotate-6 bg-sand',
+                  ][i % 4],
+                )}
+              >
+                <Icon className="size-6" aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="mb-2 text-base leading-tight font-bold sm:text-lg">{title}</h3>
+                <p className="text-[.94rem] leading-relaxed text-pretty wrap-anywhere">
+                  {description}
+                </p>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

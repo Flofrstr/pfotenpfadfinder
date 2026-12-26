@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useCallback, type ReactNode } from 'react'
+import { useState, useMemo, useCallback, useRef, type KeyboardEvent, type ReactNode } from 'react'
 import {
   ArrowRight,
   CalendarDays,
@@ -10,11 +10,13 @@ import {
   Heart,
   Info,
 } from 'lucide-react'
+import { DogCount } from '@/components/dog-count'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { isNrwHoliday } from '@/lib/nrw-holidays'
 import { calculatePrice, getTieredPrice, toLocalDateKey } from '@/lib/pricing'
 import { PRICING } from '@/lib/site-data'
+import { vacationLabel, vacationsDuring } from '@/lib/vacations'
 
 type DepartureTime = 'vor12' | 'ab12'
 
@@ -34,8 +36,21 @@ function isBetween(date: Date, start: Date, end: Date): boolean {
   return !isBeforeDay(date, start) && !isBeforeDay(end, date)
 }
 
-function formatDate(date: Date): string {
-  return date.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })
+const dateFormatter = new Intl.DateTimeFormat('de-DE', {
+  timeZone: 'UTC',
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+})
+const monthFormatter = new Intl.DateTimeFormat('de-DE', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+// Calendar cells are local civil dates, not instants. Preserve their day in any time zone.
+function calendarDate(date: Date, formatter = dateFormatter) {
+  return formatter.format(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()))
 }
 
 const currencyFormatter = new Intl.NumberFormat('de-DE', {
@@ -57,7 +72,6 @@ export function PriceCalculatorContent({
 }: PriceCalculatorContentProps) {
   const [startDate, setStartDate] = useState<Date | null>(null)
   const [endDate, setEndDate] = useState<Date | null>(null)
-  const [hoverDate, setHoverDate] = useState<Date | null>(null)
   const [departureTime, setDepartureTime] = useState<DepartureTime>('vor12')
   const [includeNieAllein, setIncludeNieAllein] = useState(false)
   const [singleCare, setSingleCare] = useState(false)
@@ -69,15 +83,24 @@ export function PriceCalculatorContent({
     () => new Date(today.getFullYear(), today.getMonth(), 1),
   )
 
+  const changeDogCount = (count: number) => {
+    onNumberOfDogsChange(count)
+    setSingleCare(false)
+  }
+
   const billingDogs = singleCare && numberOfDogs === 1 ? 2 : numberOfDogs
   const overnightPrice = getTieredPrice(PRICING.overnight, billingDogs)
   const holidaySurcharge = Math.round((PRICING.holidayMultiplier - 1) * 100)
   const isDaycare = Boolean(startDate && endDate && isSameDay(startDate, endDate))
+  const vacationDates = startDate
+    ? vacationsDuring(toLocalDateKey(startDate), toLocalDateKey(endDate ?? startDate))
+        .map(vacationLabel)
+        .join(', ')
+    : ''
 
   const handleDayClick = useCallback(
     (date: Date) => {
       if (isBeforeDay(date, today)) return
-      setHoverDate(null)
       if (!startDate || endDate || isBeforeDay(date, startDate)) {
         setStartDate(date)
         setEndDate(null)
@@ -109,7 +132,7 @@ export function PriceCalculatorContent({
       const holiday = isNrwHoliday(date)
       items.push({
         key: toLocalDateKey(date),
-        label: `Übernachtung ${formatDate(date)} → ${formatDate(next)}`,
+        label: `Übernachtung ${calendarDate(date)} → ${calendarDate(next)}`,
         holiday,
         price: overnightPrice * (holiday ? PRICING.holidayMultiplier : 1),
       })
@@ -119,55 +142,36 @@ export function PriceCalculatorContent({
   }, [startDate, endDate, overnightPrice])
 
   const canGoPrev = viewMonth > new Date(today.getFullYear(), today.getMonth(), 1)
-  const visualEnd =
-    endDate ?? (startDate && hoverDate && !isBeforeDay(hoverDate, startDate) ? hoverDate : null)
 
   return (
     <div>
       <div className="grid items-start gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-8">
         <div className="min-w-0 space-y-5">
           <CalculatorStep number={1} title="Wie viele Hunde?">
-            <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
-              {[1, 2, 3].map(count => (
-                <button
-                  key={count}
-                  type="button"
-                  aria-label={`${count} ${count === 1 ? 'Hund' : 'Hunde'} auswählen`}
-                  aria-pressed={numberOfDogs === count}
-                  onClick={() => {
-                    onNumberOfDogsChange(count)
-                    setSingleCare(false)
-                  }}
-                  className={cn(
-                    'flex min-h-13 items-center justify-center gap-2 rounded-xl border-2 px-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-safe:active:scale-[0.98]',
-                    numberOfDogs === count
-                      ? 'border-service-accent bg-accent/5'
-                      : 'border-foreground/15 bg-transparent hover:border-service-accent/60',
-                  )}
-                >
-                  {count} {count === 1 ? 'Hund' : 'Hunde'}
-                </button>
-              ))}
-            </div>
-            <p className="mt-3 text-xs text-foreground/60">
+            <DogCount value={numberOfDogs} onChange={changeDogCount} className="mt-5 sm:gap-3" />
+            <p className="mt-3 text-xs text-muted-foreground">
               Staffelpreise gelten für Hunde aus einem Haushalt.
             </p>
-            {numberOfDogs === 1 && (
-              <label className="mt-4 flex cursor-pointer items-start gap-3 border-t border-border pt-4 text-sm">
-                <input
-                  type="checkbox"
-                  checked={singleCare}
-                  onChange={event => setSingleCare(event.target.checked)}
-                  className="mt-0.5 size-4 shrink-0 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                />
-                <span>
-                  Einzelbetreuung gewünscht
-                  <span className="mt-1 block text-xs text-foreground/60">
-                    Wird zum Preis für 2 Hunde berechnet.
-                  </span>
+            <label
+              className={cn(
+                'mt-4 flex items-start gap-3 border-t border-border pt-4 text-sm',
+                numberOfDogs === 1 ? 'cursor-pointer' : 'text-muted-foreground lg:hidden',
+              )}
+            >
+              <input
+                type="checkbox"
+                disabled={numberOfDogs !== 1}
+                checked={singleCare}
+                onChange={event => setSingleCare(event.target.checked)}
+                className="mt-0.5 size-4 shrink-0 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              />
+              <span>
+                Einzelbetreuung gewünscht
+                <span className="mt-1 block text-xs text-muted-foreground">
+                  Wird zum Preis für 2 Hunde berechnet.
                 </span>
-              </label>
-            )}
+              </span>
+            </label>
           </CalculatorStep>
 
           <CalculatorStep
@@ -180,7 +184,6 @@ export function PriceCalculatorContent({
                   onClick={() => {
                     setStartDate(null)
                     setEndDate(null)
-                    setHoverDate(null)
                   }}
                   className="min-h-11 rounded-md text-xs font-medium text-foreground/70 underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
@@ -199,30 +202,31 @@ export function PriceCalculatorContent({
                 </h4>
               </div>
               <p className="mt-3 text-base leading-relaxed">
-                Der Kalender dient nur zur Preisberechnung. Auch belegte Tage sind auswählbar.
+                Der Kalender dient nur zur Preisberechnung und ist nicht mit meinem
+                Belegungskalender verbunden. Auch belegte Tage sind auswählbar.
               </p>
               <a
-                href="#kontakt"
+                href={vacationDates ? '#urlaubszeiten' : '#kontakt'}
                 className="mt-2 inline-flex min-h-8 items-center gap-2 rounded-sm text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
               >
-                Wunschtermin anfragen
+                {vacationDates ? 'Meine Urlaubszeiten' : 'Wunschtermin anfragen'}
                 <ArrowRight aria-hidden="true" className="size-4" />
               </a>
             </div>
             <div
               aria-live="polite"
               aria-atomic="true"
-              className="mt-5 rounded-xl bg-accent/10 px-4 py-3 text-sm font-medium"
+              className="mt-5 min-h-16 content-center rounded-xl bg-accent/10 px-4 py-3 text-sm font-medium"
             >
               {!startDate ? (
                 'Wähle zuerst den Anreisetag.'
               ) : !endDate ? (
-                `${formatDate(startDate)} → Abreisetag wählen`
+                `${calendarDate(startDate)} → Abreisetag wählen`
               ) : (
                 <>
-                  {formatDate(startDate)}
-                  {!isDaycare && ` → ${formatDate(endDate)}`}
-                  <span className="mt-1 block text-xs font-normal text-foreground/65">
+                  {calendarDate(startDate)}
+                  {!isDaycare && ` → ${calendarDate(endDate)}`}
+                  <span className="mt-1 block text-xs font-normal text-muted-foreground">
                     {isDaycare
                       ? '1 Tag Tagesbetreuung'
                       : `${calculation?.overnightNights} ${calculation?.overnightNights === 1 ? 'Nacht' : 'Nächte'}`}
@@ -242,12 +246,11 @@ export function PriceCalculatorContent({
                   )
                 }
                 aria-label="Vorheriger Monat"
-                className="size-11 rounded-xl"
               >
                 <ChevronLeft aria-hidden="true" />
               </Button>
               <p aria-live="polite" className="text-sm font-semibold">
-                {viewMonth.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}
+                {calendarDate(viewMonth, monthFormatter)}
               </p>
               <Button
                 type="button"
@@ -259,14 +262,16 @@ export function PriceCalculatorContent({
                   )
                 }
                 aria-label="Nächster Monat"
-                className="size-11 rounded-xl"
               >
                 <ChevronRight aria-hidden="true" />
               </Button>
             </div>
             <div className="mt-2 grid grid-cols-7">
               {WEEKDAYS.map(day => (
-                <div key={day} className="py-2 text-center text-xs font-medium text-foreground/60">
+                <div
+                  key={day}
+                  className="py-2 text-center text-xs font-medium text-muted-foreground"
+                >
                   {day}
                 </div>
               ))}
@@ -275,12 +280,19 @@ export function PriceCalculatorContent({
               viewMonth={viewMonth}
               startDate={startDate}
               endDate={endDate}
-              visualEnd={visualEnd}
               today={today}
               onDayClick={handleDayClick}
-              onDayHover={setHoverDate}
+              onMonthChange={setViewMonth}
             />
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4 text-xs text-foreground/65">
+            <div aria-live="polite" aria-atomic="true">
+              {vacationDates && (
+                <p className="mt-3 text-sm font-semibold text-berry">
+                  Keine Betreuung während meines Urlaubs
+                  <span className="mt-1 block font-medium text-balance">{vacationDates}</span>
+                </p>
+              )}
+            </div>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
               <span className="flex items-center gap-2">
                 <span aria-hidden="true" className="size-2 rounded-full bg-service-holiday" />
                 Feiertag (NRW) · +{holidaySurcharge} %
@@ -289,8 +301,17 @@ export function PriceCalculatorContent({
                 <span aria-hidden="true" className="size-3 rounded-sm bg-service-accent" />
                 Ankunft / Abreise
               </span>
+              <span className="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="h-3 w-4 rounded-sm bg-berry/15 text-center leading-3 text-berry"
+                >
+                  —
+                </span>
+                Mein Urlaub
+              </span>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-foreground/60">
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
               Nur Tagesbetreuung? Wähle denselben Tag zweimal.
             </p>
           </CalculatorStep>
@@ -331,7 +352,7 @@ export function PriceCalculatorContent({
                   <Heart aria-hidden="true" className="size-4 text-accent" />
                   Nie allein Pauschale
                 </span>
-                <span className="mt-1 block text-xs text-foreground/60">
+                <span className="mt-1 block text-xs text-muted-foreground">
                   Optional · +{currencyFormatter.format(PRICING.neverAlonePerBillingUnit)} pro
                   Tag/Nacht
                 </span>
@@ -359,9 +380,9 @@ export function PriceCalculatorContent({
             {!calculation ? (
               <div className="flex flex-col items-center gap-4 py-10 text-center">
                 <span className="rounded-full bg-accent/10 p-5">
-                  <CalendarDays aria-hidden="true" className="size-9 text-foreground/60" />
+                  <CalendarDays aria-hidden="true" className="size-9 text-muted-foreground" />
                 </span>
-                <p className="max-w-64 text-sm leading-relaxed text-foreground/65">
+                <p className="max-w-64 text-sm leading-relaxed text-muted-foreground">
                   Wähle Ankunft und Abreise, um den Preis für deinen Wunschzeitraum zu sehen.
                 </p>
               </div>
@@ -382,8 +403,8 @@ export function PriceCalculatorContent({
                   <LineItem
                     label={
                       isDaycare
-                        ? `Tagesbetreuung ${formatDate(endDate)}`
-                        : `Abholung ${formatDate(endDate)} ab 12 Uhr`
+                        ? `Tagesbetreuung ${calendarDate(endDate)}`
+                        : `Abholung ${calendarDate(endDate)} ab 12 Uhr`
                     }
                     detail={
                       calculation.holidayDaycare
@@ -408,19 +429,25 @@ export function PriceCalculatorContent({
                 )}
               </div>
             )}
-            <div className="mt-6 border-t border-accent/20 pt-6">
+            <div className="mt-5 border-t border-accent/20 pt-5 lg:mt-6 lg:pt-6">
+              {calculation && (
+                <fieldset className="mb-5 lg:hidden">
+                  <legend className="sr-only">Hundeanzahl für den Gesamtpreis</legend>
+                  <DogCount value={numberOfDogs} onChange={changeDogCount} comparison />
+                </fieldset>
+              )}
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="font-semibold">Gesamtpreis</p>
                 <output
                   aria-live="polite"
                   aria-atomic="true"
                   aria-label="Gesamtpreis"
-                  className="text-4xl font-bold tracking-tight tabular-nums dark:text-service-accent"
+                  className="text-4xl font-bold tracking-tight tabular-nums max-[380px]:text-[1.65rem] dark:text-service-accent"
                 >
                   {calculation ? currencyFormatter.format(calculation.total) : '– €'}
                 </output>
               </div>
-              <p className="mt-4 text-xs leading-relaxed text-foreground/65">
+              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
                 Preis für {numberOfDogs} {numberOfDogs === 1 ? 'Hund' : 'Hunde'}
                 {singleCare && numberOfDogs === 1 && ' · Einzelbetreuung zum Preis für 2 Hunde'}
                 {' · '}
@@ -428,16 +455,29 @@ export function PriceCalculatorContent({
                   ? 'Feiertagszuschläge sind enthalten.'
                   : 'Feiertagszuschläge werden automatisch berücksichtigt.'}
               </p>
-              {calculation && (
-                <Button
-                  asChild
-                  size="lg"
-                  className="mt-6 h-12 w-full rounded-full bg-service-accent font-semibold text-service-accent-foreground hover:bg-service-accent/85 motion-safe:active:scale-[0.98]"
-                >
-                  <a href="#kontakt">Verfügbarkeit anfragen</a>
-                </Button>
-              )}
-              <p className="mt-4 text-xs leading-relaxed text-foreground/55">
+              {calculation &&
+                (vacationDates ? (
+                  <div className="mt-5 text-sm">
+                    <p className="font-semibold text-berry">
+                      Dein Zeitraum überschneidet sich mit meinem Urlaub.
+                    </p>
+                    <p className="mt-1">{vacationDates}</p>
+                    <a className="text-link mt-1" href="#calculator-step-2">
+                      Anderen Zeitraum wählen
+                    </a>
+                  </div>
+                ) : (
+                  <>
+                    <p className="mt-5 text-sm font-medium text-pretty">
+                      Deine Auswahl reserviert keinen Platz. Ob ich noch einen frei habe, prüfe ich
+                      persönlich.
+                    </p>
+                    <Button asChild size="lg" variant="sunshine" className="mt-3 w-full">
+                      <a href="#kontakt">Verfügbarkeit anfragen</a>
+                    </Button>
+                  </>
+                ))}
+              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
                 Gemäß §19 UStG wird keine Umsatzsteuer berechnet.
               </p>
             </div>
@@ -485,35 +525,85 @@ interface CalendarGridProps {
   viewMonth: Date
   startDate: Date | null
   endDate: Date | null
-  visualEnd: Date | null
   today: Date
   onDayClick: (date: Date) => void
-  onDayHover: (date: Date | null) => void
+  onMonthChange: (date: Date) => void
 }
 
 function CalendarGrid({
   viewMonth,
   startDate,
   endDate,
-  visualEnd,
   today,
   onDayClick,
-  onDayHover,
+  onMonthChange,
 }: CalendarGridProps) {
   const year = viewMonth.getFullYear()
   const month = viewMonth.getMonth()
-  const daysInMonth = new Date(year, month + 1, 0).getDate()
-  const firstDayOfWeek = (new Date(year, month, 1).getDay() + 6) % 7
-  const cells: (Date | null)[] = Array.from({ length: firstDayOfWeek }, () => null)
-  for (let day = 1; day <= daysInMonth; day++) cells.push(new Date(year, month, day))
+  const [hover, setHover] = useState<Date | null>(null)
+  const [cursor, setCursor] = useState<Date | null>(null)
+  const moveFocus = useRef(false)
+  const inMonth = (date: Date | null) => date?.getFullYear() === year && date.getMonth() === month
+  const tabStop = [cursor, endDate, startDate, today].find(inMonth) ?? viewMonth
+  const choosingEnd = startDate && !endDate
+  const visualEnd =
+    endDate ?? (choosingEnd && hover && inMonth(hover) && hover >= startDate ? hover : null)
+  const monthLabel = calendarDate(viewMonth, monthFormatter)
+  const cells = useMemo(() => {
+    const days = new Date(year, month + 1, 0).getDate()
+    const offset = (new Date(year, month, 1).getDay() + 6) % 7
+    return Array.from({ length: offset + days }, (_, i) => {
+      if (i < offset) return null
+      const date = new Date(year, month, i - offset + 1)
+      const isPast = isBeforeDay(date, today)
+      return {
+        date,
+        isPast,
+        holiday: isNrwHoliday(date),
+        vacation: !isPast && vacationsDuring(toLocalDateKey(date)).length > 0,
+      }
+    })
+  }, [year, month, today])
+
+  function navigate(event: KeyboardEvent<HTMLButtonElement>, date: Date) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return
+    const weekday = (date.getDay() + 6) % 7
+    const offsets: Record<string, number> = {
+      ArrowLeft: -1,
+      ArrowRight: 1,
+      ArrowUp: -7,
+      ArrowDown: 7,
+      Home: -weekday,
+      End: 6 - weekday,
+    }
+    let next: Date
+    if (event.key === 'PageUp' || event.key === 'PageDown') {
+      const destination = month + (event.key === 'PageUp' ? -1 : 1)
+      const last = new Date(year, destination + 1, 0).getDate()
+      next = new Date(year, destination, Math.min(last, date.getDate()))
+    } else if (Object.hasOwn(offsets, event.key)) {
+      next = new Date(year, month, date.getDate() + offsets[event.key])
+    } else return
+    event.preventDefault()
+    if (next < today) next = today
+    if (isSameDay(next, date)) return
+    moveFocus.current = true
+    if (choosingEnd) setHover(next)
+    setCursor(next)
+    if (!inMonth(next)) onMonthChange(new Date(next.getFullYear(), next.getMonth(), 1))
+  }
 
   return (
-    <div className="grid grid-cols-7 gap-y-1" onMouseLeave={() => onDayHover(null)}>
-      {cells.map((date, index) => {
-        if (!date) return <div key={`empty-${index}`} className="h-11" />
-        const isPast = isBeforeDay(date, today)
+    <div
+      role="group"
+      aria-label={monthLabel + ' – mit Pfeiltasten navigieren'}
+      className="grid grid-cols-7 gap-y-1"
+    >
+      {cells.map((cell, index) => {
+        if (!cell) return <div key={`empty-${index}`} className="h-11" />
+        const { date, isPast, holiday, vacation } = cell
+        const focusable = isSameDay(date, tabStop)
         const isToday = isSameDay(date, today)
-        const holiday = isNrwHoliday(date)
         const isStart = startDate && isSameDay(date, startDate)
         const isEnd = endDate && isSameDay(date, endDate)
         const isVisualEnd = visualEnd && isSameDay(date, visualEnd)
@@ -522,22 +612,36 @@ function CalendarGrid({
           <button
             type="button"
             key={date.getTime()}
-            onClick={() => onDayClick(date)}
-            onMouseEnter={() => onDayHover(date)}
+            tabIndex={focusable ? 0 : -1}
+            ref={button => {
+              if (button && focusable && moveFocus.current) {
+                moveFocus.current = false
+                button.focus()
+              }
+            }}
+            onKeyDown={event => navigate(event, date)}
+            onFocus={() => setCursor(date)}
+            onClick={() => {
+              setHover(null)
+              onDayClick(date)
+            }}
+            onMouseEnter={choosingEnd ? () => setHover(date) : undefined}
+            onMouseLeave={choosingEnd ? () => setHover(null) : undefined}
             disabled={isPast}
-            aria-label={`${date.getDate()}. ${date.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}${holiday ? ' (Feiertag)' : ''}`}
+            aria-label={`${date.getDate()}. ${monthLabel}${holiday ? ' (Feiertag)' : ''}${vacation ? ' (Urlaub, keine Betreuung)' : ''}`}
             aria-pressed={Boolean(isStart || isEnd)}
             aria-current={isToday ? 'date' : undefined}
             className={cn(
-              'relative flex h-11 w-full items-center justify-center rounded-lg text-sm transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+              'relative flex h-11 w-full items-center justify-center rounded-sm text-sm transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
               isPast && 'cursor-not-allowed text-foreground/25',
               !isPast && !isStart && !isEnd && 'hover:bg-accent/20',
               isToday && 'ring-1 ring-accent/50 ring-inset',
               holiday && !isPast && 'ring-1 ring-service-holiday ring-inset',
               inRange && !isStart && !isEnd && 'rounded-none bg-accent/15',
-              isVisualEnd && !isEnd && 'rounded-r-lg',
+              vacation && 'bg-berry/10 text-berry line-through hover:bg-berry/15',
+              isVisualEnd && !isEnd && 'rounded-r-sm',
               (isStart || isEnd) &&
-                'bg-service-accent font-semibold text-service-accent-foreground',
+                'bg-service-accent font-semibold text-service-accent-foreground hover:bg-service-accent',
             )}
           >
             <span>{date.getDate()}</span>
@@ -571,14 +675,14 @@ function TimeButton({ active, onClick, label, sublabel }: TimeButtonProps) {
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'flex flex-col items-center gap-1 rounded-xl border-2 px-2 py-4 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-safe:active:scale-[0.98]',
+        'flex flex-col items-center gap-1 rounded-sm border px-2 py-4 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-safe:active:scale-[0.98]',
         active
           ? 'border-accent bg-accent/15'
           : 'border-foreground/15 bg-transparent hover:border-service-accent/60',
       )}
     >
       <span className="text-sm font-semibold">{label}</span>
-      <span className="text-xs text-foreground/65">{sublabel}</span>
+      <span className="text-xs text-muted-foreground">{sublabel}</span>
     </button>
   )
 }
@@ -592,19 +696,21 @@ interface LineItemProps {
 
 function LineItem({ label, detail, price, highlight }: LineItemProps) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-border/70 pb-4">
+    <div className="flex items-start justify-between gap-3 border-b border-border/70 pb-4 max-lg:last-of-type:border-b-0 max-lg:last-of-type:pb-0 lg:gap-4">
       <div>
         <p className="text-sm font-medium">{label}</p>
         <p
           className={cn(
-            'mt-1 text-xs leading-relaxed text-foreground/60',
+            'mt-1 text-xs leading-relaxed text-muted-foreground',
             highlight && 'font-medium text-service-holiday',
           )}
         >
           {detail}
         </p>
       </div>
-      <p className="shrink-0 text-base font-bold tabular-nums">{currencyFormatter.format(price)}</p>
+      <p className="shrink-0 text-right text-base font-bold tabular-nums max-lg:min-w-[4rem]">
+        {currencyFormatter.format(price)}
+      </p>
     </div>
   )
 }

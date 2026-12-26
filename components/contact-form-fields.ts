@@ -1,17 +1,22 @@
 import fields from '@/lib/contact-form-fields.json'
 
+export const formNames = ['contact', 'maulkorbberatung'] as const
+export type FormName = (typeof formNames)[number]
+
 interface ContactFormFieldBase {
   name: string
   label: string
-  placeholder: string
+  placeholder?: string
+  measurement?: string
   autoComplete: string
-  maxLength: number
+  maxLength?: number
+  value?: string
   required: boolean
   optionalLabel?: string
 }
 
 export type ContactFormField = ContactFormFieldBase & {
-  type: 'text' | 'email' | 'tel' | 'textarea'
+  type: 'text' | 'email' | 'tel' | 'textarea' | 'file' | 'checkbox'
 }
 
 function isContactFormField(
@@ -21,7 +26,9 @@ function isContactFormField(
     field.type === 'text' ||
     field.type === 'email' ||
     field.type === 'tel' ||
-    field.type === 'textarea'
+    field.type === 'textarea' ||
+    field.type === 'file' ||
+    field.type === 'checkbox'
   )
 }
 
@@ -29,4 +36,8 @@ if (!fields.every(isContactFormField)) {
   throw new TypeError('Die Kontaktformular-Konfiguration enthält einen unbekannten Feldtyp.')
 }
 
-export const CONTACT_FORM_FIELDS: readonly ContactFormField[] = fields
+const validatedFields = fields
+
+export function contactFields(name: FormName): readonly ContactFormField[] {
+  return validatedFields.filter(field => !field.form || field.form === name)
+}

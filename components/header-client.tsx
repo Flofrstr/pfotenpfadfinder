@@ -1,139 +1,197 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import Image from 'next/image'
-import Link from 'next/link'
-import { Menu, X } from 'lucide-react'
-import { useCallback, useRef, useState } from 'react'
+import { SiteLink } from '@/components/site-link'
+import MobileMenuDrawer from '@/components/mobile-menu-drawer'
+import { useGreeting } from '@/components/scout-greeting'
+import { usePathname } from 'next/navigation'
+import { Menu, X, Mail } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
+import { HeaderThemeSwitch } from '@/components/mode-toggle'
+import { Button } from '@/components/ui/button'
+import { isDraft } from '@/lib/hero-variants'
+import { NAVIGATION } from '@/lib/navigation'
 
-import { ModeToggle } from '@/components/mode-toggle'
-
-const loadMobileMenuDrawer = () => import('@/components/mobile-menu-drawer')
-const MobileMenuDrawer = dynamic(loadMobileMenuDrawer, { ssr: false })
-
-const preloadMobileMenu = () => {
-  void loadMobileMenuDrawer()
-}
+const PreviewSwitch = dynamic(() =>
+  import('@/components/preview-switch').then(module => module.PreviewSwitch),
+)
 
 interface HeaderClientProps {
-  availability: {
-    headline: string
-    detail: string
-  }
+  children: ReactNode
+  menuDog: ReactNode
 }
 
-const NAVIGATION = [
-  { href: '/#about', label: 'Über mich' },
-  { href: '/#warum-ich', label: 'Mein Service' },
-  { href: '/#preise', label: 'Preise' },
-  { href: '/#faq', label: 'FAQ' },
-  { href: '/#kontakt', label: 'Kontakt' },
-] as const
+// Keep native hash navigation, including history, focus and repeated links.
+// Avoid scrolling through many screens of photos to reach a distant section.
+function useAnchorScrolling() {
+  useEffect(() => {
+    const root = document.documentElement
+    let frame = 0
+    const restore = () => {
+      delete root.dataset.instantAnchor
+    }
+    const prepare = (event: MouseEvent) => {
+      if (
+        !(event.target instanceof Element) ||
+        event.button !== 0 ||
+        event.altKey ||
+        event.shiftKey ||
+        event.ctrlKey ||
+        event.metaKey
+      )
+        return
+      const link = event.target.closest('a[href*="#"]')
+      if (
+        !(link instanceof HTMLAnchorElement) ||
+        link.origin !== location.origin ||
+        link.pathname !== location.pathname ||
+        link.target ||
+        link.hasAttribute('download')
+      )
+        return
+      const target = document.getElementById(link.hash.slice(1))
+      if (
+        !target ||
+        (event.detail !== 0 &&
+          Math.abs(target.getBoundingClientRect().top) < 2 * window.innerHeight)
+      )
+        return
 
-export function HeaderClient({ availability }: HeaderClientProps) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [hasOpenedMenu, setHasOpenedMenu] = useState(false)
-  const [isBannerVisible, setIsBannerVisible] = useState(true)
-  const menuButtonRef = useRef<HTMLButtonElement>(null)
-
-  const openMenu = () => {
-    setHasOpenedMenu(true)
-    setIsMenuOpen(true)
-  }
-
-  const closeMenu = useCallback((returnFocus = true) => {
-    setIsMenuOpen(false)
-    if (returnFocus) requestAnimationFrame(() => menuButtonRef.current?.focus())
+      root.dataset.instantAnchor = ''
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(restore)
+    }
+    document.addEventListener('click', prepare, true)
+    return () => {
+      document.removeEventListener('click', prepare, true)
+      cancelAnimationFrame(frame)
+      restore()
+    }
   }, [])
+}
+
+export function HeaderClient({ children, menuDog }: HeaderClientProps) {
+  useAnchorScrolling()
+  const [menu, setMenu] = useState<'keyboard' | 'pointer' | null>(null)
+  const isMenuOpen = menu !== null
+  const [active, setActive] = useState('hero')
+  const [scrolled, setScrolled] = useState(false)
+  const pathname = usePathname()
+  const greeting = useGreeting()
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 64rem)')
+    const sections =
+      pathname === '/' || isDraft(pathname)
+        ? ['about', 'einblicke', 'warum-ich', 'preise', 'faq', 'kontakt']
+        : pathname === '/maulkorbberatung'
+          ? ['preise', 'faq', 'kontakt']
+          : []
+    let frame = 0
+    const update = () => {
+      frame = 0
+      setScrolled(window.scrollY > 0)
+      if (!desktop.matches) return
+      const threshold = window.innerHeight * 0.35
+      const current = sections.findLast(id => {
+        const section = document.getElementById(id)
+        return section && section.getBoundingClientRect().top <= threshold
+      })
+      setActive(current ?? 'hero')
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [pathname])
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/60">
-        {isBannerVisible && (
-          <div className="border-b border-accent/40 bg-accent/15 text-foreground">
-            <div className="container flex items-center justify-between gap-3 py-3">
-              <div className="flex flex-1 items-center justify-center gap-2.5">
-                <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-75 motion-safe:animate-ping" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
-                </span>
-                <p className="text-center text-xs font-medium sm:text-sm">
-                  <span className="font-bold">{availability.headline}</span>
-                  <span className="mx-1.5 hidden sm:inline">|</span>
-                  <br className="sm:hidden" />
-                  {availability.detail}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsBannerVisible(false)}
-                className="shrink-0 rounded p-1 text-foreground transition-colors hover:bg-accent/15"
-                aria-label="Verfügbarkeitshinweis schließen"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        )}
-        <div className="container flex h-16 items-center max-[23rem]:px-4">
-          <div className="flex items-center gap-2 lg:flex-1">
-            <Link href="/" className="flex items-center gap-2">
-              <Image
-                src="/womenWithDogs.svg"
-                alt="Pfotenpfadfinder Logo"
-                width={40}
-                height={40}
-                className="h-8 w-auto"
-              />
-              <span className="font-gluten text-lg font-bold min-[23rem]:text-xl sm:text-2xl">
-                PFOTENPFADFINDER
-              </span>
-            </Link>
-          </div>
-
+      {isDraft(pathname) && <PreviewSwitch />}
+      <header
+        data-scrolled={scrolled}
+        className="site-header @container sticky top-0 z-50 bg-background transition-[background-color,color,box-shadow] duration-200 ease-out data-[scrolled=true]:shadow-[0_1px_0_var(--border)]"
+      >
+        <div className="container flex h-(--header-height) items-center justify-between gap-2 lg:max-xl:px-[3vw] @max-[390px]:px-3 @min-[390px]:max-sm:px-4">
+          <SiteLink
+            href="/#hero"
+            aria-label="Pfotenpfadfinder – Startseite"
+            {...greeting}
+            className="nav-brand inline-flex shrink-0"
+          >
+            {children}
+          </SiteLink>
           <nav
             aria-label="Hauptnavigation"
-            className="hidden flex-1 items-center justify-center lg:flex"
+            className="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-[min(1.9vw,2rem)]"
           >
-            <div className="flex items-center gap-6">
-              {NAVIGATION.map(item => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="text-sm font-medium transition-colors hover:text-primary"
+            {NAVIGATION.map(item => (
+              <SiteLink
+                key={item.href}
+                href={item.href}
+                aria-current={
+                  pathname === item.href
+                    ? 'page'
+                    : item.href === '/#' + active
+                      ? 'location'
+                      : undefined
+                }
+                className="group relative py-3 text-sm font-semibold transition-colors hover:text-accent xl:text-[.94rem]"
+              >
+                {item.label}
+                <svg
+                  viewBox="0 0 64 9"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-1 h-2 w-full origin-left scale-x-0 fill-blush transition-transform duration-200 ease-out group-hover:scale-x-100 group-aria-[current=location]:scale-x-100 group-aria-[current=page]:scale-x-100"
                 >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
+                  <path d="M1 6Q25-2 61 3Q67 5 60 6Q30 4 2 9Z" />
+                </svg>
+              </SiteLink>
+            ))}
           </nav>
-
-          <div className="flex flex-1 items-center justify-end gap-4">
-            <div className="hidden lg:block">
-              <ModeToggle />
-            </div>
+          <div className="flex shrink-0 items-center gap-1 @min-[365px]:gap-2 @min-[480px]:gap-3">
+            <HeaderThemeSwitch />
+            <Button
+              asChild
+              size="lg"
+              variant="sunshine"
+              className="header-contact lg:max-xl:px-3 lg:max-xl:text-sm @max-[390px]:size-11 @max-[390px]:p-0 @max-[320px]:hidden @min-[390px]:max-sm:px-3"
+            >
+              <SiteLink href="/#kontakt">
+                <Mail className="size-[1.2em] @min-[390px]:max-sm:hidden" aria-hidden="true" />
+                <span className="@max-[390px]:sr-only">Kontakt</span>
+              </SiteLink>
+            </Button>
             <button
-              ref={menuButtonRef}
               type="button"
-              className="rounded-md p-2 transition-colors hover:bg-accent/10 lg:hidden"
-              onClick={isMenuOpen ? () => closeMenu() : openMenu}
-              onPointerEnter={preloadMobileMenu}
-              onFocus={preloadMobileMenu}
+              className="-mr-2 grid size-11 shrink-0 place-items-center rounded-sm hover:bg-secondary lg:hidden"
+              onClick={event => setMenu(event.detail === 0 ? 'keyboard' : 'pointer')}
+              aria-haspopup="dialog"
               aria-label={isMenuOpen ? 'Mobiles Menü schließen' : 'Mobiles Menü öffnen'}
               aria-controls="mobile-navigation-dialog"
               aria-expanded={isMenuOpen}
             >
-              {isMenuOpen ? (
-                <X className="h-6 w-6" aria-hidden="true" />
-              ) : (
-                <Menu className="h-6 w-6" aria-hidden="true" />
-              )}
+              {isMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
             </button>
           </div>
         </div>
       </header>
-
-      {hasOpenedMenu && <MobileMenuDrawer isOpen={isMenuOpen} onClose={closeMenu} />}
+      {menu && (
+        <MobileMenuDrawer
+          keyboard={menu === 'keyboard'}
+          onClose={() => setMenu(null)}
+          logo={children}
+          dog={menuDog}
+        />
+      )}
     </>
   )
 }

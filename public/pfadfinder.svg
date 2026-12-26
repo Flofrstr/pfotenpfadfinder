@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 1 126 108" fill="none" stroke="#3a2a21" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round" shape-rendering="geometricPrecision" role="img">
+<title>Pfotenpfadfinder – Dreifarbiger Hund mit Pfadfinderhut und aufgelegten Pfoten</title>
+<g stroke-width="7.5" fill="#fffcf5" stroke="#fffcf5">
+<path d="M24 79Q53 85 82 79L81 91C73 96.6 62.9 100.3 54.2 102.65Q53 103 51.8 102.7C42.6 100.5 31.7 96.2 24 92Z"/>
+<path d="M24 52C6 50-4 58-5 65.6Q-5.3 68 2 65Q7 71 14 72L21 66Z"/>
+<path d="M82 52C99 50 109.6 58 110 65.6Q110.2 68.6 102 66Q98 70.5 91 72.7L84 66Z"/>
+<path d="M20 55C17 78 28 91 53 91C79 91 88 77 85 55Q59 40 20 55Z"/>
+<path d="M19 39C22 23 24 8 38 8C47 8 50 14 63 9C81 2 85 22 87 39Z"/>
+<path d="M21 30Q53 28 85 30L87 39Q54 36 19 38Z"/>
+<path d="M9 47C12.2 44.3 15.8 41.3 19 38Q54 36 87 39C90 42.2 94.5 45.4 98 48C106 54 90 58.2 76 56C61 53.6 47.4 52.9 33 55C20 56.9 1.4 53.5 9 47Z"/>
+<path d="M0 10C-2-1 3-7 12-7C22-7 27 1 24 10C23.1 13.5 20.7 14.5 16 13Q12 16 7 13C3.9 14.1 1 14 0 10Z" transform="translate(13 87) rotate(-4)"/>
+<path d="M0 10C-2-1 3-7 12-7C22-7 27 1 24 10C23.1 13.5 20.7 14.5 16 13Q12 16 7 13C3.9 14.1 1 14 0 10Z" transform="translate(69 86) rotate(4)"/>
+</g>
+<path d="M24 79Q53 85 82 79L81 91C73 96.6 62.9 100.3 54.2 102.65Q53 103 51.8 102.7C42.6 100.5 31.7 96.2 24 92Z" stroke-width="2.6" fill="#e6aaa1"/>
+<g stroke-width="2.5" fill="#594338">
+<path d="M24 52C6 50-4 58-5 65.6Q-5.3 68 2 65Q7 71 14 72L21 66Z"/>
+<path d="M82 52C99 50 109.6 58 110 65.6Q110.2 68.6 102 66Q98 70.5 91 72.7L84 66Z"/>
+</g>
+<path d="M-1 63Q7 55 17 56L13 69M92 70L89 57Q98 55 105 63" stroke-width="2.1" stroke="#866c5c"/>
+<path d="M1 65l5-3m96 4-5-3" stroke-width="1.7"/>
+<ellipse cx="52" cy="51" rx="33" ry="15" display="none" opacity="0" fill="#594338"/>
+<path d="M20 55C17 78 28 91 53 91C79 91 88 77 85 55Q59 40 20 55Z" stroke="none" fill="#594338"/>
+<path stroke="none" d="M21.2 69C26 58 36 66 44 57L50 57L59 56C65 66 77 58 84 68Q82 87 53 90Q26 88 21.2 69Z" fill="#e7ad73"/>
+<path stroke="none" d="M46 51C48 63 39 64 36 69Q33 74 31 82C38 91 66 94 75 82C73 73 70 69 65 65Q58 60 59 51Z" fill="#fffcf5"/>
+<path d="M20 55C17 78 28 91 53 91C79 91 88 77 85 55" stroke-width="2.45" fill="none"/>
+<path d="M44.3 74C44.3 67.5 61.8 67 61.8 74C61.8 77.3 56.4 81 53 81C49.4 81 44.3 77.6 44.3 74Z" fill="#3a2a21" stroke-width="1.26"/>
+<path d="M47.4 73Q49 70.7 53 71" stroke-width="1.52" stroke="#fffcf5"/>
+<path d="M53 80v2.2m-6.7.6q3.5 3.3 6.7-.6q3.5 3.6 6.8.4" stroke-width="1.85"/>
+<path d="M39 76h.05m2.8 4h.05m25-4.1h.05m-2.7 3.6h.05" stroke-width="1.85"/>
+<g stroke="none" display="none" opacity="0">
+<path d="M20.4 52Q29 43 47 45L46 58Q41 61 39 66Q30 64 23 72Q20 65 20.4 52Z" fill="#302d30"/>
+<path d="M54 46Q71 42 84.4 52L84 63Q81 55 74 55L76 56.5Q65 55 62 62Z" fill="#866c5c"/>
+<path d="M29 56.5Q32 52.3 36.3 53.1Q38.5 53.3 39.6 55.9Q36.3 54.7 34.8 56L34.9 55.2Q32.6 56.6 29 56.5ZM64.8 55.1Q68.3 50.2 73.1 52.2L72.4 52.6Q74.4 53 75.6 54.6Q73.9 54 72 54.1L72.7 54.8Q69.9 53.9 68.6 55.1Z" fill="#e7ad73"/>
+<path d="M45 40C43 48 50 52 41.5 64L43 63L38 68L51 70L66 66C55 58 60 49 56 40Z" fill="#fffcf5"/>
+<g transform="translate(36 61.3) rotate(-6)">
+<path d="M-5.3 1.1C-5-4 1.9-6.1 5.2.3Q4.6 3.5.4 3.7Q-3.4 3.7-5.3 1.1Z" fill="#271d20"/>
+<ellipse cx="0" cy=".2" rx="3.58" ry="3.18" fill="#594338"/>
+<circle cx=".18" cy="-.45" r="2.64" fill="#271d20"/>
+<circle cx="1.25" cy="-1.45" r="1.03" fill="#fffcf5"/>
+<path d="M-2.4 1.8Q-1.6 2.5-.3 2.5" stroke-width=".66" fill="none" stroke="#887b75"/>
+</g>
+<g transform="translate(69.7 60.1) rotate(3)">
+<path d="M-5.3 1.1C-5-4 1.9-6.1 5.2.3Q4.6 3.5.4 3.7Q-3.4 3.7-5.3 1.1Z" fill="#271d20"/>
+<ellipse cx="0" cy=".2" rx="3.58" ry="3.18" fill="#85503b"/>
+<circle cx=".18" cy="-.45" r="2.64" fill="#271d20"/>
+<circle cx="1.25" cy="-1.45" r="1.03" fill="#fffcf5"/>
+<path d="M-2.4 1.8Q-1.6 2.5-.3 2.5" stroke-width=".66" fill="none" stroke="#e7ad73"/>
+</g>
+</g>
+<path d="M19 39C22 23 24 8 38 8C47 8 50 14 63 9C81 2 85 22 87 39Z" stroke-width="2.7" fill="#ecd6c3"/>
+<path d="M27 27Q29 15 37 14M31 26l2-5M48 15q8 3 19-2" stroke-width="1.7" stroke="#fffcf5"/>
+<path d="M74 15Q79 19 81 30M77 26l1 4" stroke-width="1.4"/>
+<path d="M21 30Q53 28 85 30L87 39Q54 36 19 38Z" stroke-width="2.1" fill="#b6b790"/>
+<path d="M9 47C12.2 44.3 15.8 41.3 19 38Q54 36 87 39C90 42.2 94.5 45.4 98 48C106 54 90 58.2 76 56C61 53.6 47.4 52.9 33 55C20 56.9 1.4 53.5 9 47Z" stroke-width="2.65" fill="#ecd6c3"/>
+<path d="M12 50q5 2 13 1.8m3.3-.1 2.5-.3m3.2-.5 3.4-.3M74 51q11 3 19 1" stroke-width="1.43"/>
+<path d="M15 47l6-5M83 42l5 4" stroke-width="1.6" stroke="#fffcf5"/>
+<g transform="translate(52 32) scale(1.17)">
+<path d="M-3-4C-4-10 4-10 4-4C10-7 12 1 6 2C10 8 3 11 0 5C-3 11-10 8-6 2C-12 1-10-6-3-4Z" stroke-width="1.65" fill="#fffcf5"/>
+<circle cx="0" cy="0" r="2.85" stroke-width="1.42" fill="#e8b65f"/>
+</g>
+<g transform="translate(13 87) rotate(-4)">
+<path d="M0 10C-2-1 3-7 12-7C22-7 27 1 24 10C23.1 13.5 20.7 14.5 16 13Q12 16 7 13C3.9 14.1 1 14 0 10Z" stroke-width="2.7" fill="#fffcf5"/>
+<path d="M7 13L7 6M16 13L16 7" stroke-width="1.8"/>
+</g>
+<g transform="translate(69 86) rotate(4)">
+<path d="M0 10C-2-1 3-7 12-7C22-7 27 1 24 10C23.1 13.5 20.7 14.5 16 13Q12 16 7 13C3.9 14.1 1 14 0 10Z" stroke-width="2.7" fill="#fffcf5"/>
+<path d="M7 13L7 6M16 13L16 7" stroke-width="1.8"/>
+</g>
+</svg>

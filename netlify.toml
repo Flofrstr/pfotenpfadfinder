@@ -5,6 +5,16 @@ command = "npm run build"
 NODE_VERSION = "24"
 NPM_VERSION = "12.2.3"
 
+[context.deploy-preview.environment]
+NEXT_PUBLIC_DEPLOY_PREVIEW = "true"
+
+[context.branch-deploy.environment]
+NEXT_PUBLIC_DEPLOY_PREVIEW = "true"
+
+[functions."submission-created"]
+included_files = ["app/globals.css", "netlify/mail/pfotenpost.png"]
+external_node_modules = ["nodemailer"]
+
 [[headers]]
 for = "/*"
 [headers.values]

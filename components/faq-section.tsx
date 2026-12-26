@@ -1,108 +1,74 @@
-import {
-  CheckCircle2,
-  ChevronDown,
-  Clock,
-  Euro,
-  GraduationCap,
-  Shield,
-  type LucideIcon,
-} from 'lucide-react'
+import Link from 'next/link'
+import { Plus, ChevronDown } from 'lucide-react'
+import { DogPack } from '@/components/dog-pack'
+import { FAQ_CATEGORIES } from '@/lib/site-data'
 
-import { PawBackground } from '@/components/paw-background'
-import { FAQ_CATEGORIES, type FAQIcon } from '@/lib/site-data'
-
-const FAQ_ICONS: Record<FAQIcon, LucideIcon> = {
-  shield: Shield,
-  euro: Euro,
-  'graduation-cap': GraduationCap,
-  clock: Clock,
-  'check-circle': CheckCircle2,
+function RelatedLink({ href, label }: { href: string; label: string }) {
+  const className =
+    'mt-2 inline-flex min-h-11 items-center font-semibold text-fern underline underline-offset-4'
+  return href.startsWith('#') ? (
+    <a className={className} href={href}>
+      {label}
+    </a>
+  ) : (
+    <Link prefetch={false} className={className} href={href}>
+      {label}
+    </Link>
+  )
 }
 
 export function FAQSection() {
   return (
-    <section id="faq" className="relative w-full overflow-hidden py-12 md:py-24 lg:py-32">
-      <PawBackground variant="d" />
+    <section
+      id="faq"
+      aria-labelledby="faq-title"
+      className="container pt-16 pb-6 md:pt-24 md:pb-10"
+    >
+      <div className="mx-auto grid max-w-6xl items-start gap-8 md:grid-cols-[.8fr_1.2fr] md:gap-[6%]">
+        <div className="md:sticky md:top-32">
+          <p className="eyebrow mb-4">FAQ</p>
+          <h2 className="section-title" id="faq-title">
+            Häufig gestellte Fragen
+          </h2>
+          <p className="copy mt-4">
+            Hier findest du Antworten auf die wichtigsten Fragen rund um meine Hundebetreuung. Falls
+            deine Frage nicht dabei ist, kontaktiere mich gerne direkt!
+          </p>
 
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-20 left-0 h-[500px] w-[500px] -translate-x-1/3 rounded-full bg-primary/5 blur-3xl" />
-        <div className="absolute right-0 bottom-20 h-[600px] w-[600px] translate-x-1/3 rounded-full bg-primary/5 blur-3xl" />
-      </div>
-
-      <div className="relative container px-4 md:px-6">
-        <div className="mx-auto max-w-4xl">
-          <div className="mb-12 text-center">
-            <h2 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-              Häufig gestellte Fragen
-            </h2>
-            <p className="mx-auto max-w-2xl text-lg text-foreground/70 md:text-xl">
-              Hier findest du Antworten auf die wichtigsten Fragen rund um meine Hundebetreuung.
-              Falls deine Frage nicht dabei ist, kontaktiere mich gerne direkt!
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            {FAQ_CATEGORIES.map(category => {
-              const Icon = FAQ_ICONS[category.icon]
-
-              return (
-                <details
-                  key={category.id}
-                  className="group/category overflow-hidden rounded-xl border border-accent/20 bg-card shadow-sm"
-                >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-left hover:bg-accent/5 md:gap-4 md:p-6 [&::-webkit-details-marker]:hidden">
-                    <span className="flex items-center gap-2 md:gap-3">
-                      <span className="flex shrink-0 items-center justify-center rounded-lg bg-accent/10 p-2.5 text-accent">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <span className="text-xl font-bold md:text-2xl">{category.title}</span>
-                    </span>
-                    <ChevronDown
-                      className="h-6 w-6 shrink-0 text-accent transition-transform group-open/category:rotate-180"
-                      aria-hidden="true"
-                    />
-                  </summary>
-
-                  <div className="space-y-3 border-t border-accent/10 p-3 md:p-6">
-                    {category.items.map(item => (
-                      <details
-                        key={item.question}
-                        className="group/question overflow-hidden rounded-lg border border-accent/10 bg-background/50"
-                      >
-                        <summary className="flex cursor-pointer list-none items-start justify-between gap-3 p-3 text-left hover:bg-accent/5 md:p-4 [&::-webkit-details-marker]:hidden">
-                          <span className="flex-1 leading-snug font-semibold wrap-break-word">
-                            {item.question}
-                          </span>
-                          <ChevronDown
-                            className="h-5 w-5 shrink-0 text-accent transition-transform group-open/question:rotate-180"
-                            aria-hidden="true"
-                          />
-                        </summary>
-                        <div className="border-t border-accent/10 px-3 pt-3 pb-4 md:px-4">
-                          <p className="leading-relaxed wrap-break-word whitespace-pre-line text-foreground/80">
-                            {item.answer}
-                          </p>
-                        </div>
-                      </details>
-                    ))}
-                  </div>
-                </details>
-              )
-            })}
-          </div>
-
-          <div className="mt-12 rounded-2xl bg-linear-to-br from-accent/10 to-accent/5 p-8 text-center">
-            <h3 className="mb-3 text-2xl font-bold">Noch Fragen?</h3>
-            <p className="mb-6 text-lg text-foreground/80">
-              Ich beantworte dir gerne alle weiteren Fragen persönlich!
-            </p>
-            <a
-              href="#kontakt"
-              className="inline-flex items-center rounded-lg bg-accent px-8 py-3 font-semibold text-accent-foreground shadow-lg transition-all hover:bg-accent/90 hover:shadow-xl"
-            >
-              Jetzt Kontakt aufnehmen
-            </a>
-          </div>
+          <DogPack className="dog-pack mx-auto mt-7 w-full max-w-[23rem] text-ink md:mx-0" />
+          <p className="mx-auto mt-1 max-w-[23rem] text-center font-note text-[1.4rem] leading-tight font-bold text-fern md:mx-0">
+            Tipp auf die Hunde für ihre Fotos.
+          </p>
+        </div>
+        <div className="border-t border-foreground/30">
+          {FAQ_CATEGORIES.map(category => (
+            <details key={category.id} className="group/category border-b border-foreground/30">
+              <summary className="flex list-none items-center justify-between gap-4 py-6 font-bold hover:text-accent sm:text-xl [&::-webkit-details-marker]:hidden">
+                {category.title}
+                <Plus
+                  aria-hidden="true"
+                  className="size-6 shrink-0 text-accent transition-transform group-open/category:rotate-45"
+                />
+              </summary>
+              <div className="mb-5 divide-y border-t">
+                {category.items.map(item => (
+                  <details key={item.question} className="group/question">
+                    <summary className="flex list-none items-center justify-between gap-3 py-4 font-semibold text-fern hover:underline [&::-webkit-details-marker]:hidden">
+                      {item.question}
+                      <ChevronDown
+                        aria-hidden="true"
+                        className="size-5 shrink-0 transition-transform group-open/question:rotate-180"
+                      />
+                    </summary>
+                    <p className="pb-6 text-[.96rem] leading-relaxed whitespace-pre-line">
+                      {item.answer}
+                      {'relatedLink' in item && <RelatedLink {...item.relatedLink} />}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </details>
+          ))}
         </div>
       </div>
     </section>

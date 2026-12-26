@@ -1,27 +1,21 @@
 import type { Metadata } from 'next'
+import { pageRobots } from '@/lib/deploy-preview'
 import { SITE_DATA } from '@/lib/site-data'
+import { socialImage } from '@/lib/social-metadata'
 
 const title = 'Datenschutzerklärung | Pfotenpfadfinder'
 const description =
   'Datenschutzerklärung von Pfotenpfadfinder mit Informationen zur Verarbeitung personenbezogener Daten gemäß DSGVO.'
-const socialImage = {
-  url: '/datenschutz/opengraph-image?v=20260928',
-  width: 1200,
-  height: 630,
-  alt: 'Datenschutzerklärung – Pfotenpfadfinder',
-}
+const images = [socialImage('privacy')]
 
 export const metadata: Metadata = {
+  robots: pageRobots,
   title: {
     absolute: title,
   },
   description,
   alternates: {
     canonical: `${SITE_DATA.url}/datenschutz`,
-  },
-  robots: {
-    index: true,
-    follow: true,
   },
   openGraph: {
     type: 'website',
@@ -30,13 +24,13 @@ export const metadata: Metadata = {
     siteName: SITE_DATA.name,
     title,
     description,
-    images: [socialImage],
+    images,
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: [socialImage],
+    images,
   },
 }
 
@@ -46,7 +40,7 @@ export default function Datenschutz() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="container mx-auto max-w-4xl px-4 py-16 md:px-8"
+        className="container mx-auto max-w-4xl px-4 py-16 wrap-anywhere hyphens-auto md:px-8"
       >
         <div>
           <h1 className="mb-8 text-2xl font-bold wrap-break-word text-foreground sm:text-3xl md:text-4xl lg:text-5xl">
@@ -257,7 +251,7 @@ export default function Datenschutz() {
                 E-Mail:{' '}
                 <a
                   href="mailto:pfotenpfadfinder@gmail.com"
-                  className="text-foreground hover:underline"
+                  className="text-foreground underline underline-offset-4"
                 >
                   pfotenpfadfinder@gmail.com
                 </a>
@@ -720,17 +714,29 @@ export default function Datenschutz() {
               ausschließlich zur Bearbeitung Ihrer Anfrage verwendet und nicht an Dritte
               weitergegeben.
             </p>
+            <p className="mb-4 leading-relaxed text-foreground/70">
+              Für eine Anfrage über das Formular zur Maulkorbberatung sind vier Maße und drei Fotos
+              Ihres Hundes erforderlich. Auch diese Angaben werden beim Absenden an Netlify
+              übermittelt. Bitte wählen Sie Fotos ohne erkennbare Personen aus.
+            </p>
+            <p className="mb-4 leading-relaxed text-foreground/70">
+              Über Gmail von Google erhalten wir eine Benachrichtigung mit Ihren Formularangaben und
+              bei der Maulkorbberatung mit Links zu den hochgeladenen Fotos. Die automatische
+              Eingangsbestätigung an Ihre E-Mail-Adresse enthält die Art der Anfrage, aber weder
+              Ihren Nachrichtentext noch die Maße oder Fotos.
+            </p>
 
             <p className="mb-12 leading-relaxed text-foreground/70">
-              Weitere Informationen zum Datenschutz bei Netlify finden Sie unter:{' '}
+              Weitere Informationen zum Datenschutz bei Netlify finden Sie in der{' '}
               <a
                 href="https://www.netlify.com/privacy/"
-                className="text-accent hover:underline"
+                className="text-accent underline underline-offset-4"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                https://www.netlify.com/privacy/
+                Datenschutzerklärung von Netlify
               </a>
+              .
             </p>
 
             <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
@@ -752,15 +758,14 @@ export default function Datenschutz() {
             </p>
 
             <p className="mb-6 leading-relaxed text-foreground/70">
-              Weitere Informationen zur Verarbeitung durch Instagram finden Sie in der
-              Datenschutzerklärung von Instagram unter{' '}
+              Weitere Informationen zur Verarbeitung durch Instagram finden Sie in der{' '}
               <a
                 href="https://privacycenter.instagram.com/policy/"
-                className="text-accent hover:underline"
+                className="text-accent underline underline-offset-4"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                https://privacycenter.instagram.com/policy/
+                Datenschutzerklärung von Instagram
               </a>
               .
             </p>

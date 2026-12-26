@@ -24,7 +24,11 @@ export function AccessibleAnimatedNumber({ value, className }: AccessibleAnimate
   useEffect(() => {
     const activationTarget = activationTargetRef.current
 
-    if (!activationTarget || typeof IntersectionObserver === 'undefined') {
+    if (
+      !activationTarget ||
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       return undefined
     }
 

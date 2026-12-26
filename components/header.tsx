@@ -1,11 +1,14 @@
+import { Wordmark } from '@/components/brand'
 import { HeaderClient } from '@/components/header-client'
-import { ThemeProvider } from '@/components/theme-provider'
-import { SITE_DATA } from '@/lib/site-data'
-
+import { SleepyDog } from '@/components/dog-illustrations'
 export function Header() {
   return (
-    <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
-      <HeaderClient availability={SITE_DATA.availability} />
-    </ThemeProvider>
+    <HeaderClient
+      menuDog={
+        <SleepyDog className="mx-auto hidden h-20 shrink-0 [@media(min-height:48rem)]:block" />
+      }
+    >
+      <Wordmark />
+    </HeaderClient>
   )
 }

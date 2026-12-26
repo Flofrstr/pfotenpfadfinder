@@ -1,4 +1,4 @@
-export type ServiceArea = 'Gevelsberg' | 'Schwelm' | 'Ennepetal' | 'Hasslinghausen'
+type ServiceArea = 'Gevelsberg' | 'Schwelm' | 'Ennepetal' | 'Hasslinghausen'
 
 export interface TieredPrice {
   firstDog: number
@@ -7,11 +7,8 @@ export interface TieredPrice {
 
 export interface PricingConfig {
   currency: 'EUR'
-  travelPerKilometer: number
   dayCare: TieredPrice
   overnight: TieredPrice
-  walk30: TieredPrice
-  walk60: TieredPrice
   meetAndGreet: TieredPrice
   trialDay: TieredPrice
   trialOvernight: TieredPrice
@@ -19,9 +16,10 @@ export interface PricingConfig {
   neverAlonePerBillingUnit: number
 }
 
-export type FAQIcon = 'shield' | 'euro' | 'graduation-cap' | 'clock' | 'check-circle'
+type FAQIcon = 'shield' | 'euro' | 'graduation-cap' | 'clock' | 'check-circle'
 
 interface FAQItem {
+  relatedLink?: { href: string; label: string }
   question: string
   answer: string
 }
@@ -68,35 +66,44 @@ export interface SiteData {
   services: readonly SiteService[]
   pricing: PricingConfig
   faqCategories: readonly FAQCategory[]
-  availability: {
-    headline: string
-    detail: string
-    bookedThrough: string
-    reviewAfter: string
-  }
+  availability: typeof CARE_AVAILABILITY
   requirements: readonly string[]
 }
 
 export const PRICING = {
   currency: 'EUR',
-  travelPerKilometer: 0.6,
   dayCare: { firstDog: 35, additionalDogs: [25, 25] },
   overnight: { firstDog: 40, additionalDogs: [30, 30] },
-  walk30: { firstDog: 15, additionalDogs: [5, 5] },
-  walk60: { firstDog: 25, additionalDogs: [5, 5] },
-  meetAndGreet: { firstDog: 15, additionalDogs: [0, 0] },
-  trialDay: { firstDog: 20, additionalDogs: [10, 10] },
-  trialOvernight: { firstDog: 25, additionalDogs: [15, 10] },
+  meetAndGreet: { firstDog: 25, additionalDogs: [0, 0] },
+  trialDay: { firstDog: 45, additionalDogs: [10, 10] },
+  trialOvernight: { firstDog: 50, additionalDogs: [15, 10] },
   holidayMultiplier: 1.5,
-  neverAlonePerBillingUnit: 5,
+  neverAlonePerBillingUnit: 10,
 } as const satisfies PricingConfig
 
-export const SERVICE_AREAS = [
+export const MUZZLE_PRICING = {
+  consultation: 35,
+  muzzleFrom: 35,
+  adjustments: [
+    { name: 'Nasenpolster', price: 15 },
+    { name: 'Nackenriemen', price: 20 },
+    { name: 'Kehlriemen', price: 10 },
+    { name: 'Fressschutz', price: 20 },
+  ],
+} as const
+
+const SERVICE_AREAS = [
   'Gevelsberg',
   'Schwelm',
   'Ennepetal',
   'Hasslinghausen',
 ] as const satisfies readonly ServiceArea[]
+
+export const CARE_AVAILABILITY = {
+  headline: 'Nur noch vereinzelt freie Termine',
+  detail: 'Kurzfristige Anfragen und Notfallaufnahmen sind nicht möglich.',
+  trials: 'Für Probetage und Probetermine habe ich derzeit keine Kapazitäten.',
+}
 
 export const FAQ_CATEGORIES = [
   {
@@ -123,23 +130,19 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         question: 'Was kostet die Hundebetreuung?',
-        answer:
-          'Meine Preise für einen Hund:\n\n• Tagesbetreuung (max. 12 Std): 35 € pro Tag\n• Urlaubsbetreuung mit Übernachtung: 40 € pro Tag\n• Kennenlernen (ca. 60 Min inkl. Gassirunde): 15 €\n\nBei mehreren Hunden aus einem Haushalt reduziert sich der Preis pro weiteren Hund. Alle Details und die interaktive Preisübersicht findest du in der Services-Sektion.',
-      },
-      {
-        question: 'Was kostet der Gassi-Service?',
-        answer:
-          'Meine Preise für einen Hund:\n\n• Gassi-Service 30 Min: ab 15 €\n• Gassi-Service 60 Min: ab 25 €\n• Kennenlernen (ca. 60 Min inkl. Gassirunde): 15 €\n\nBei mehreren Hunden aus einem Haushalt reduziert sich der Preis pro weiteren Hund. Die Anfahrt innerhalb von Gevelsberg, Schwelm, Ennepetal und Hasslinghausen kostet 0,60 € pro Kilometer. Alle Details findest du in der Services-Sektion.',
+        answer: `Meine Preise für einen Hund:\n\n• Tagesbetreuung (max. 12 Std): ${PRICING.dayCare.firstDog} € pro Tag\n• Urlaubsbetreuung mit Übernachtung: ${PRICING.overnight.firstDog} € pro Tag\n• Kennenlernen (ca. 60 Min inkl. Gassirunde): ${PRICING.meetAndGreet.firstDog} €\n• Probetag: ${PRICING.trialDay.firstDog} €\n• Probeübernachtung: ${PRICING.trialOvernight.firstDog} €\n\nBei mehreren Hunden aus einem Haushalt reduziert sich der Preis pro weiteren Hund. Alle Details und die interaktive Preisübersicht findest du in der Services-Sektion.`,
       },
       {
         question: 'Wie läuft die Buchung für Neukunden ab?',
-        answer:
-          'Buchungen sind nach einem Kennenlerntermin jederzeit möglich. Für alles, was mit Übernachtungen zu tun hat, bitte ich um möglichst viel Vorlauf, da vorab ein Kennenlernen sowie ein Probetag und eine Probeübernachtung stattfinden müssen. Absagen sollten mindestens 24 Stunden vorher erfolgen. Bei kurzfristigen Notfällen (z. B. Krankheit) finden wir natürlich immer eine Lösung.',
+        relatedLink: {
+          href: '/agb#paragraf-8',
+          label: 'Stornofristen und Kosten je nach Betreuung (§ 8 AGB)',
+        },
+        answer: `Zuerst lernen wir uns bei einer gemeinsamen Gassirunde kennen. Vor der ersten regulären Betreuung braucht dein Hund einen erfolgreichen Probetermin. Für die Urlaubsbetreuung mit Übernachtung sind ein Probetag und eine Probeübernachtung nötig. ${CARE_AVAILABILITY.trials}`,
       },
       {
         question: 'Wie lange im Voraus sollte ich eine Betreuung buchen?',
-        answer:
-          'Für den Gassi-Service und die Tagesbetreuung kannst du nach dem ersten Kennenlerntermin auch kurzfristig buchen – je nach Verfügbarkeit. Für die Urlaubsbetreuung mit Übernachtung empfehle ich möglichst viel Vorlauf, da hier vorab ein Kennenlernen, ein Probetag und idealerweise eine Probeübernachtung stattfinden sollten. Nach diesen Probeterminen kann natürlich auch kurzfristig gebucht werden, sofern mein Kalender es hergibt. Die Erfahrung zeigt jedoch: Je mehr Vorlauf du einplanst, desto besser kann ich alles vorbereiten und desto höher ist die Verfügbarkeit.',
+        answer: `Bitte melde dich so früh wie möglich mit deinem Wunschzeitraum. Für die Hundebetreuung sind nur noch vereinzelt Termine frei. ${CARE_AVAILABILITY.detail}`,
       },
     ],
   },
@@ -150,6 +153,7 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         question: 'Welche Qualifikationen hast du als Hundesitter?',
+        relatedLink: { href: '#qualifikationen', label: 'Meine Lehrgänge und Seminare ansehen' },
         answer:
           'Ich bin mit Hunden aufgewachsen und habe dadurch viel Erfahrung im Umgang mit ihnen gesammelt. Ich verfüge über die erforderliche §11-Erlaubnis nach dem Tierschutzgesetz und bin in Erster Hilfe für Hunde geschult. Zudem bilde ich mich regelmäßig durch Seminare weiter und sammle bereits praktische Erfahrung durch Praktika. Seit Januar 2026 bin ich in Ausbildung zur Hundepsychologin und Hundetrainerin.',
       },
@@ -167,13 +171,7 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         question: 'Kann ich dich und deinen Service vorher kennenlernen?',
-        answer:
-          'Ja, unbedingt! Ein persönliches Kennenlernen (ca. 60 Minuten inkl. gemeinsamer Gassirunde, 15 €) ist der erste Schritt – egal, ob du meinen Gassi-Service oder eine Hundebetreuung planst. Dabei lernen wir uns und deinen Hund in Ruhe kennen, besprechen alle Details und schauen, ob die Chemie stimmt. Für die Hundebetreuung findet das Kennenlernen bei mir statt, damit dein Hund die Umgebung erleben kann, in der er zukünftig betreut wird. Beim Gassi-Service treffen wir uns bei euch, um gemeinsam in eurer Umgebung spazieren zu gehen. Natürlich bin ich flexibel und passe mich gerne euren Wünschen an. Wenn alles gut passt, kann anschließend ein Probetag (max. 12 Std.) stattfinden – und bei geplanter Urlaubsbetreuung auch eine Probeübernachtung.',
-      },
-      {
-        question: 'Wie läuft der Gassi-Service ab?',
-        answer:
-          'Nach dem Kennenlernen hole ich deinen Hund zu den vereinbarten Zeiten zu Hause ab, gehe mit ihm Gassi (Wald, Felder oder Stadtpark – je nach Vorliebe) und bringe ihn wieder zurück. Du bekommst gerne Foto-Updates per WhatsApp. Die Gassirunde dauert 30 oder 60 Minuten – du entscheidest, was zu deinem Hund passt. Alles Weitere stimmen wir individuell ab.',
+        answer: `Ja, unbedingt! Ein persönliches Kennenlernen (ca. 60 Minuten inkl. gemeinsamer Gassirunde, ${PRICING.meetAndGreet.firstDog} €) ist der erste Schritt. Dabei lernen wir uns und deinen Hund in Ruhe kennen, besprechen alle Details und schauen, ob die Chemie stimmt. Für die Hundebetreuung findet das Kennenlernen bei mir statt, damit dein Hund die Umgebung erleben kann, in der er zukünftig betreut wird. ${CARE_AVAILABILITY.trials}`,
       },
       {
         question: 'Wie sieht ein Tag bei der Tagesbetreuung aus?',
@@ -188,7 +186,7 @@ export const FAQ_CATEGORIES = [
       {
         question: 'Wo findet die Betreuung statt?',
         answer:
-          'Beim Gassi-Service hole ich deinen Hund zu Hause ab und bringe ihn nach dem Spaziergang wieder zurück. Die Tages- und Urlaubsbetreuung findet ausschließlich bei mir zu Hause in Gevelsberg statt, wo dein Hund aktiv an unserem Familienleben teilnimmt und gut betreut wird.',
+          'Die Tages- und Urlaubsbetreuung findet ausschließlich bei mir zu Hause in Gevelsberg statt, wo dein Hund aktiv an unserem Familienleben teilnimmt und gut betreut wird.',
       },
       {
         question: 'Bietest du auch Einzelbetreuung an?',
@@ -221,16 +219,18 @@ export const FAQ_CATEGORIES = [
   },
 ] as const satisfies readonly FAQCategory[]
 
+export const CONTACT_PHONE = '+4915772199639'
+
 export const SITE_DATA = {
   name: 'Pfotenpfadfinder',
   legalName: 'Pfotenpfadfinder - Hundebetreuung Gevelsberg',
   url: 'https://pfotenpfadfinder-hundebetreuung.de',
   description:
-    'Hundebetreuung in Gevelsberg und Umgebung. Gassi-Service, Tagesbetreuung und Urlaubsbetreuung für deinen Hund – liebevoll und zuverlässig.',
+    'Hundebetreuung in Gevelsberg und Umgebung. Tagesbetreuung und Urlaubsbetreuung für deinen Hund – liebevoll und zuverlässig.',
   owner: 'Michelle Wattenberg',
   founded: '2025-02',
   contact: {
-    phone: '+4915772199639',
+    phone: CONTACT_PHONE,
     phoneDisplay: '0157 72199639',
     email: 'pfotenpfadfinder@gmail.com',
   },
@@ -261,26 +261,21 @@ export const SITE_DATA = {
       url: 'https://pfotenpfadfinder-hundebetreuung.de/#preise',
     },
     {
-      id: 'gassi-service',
-      name: 'Gassi-Service',
-      description: 'Individuelle Gassirunden für 30 oder 60 Minuten.',
-      url: 'https://pfotenpfadfinder-hundebetreuung.de/#preise',
-    },
-    {
       id: 'kennenlernen',
       name: 'Kennenlernen und Probetermine',
       description: 'Kennenlernen mit Gassirunde, Probetag und Probeübernachtung.',
       url: 'https://pfotenpfadfinder-hundebetreuung.de/#preise',
     },
+    {
+      id: 'maulkorbberatung',
+      name: 'Maulkorbberatung',
+      description: 'Individuelle Maulkorbberatung, Anpassungen und Verkauf in Gevelsberg.',
+      url: 'https://pfotenpfadfinder-hundebetreuung.de/maulkorbberatung',
+    },
   ],
   pricing: PRICING,
   faqCategories: FAQ_CATEGORIES,
-  availability: {
-    headline: 'Bis einschließlich Dezember ausgebucht',
-    detail: 'Termine ab Januar können bereits angefragt werden.',
-    bookedThrough: '2026-12-31',
-    reviewAfter: '2027-01-01',
-  },
+  availability: CARE_AVAILABILITY,
   requirements: [
     'Gültige Impfungen (Tollwut, SHPPI und Zwingerhusten)',
     'Aktueller Parasitenschutz',
