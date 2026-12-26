@@ -88,3 +88,16 @@ test('im kurzen Querformat sind alle Menüpunkte direkt erreichbar', async ({ pa
   await expect(menu.getByRole('link', { name: 'Kontakt' })).toBeInViewport({ ratio: 1 })
   await expect(menu.getByRole('button', { name: 'Auto' })).toBeInViewport({ ratio: 1 })
 })
+
+test('die mobile Navigation berücksichtigt den Platz für die Scrollleiste', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/#einblicke')
+  await page.evaluate(() => document.fonts.ready)
+  // Headless Chromium uses overlay scrollbars. Reserve a classic scrollbar's width.
+  await page.addStyleTag({ content: '.site-header { width: calc(100% - 15px) }' })
+  const header = page.getByRole('banner')
+  await expect(header.locator('.header-contact')).toHaveAccessibleName('Kontakt')
+  await expect(header.locator('.header-contact svg')).toBeVisible()
+  await expect(header.getByRole('button', { name: 'Mobiles Menü öffnen' })).toBeVisible()
+  expect(await header.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+})

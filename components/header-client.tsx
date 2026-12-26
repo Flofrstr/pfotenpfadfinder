@@ -117,9 +117,9 @@ export function HeaderClient({ children, menuDog }: HeaderClientProps) {
       {isDraft(pathname) && <PreviewSwitch />}
       <header
         data-scrolled={scrolled}
-        className="site-header sticky top-0 z-50 bg-background transition-[background-color,color,box-shadow] duration-200 ease-out data-[scrolled=true]:shadow-[0_1px_0_var(--border)]"
+        className="site-header @container sticky top-0 z-50 bg-background transition-[background-color,color,box-shadow] duration-200 ease-out data-[scrolled=true]:shadow-[0_1px_0_var(--border)]"
       >
-        <div className="container flex h-(--header-height) items-center justify-between gap-2 max-[390px]:px-3 min-[390px]:max-sm:px-4 lg:max-xl:px-[3vw]">
+        <div className="container flex h-(--header-height) items-center justify-between gap-2 lg:max-xl:px-[3vw] @max-[390px]:px-3 @min-[390px]:max-sm:px-4">
           <SiteLink
             href="/#hero"
             aria-label="Pfotenpfadfinder – Startseite"
@@ -157,17 +157,17 @@ export function HeaderClient({ children, menuDog }: HeaderClientProps) {
               </SiteLink>
             ))}
           </nav>
-          <div className="flex shrink-0 items-center gap-1 min-[365px]:gap-2 min-[480px]:gap-3">
+          <div className="flex shrink-0 items-center gap-1 @min-[365px]:gap-2 @min-[480px]:gap-3">
             <HeaderThemeSwitch />
             <Button
               asChild
               size="lg"
               variant="sunshine"
-              className="header-contact max-[390px]:size-11 max-[390px]:p-0 max-[320px]:hidden min-[390px]:max-sm:px-3 lg:max-xl:px-3 lg:max-xl:text-sm"
+              className="header-contact lg:max-xl:px-3 lg:max-xl:text-sm @max-[390px]:size-11 @max-[390px]:p-0 @max-[320px]:hidden @min-[390px]:max-sm:px-3"
             >
               <SiteLink href="/#kontakt">
-                <Mail className="size-[1.2em] min-[390px]:max-sm:hidden" aria-hidden="true" />
-                <span className="max-[390px]:sr-only">Kontakt</span>
+                <Mail className="size-[1.2em] @min-[390px]:max-sm:hidden" aria-hidden="true" />
+                <span className="@max-[390px]:sr-only">Kontakt</span>
               </SiteLink>
             </Button>
             <button
