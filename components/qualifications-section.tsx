@@ -220,7 +220,7 @@ export function QualificationsSection() {
             <svg
               aria-hidden="true"
               viewBox="0 0 1254 1254"
-              className="pointer-events-none absolute -top-2 right-1 size-16 rotate-6 select-none sm:-top-4 sm:right-3 sm:size-24 md:-top-7 md:right-0 lg:-top-10 lg:right-3 lg:size-28"
+              className="pointer-events-none absolute -top-3 right-1 size-22 rotate-6 select-none sm:-top-6 sm:right-3 sm:size-30 md:-top-10 md:right-0 lg:-top-14 lg:right-3 lg:size-37"
             >
               <defs>
                 <clipPath id="rucksack">
@@ -237,7 +237,7 @@ export function QualificationsSection() {
                 clipPath="url(#rucksack)"
               />
             </svg>
-            <h3 className="pr-14 font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:pr-20 sm:text-3xl">
+            <h3 className="pr-20 font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:pr-24 sm:text-3xl md:pr-20 lg:pr-28">
               Seminare &amp; Workshops
             </h3>
             <ul className="mt-6 divide-y divide-foreground/15">
