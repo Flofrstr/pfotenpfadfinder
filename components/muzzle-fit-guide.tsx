@@ -1,4 +1,4 @@
-import { MuzzleDrawing } from '@/components/muzzle-dog'
+import { PantingDog } from '@/components/muzzle-dog'
 
 const fitPoints = [
   {
@@ -41,7 +41,7 @@ function FitDrawing() {
       strokeLinejoin="round"
     >
       <g>
-        <MuzzleDrawing panting />
+        <PantingDog />
         {fitPoints.map(point => (
           <g key={point.label}>
             <path d={point.arrow} strokeWidth="3.4" />

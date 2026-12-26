@@ -66,12 +66,7 @@ export interface SiteData {
   services: readonly SiteService[]
   pricing: PricingConfig
   faqCategories: readonly FAQCategory[]
-  availability: {
-    headline: string
-    detail: string
-    bookedThrough: string
-    reviewAfter: string
-  }
+  availability: typeof CARE_AVAILABILITY
   requirements: readonly string[]
 }
 
@@ -103,6 +98,12 @@ const SERVICE_AREAS = [
   'Ennepetal',
   'Hasslinghausen',
 ] as const satisfies readonly ServiceArea[]
+
+export const CARE_AVAILABILITY = {
+  headline: 'Nur noch vereinzelt freie Termine',
+  detail: 'Kurzfristige Anfragen und Notfallaufnahmen sind nicht möglich.',
+  trials: 'Für Probetage und Probetermine habe ich derzeit keine Kapazitäten.',
+}
 
 export const FAQ_CATEGORIES = [
   {
@@ -137,13 +138,11 @@ export const FAQ_CATEGORIES = [
           href: '/agb#paragraf-8',
           label: 'Stornofristen und Kosten je nach Betreuung (§ 8 AGB)',
         },
-        answer:
-          'Buchungen sind nach einem Kennenlerntermin jederzeit möglich. Für alles, was mit Übernachtungen zu tun hat, bitte ich um möglichst viel Vorlauf, da vorab ein Kennenlernen sowie ein Probetag und eine Probeübernachtung stattfinden müssen. Absagen sollten mindestens 24 Stunden vorher erfolgen. Bei kurzfristigen Notfällen (z. B. Krankheit) finden wir natürlich immer eine Lösung.',
+        answer: `Zuerst lernen wir uns bei einer gemeinsamen Gassirunde kennen. Vor der ersten regulären Betreuung braucht dein Hund einen erfolgreichen Probetermin. Für die Urlaubsbetreuung mit Übernachtung sind ein Probetag und eine Probeübernachtung nötig. ${CARE_AVAILABILITY.trials}`,
       },
       {
         question: 'Wie lange im Voraus sollte ich eine Betreuung buchen?',
-        answer:
-          'Für die Tagesbetreuung kannst du nach dem ersten Kennenlerntermin auch kurzfristig buchen – je nach Verfügbarkeit. Für die Urlaubsbetreuung mit Übernachtung empfehle ich möglichst viel Vorlauf, da hier vorab ein Kennenlernen, ein Probetag und idealerweise eine Probeübernachtung stattfinden sollten. Nach diesen Probeterminen kann natürlich auch kurzfristig gebucht werden, sofern mein Kalender es hergibt. Die Erfahrung zeigt jedoch: Je mehr Vorlauf du einplanst, desto besser kann ich alles vorbereiten und desto höher ist die Verfügbarkeit.',
+        answer: `Bitte melde dich so früh wie möglich mit deinem Wunschzeitraum. Für die Hundebetreuung sind nur noch vereinzelt Termine frei. ${CARE_AVAILABILITY.detail}`,
       },
     ],
   },
@@ -172,7 +171,7 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         question: 'Kann ich dich und deinen Service vorher kennenlernen?',
-        answer: `Ja, unbedingt! Ein persönliches Kennenlernen (ca. 60 Minuten inkl. gemeinsamer Gassirunde, ${PRICING.meetAndGreet.firstDog} €) ist der erste Schritt. Sobald die Zahlung eingegangen ist, bestätige ich dir den Termin. Dabei lernen wir uns und deinen Hund in Ruhe kennen, besprechen alle Details und schauen, ob die Chemie stimmt. Für die Hundebetreuung findet das Kennenlernen bei mir statt, damit dein Hund die Umgebung erleben kann, in der er zukünftig betreut wird. Natürlich bin ich flexibel und passe mich gerne euren Wünschen an. Wenn alles gut passt, kann anschließend ein Probetag (max. 12 Std.) stattfinden – und bei geplanter Urlaubsbetreuung auch eine Probeübernachtung.`,
+        answer: `Ja, unbedingt! Ein persönliches Kennenlernen (ca. 60 Minuten inkl. gemeinsamer Gassirunde, ${PRICING.meetAndGreet.firstDog} €) ist der erste Schritt. Dabei lernen wir uns und deinen Hund in Ruhe kennen, besprechen alle Details und schauen, ob die Chemie stimmt. Für die Hundebetreuung findet das Kennenlernen bei mir statt, damit dein Hund die Umgebung erleben kann, in der er zukünftig betreut wird. ${CARE_AVAILABILITY.trials}`,
       },
       {
         question: 'Wie sieht ein Tag bei der Tagesbetreuung aus?',
@@ -276,12 +275,7 @@ export const SITE_DATA = {
   ],
   pricing: PRICING,
   faqCategories: FAQ_CATEGORIES,
-  availability: {
-    headline: 'Bis einschließlich Dezember ausgebucht',
-    detail: 'Termine ab Januar können bereits angefragt werden.',
-    bookedThrough: '2026-12-31',
-    reviewAfter: '2027-01-01',
-  },
+  availability: CARE_AVAILABILITY,
   requirements: [
     'Gültige Impfungen (Tollwut, SHPPI und Zwingerhusten)',
     'Aktueller Parasitenschutz',

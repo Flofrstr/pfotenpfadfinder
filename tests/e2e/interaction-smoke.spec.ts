@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './fixtures'
 
 import { contactFields, formNames } from '../../components/contact-form-fields'
 
@@ -151,6 +151,8 @@ test('Preisübersicht, Rechner und Carousel sind verständlich bedienbar', async
   await expect(holidaySwitch).toBeChecked()
   await expect(careCard.locator('data')).toHaveText(['52,5', '60'])
   await expect(trialCard.locator('data')).toHaveText(['25', '45', '50'])
+  await expect(trialCard).not.toContainText('Zahlungseingang')
+  await expect(trialCard).toContainText('Für Probetage und Probetermine')
   await expect(careCard.getByText('+10€', { exact: true })).toBeVisible()
   await expect(prices).not.toContainText(/Fahrtkosten|1,60\s*€/i)
   await twoDogs.focus()

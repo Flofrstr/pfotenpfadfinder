@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('Kalender hat einen Tabstopp und funktioniert per Tastatur über den Monatswechsel', async ({
   page,

@@ -3,131 +3,16 @@ import { DogPortrait } from '@/components/dog-portrait'
 import { ScoutBackpack, ScoutHead } from '@/components/brand'
 import { Eye, Nose } from '@/components/dog-features'
 
-// The red merle at the very bottom right of the panorama, looking up.
 function BlueEyes() {
   return (
     <DogPortrait dog="blaue-augen">
-      <path
-        className="fill-paper"
-        d="M125 85C102 107 89 128 98 161Q99 167 104 173C95 182 88 201 98 216Q103 225 119 224Q149 216 181 222Q211 230 220 213Q229 193 215 174Q222 157 215 135Q211 108 193 86Z"
+      <image
+        href="/illustrationen/australian-shepherd.webp"
+        x="62"
+        y="-7"
+        width="190"
+        height="255"
       />
-      <path
-        className="fill-coat-shade"
-        stroke="none"
-        d="M114 159Q151 171 202 156Q205 185 190 210L184 216Q158 212 133 219Q115 191 114 159Z"
-      />
-      <path
-        className="fill-paper"
-        d="M121 158C118 179 127 200 125 215C114 224 118 235 131 234Q138 238 146 235C158 236 161 225 153 217Q154 193 152 178M166 178Q169 193 167 216C159 226 163 236 175 235Q183 238 190 234C202 236 205 224 195 216Q193 200 199 162"
-      />
-      <path
-        d="M131 234q-2-5 2-9m13 10q1-5-2-9M175 235q-2-5 1-9m14 8q0-5-3-8M95 205q-1-14 11-22M213 183q6 8 6 17"
-        strokeWidth="2.45"
-      />
-      {/* Long, white ruff over the shoulders. */}
-      <path
-        className="fill-paper"
-        d="M123 76Q95 86 89 116L96 110C88 133 98 151 111 161L109 153Q116 168 133 174L130 166Q141 179 157 181L155 176Q166 180 182 169L181 176Q199 170 205 149L207 156C220 142 219 123 214 110Q207 91 183 82"
-      />
-      <path
-        className="fill-coat-cream"
-        stroke="none"
-        d="M111 78Q112 134 141 146L136 139Q149 150 170 142L165 147Q189 139 190 124L192 132Q200 124 203 103L173 80Z"
-      />
-      <path d="M133 156q2 8 10 14m6-10 3 5m18 2q9-4 14-14" strokeWidth="2.4" />
-      <g transform="translate(161 68) rotate(18) scale(.645) translate(-100 -88)" strokeWidth="5.4">
-        <path
-          className="fill-scout-coat"
-          d="M55 32C27 19 3 33-3 60L3 54C-7 78 8 103-8 125Q0 124 7 115L3 126Q28 121 36 83ZM147 32C173 24 198 34 204 58L198 53C204 68 199 80 206 93Q201 93 198 88L200 100C185 97 164 83 158 78Z"
-        />
-        <path
-          d="M5 90Q1 44 36 34Q13 43 12 65Q17 56 26 54Q12 68 7 108ZM159 34C179 31 197 49 196 76Q189 52 178 52Q188 64 184 81Q180 54 159 34Z"
-          className="fill-taupe"
-          stroke="none"
-        />
-        <path
-          className="fill-paper"
-          d="M100 7C61 1 26 21 20 59C16 82 22 91 11 107L20 103Q19 115 15 122Q22 122 27 116Q34 136 61 144L68 158L135 157L142 143Q169 136 177 116Q183 122 189 122Q185 115 184 104L191 107C180 85 188 61 176 42Q155 3 100 7Z"
-        />
-        {/* Broken red-merle markings leave the blaze and muzzle white. */}
-        <path
-          className="fill-coat-cream"
-          stroke="none"
-          d="M79 12C70 25 86 37 74 51Q81 65 62 77Q44 91 41 112L36 126L31 110L20 116Q27 105 27 89L24 94Q20 21 79 12ZM120 10C136 28 116 36 129 55L143 68C158 76 150 105 170 121L175 110L183 115Q176 93 178 75Q170 19 120 10Z"
-        />
-        <path
-          className="fill-coat-silver"
-          stroke="none"
-          d="M25 79Q22 47 45 31Q33 48 45 58L63 67Q61 78 46 78Q43 89 29 89Q36 85 34 78ZM161 29Q175 41 180 84L171 77Q177 87 174 95Q148 86 143 64C155 55 171 62 161 29Z"
-        />
-        <path
-          className="fill-scout-coat"
-          stroke="none"
-          d="M24 72Q27 39 51 35L46 44Q61 38 71 51L78 46Q77 63 64 67Q52 72 46 81L48 73Q38 77 35 71Q44 68 37 63Q29 63 24 72ZM124 50Q130 51 135 46C149 33 166 48 171 65L165 60Q170 67 169 79Q161 68 155 69L159 76Q145 72 140 66Q130 61 124 50Z"
-        />
-        <path
-          d="M37 81l-5 4M47 29l6-3M146 77l5 4M166 82l2 5"
-          strokeWidth="4"
-          className="stroke-taupe"
-        />
-        <path
-          className="fill-sand"
-          stroke="none"
-          d="M55 38Q64 25 72 30Q77 33 73 44Q68 38 55 38ZM130 43Q129 32 135 30Q141 29 147 40Q139 37 130 43Z"
-        />
-        <Eye x={58} y={56} r={10.3} rim="blue" angle={-9} />
-        <Eye x={143} y={56} r={10} rim="blue" angle={7} />
-        <path
-          className="fill-muzzle-ink"
-          d="M44 116C44 136 61 146 66 162Q75 189 102 189C132 189 134 166 142 153Q158 133 157 116Z"
-        />
-        <path
-          d="M56 125Q58 141 65 144L70 130ZM144 125Q142 141 136 144L131 130Z"
-          className="fill-paper"
-          strokeWidth="2.8"
-        />
-        <path
-          d="M78 157Q78 176 85 176Q90 180 96 179Q101 182 107 179Q114 180 118 176Q125 176 125 157Z"
-          className="fill-paper"
-          strokeWidth="3"
-        />
-        <path
-          d="M77 128C72 137 65 150 69 158Q73 153 79 157C88 176 112 177 122 157Q128 153 132 158C135 150 130 137 124 128L100 117Z"
-          className="fill-tongue"
-          strokeWidth="3.7"
-        />
-        <path d="M86 176l1-5m28 5-1-5" strokeWidth="2.3" />
-        <path d="M102 131Q99 139 101 149" className="stroke-rosewood" strokeWidth="3.9" />
-        <path
-          className="fill-paper"
-          d="M44 116C43 83 73 65 100 65C133 65 154 89 157 116C141 136 124 136 101 125Q65 144 44 116Z"
-          stroke="none"
-        />
-        <path
-          d="M44 116Q65 144 101 125C124 136 141 136 157 116M101 125L101 107"
-          strokeWidth="4.7"
-        />
-        <g transform="translate(0 -5)">
-          <path
-            className="fill-scout-coat"
-            d="M68 85C70 60 126 57 133 82C137 103 117 110 102 115C91 115 64 103 68 85Z"
-            strokeWidth="4.6"
-          />
-          <path d="M81 77Q91 70 106 73" className="stroke-coat-smoke" strokeWidth="4.2" />
-          <path
-            d="M70 86Q79 78 85 85L86 91Q78 96 71 91ZM131 89Q127 77 119 84L115 91Q122 96 128 97Z"
-            className="fill-nose-pink"
-            stroke="none"
-          />
-          <path d="M82 76l4-1" strokeWidth="3" className="stroke-paper" />
-          <path d="M101 103L101 113" strokeWidth="4" />
-          <path
-            d="M75 92C79 92 76 84 84 84Q91 85 87 96Q79 97 75 92ZM126 96Q120 98 114 94C111 82 123 80 123 89Q118 90 126 96Z"
-            className="fill-muzzle-ink"
-            stroke="none"
-          />
-        </g>
-      </g>
     </DogPortrait>
   )
 }

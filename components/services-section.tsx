@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { AccessibleAnimatedNumber } from '@/components/ui/accessible-animated-number'
 import { getTieredPrice } from '@/lib/pricing'
-import { PRICING } from '@/lib/site-data'
+import { CARE_AVAILABILITY, PRICING } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 
 const singleCareNote = 'Einzelbetreuung (auf Wunsch oder bei Unverträglichkeit) = Preis für 2 Hunde'
@@ -223,9 +223,6 @@ export function ServicesSection({ mascot }: ServicesSectionProps) {
                           value={getTieredPrice(PRICING.meetAndGreet, numberOfDogs)}
                           perUnit="einmalig"
                         />
-                        <p className="rounded-sm bg-grass px-3 py-2 text-xs leading-relaxed font-medium text-fern max-lg:order-last sm:text-sm">
-                          Den Kennenlerntermin bestätige ich dir nach Zahlungseingang.
-                        </p>
                         <PriceItem
                           title="Probetag"
                           subtitle="Max. 12 Stunden"
@@ -238,6 +235,9 @@ export function ServicesSection({ mascot }: ServicesSectionProps) {
                           value={getTieredPrice(PRICING.trialOvernight, numberOfDogs)}
                           perUnit="einmalig"
                         />
+                        <p className="rounded-sm bg-grass px-3 py-2 text-xs leading-relaxed font-medium text-pretty text-fern sm:text-sm">
+                          {CARE_AVAILABILITY.trials}
+                        </p>
                       </CardContent>
                     </ServiceCard>
                   </Card>

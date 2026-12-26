@@ -12,7 +12,7 @@ function formatEuro(amount: number) {
 }
 
 function createLlmsText(): string {
-  const { pricing } = SITE_DATA
+  const { pricing, availability } = SITE_DATA
 
   return `# ${SITE_DATA.name} – Hundebetreuung
 
@@ -30,11 +30,15 @@ function createLlmsText(): string {
 
 ${SITE_DATA.serviceAreas.map(area => `- ${area}`).join('\n')}
 
+## Verfügbarkeit der Hundebetreuung
+
+${availability.headline}. ${availability.detail} ${availability.trials}
+
 ## Leistungen und Preise
 
 - Tagesbetreuung bis 12 Stunden: ${formatEuro(pricing.dayCare.firstDog)}, jeder weitere Hund ${formatEuro(pricing.dayCare.additionalDogs[0])}
 - Urlaubsbetreuung mit Übernachtung: ${formatEuro(pricing.overnight.firstDog)}, jeder weitere Hund ${formatEuro(pricing.overnight.additionalDogs[0])}
-- Kennenlernen mit Gassirunde: ${formatEuro(pricing.meetAndGreet.firstDog)}. Terminbestätigung nach Zahlungseingang.
+- Kennenlernen mit Gassirunde: ${formatEuro(pricing.meetAndGreet.firstDog)}
 - Probetag: ab ${formatEuro(pricing.trialDay.firstDog)}
 - Probeübernachtung: ab ${formatEuro(pricing.trialOvernight.firstDog)}
 - An Feiertagen gilt der Faktor ${pricing.holidayMultiplier.toLocaleString('de-DE')}.

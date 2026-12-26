@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 import { variants } from '../../lib/hero-variants'
 
 test('alle Einstiege sind aus der Vorschauleiste und über Direktlinks erreichbar', async ({

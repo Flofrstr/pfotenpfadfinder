@@ -91,7 +91,9 @@ function AlbumSheet({ photos, active, requested, onReady, onOpen, children }: Sh
       </div>
       {photos.map(({ image, alt, position }, i) => {
         const { src } = image
-        const featured = i === 2
+        // A second 2×2 print fills the three spare cells on a nine-photo sheet.
+        const secondFeature = photos.length === 9 && i === 6
+        const featured = i === 2 || secondFeature
         return (
           <button
             key={src}
@@ -103,9 +105,9 @@ function AlbumSheet({ photos, active, requested, onReady, onOpen, children }: Sh
               active && 'print',
               'relative w-full p-[clamp(.24rem,.55vw,.5rem)] hover:z-10 focus-visible:z-10 focus-visible:outline-foreground motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:active:scale-[.98] motion-safe:pointer-fine:hover:scale-[1.04] motion-safe:pointer-fine:hover:rotate-0',
               angles[i],
-              featured
-                ? 'col-span-2 col-start-1 row-span-2 row-start-2 md:col-start-3 md:row-start-1'
-                : 'aspect-square',
+              featured ? 'col-span-2 row-span-2' : 'aspect-square',
+              i === 2 && 'col-start-1 row-start-2 md:col-start-3 md:row-start-1',
+              secondFeature && 'col-start-2 row-start-4 md:col-start-1 md:row-start-2',
             )}
           >
             <span className="relative block size-full bg-paper">
@@ -147,7 +149,7 @@ function AlbumSheet({ photos, active, requested, onReady, onOpen, children }: Sh
                 aria-hidden="true"
               />
             )}
-            {i === 11 && (
+            {i === photos.length - 1 && (
               <Daisy className="pointer-events-none absolute -right-[8%] -bottom-[8%] w-[29%] rotate-12" />
             )}
           </button>

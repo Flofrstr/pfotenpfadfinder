@@ -2,21 +2,22 @@ import { describe, expect, it } from 'vitest'
 
 import { SITE_DATA } from '@/lib/site-data'
 
-import { sceneTime } from '@/lib/scene-time'
-
 describe('Website-Fakten', () => {
-  it('begrenzt die Auslastungsmeldung auf den bestätigten Zeitraum in Gevelsberg', () => {
-    const { bookedThrough, reviewAfter } = SITE_DATA.availability
-    expect(bookedThrough < reviewAfter).toBe(true)
-    expect(sceneTime(new Date('2026-12-31T22:59:59Z')).today).toBe('2026-12-31')
-    expect(sceneTime(new Date('2026-12-31T23:00:00Z')).today).toBe('2027-01-01')
-  })
-  it('erzwingt nach dem Prüfdatum eine Aktualisierung des Verfügbarkeitsbanners', () => {
-    const { today } = sceneTime(new Date())
+  const answers = SITE_DATA.faqCategories.flatMap(category =>
+    category.items.map(item => item.answer),
+  )
 
-    expect(
-      today < SITE_DATA.availability.reviewAfter,
-      `Das Verfügbarkeitsbanner muss aktualisiert werden: Prüfdatum ${SITE_DATA.availability.reviewAfter}, heute ${today}.`,
-    ).toBe(true)
+  it('erklärt in den FAQ die Einschränkungen bei Betreuungs- und Probeterminen', () => {
+    const text = answers.join(' ')
+    expect(text).toContain(SITE_DATA.availability.detail)
+    expect(text).toContain(SITE_DATA.availability.trials)
+    expect(text).not.toMatch(/kurzfristig buchen|jederzeit möglich/i)
+  })
+
+  it('nennt für das Kennenlernen mit Gassirunde den Preis ohne Zahlungsvorbehalt', () => {
+    const answer = answers.find(text => text.includes('persönliches Kennenlernen'))
+    expect(answer).toContain('Gassirunde')
+    expect(answer).toContain(`${SITE_DATA.pricing.meetAndGreet.firstDog} €`)
+    expect(answer).not.toContain('Zahlung')
   })
 })

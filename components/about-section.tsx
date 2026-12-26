@@ -59,16 +59,16 @@ export function AboutSection() {
                 Mit Herz &amp; Pfote <HeartSketch className="w-[1em] rotate-[7deg]" />
               </p>
             </div>
-            <dl className="mt-12 flex items-start justify-between gap-2 text-center text-xs lg:text-sm">
+            <dl className="@container mt-12 flex items-start justify-between gap-2 text-center text-xs lg:text-sm">
               {[
                 ['Gegründet', '2025'],
                 ['Jahre alt', '25'],
-                ['In Weiterbildung', '2026'],
-              ].map(([label, number]) => (
+                ['stetig in Weiterbildung', 'Seit 2025'],
+              ].map(([label, value]) => (
                 <div key={label} className="flex flex-col-reverse gap-1">
-                  <dt>{label}</dt>
-                  <dd className="font-gluten text-[clamp(1.55rem,2.6vw,2.45rem)] leading-none font-extrabold text-fern">
-                    {number}
+                  <dt className="text-balance">{label}</dt>
+                  <dd className="font-gluten text-[clamp(1.25rem,8.5cqi,2.45rem)] leading-none font-extrabold whitespace-nowrap text-fern">
+                    {value}
                   </dd>
                 </div>
               ))}

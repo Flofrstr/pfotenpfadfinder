@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('Die Urlaubszeiten stehen vor beiden Formularen und enden um Mitternacht in Gevelsberg', async ({
   page,

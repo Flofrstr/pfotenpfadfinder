@@ -1,20 +1,35 @@
 import type { StaticImageData } from 'next/image'
 import ausruhen from '@/public/pfoten/ausruhen.webp'
+import bauchkraulen from '@/public/pfoten/bauchkraulen.webp'
+import baumstamm from '@/public/pfoten/baumstamm.webp'
 import beisammen from '@/public/pfoten/beisammen.webp'
 import bett from '@/public/pfoten/bett.webp'
 import blueten from '@/public/pfoten/blueten.webp'
 import dackel from '@/public/pfoten/dackel.webp'
+import dackelpaar from '@/public/pfoten/dackelpaar.webp'
 import doesen from '@/public/pfoten/doesen.webp'
 import eingerollt from '@/public/pfoten/eingerollt.webp'
 import entdecker from '@/public/pfoten/entdecker.webp'
 import fellnase from '@/public/pfoten/fellnase.webp'
 import freunde from '@/public/pfoten/freunde.webp'
 import garten from '@/public/pfoten/garten.webp'
+import gassirunde from '@/public/pfoten/gassirunde.webp'
+import gemeinsam from '@/public/pfoten/gemeinsam.webp'
+import grossUndKlein from '@/public/pfoten/gross-und-klein.webp'
 import halstuch from '@/public/pfoten/halstuch.webp'
+import kinn from '@/public/pfoten/kinn.webp'
 import kissen from '@/public/pfoten/kissen.webp'
+import koerbchen from '@/public/pfoten/koerbchen.webp'
 import kraulen from '@/public/pfoten/kraulen.webp'
+import kuschelzeit from '@/public/pfoten/kuschelzeit.webp'
+import leckmatte from '@/public/pfoten/leckmatte.webp'
+import lichtspiele from '@/public/pfoten/lichtspiele.webp'
 import lieblingsplatz from '@/public/pfoten/lieblingsplatz.webp'
+import lockenkopf from '@/public/pfoten/lockenkopf.webp'
+import maulkorb from '@/public/pfoten/maulkorb.webp'
+import mittagsruhe from '@/public/pfoten/mittagsruhe.webp'
 import neugier from '@/public/pfoten/neugier.webp'
+import park from '@/public/pfoten/park.webp'
 import pause from '@/public/pfoten/pause.webp'
 import pfote from '@/public/pfoten/pfote.webp'
 import regen from '@/public/pfoten/regen.webp'
@@ -27,13 +42,19 @@ import sofa from '@/public/pfoten/sofa.webp'
 import sofalehne from '@/public/pfoten/sofalehne.webp'
 import sommer from '@/public/pfoten/sommer.webp'
 import sonne from '@/public/pfoten/sonne.webp'
+import sonnenbad from '@/public/pfoten/sonnenbad.webp'
 import sonnenweg from '@/public/pfoten/sonnenweg.webp'
 import spaziergang from '@/public/pfoten/spaziergang.webp'
+import streicheln from '@/public/pfoten/streicheln.webp'
 import tag from '@/public/pfoten/tag.webp'
+import trio from '@/public/pfoten/trio.webp'
 import urlaub from '@/public/pfoten/urlaub.webp'
 import wald from '@/public/pfoten/wald.webp'
+import waldbank from '@/public/pfoten/waldbank.webp'
+import waldtrio from '@/public/pfoten/waldtrio.webp'
 import wasserratte from '@/public/pfoten/wasserratte.webp'
 import wiese from '@/public/pfoten/wiese.webp'
+import wohnzimmer from '@/public/pfoten/wohnzimmer.webp'
 import zuhause from '@/public/pfoten/zuhause.webp'
 
 export interface AlbumPhoto {
@@ -173,4 +194,104 @@ export const moments: AlbumPhoto[] = [
     position: 'object-[50%_65%]',
   },
   { image: sofa, alt: 'Zwei Hundenasen über dem Rand des Sofas.' },
+
+  {
+    image: dackelpaar,
+    alt: 'Zwei Dackel schauen auf der sonnigen Terrasse nach oben.',
+    position: 'object-[50%_44%]',
+  },
+  {
+    image: streicheln,
+    alt: 'Ein heller Hund lässt sich mit geschlossenen Augen im Bett den Kopf streicheln.',
+    position: 'object-[50%_85%]',
+  },
+  {
+    image: waldtrio,
+    alt: 'Ein weißer Lockenkopf und zwei dunkle Hunde stehen auf einem schmalen Waldweg.',
+  },
+  {
+    image: sonnenbad,
+    alt: 'Ein Hund mit blauem Geschirr blinzelt vor einer Hecke in die Sonne.',
+    position: 'object-[50%_29%]',
+  },
+  {
+    image: gassirunde,
+    alt: 'Vier Hunde an bunten Leinen beim gemeinsamen Spaziergang.',
+    position: 'object-[50%_12%]',
+  },
+  {
+    image: maulkorb,
+    alt: 'Ein schwarzer Hund mit Maulkorb sitzt neben einem hellen Hund in der Küche.',
+    position: 'object-[50%_25%]',
+  },
+  {
+    image: mittagsruhe,
+    alt: 'Zwei goldbraune Hunde ruhen im Sonnenlicht neben dem Esstisch.',
+    position: 'object-[50%_12%]',
+  },
+  {
+    image: bauchkraulen,
+    alt: 'Zwei Hunde liegen auf dem Rücken im Gras, der weiße wird am Bauch gekrault.',
+    position: 'object-contain',
+  },
+  {
+    image: lockenkopf,
+    alt: 'Ein kleiner weißer Lockenkopf und ein großer schwarzer Hund mit rotem Halsband schauen nach oben.',
+    position: 'object-[50%_32%]',
+  },
+  {
+    image: lichtspiele,
+    alt: 'Vier angeleinte Hunde im Wechsel von Licht und Schatten auf einem Waldweg.',
+    position: 'object-contain',
+  },
+  { image: kinn, alt: 'Ein goldbrauner Hund lässt sich unter dem Kinn kraulen.' },
+  {
+    image: koerbchen,
+    alt: 'Zwei Hunde legen ihre Köpfe auf gegenüberliegenden Seiten des Körbchens ab.',
+    position: 'object-[50%_60%]',
+  },
+
+  {
+    image: grossUndKlein,
+    alt: 'Ein großer weißer und ein kleiner schwarzer Hund sitzen auf dem Weg.',
+    position: 'object-[50%_74%]',
+  },
+  {
+    image: leckmatte,
+    alt: 'Ein schwarzer Hund frisst von einer Leckmatte mit einem Herz aus Leckerlis.',
+    position: 'object-[50%_68%]',
+  },
+  {
+    image: waldbank,
+    alt: 'Ein Hund mit langem weißem Brustfell und ein kleiner Dackel schauen an einer Waldbank nach oben.',
+  },
+  {
+    image: trio,
+    alt: 'Drei Hunde schauen auf dem gepflasterten Weg in die Kamera.',
+    position: 'object-[50%_56%]',
+  },
+  {
+    image: kuschelzeit,
+    alt: 'Ein schwarzer und ein rotbrauner Hund schlafen aneinandergekuschelt auf dem Sofa.',
+    position: 'object-[50%_44%]',
+  },
+  {
+    image: gemeinsam,
+    alt: 'Ein weißer, ein schwarzer und ein brauner Hund laufen nebeneinander an der Leine.',
+  },
+  {
+    image: park,
+    alt: 'Zwei Hunde sitzen auf einem breiten Baumstumpf im Park.',
+    position: 'object-[50%_30%]',
+  },
+  {
+    image: wohnzimmer,
+    alt: 'Ein gefleckter Hund liegt auf dem Teppich, dahinter sitzen ein Dackel und ein heller Hund.',
+    position: 'object-contain',
+  },
+  {
+    image: baumstamm,
+    alt: 'Ein weiß-brauner Hund stützt die Vorderpfoten auf einen Baumstamm im Wald.',
+    position: 'object-[50%_76%]',
+  },
 ]

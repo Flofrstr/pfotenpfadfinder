@@ -405,249 +405,43 @@ export function SleepyDog({ className }: DrawingProps) {
   )
 }
 
-function LetterPaw({ transform }: { transform: string }) {
-  return (
-    <g transform={transform}>
-      <path
-        className="fill-paper"
-        d="M-17 1C-17-10-10-15-1-15C10-15 17-9 17 2Q17 16 6 14Q1 18-6 14C-14 16-18 10-17 1Z"
-      />
-      <path d="M-6 14Q-8 9-6 5M6 14Q8 10 6 5" strokeWidth="2.5" />
-    </g>
-  )
-}
-
 export function PostDog({ className }: DrawingProps) {
+  // Both portraits share one print. Separate silhouettes preserve their individual
+  // hit areas and let the photo dialog reuse either dog without its neighbour.
   return (
-    <Illustration viewBox="0 0 400 180" className={className}>
-      {/* The top of the meadow is at y=135. The letter and paws hang over it. */}
-      <g strokeWidth="3.4">
-        {/* The pair on the left side of the panorama, nose to nose with the camera. */}
+    <Illustration viewBox="0 -14 1870 939" className={className}>
+      <defs>
+        <pattern id="briefmotiv" patternUnits="userSpaceOnUse" width="1870" height="841">
+          <image href="/illustrationen/brief.webp" width="1870" height="841" />
+        </pattern>
+      </defs>
+      <g>
         <DogPortrait dog="weiss">
           <path
-            className="fill-paper"
-            d="M60 135C58 118 67 106 75 101C84 94 87 80 87 66L149 58C147 79 150 89 161 97C180 105 187 118 188 135Q126 147 60 135Z"
-          />
-          <path
-            className="fill-coat-cream"
             stroke="none"
-            d="M88 72L146 64Q146 85 155 94Q128 112 86 95Q90 84 88 72Z"
+            fill="url(#briefmotiv)"
+            d="M253 336Q224 292 285 247L246 269Q249 250 279 230L266 233C286 209 314 213 341 189L319 186Q345 168 378 167L354 160Q380 130 436 141Q503 94 575 98Q610 64 649 71L629 89Q662 70 683 84L663 92C698 88 722 77 743 88L720 97Q764 101 793 124L783 120Q809 145 798 178L791 165Q804 183 789 214L785 202Q783 228 770 247C755 287 786 346 710 308Q705 329 721 359Q725 372 708 365L719 402Q720 412 709 405L717 431Q717 438 708 432L719 467Q720 480 710 470L718 510Q730 508 741 558Q788 589 795 610L789 611L806 639C896 671 870 794 802 774Q783 786 760 776L760 807Q761 818 748 818Q570 824 397 817Q387 817 389 782Q366 788 351 776C291 794 270 704 307 665Q314 627 336 607L325 609Q330 583 377 554Q391 503 406 509L419 482Q397 496 420 460Q390 473 417 440Q396 446 411 413L411 399C391 452 350 453 324 407C308 374 283 382 267 348L268 361Q254 350 259 320Z"
           />
-          <path
-            className="fill-petal"
-            d="M80 89C98 99 133 102 155 88Q159 87 161 91L165 99C147 117 96 118 73 104Q72 100 80 89Z"
-          />
-          <path d="M80 96Q80 102 76 106M88 99L85 109M149 99L152 108" strokeWidth="2.1" />
-          <path
-            d="M144 96L155 92L158 104L147 108ZM148 98L152 97L154 102L150 104Z"
-            fillRule="evenodd"
-            className="fill-honey"
-            strokeWidth="1.7"
-          />
-          <path d="M72 120Q79 110 91 120M149 118Q161 107 173 119" strokeWidth="2.3" />
-          {/* Short cream ears, a dark-rimmed pink nose and the open pant in the photo. */}
-          <g transform="matrix(.93 0 0 .89 24 -11)">
-            <path
-              className="fill-paper"
-              d="M123 26Q144 20 154 30C176 35 175 59 159 72Q155 79 154 84Q149 92 137 84Z"
-            />
-            <path
-              className="fill-coat-cream"
-              stroke="none"
-              d="M139 34Q155 31 164 46Q164 56 154 66L155 58L148 69Z"
-            />
-            <path
-              className="fill-paper"
-              d="M60 49C63 33 76 29 92 27Q112 22 127 25C143 28 145 47 143 63Q145 85 134 99C129 119 117 130 102 130Q76 130 64 96Q51 75 60 49Z"
-            />
-            <path
-              className="fill-coat-shade"
-              stroke="none"
-              d="M141 52Q143 72 134 89L131 90L123 100L119 94Q133 81 135 67Z M68 80L80 96L99 115L88 116L71 98L62 90Z"
-            />
-            <path
-              d="M75 34C57 32 28 40 28 59Q27 75 45 87Q56 99 60 81Q58 55 68 47"
-              className="fill-paper"
-            />
-            <path
-              d="M38 61C34 52 49 43 63 43Q51 56 53 73L48 71L46 77Q40 73 38 61Z"
-              className="fill-coat-cream"
-              stroke="none"
-            />
-            <path
-              d="M43 69Q44 61 49 62C53 63 55 71 50 72Q47 75 43 69ZM49 77Q54 73 54 80Q49 82 49 77ZM46 51L50 47L48 54Z"
-              stroke="none"
-              className="fill-taupe"
-              opacity=".69"
-            />
-            <path
-              d="M35 61Q34 57 41 51M151 38q9 2 11 10M145 46l4 12M69 55q4-6 10-6M116 47q7-5 13 0"
-              className="stroke-coat-silver"
-              strokeWidth="2.35"
-            />
-            <path
-              d="M70 61Q72 50 82 54L87 61L82 65L75 65ZM112 55Q117 44 129 50L131 57L124 61L117 59Z"
-              stroke="none"
-              className="fill-coat-cream"
-            />
-            <Eye x={78} y={59} r={4.55} angle={-7} />
-            <Eye x={122} y={55} r={4.95} angle={3} />
-            <path
-              d="M78 93Q87 102 104 98Q120 100 126 89C122 107 118 121 110 124Q98 130 89 118Q84 108 78 93Z"
-              className="fill-muzzle-ink"
-              strokeWidth="2.7"
-            />
-            <path
-              d="M88 103Q91 95 102 99Q111 96 117 101Q119 114 108 119Q100 124 94 118Q89 112 88 103Z"
-              className="fill-tongue"
-              stroke="none"
-            />
-            <path
-              d="M102 100L102 110M89 103Q97 101 102 103L116 101"
-              className="stroke-rosewood"
-              strokeWidth="2.2"
-            />
-            <path
-              d="M90 113L93 118L94 117M115 113L112 118L111 117M98 121l1 .5m4 0h1m4 0 1-.7"
-              className="stroke-paper"
-              strokeWidth="2.4"
-            />
-            <path
-              d="M77 91C79 77 91 70 103 72Q119 67 126 89Q124 100 105 99Q84 104 77 91Z"
-              className="fill-paper"
-              stroke="none"
-            />
-            <path
-              className="fill-coat-shade"
-              stroke="none"
-              d="M90 88Q103 101 117 86L120 92Q115 98 105 98Q94 101 87 95Z"
-            />
-            <path
-              d="M78 90Q82 103 104 99Q122 101 126 88M104 91V98M86 89h.1m3 4h.1m31-7h.1m-2 5h.1"
-              strokeWidth="2.5"
-            />
-            <path
-              d="M92 82Q94 72 104 72C115 71 121 79 115 87Q111 92 104 92C98 92 90 89 92 82Z"
-              className="fill-ink"
-              strokeWidth="2.35"
-            />
-            <path
-              className="fill-nose-pink"
-              stroke="none"
-              d="M94 81Q95 75 103 76L106 74Q115 75 115 81L111 80L108 85L105 88L102 86L98 81Z"
-            />
-            <path
-              d="M94 82Q98 78 101 84L99 86ZM115 81Q109 78 108 84L111 85Z"
-              className="fill-muzzle-ink stroke-muzzle-ink"
-              strokeWidth="2"
-            />
-            <path d="M98 77l4-1" strokeWidth="1.6" className="stroke-ivory" />
-          </g>
-          <g transform="rotate(3 125 136) translate(0 4)">
-            <path className="fill-paper" d="M85 114Q124 115 168 113L169 157Q121 159 84 157Z" />
-            <path d="M87 116L125 141L166 115M87 155L111 133M166 155L142 132" strokeWidth="2.4" />
-            <path
-              className="fill-petal"
-              d="M125 148C119 143 107 136 114 131Q119 126 125 133Q132 126 137 132C141 138 130 145 125 148Z"
-              strokeWidth="2.4"
-            />
-          </g>
-          <LetterPaw transform="translate(78 136) rotate(-8)" />
-          <LetterPaw transform="translate(174 135) rotate(9)" />
         </DogPortrait>
-
         <DogPortrait dog="stehohren">
           <path
-            className="fill-coat-chestnut"
-            d="M234 135C236 118 244 112 249 104Q256 93 251 69L295 57C301 68 303 88 314 99Q335 110 334 135Q283 145 234 135Z"
-          />
-          <path
-            className="fill-paper"
-            d="M255 137Q259 124 257 113Q270 103 265 94L260 81L298 68Q297 90 306 105Q301 117 307 137Q277 141 255 137Z"
             stroke="none"
+            fill="url(#briefmotiv)"
+            d="M1211 210Q1266 181 1326 185C1328 143 1396 -6 1429 10C1451 19 1469 124 1455 170Q1472 206 1432 250L1417 288Q1419 335 1402 380Q1393 449 1419 535Q1435 536 1448 569C1501 606 1542 672 1537 744Q1531 792 1486 784Q1458 796 1434 779Q1404 783 1388 742Q1296 755 1194 742Q1184 784 1149 779Q1120 797 1096 781C1051 791 1027 735 1054 693Q1073 626 1141 577Q1150 531 1172 531Q1202 442 1185 395C1156 342 1174 337 1151 320Q1132 309 1119 292Q1071 283 1071 246C1036 219 1000 91 1041 103Q1105 112 1211 210Z"
           />
-          <path
-            className="fill-coat-black"
-            d="M250 102C268 112 297 108 313 98L319 108C300 120 271 124 246 113Z"
-            strokeWidth="2.4"
-          />
-          <path
-            className="fill-coat-chestnut"
-            fillRule="evenodd"
-            d="M257 106L267 108L266 119L255 117ZM260 110L264 111L263 115L259 114Z"
-            strokeWidth="1.8"
-          />
-          <path d="M302 104L306 114M308 102L312 111" strokeWidth="2.3" className="stroke-sand" />
-          <circle cx="293" cy="124" r="6.3" strokeWidth="2.5" className="fill-honey" />
-          <path d="M291 117L293 121" strokeWidth="2.3" />
-          {/* The near ear stands up. Its partner folds out to the side. */}
-          <g transform="rotate(-11 274 69)" strokeWidth="3.1">
-            <path
-              className="fill-coat-chestnut"
-              d="M253 61C237 58 221 46 217 23C215 13 224 16 232 24Q243 34 258 39ZM288 40Q298 27 307 14C313 5 320 8 320 23Q322 50 299 63Z"
-            />
-            <path
-              className="fill-rosewood"
-              stroke="none"
-              d="M249 52Q231 48 222 23Q232 33 249 42ZM297 44Q305 28 315 16Q319 42 300 55Z"
-            />
-            <path
-              className="fill-nose-pink"
-              stroke="none"
-              d="M301 46Q305 34 313 24Q314 39 301 46ZM230 35Q243 42 247 47Q238 45 230 35Z"
-            />
-            <path
-              className="fill-coat-chestnut"
-              d="M245 48Q251 35 271 34C288 33 301 40 301 58C302 71 293 78 290 92Q289 106 280 110C269 114 260 107 259 95C257 79 246 77 244 60"
-            />
-            <path
-              className="fill-coat-cocoa"
-              stroke="none"
-              d="M282 37Q298 41 299 55Q296 57 294 54Q288 50 280 54Z"
-            />
-            <path
-              className="fill-coat-cream"
-              stroke="none"
-              d="M246 61C252 52 264 51 269 61Q260 68 265 79L261 81Q256 73 253 71Q247 68 246 61ZM278 60C284 50 297 55 299 61Q297 70 293 75L288 88L279 88Z"
-            />
-            <path
-              className="fill-paper"
-              stroke="none"
-              d="M266 37Q270 35 274 36C273 54 277 67 285 77L284 73Q290 78 289 90Q289 108 276 109C266 110 259 101 260 88Q261 82 265 77L264 81Q271 59 266 37Z"
-            />
-            <path
-              className="fill-coat-shade"
-              stroke="none"
-              d="M279 62Q284 69 293 66C290 73 288 80 287 85Q285 73 279 62Z"
-            />
-            <path
-              d="M248 56q3-5 10-4m26 0q6-3 10 2"
-              className="stroke-coat-cream"
-              strokeWidth="2.4"
-            />
-            <Eye x={257} y={61} r={3.9} rim="amber" narrow angle={-5} />
-            <Eye x={289} y={60} r={3.98} rim="amber" narrow angle={3} />
-            <path
-              d="M264 86h.1m3-3h.1m15 2h.1m3 3h.1M275 101v3m-6 0q3 2 6 0q4 2 7-1"
-              strokeWidth="1.52"
-            />
-            <Nose x={275} y={95} scale={0.65} pink />
-          </g>
-          <LetterPaw transform="translate(246 136) rotate(-6) scale(.81)" />
-          <LetterPaw transform="translate(316 136) rotate(7) scale(.83)" />
         </DogPortrait>
         <path
-          className="fill-petal"
-          d="M200 31C195 27 185 21 186 14Q188 8 196 13C200 6 208 7 208 14Q208 22 200 31Z"
-          strokeWidth="2.8"
-        />
-        <path d="M26 39l-10-5m18-6-5-10M356 39l7-10m1 19 14-4" strokeWidth="3" />
-        <path
-          d="M29 135q-4-10-9-13m17 12q-1-14 5-23m1 23 7-9M351 134l-6-8m13 8q0-13 6-20m2 20 9-9"
-          strokeWidth="3"
-          className="stroke-fern"
+          stroke="none"
+          fill="url(#briefmotiv)"
+          d="M916 59C960 -1 1024 93 926 154C808 82 871 15 916 59Z"
         />
       </g>
+      <path d="M74 158l51 27m12-103 27 51M1699 135l-37 49m38 46 69-25" strokeWidth="16" />
+      <path
+        d="M94 586q29 23 43 65m36-6q-4-60 25-109m4 110 35-45M1608 611l32 40m33 0q1-54 32-95m5 95 44-43"
+        strokeWidth="15"
+        className="stroke-fern"
+      />
     </Illustration>
   )
 }

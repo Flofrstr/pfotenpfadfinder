@@ -37,21 +37,20 @@ const designs = {
   },
 }
 
-const asset = (file: string) => readFile(join(process.cwd(), file))
 const svg = (data: Buffer) => 'data:image/svg+xml;base64,' + data.toString('base64')
 
 async function illustration(card: SocialCard, logo: string) {
   switch (card) {
     case 'home':
       return {
-        src: svg(await asset('public/pfadfinder-rudel.svg')),
+        src: svg(await readFile(join(process.cwd(), 'public/pfadfinder-rudel.svg'))),
         width: 540,
         height: 308,
         top: 191,
       }
     case 'muzzle':
       return {
-        src: svg(await asset('public/pfadfinder-maulkorb.svg')),
+        src: svg(await readFile(join(process.cwd(), 'public/pfadfinder-maulkorb.svg'))),
         width: 574,
         height: 414,
         top: 91,
@@ -60,7 +59,7 @@ async function illustration(card: SocialCard, logo: string) {
       return {
         src:
           'data:image/jpeg;base64,' +
-          (await asset('public/pfotenpfadfinder.jpg')).toString('base64'),
+          (await readFile(join(process.cwd(), 'public/pfotenpfadfinder.jpg'))).toString('base64'),
         width: 409,
         height: 447,
         top: 58,
@@ -73,9 +72,9 @@ export async function createSocialImage(card: SocialCard) {
   const { heading, description, size, tint } = designs[card]
   // ImageResponse needs a static font. Montserrat SemiBold is the 600 instance of montserrat.woff2.
   const [mark, headingFont, bodyFont, css] = await Promise.all([
-    asset('public/pfadfinder.svg'),
-    asset('public/fonts/Gluten-Bold.ttf'),
-    asset('public/fonts/Montserrat-SemiBold.ttf'),
+    readFile(join(process.cwd(), 'public/pfadfinder.svg')),
+    readFile(join(process.cwd(), 'public/fonts/Gluten-Bold.ttf')),
+    readFile(join(process.cwd(), 'public/fonts/Montserrat-SemiBold.ttf')),
     readFile(join(process.cwd(), 'app/globals.css'), 'utf8'),
   ])
   const logo = svg(mark)

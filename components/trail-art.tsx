@@ -82,7 +82,7 @@ export function DogDivider({ className, mail = false }: { className?: string; ma
           className,
         )}
       >
-        {/* The flat centre aligns with the paws at 135/180 of the illustration. */}
+        {/* The paws overlap the flat centre of the meadow. */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 74"

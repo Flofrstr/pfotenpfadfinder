@@ -1,4 +1,8 @@
-import { expect, test, type Locator } from '@playwright/test'
+import { expect, test, type Locator } from './fixtures'
+
+const sheetSizes = [12, 12, 12, 12, 9]
+const sheetCount = sheetSizes.length
+const photoCount = sheetSizes.reduce((sum, size) => sum + size, 0)
 
 function loadedPhotos(grid: Locator) {
   return grid
@@ -13,24 +17,24 @@ test('das Album öffnet alle Fotos, reagiert auf Pfeiltasten und gibt den Fokus 
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
-  const openButton = page.getByRole('button', { name: 'Alle 36 Fotos ansehen' })
+  const openButton = page.getByRole('button', { name: 'Alle ' + photoCount + ' Fotos ansehen' })
   await openButton.click()
   const album = page.getByRole('dialog', { name: 'Fotoalbum' })
   await expect(album).toBeVisible()
-  await expect(album.getByText('1 / 36')).toBeVisible()
+  await expect(album.getByText('1 / ' + photoCount)).toBeVisible()
   await expect(album.getByRole('img')).toHaveAttribute('alt', /Zwei angeleinte Hunde/)
   await page.keyboard.press('ArrowLeft')
-  await expect(album.getByText('36 / 36')).toBeVisible()
-  await expect(album.getByRole('img')).toHaveAttribute('alt', /Zwei Hundenasen/)
+  await expect(album.getByText(photoCount + ' / ' + photoCount)).toBeVisible()
+  await expect(album.getByRole('img')).toHaveAttribute('alt', /Baumstamm im Wald/)
   await page.keyboard.press('ArrowRight')
   const sources = new Set<string>()
-  for (let i = 0; i < 36; i++) {
+  for (let i = 0; i < photoCount; i++) {
     const image = album.getByRole('img')
     await image.evaluate((img: HTMLImageElement) => img.decode())
     sources.add(await image.evaluate((img: HTMLImageElement) => img.currentSrc))
     await album.getByRole('button', { name: 'Nächstes Foto' }).click()
   }
-  expect(sources.size).toBe(36)
+  expect(sources.size).toBe(photoCount)
   await page.keyboard.press('Escape')
   await expect(album).toBeHidden()
   await expect(openButton).toBeFocused()
@@ -48,11 +52,13 @@ test('die Albumvorschau lädt die zwölf Fotos erst beim Annähern', async ({ pa
   await expect(grid.locator('img')).toHaveCount(12)
   await page.evaluate(() => document.fonts.ready)
   expect(await loadedPhotos(grid)).toBe(0)
-  expect(requests.some(url => /freunde\.|neugier\.|regen\./.test(url))).toBe(false)
+  expect(
+    requests.some(url => /(freunde|neugier|regen|dackelpaar|gross-und-klein)\./.test(url)),
+  ).toBe(false)
   await grid.scrollIntoViewIfNeeded()
   await expect.poll(() => loadedPhotos(grid), { timeout: 10000 }).toBe(12)
   await expect.poll(() => requests.some(url => url.includes('neugier.'))).toBe(true)
-  expect(requests.some(url => url.includes('regen.'))).toBe(false)
+  expect(requests.some(url => /(regen|dackelpaar|gross-und-klein)\./.test(url))).toBe(false)
   expect(requests.some(url => /\/(freunde|neugier)\./.test(new URL(url).pathname))).toBe(false)
 })
 
@@ -104,11 +110,11 @@ test('Datensparmodus lädt nur angeforderte Seiten und ein Bildfehler blockiert 
   await expect(page.locator('#einblicke img')).toHaveCount(12)
   const next = page.getByRole('button', { name: 'Nächste Albumseite' })
   await next.click()
-  await expect(page.getByText('Albumseite 2 / 3')).toBeVisible()
+  await expect(page.getByText('Albumseite 2 / ' + sheetCount)).toBeVisible()
   await expect(grid.locator('img')).toHaveCount(11)
   await expect(grid.locator('button').first()).toHaveAccessibleName(/Rauhaardackel/)
   await next.click()
-  await expect(page.getByText('Albumseite 3 / 3')).toBeVisible()
+  await expect(page.getByText('Albumseite 3 / ' + sheetCount)).toBeVisible()
 })
 
 test('die Großansicht zeigt die passende Vorschau, während das Original lädt', async ({ page }) => {
@@ -152,13 +158,38 @@ test('die Fotoabzüge haben keine Sprüche und lassen sich über ihre Bildbeschr
   }
   await prints.nth(2).click()
   const album = page.getByRole('dialog', { name: 'Fotoalbum' })
-  await expect(album).toHaveText('3 / 36')
+  await expect(album).toHaveText('3 / ' + photoCount)
   await expect(album.getByRole('img')).toHaveAttribute('alt', /ausgebreiteten Ohren/)
   await page.keyboard.press('Escape')
   await expect(prints.nth(2)).toBeFocused()
 })
 
-test('die Albumseiten zeigen alle 36 Motive und öffnen das richtige Bild auf dem Handy', async ({
+test('die letzte Albumseite füllt auf dem Desktop das Raster mit zwei großen Abzügen', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#einblicke')
+  const grid = page.locator('#album-photos')
+  const height = await grid.evaluate(node => node.clientHeight)
+  await page.getByRole('button', { name: 'Vorherige Albumseite' }).click()
+  await expect(grid.locator('button')).toHaveCount(9)
+  expect(await grid.evaluate(node => node.clientHeight)).toBe(height)
+  const smallWidth = await grid
+    .locator('button')
+    .first()
+    .evaluate(node => node.clientWidth)
+  const main = grid.locator('button').nth(2)
+  const second = grid.locator('button').nth(6)
+  expect(await main.evaluate(node => node.clientWidth)).toBeGreaterThan(2 * smallWidth)
+  expect(await second.evaluate(node => node.clientWidth)).toBeGreaterThan(2 * smallWidth)
+  await second.click()
+  const album = page.getByRole('dialog', { name: 'Fotoalbum' })
+  await expect(album).toHaveText('55 / ' + photoCount)
+  await expect(album.getByRole('img')).toHaveAttribute('alt', /Baumstumpf im Park/)
+})
+
+test('die Albumseiten zeigen alle Motive und öffnen das richtige Bild auf dem Handy', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
@@ -167,35 +198,39 @@ test('die Albumseiten zeigen alle 36 Motive und öffnen das richtige Bild auf de
   const gallery = page.locator('#einblicke')
   const next = gallery.getByRole('button', { name: 'Nächste Albumseite' })
   const back = gallery.getByRole('button', { name: 'Vorherige Albumseite' })
-  const prints = gallery.locator('#album-photos button')
+  const grid = gallery.locator('#album-photos')
+  const height = await grid.evaluate(node => node.clientHeight)
+  const prints = grid.locator('button')
   const photos = new Set<string>()
-  for (let i = 0; i < 3; i++) {
-    await expect(gallery.getByText('Albumseite ' + (i + 1) + ' / 3')).toBeVisible()
-    await expect(prints).toHaveCount(12)
+  for (const [i, size] of sheetSizes.entries()) {
+    await expect(gallery.getByText('Albumseite ' + (i + 1) + ' / ' + sheetCount)).toBeVisible()
+    await expect(prints).toHaveCount(size)
+    expect(await grid.evaluate(node => node.clientHeight)).toBe(height)
     for (const print of await prints.all()) {
       await expect(print).toBeVisible()
       photos.add((await print.locator('img').getAttribute('alt')) ?? '')
     }
     await prints.nth(2).click()
     const album = gallery.getByRole('dialog')
-    await expect(album).toHaveText(i * 12 + 3 + ' / 36')
+    await expect(album).toHaveText(i * 12 + 3 + ' / ' + photoCount)
     await page.keyboard.press('Escape')
     await next.click()
   }
-  expect(photos.size).toBe(36)
-  await expect(gallery.getByText('Albumseite 1 / 3')).toBeVisible()
+  expect(photos.size).toBe(photoCount)
+  const firstSheet = gallery.getByText('Albumseite 1 / ' + sheetCount)
+  const lastSheet = gallery.getByText('Albumseite ' + sheetCount + ' / ' + sheetCount)
+  await expect(firstSheet).toBeVisible()
   await back.click()
-  await expect(gallery.getByText('Albumseite 3 / 3')).toBeVisible()
-  const grid = gallery.locator('#album-photos')
+  await expect(lastSheet).toBeVisible()
   const finger = { identifier: 0, clientX: 240, clientY: 280 }
   await grid.dispatchEvent('touchstart', { touches: [finger] })
   await grid.dispatchEvent('touchend', {
     changedTouches: [{ ...finger, clientX: 160, clientY: 90 }],
   })
-  await expect(gallery.getByText('Albumseite 3 / 3')).toBeVisible()
+  await expect(lastSheet).toBeVisible()
   await grid.dispatchEvent('touchstart', { touches: [finger] })
   await grid.dispatchEvent('touchend', { changedTouches: [{ ...finger, clientX: 85 }] })
-  await expect(gallery.getByText('Albumseite 1 / 3')).toBeVisible()
+  await expect(firstSheet).toBeVisible()
 })
 
 test('in der lokalen Vorschau verlässt keine Nachricht das Formular', async ({ page }) => {
@@ -235,7 +270,7 @@ test('in der lokalen Vorschau verlässt keine Nachricht das Formular', async ({ 
   const muzzle = page.locator('#maulkorbberatung-panel')
   await expect(form).toBeHidden()
   await expect(page.getByRole('form', { name: 'Maulkorbberatung' })).toBeVisible()
-  await expect(page.getByText('Bis einschließlich Dezember ausgebucht')).toBeHidden()
+  await expect(muzzle).not.toContainText('Notfallaufnahmen')
   await muzzle.getByLabel('Name', { exact: true }).fill('Muster')
   await muzzle.getByLabel('E-Mail', { exact: true }).fill('muster@example.org')
   await muzzle.getByLabel(/Wofür braucht ihr/).fill('Bahnfahrt')
@@ -370,13 +405,17 @@ test('Brief und Vorderpfoten reichen über die grüne Kontaktkante', async ({ pa
     const box = await drawing.boundingBox()
     if (!meadow || !box) throw new Error('Der Übergang zum Kontakt fehlt.')
     expect(Math.abs(meadow.y - (box.y + box.height * 0.75))).toBeLessThan(1)
-    const paws = drawing.locator('g[transform^="translate("]')
-    await expect(paws).toHaveCount(4)
-    for (const paw of await paws.all()) {
-      const bounds = await paw.boundingBox()
-      if (!bounds) throw new Error('Pfote fehlt')
+    const dogs = drawing.locator('[data-dog]')
+    await expect(dogs).toHaveCount(2)
+    await expect(drawing.locator('pattern image')).toHaveAttribute(
+      'href',
+      '/illustrationen/brief.webp',
+    )
+    for (const dog of await dogs.all()) {
+      const bounds = await dog.boundingBox()
+      if (!bounds) throw new Error('Briefhund fehlt')
       expect(bounds.y).toBeLessThan(meadow.y)
-      expect(bounds.y + bounds.height).toBeGreaterThan(meadow.y)
+      expect(bounds.y + bounds.height).toBeGreaterThan(meadow.y + box.height * 0.08)
     }
     expect(box.x).toBeGreaterThanOrEqual(0)
     expect(box.x + box.width).toBeLessThanOrEqual(width)
@@ -703,7 +742,6 @@ test('Hundemotive bleiben ohne Körnungsfilter und entsprechen den SVG-Dateien',
   for (const [file, selector] of [
     ['pfadfinder', 'header .nav-brand svg'],
     ['pfadfinder-rudel', '.dog-pack'],
-    ['pfadfinder-maulkorb', 'section[aria-labelledby="muzzle-title"] svg[viewBox="0 0 500 360"]'],
   ]) {
     const response = await request.get('/' + file + '.svg')
     expect(response.ok()).toBe(true)
@@ -719,7 +757,21 @@ test('Hundemotive bleiben ohne Körnungsfilter und entsprechen den SVG-Dateien',
     expect(rendered).toEqual(exported)
   }
 
+  await expect(page.locator('.dog-pack [data-dog="blaue-augen"] image')).toHaveAttribute(
+    'href',
+    '/illustrationen/australian-shepherd.webp',
+  )
+  await expect(page.locator('#qualifikationen image')).toHaveAttribute(
+    'href',
+    '/illustrationen/rucksack.webp',
+  )
+  const muzzle = page.locator('main img[src="/pfadfinder-maulkorb.svg"]')
+  await muzzle.scrollIntoViewIfNeeded()
+  await expect(muzzle).toBeVisible()
+  await muzzle.evaluate((img: HTMLImageElement) => img.decode())
   await page.goto('/maulkorbberatung')
+  await expect(muzzle).toBeVisible()
+  await muzzle.evaluate((img: HTMLImageElement) => img.decode())
   await expect(page.locator('#passform .ink-drawing')).toBeVisible()
   await expect(page.locator('svg :is(feTurbulence, feDisplacementMap)')).toHaveCount(0)
 })

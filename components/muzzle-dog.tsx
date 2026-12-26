@@ -1,10 +1,11 @@
-import { cn } from '@/lib/utils'
+import Image from 'next/image'
 
 interface MuzzleDogProps {
   className?: string
 }
 
-export function MuzzleDrawing({ panting = false }: { panting?: boolean }) {
+// The fit guide uses a separate diagram with an open jaw to show panting room.
+export function PantingDog() {
   return (
     <g transform="translate(17 0)">
       <g>
@@ -66,33 +67,21 @@ export function MuzzleDrawing({ panting = false }: { panting?: boolean }) {
         <circle cx="208" cy="305" r="15" className="fill-honey" strokeWidth="3.9" />
         <path d="M208 284v13m-7 10 5 5 9-12" strokeWidth="2.9" />
       </g>
-      {/* Only the jaw and tongue move inside the same wire basket. */}
-      {panting ? (
-        <g>
-          <path
-            d="M258 251L262 182L350 203L336 246Q317 269 290 239L281 232Z"
-            className="fill-paper"
-            stroke="none"
-          />
-          <path d="M265 251L280 229Q314 270 339 245" strokeWidth="4.7" />
-          <path d="M259 182Q282 235 337 243L361 194Z" fill="currentColor" strokeWidth="3.2" />
-          <path
-            d="M288 216Q316 216 344 209C382 199 380 254 362 257Q347 258 345 234Q303 237 288 216Z"
-            className="fill-petal"
-            strokeWidth="3.6"
-          />
-          <path d="M342 218Q362 214 362 232" strokeWidth="2.5" />
-        </g>
-      ) : (
-        <g>
-          <path
-            d="M258 251L262 185L332 168L357 196Q356 221 321 222Q290 224 263 249"
-            className="fill-paper"
-            stroke="none"
-          />
-          <path d="M265 251Q274 231 305 226C328 221 355 227 357 195" strokeWidth="4.6" />
-        </g>
-      )}
+      <g>
+        <path
+          d="M258 251L262 182L350 203L336 246Q317 269 290 239L281 232Z"
+          className="fill-paper"
+          stroke="none"
+        />
+        <path d="M265 251L280 229Q314 270 339 245" strokeWidth="4.7" />
+        <path d="M259 182Q282 235 337 243L361 194Z" fill="currentColor" strokeWidth="3.2" />
+        <path
+          d="M288 216Q316 216 344 209C382 199 380 254 362 257Q347 258 345 234Q303 237 288 216Z"
+          className="fill-petal"
+          strokeWidth="3.6"
+        />
+        <path d="M342 218Q362 214 362 232" strokeWidth="2.5" />
+      </g>
       <g>
         <path
           d="M312 134Q328 135 360 142Q378 160 367 188Q364 207 342 208Q318 214 281 193Q275 191 268 193"
@@ -212,18 +201,13 @@ export function MuzzleDrawing({ panting = false }: { panting?: boolean }) {
 
 export function MuzzleDog({ className }: MuzzleDogProps) {
   return (
-    <svg
-      shapeRendering="geometricPrecision"
-      aria-hidden="true"
-      viewBox="0 0 500 360"
-      className={cn('text-ink', className)}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <MuzzleDrawing />
-    </svg>
+    <Image
+      alt=""
+      src="/pfadfinder-maulkorb.svg"
+      width={500}
+      height={360}
+      unoptimized
+      className={className}
+    />
   )
 }

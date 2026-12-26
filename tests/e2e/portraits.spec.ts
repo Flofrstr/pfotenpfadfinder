@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 import { portraits } from '../../lib/dog-portraits'
 
 test('Jede der 20 Zeichnungen lädt erst beim Öffnen ihr eigenes Foto statt eines Panorama-Ausschnitts.', async ({
@@ -48,6 +48,13 @@ test('Jede der 20 Zeichnungen lädt erst beim Öffnen ihr eigenes Foto statt ein
         'href',
         '#' + (await button.locator(':scope > g').getAttribute('id')),
       )
+      if (key === 'weiss' || key === 'stehohren') {
+        // The modal reuses just the individual drawing, without the parent SVG's styles.
+        await expect(button.locator(':scope > g > path')).toHaveAttribute(
+          'fill',
+          'url(#briefmotiv)',
+        )
+      }
       await expect
         .poll(() => modal.locator('use').evaluate((n: SVGUseElement) => n.getBBox().width))
         .toBeGreaterThan(0)

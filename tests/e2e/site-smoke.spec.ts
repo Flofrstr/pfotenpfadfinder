@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './fixtures'
 
 import { FAQ_CATEGORIES, SITE_DATA } from '../../lib/site-data'
 
@@ -175,25 +175,28 @@ test.describe('agentenlesbares initiales HTML', () => {
       expect.stringMatching(/Landeshundegesetz NRW.*Yvonne Hehlke.*Januar 2025/),
       expect.stringMatching(/Theoretische Prüfung bestanden.*Susanne Ronneberg.*März 2025/),
       expect.stringMatching(
-        /Erlaubnis zum Betrieb einer Hundepension.*Ennepe-Ruhr-Kreis.*August 2025/,
+        /Erlaubnis zum Betrieb einer Hundepension.*Ennepe-Ruhr-Kreis.*Erstmals erteilt im Mai 2025/,
       ),
+      'Laufende Ausbildung zur Hundepsychologin und Hundetrainerin Seit Januar 2026',
       expect.stringMatching(/Mehrhundehaltung.*Sarah Kopmann.*September 2025/),
       expect.stringMatching(
         /Frustrationstoleranz.*Webinar-Aufzeichnung mit Maren Grote.*Februar 2026/,
       ),
       expect.stringMatching(/Angsthunden.*Jörg Ziemer.*Februar 2026/),
-      expect.stringMatching(
-        /Gruppenspaziergang.*Webinar mit Theresa Möhn und Marielle Mertins.*Februar 2026/,
-      ),
+      'Dogwalking Details Webinar mit Theresa Möhn und Marielle Mertins Februar 2026',
       expect.stringMatching(/Hundepension führen.*Marion Lindhof.*Juli 2026/),
+      'How to Maulkorb Mit Tina Werner August 2026',
       expect.stringMatching(
         /Von Hund zu Hund.*Workshop und Webinar mit Theresa Möhn und Clara Wolf.*Oktober 2026/,
       ),
       expect.stringMatching(
-        /Gruppenspaziergang.*Praxisworkshop.*12 Stunden.*Theresa Möhn und Marielle Mertins.*31\.10\.2026 – 01\.11\.2026/,
+        /^Dogwalking Details Praxisworkshop \(12 Stunden\) mit Theresa Möhn und Marielle Mertins Oktober\s*\/\s*November 2026$/,
       ),
     ])
-    expect(markup).not.toMatch(/\.pdf|<(?:iframe|object|embed|img|image)\b|data:application/i)
+    const images = markup.match(/<image\b[^>]*>/gi) ?? []
+    expect(images).toHaveLength(1)
+    expect(images[0]).toContain('href="/illustrationen/rucksack.webp"')
+    expect(markup).not.toMatch(/\.pdf|<(?:iframe|object|embed|img)\b|data:application/i)
     expect(text).not.toMatch(
       /Geburtsdatum|geboren|IBAN|Aktenzeichen|Gewerbeummeldung|zertifiziert/i,
     )
@@ -257,11 +260,13 @@ test('Über mich und die FAQ führen zur Übersicht der Qualifikationen', async 
   await page.setViewportSize({ width: 360, height: 800 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#about')
+  const training = page.locator('#about dl div').filter({ hasText: 'stetig in Weiterbildung' })
+  await expect(training.locator('dd')).toHaveText('Seit 2025')
   const section = page.getByRole('region', { name: 'Meine Qualifikationen' })
   await page.getByRole('link', { name: 'Zu meinen Qualifikationen' }).click()
   await expect(page).toHaveURL('/#qualifikationen')
   await expect(section.getByRole('heading', { level: 2 })).toBeInViewport()
-  await expect(section.getByRole('listitem')).toHaveCount(11)
+  await expect(section.getByRole('listitem')).toHaveCount(13)
   expect(await section.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
 
   // Keep the existing hash when scrolling down to the FAQ.
@@ -365,6 +370,10 @@ test.describe('Crawler- und Agenten-Routen', () => {
 
     expect(body).toMatch(/35,00\s*€/)
     expect(body).toMatch(/40,00\s*€/)
+    expect(body).toMatch(/Kennenlernen mit Gassirunde: 25,00\s*€/)
+    expect(body).not.toMatch(/Zahlungseingang|Terminbestätigung/)
+    expect(body).toContain(SITE_DATA.availability.detail)
+    expect(body).toContain(SITE_DATA.availability.trials)
     expect(body).not.toMatch(travelFee)
     expect(body).toContain(SITE_DATA.contact.email)
     expect(body).not.toContain('PetCareService')
@@ -472,12 +481,14 @@ test('Rechtstexte bleiben bei 320 Pixeln ohne seitliches Scrollen lesbar', async
   }
 })
 
-test('die Dezember-Auslastung endet um Mitternacht in Gevelsberg', async ({ page }) => {
-  await page.clock.install({ time: new Date('2026-12-31T23:59:30+01:00') })
+test('die Verfügbarkeit bleibt auch nach dem Jahreswechsel beim Betreuungsformular sichtbar', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date('2027-01-01T10:00:00+01:00'))
   await page.goto('/#kontakt')
-  const notice = page.getByText('Bis einschließlich Dezember ausgebucht')
-  await expect(notice).toBeVisible()
-  await page.clock.fastForward(60_000)
-  await expect(notice).toBeHidden()
+  const panel = page.locator('#contact-panel')
+  for (const text of Object.values(SITE_DATA.availability)) {
+    await expect(panel.getByText(text, { exact: false })).toBeVisible()
+  }
   await expect(page.getByRole('form', { name: 'Betreuung', exact: true })).toBeVisible()
 })
