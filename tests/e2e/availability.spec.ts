@@ -7,8 +7,9 @@ test('der Betreuungshinweis erscheint einmal pro Sitzung und lässt sich mit Esc
   const notice = page.getByRole('dialog', { name: /Hundebetreuung.*vereinzelt freie Termine/ })
   await expect(notice).toBeVisible()
   await expect(notice).toHaveAccessibleDescription(
-    /Kurzfristige Anfragen und Notfallaufnahmen sind nicht möglich.*Probetage und Probetermine.*keine Kapazitäten/,
+    'Kurzfristige Anfragen und Notfallaufnahmen sind nicht möglich.',
   )
+  await expect(notice).not.toContainText(/Probetag|Probetermin/i)
   await expect(notice.getByRole('button', { name: 'Hinweis schließen' })).toBeFocused()
   await page.keyboard.press('Tab')
   await expect(notice.getByRole('button', { name: 'Alles klar' })).toBeFocused()

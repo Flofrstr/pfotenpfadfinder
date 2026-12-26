@@ -71,13 +71,12 @@ export function AvailabilityDialog({ mascot }: AvailabilityDialogProps) {
         >
           {CARE_AVAILABILITY.headline}
         </h2>
-        <div
+        <p
           id="availability-details"
-          className="mt-3 space-y-2 text-sm leading-relaxed font-medium text-pretty text-foreground/90 sm:text-base short-landscape:text-sm"
+          className="mt-3 text-sm leading-relaxed font-medium text-pretty text-foreground/90 sm:text-base short-landscape:text-sm"
         >
-          <p>{CARE_AVAILABILITY.detail}</p>
-          <p>{CARE_AVAILABILITY.trials}</p>
-        </div>
+          {CARE_AVAILABILITY.detail}
+        </p>
         <Button type="button" size="lg" className="mt-5 min-w-36 max-sm:w-full" onClick={close}>
           Alles klar
         </Button>
