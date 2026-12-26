@@ -770,9 +770,15 @@ test('Hundemotive bleiben ohne Körnungsfilter und entsprechen den SVG-Dateien',
   await expect(muzzle).toBeVisible()
   await muzzle.evaluate((img: HTMLImageElement) => img.decode())
   await page.goto('/maulkorbberatung')
-  await expect(muzzle).toBeVisible()
-  await muzzle.evaluate((img: HTMLImageElement) => img.decode())
-  await expect(page.locator('#passform .ink-drawing')).toBeVisible()
+  await expect(muzzle).toHaveCount(2)
+  for (const image of await muzzle.all()) {
+    await image.scrollIntoViewIfNeeded()
+    await expect(image).toBeVisible()
+    await image.evaluate((img: HTMLImageElement) => img.decode())
+  }
+  const guide = page.locator('#passform .ink-drawing')
+  await expect(guide.locator('img')).toHaveAttribute('src', '/pfadfinder-maulkorb.svg')
+  await expect(guide.locator('svg text')).toHaveText(['1', '2', '3'])
   await expect(page.locator('svg :is(feTurbulence, feDisplacementMap)')).toHaveCount(0)
 })
 

@@ -1,4 +1,4 @@
-import { PantingDog } from '@/components/muzzle-dog'
+import { MuzzleDog } from '@/components/muzzle-dog'
 
 const fitPoints = [
   {
@@ -7,15 +7,15 @@ const fitPoints = [
       'Der Blick bleibt frei. Die Nasenspitze stößt vorne nicht ans Gitter und das Polster liegt auf dem Nasenrücken, ohne zu drücken.',
     x: 357,
     y: 44,
-    arrow: 'M347 73Q335 88 337 111M326 99L337 112L345 97',
+    arrow: 'M344 72Q328 87 328 115M317 101L328 115L338 100',
   },
   {
     label: 'Platz zum Hecheln',
     description:
       'Dein Hund kann das Maul zum Hecheln weit öffnen und mit dem Korb trinken. Wie viel Platz er dafür braucht, siehst du erst, wenn er hechelt.',
     x: 451,
-    y: 303,
-    arrow: 'M421 310Q390 323 369 292M369 308L368 291L384 293',
+    y: 310,
+    arrow: 'M422 320Q385 337 362 303M362 320L362 303L379 307',
   },
   {
     label: 'Halt in Bewegung',
@@ -23,45 +23,39 @@ const fitPoints = [
       'Der Korb bleibt beim Schnüffeln an seinem Platz. Dein Hund kann ihn nicht abstreifen und die Riemen scheuern nicht hinter den Ohren.',
     x: 47,
     y: 181,
-    arrow: 'M47 151Q50 112 96 111M82 100L97 111L85 124',
+    arrow: 'M47 151Q50 109 100 109M86 98L100 109L87 122',
   },
 ] as const
 
 function FitDrawing() {
   return (
-    <svg
-      shapeRendering="geometricPrecision"
-      aria-hidden="true"
-      viewBox="0 0 500 360"
-      className="ink-drawing mx-auto w-full max-w-[31rem] text-ink"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <g>
-        <PantingDog />
-        {fitPoints.map(point => (
-          <g key={point.label}>
-            <path d={point.arrow} strokeWidth="3.4" />
-            <circle className="fill-honey" cx={point.x} cy={point.y} r="23" strokeWidth="3.2" />
+    <div aria-hidden="true" className="ink-drawing relative mx-auto w-full max-w-[31rem] text-ink">
+      <MuzzleDog className="h-auto w-full" />
+      <svg
+        viewBox="0 0 500 360"
+        className="pointer-events-none absolute inset-0 size-full"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {fitPoints.map(({ label, arrow, x, y }, index) => (
+          <g key={label}>
+            <path d={arrow} strokeWidth="3.4" />
+            <circle className="fill-honey" cx={x} cy={y} r="23" strokeWidth="3.2" />
+            <text
+              className="fill-ink font-gluten text-[29px] font-extrabold"
+              textAnchor="middle"
+              stroke="none"
+              x={x}
+              y={y + 10}
+            >
+              {index + 1}
+            </text>
           </g>
         ))}
-      </g>
-      {fitPoints.map((point, index) => (
-        <text
-          key={point.label}
-          className="fill-ink font-gluten text-[29px] font-extrabold"
-          textAnchor="middle"
-          stroke="none"
-          x={point.x}
-          y={point.y + 10}
-        >
-          {index + 1}
-        </text>
-      ))}
-    </svg>
+      </svg>
+    </div>
   )
 }
 
