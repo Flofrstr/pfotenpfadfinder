@@ -32,7 +32,7 @@ ${SITE_DATA.serviceAreas.map(area => `- ${area}`).join('\n')}
 
 ## Verfügbarkeit der Hundebetreuung
 
-${availability.headline}. ${availability.detail} ${availability.trials}
+${availability.headline}. ${availability.detail}
 
 ## Leistungen und Preise
 

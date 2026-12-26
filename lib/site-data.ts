@@ -102,7 +102,6 @@ const SERVICE_AREAS = [
 export const CARE_AVAILABILITY = {
   headline: 'Nur noch vereinzelt freie Termine',
   detail: 'Kurzfristige Anfragen und Notfallaufnahmen sind nicht möglich.',
-  trials: 'Für Probetage und Probetermine habe ich derzeit keine Kapazitäten.',
 }
 
 export const FAQ_CATEGORIES = [
@@ -138,7 +137,8 @@ export const FAQ_CATEGORIES = [
           href: '/agb#paragraf-8',
           label: 'Stornofristen und Kosten je nach Betreuung (§ 8 AGB)',
         },
-        answer: `Zuerst lernen wir uns bei einer gemeinsamen Gassirunde kennen. Vor der ersten regulären Betreuung braucht dein Hund einen erfolgreichen Probetermin. Für die Urlaubsbetreuung mit Übernachtung sind ein Probetag und eine Probeübernachtung nötig. ${CARE_AVAILABILITY.trials}`,
+        answer:
+          'Zuerst lernen wir uns bei einer gemeinsamen Gassirunde kennen. Vor der ersten regulären Betreuung braucht dein Hund einen erfolgreichen Probetermin. Für die Urlaubsbetreuung mit Übernachtung sind ein Probetag und eine Probeübernachtung nötig.',
       },
       {
         question: 'Wie lange im Voraus sollte ich eine Betreuung buchen?',
@@ -171,7 +171,7 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         question: 'Kann ich dich und deinen Service vorher kennenlernen?',
-        answer: `Ja, unbedingt! Ein persönliches Kennenlernen (ca. 60 Minuten inkl. gemeinsamer Gassirunde, ${PRICING.meetAndGreet.firstDog} €) ist der erste Schritt. Dabei lernen wir uns und deinen Hund in Ruhe kennen, besprechen alle Details und schauen, ob die Chemie stimmt. Für die Hundebetreuung findet das Kennenlernen bei mir statt, damit dein Hund die Umgebung erleben kann, in der er zukünftig betreut wird. ${CARE_AVAILABILITY.trials}`,
+        answer: `Ja, unbedingt! Ein persönliches Kennenlernen (ca. 60 Minuten inkl. gemeinsamer Gassirunde, ${PRICING.meetAndGreet.firstDog} €) ist der erste Schritt. Dabei lernen wir uns und deinen Hund in Ruhe kennen, besprechen alle Details und schauen, ob die Chemie stimmt. Für die Hundebetreuung findet das Kennenlernen bei mir statt, damit dein Hund die Umgebung erleben kann, in der er zukünftig betreut wird.`,
       },
       {
         question: 'Wie sieht ein Tag bei der Tagesbetreuung aus?',

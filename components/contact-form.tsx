@@ -344,7 +344,7 @@ export function ContactForms({ initialForm, availability }: ContactFormsProps) {
               <CalendarDays aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-fern" />
               <p>
                 <strong className="mb-1 block text-fern">{availability.headline}</strong>
-                {availability.detail} {availability.trials}
+                {availability.detail}
               </p>
             </div>
           ) : (

@@ -7,10 +7,10 @@ describe('Website-Fakten', () => {
     category.items.map(item => item.answer),
   )
 
-  it('erklärt in den FAQ die Einschränkungen bei Betreuungs- und Probeterminen', () => {
+  it('erklärt in den FAQ die Verfügbarkeit und den Ablauf der Probebetreuung', () => {
     const text = answers.join(' ')
     expect(text).toContain(SITE_DATA.availability.detail)
-    expect(text).toContain(SITE_DATA.availability.trials)
+    expect(text).toContain('ein Probetag und eine Probeübernachtung')
     expect(text).not.toMatch(/kurzfristig buchen|jederzeit möglich/i)
   })
 

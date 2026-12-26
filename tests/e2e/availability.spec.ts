@@ -52,6 +52,10 @@ test('Direkteinstiege zu Kontakt und Maulkorbberatung bleiben ohne Popup', async
   await page.goto('/#kontakt')
   const panel = page.locator('#contact-panel')
   await expect(panel).toBeInViewport()
+  await expect(panel).toContainText(
+    'Kurzfristige Anfragen und Notfallaufnahmen sind nicht möglich.',
+  )
+  await expect(page.locator('main')).not.toContainText(/keine Kapazitäten/i)
   await page.locator('#kontakt').getByText('Maulkorbberatung', { exact: true }).click()
   await expect(panel).toBeHidden()
   await expect(page.getByRole('dialog')).toHaveCount(0)

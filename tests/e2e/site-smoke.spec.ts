@@ -373,7 +373,7 @@ test.describe('Crawler- und Agenten-Routen', () => {
     expect(body).toMatch(/Kennenlernen mit Gassirunde: 25,00\s*€/)
     expect(body).not.toMatch(/Zahlungseingang|Terminbestätigung/)
     expect(body).toContain(SITE_DATA.availability.detail)
-    expect(body).toContain(SITE_DATA.availability.trials)
+    expect(body).not.toMatch(/keine Kapazitäten/i)
     expect(body).not.toMatch(travelFee)
     expect(body).toContain(SITE_DATA.contact.email)
     expect(body).not.toContain('PetCareService')
