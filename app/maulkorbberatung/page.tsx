@@ -5,6 +5,7 @@ import { MuzzlePrices } from '@/components/muzzle-prices'
 import { ContactSection } from '@/components/contact-section'
 import { ArrowDown, ArrowLeft, ChevronDown } from 'lucide-react'
 import { MuzzleDog } from '@/components/muzzle-dog'
+import { ServiceIntro } from '@/components/service-intro'
 import { ScrollProgress } from '@/components/scroll-progress'
 import { SkyToggle } from '@/components/sky-toggle'
 import { Daisies, MeadowEdge } from '@/components/picnic'
@@ -69,48 +70,12 @@ export default function Maulkorbberatung() {
   return (
     <main id="main-content" tabIndex={-1} className="overflow-clip">
       <ScrollProgress />
-      <div className="container">
-        <Link
-          prefetch={false}
-          href="/#warum-ich"
-          className="my-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          Zurück zur Hundebetreuung
-        </Link>
-        <div className="mx-auto grid max-w-6xl items-center gap-y-6 pt-2 pb-10 md:grid-cols-[1.2fr_1fr] md:gap-x-16 md:pt-5 lg:py-12">
-          <div className="self-end">
-            <p className="mb-4 inline-block -rotate-3 font-note text-3xl font-bold text-berry lg:text-4xl">
-              In Gevelsberg
-            </p>
-            <h1
-              aria-label="Maulkorbberatung"
-              className="text-[clamp(2.4rem,14vw,5.8rem)] leading-[.93] font-extrabold tracking-[-.04em] md:text-[min(7.08vw,5.9rem)]"
-            >
-              Maulkorb&shy;
-              <wbr />
-              <span className="pen-mark text-fern">beratung</span>
-            </h1>
-          </div>
-          <div className="self-start">
-            <p className="copy max-w-lg">
-              Kurze Schnauze, lange Nase, schmaler Kopf, breite Backen. Jeder Hund sieht anders aus.
-              Und das macht die Suche nach einem passenden Maulkorb manchmal ganz schön knifflig.
-            </p>
-            <p className="copy mt-4 max-w-lg">
-              Gemeinsam schauen wir, welcher Korb zu deinem Hund passt. Du kannst bei mir einen
-              neuen Maulkorb kaufen oder euren vorhandenen Korb individuell anpassen lassen.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
-              <a href="#preise" className="text-link">
-                Zur Preisliste <ArrowDown className="size-4" aria-hidden="true" />
-              </a>
-              <a href="#passform" className="text-link">
-                Zur Passform <ArrowDown className="size-4" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-          <div className="relative row-start-2 mx-auto aspect-[1.04] w-[76%] max-w-[17rem] md:col-start-2 md:row-span-2 md:row-start-1 md:w-full md:max-w-[25rem]">
+      <ServiceIntro
+        title="Maulkorb"
+        accent="beratung"
+        artworkFirst
+        artwork={
+          <>
             <svg
               viewBox="0 0 420 410"
               className="absolute inset-0 w-full -rotate-6 fill-petal"
@@ -121,9 +86,26 @@ export default function Maulkorbberatung() {
             <MuzzleDog className="absolute top-[10%] -left-[3%] w-[112%]" />
             <SkyToggle className="-top-[5%] right-0 w-[25%] rotate-6" />
             <Daisies className="picnic-flowers absolute bottom-[13%] -left-[10%] w-[22%]" />
-          </div>
+          </>
+        }
+      >
+        <p className="copy max-w-lg">
+          Kurze Schnauze, lange Nase, schmaler Kopf, breite Backen. Jeder Hund sieht anders aus. Und
+          das macht die Suche nach einem passenden Maulkorb manchmal ganz schön knifflig.
+        </p>
+        <p className="copy mt-4 max-w-lg">
+          Gemeinsam schauen wir, welcher Korb zu deinem Hund passt. Du kannst bei mir einen neuen
+          Maulkorb kaufen oder euren vorhandenen Korb individuell anpassen lassen.
+        </p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
+          <a href="#preise" className="text-link">
+            Zur Preisliste <ArrowDown className="size-4" aria-hidden="true" />
+          </a>
+          <a href="#passform" className="text-link">
+            Zur Passform <ArrowDown className="size-4" aria-hidden="true" />
+          </a>
         </div>
-      </div>
+      </ServiceIntro>
       <MeadowEdge />
       <MuzzlePrices />
       <MuzzleFitGuide />

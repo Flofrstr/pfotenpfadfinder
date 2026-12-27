@@ -1,3 +1,5 @@
+import { navigationFor } from '@/lib/navigation'
+
 export const variants = [
   { id: '0', name: 'Collage' },
   { id: '1', name: 'Michelle' },
@@ -10,7 +12,12 @@ export function isDraft(path: string) {
 }
 
 export function previewLink(path: string, href: string) {
-  if (path === '/maulkorbberatung' && ['/#preise', '/#faq', '/#kontakt'].includes(href))
-    return path + href.slice(1)
-  return isDraft(path) && href.startsWith('/#') ? path + href.slice(1) : href
+  if (!href.startsWith('/#')) return href
+  if (isDraft(path)) return path + href.slice(1)
+  if (path !== '/hundebetreuung' && path !== '/maulkorbberatung') return href
+
+  const id = href.slice(2)
+  if (id === 'angebot') return href
+  const local = id === 'kontakt' || navigationFor(path).some(item => item.id === id)
+  return local ? path + href.slice(1) : href
 }

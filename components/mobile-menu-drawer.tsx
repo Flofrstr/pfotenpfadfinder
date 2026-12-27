@@ -4,16 +4,22 @@ import { Monitor, Moon, Sun, X } from 'lucide-react'
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { SiteLink } from '@/components/site-link'
 import { useTheme } from '@/components/theme-provider'
-import { NAVIGATION } from '@/lib/navigation'
 
 interface MobileMenuDrawerProps {
+  navigation: { id: string; label: string }[]
   keyboard: boolean
   onClose: () => void
   logo: ReactNode
   dog: ReactNode
 }
 
-export default function MobileMenuDrawer({ keyboard, onClose, logo, dog }: MobileMenuDrawerProps) {
+export default function MobileMenuDrawer({
+  keyboard,
+  onClose,
+  logo,
+  dog,
+  navigation,
+}: MobileMenuDrawerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const { setTheme, theme } = useTheme()
   const close = () => dialogRef.current?.close()
@@ -61,10 +67,10 @@ export default function MobileMenuDrawer({ keyboard, onClose, logo, dog }: Mobil
             aria-label="Mobile Hauptnavigation"
             className="my-auto grid shrink-0 gap-2 pb-6 short-landscape:grid-cols-2 [@media(max-height:41rem)]:gap-y-0 [@media(max-height:41rem)]:pb-2"
           >
-            {[...NAVIGATION, { href: '/#kontakt', label: 'Kontakt' }].map(item => (
+            {[...navigation, { id: 'kontakt', label: 'Kontakt' }].map(item => (
               <SiteLink
-                key={item.href}
-                href={item.href}
+                key={item.id}
+                href={'/#' + item.id}
                 className="grid min-h-11 w-full place-items-center py-2 text-center font-gluten text-[min(7.5vw,1.875rem)] leading-[1.2] font-bold wrap-anywhere transition-colors hover:text-primary short-landscape:text-[min(3.9vw,1.6rem)] [@media(max-height:41rem)]:py-1"
                 onClick={close}
               >

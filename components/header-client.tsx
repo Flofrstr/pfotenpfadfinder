@@ -4,14 +4,14 @@ import dynamic from 'next/dynamic'
 import { SiteLink } from '@/components/site-link'
 import MobileMenuDrawer from '@/components/mobile-menu-drawer'
 import { useGreeting } from '@/components/scout-greeting'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { Menu, X, Mail } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { HeaderThemeSwitch } from '@/components/mode-toggle'
 import { Button } from '@/components/ui/button'
-import { isDraft } from '@/lib/hero-variants'
-import { NAVIGATION } from '@/lib/navigation'
+import { isDraft, previewLink } from '@/lib/hero-variants'
+import { navigationFor } from '@/lib/navigation'
 
 const PreviewSwitch = dynamic(() =>
   import('@/components/preview-switch').then(module => module.PreviewSwitch),
@@ -78,15 +78,28 @@ export function HeaderClient({ children, menuDog }: HeaderClientProps) {
   const [active, setActive] = useState('hero')
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
+  const router = useRouter()
+  const navigation = navigationFor(pathname)
   const greeting = useGreeting()
+
+  // Old bookmarks carry a fragment, which is never sent to the server.
+  useEffect(() => {
+    if (pathname !== '/' && !isDraft(pathname)) return undefined
+    const redirect = () => {
+      const { hash, search } = window.location
+      if (['#preise', '#warum-ich', '#faq'].includes(hash))
+        router.replace('/hundebetreuung' + search + hash)
+    }
+    redirect()
+    window.addEventListener('hashchange', redirect)
+    return () => window.removeEventListener('hashchange', redirect)
+  }, [pathname, router])
+
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 64rem)')
-    const sections =
-      pathname === '/' || isDraft(pathname)
-        ? ['about', 'einblicke', 'warum-ich', 'preise', 'faq', 'kontakt']
-        : pathname === '/maulkorbberatung'
-          ? ['preise', 'faq', 'kontakt']
-          : []
+    const sections = [...navigation.map(item => item.id), 'kontakt'].filter(
+      id => previewLink(pathname, '/#' + id) === pathname + '#' + id,
+    )
     let frame = 0
     const update = () => {
       frame = 0
@@ -110,7 +123,7 @@ export function HeaderClient({ children, menuDog }: HeaderClientProps) {
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
     }
-  }, [pathname])
+  }, [pathname, navigation])
 
   return (
     <>
@@ -132,17 +145,11 @@ export function HeaderClient({ children, menuDog }: HeaderClientProps) {
             aria-label="Hauptnavigation"
             className="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-[min(1.9vw,2rem)]"
           >
-            {NAVIGATION.map(item => (
+            {navigation.map(item => (
               <SiteLink
-                key={item.href}
-                href={item.href}
-                aria-current={
-                  pathname === item.href
-                    ? 'page'
-                    : item.href === '/#' + active
-                      ? 'location'
-                      : undefined
-                }
+                key={item.id}
+                href={'/#' + item.id}
+                aria-current={item.id === active ? 'location' : undefined}
                 className="group relative py-3 text-sm font-semibold transition-colors hover:text-accent xl:text-[.94rem]"
               >
                 {item.label}
@@ -150,7 +157,7 @@ export function HeaderClient({ children, menuDog }: HeaderClientProps) {
                   viewBox="0 0 64 9"
                   preserveAspectRatio="none"
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-1 h-2 w-full origin-left scale-x-0 fill-blush transition-transform duration-200 ease-out group-hover:scale-x-100 group-aria-[current=location]:scale-x-100 group-aria-[current=page]:scale-x-100"
+                  className="absolute inset-x-0 bottom-1 h-2 w-full origin-left scale-x-0 fill-blush transition-transform duration-200 ease-out group-hover:scale-x-100 group-aria-[current=location]:scale-x-100"
                 >
                   <path d="M1 6Q25-2 61 3Q67 5 60 6Q30 4 2 9Z" />
                 </svg>
@@ -186,6 +193,7 @@ export function HeaderClient({ children, menuDog }: HeaderClientProps) {
       </header>
       {menu && (
         <MobileMenuDrawer
+          navigation={navigation}
           keyboard={menu === 'keyboard'}
           onClose={() => setMenu(null)}
           logo={children}

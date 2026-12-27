@@ -18,6 +18,11 @@ test('alle Einstiege sind aus der Vorschauleiste und über Direktlinks erreichba
       'Mit Herz und Pfote an der Seite deines Lieblings',
     )
     await expect(page.locator('#hero')).toContainText('Professionelle Hundebetreuung in Gevelsberg')
+    await expect(page.locator('#hero a[href="#angebot"]')).toHaveText('Zum Angebot')
+    await expect(page.locator('header a[href$="#angebot"]')).toHaveAttribute(
+      'href',
+      '/entwurf/' + id + '#angebot',
+    )
     if (id === '2') {
       await expect(page.locator('#hero .panorama-photo img')).toHaveCount(2)
       await expect(page.locator('video, [data-plane]')).toHaveCount(0)
@@ -185,7 +190,7 @@ test('das Foto bleibt bei Mausbewegungen still und lädt weder Film noch Zeichnu
 })
 
 test('die Hunde am Rand der Preistabelle folgen der Auswahl', async ({ page }) => {
-  await page.goto('/#preise')
+  await page.goto('/hundebetreuung#preise')
   const tableDogs = page.locator('#preise .ink-drawing')
   for (const count of [1, 3, 2, 1]) {
     await page

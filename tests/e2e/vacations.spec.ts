@@ -19,6 +19,10 @@ test('Die Urlaubszeiten stehen vor beiden Formularen und enden um Mitternacht in
   await expect(periods).toHaveCount(2)
   await expect(periods.first()).toHaveText('17. bis 31. Juli 2027')
 
+  await page.goto('/hundebetreuung#kontakt')
+  await expect(periods).toHaveCount(2)
+  await expect(page.getByRole('form', { name: 'Betreuung', exact: true })).toBeVisible()
+
   await page.clock.setSystemTime(new Date('2028-01-02T23:59:30+01:00'))
   await page.goto('/maulkorbberatung#kontakt')
   await expect(periods).toHaveText(['18. Dezember 2027 bis 2. Januar 2028'])
@@ -34,7 +38,7 @@ test('Der Preisrechner warnt bei Überschneidungen und bietet die Anfrage erst w
 }) => {
   await page.clock.setFixedTime(new Date('2027-03-01T12:00:00+01:00'))
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+  await page.goto('/hundebetreuung#preise')
   await page.getByRole('button', { name: 'Gesamtpreis berechnen' }).click()
   const calculator = page.getByRole('region', { name: 'Preisrechner', exact: true })
   const request = calculator.getByRole('link', { name: 'Verfügbarkeit anfragen' })

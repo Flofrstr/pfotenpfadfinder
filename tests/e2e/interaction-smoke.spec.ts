@@ -39,24 +39,27 @@ test('auf schmalen Displays hat der Menübutton Platz neben dem Schriftzug', asy
   expect(rightEdge).toBeLessThan(leftEdge)
 })
 
-test('Maulkorbberatung passt auch im kleinsten Menü vollständig in eine Zeile', async ({
+test('Die Menüpunkte passen auch auf den kleinsten Displays jeweils in eine Zeile', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 568 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).click()
-  const link = page.getByRole('dialog').getByRole('link', { name: 'Maulkorbberatung' })
-  await expect(link).toBeVisible()
+  const nav = page.getByRole('navigation', { name: 'Mobile Hauptnavigation' })
+  await expect(nav.getByRole('link', { name: 'Angebot', exact: true })).toBeVisible()
+  await expect(nav.getByRole('link', { name: 'Maulkorbberatung' })).toHaveCount(0)
   await page.evaluate(() => document.fonts.ready)
-  expect(
-    await link.evaluate(element => {
-      const text = document.createRange()
-      text.selectNodeContents(element)
-      const bounds = text.getBoundingClientRect()
-      return text.getClientRects().length === 1 && bounds.left >= 0 && bounds.right <= innerWidth
-    }),
-  ).toBe(true)
+  for (const link of await nav.getByRole('link').all()) {
+    expect(
+      await link.evaluate(element => {
+        const text = document.createRange()
+        text.selectNodeContents(element)
+        const bounds = text.getBoundingClientRect()
+        return text.getClientRects().length === 1 && bounds.left >= 0 && bounds.right <= innerWidth
+      }),
+    ).toBe(true)
+  }
 })
 
 test('das mobile Menü ist per Tastatur ein vollständiger Dialog', async ({ page }) => {
@@ -131,9 +134,9 @@ test('das Design-Menü startet bei jedem Laden im Systemmodus und reagiert auf �
   await expect(system).toBeChecked()
 })
 
-test('Preisübersicht, Rechner und Carousel sind verständlich bedienbar', async ({ page }) => {
+test('Preisübersicht und Rechner sind verständlich bedienbar', async ({ page }) => {
   const assertNoBrowserErrors = monitorBrowserErrors(page)
-  await page.goto('/', { waitUntil: 'load' })
+  await page.goto('/hundebetreuung', { waitUntil: 'load' })
 
   const prices = page.locator('section#preise')
   await expect(prices.getByRole('tablist')).toHaveCount(0)
@@ -181,6 +184,12 @@ test('Preisübersicht, Rechner und Carousel sind verständlich bedienbar', async
   await expect(careCard.locator('data')).toHaveText(['85', '100'])
   await expect(trialCard.locator('data')).toHaveText(['25', '65', '75'])
 
+  assertNoBrowserErrors()
+})
+
+test('Die Startseite bietet beide Steuerelemente für die Kundenstimmen', async ({ page }) => {
+  const assertNoBrowserErrors = monitorBrowserErrors(page)
+  await page.goto('/#stimmen')
   await expect(page.getByRole('button', { name: 'Vorheriges Testimonial' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Nächstes Testimonial' })).toBeVisible()
   assertNoBrowserErrors()
@@ -189,7 +198,7 @@ test('Preisübersicht, Rechner und Carousel sind verständlich bedienbar', async
 test('mobil bleibt die Hundeauswahl beim Preisvergleich in Reichweite', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+  await page.goto('/hundebetreuung')
   const prices = page.locator('section#preise')
   for (const name of ['Hundebetreuung', 'Kennenlernen']) {
     await expect(prices.getByRole('region', { name, exact: true })).toBeVisible()
@@ -231,7 +240,7 @@ test('mobil bleibt die Hundeauswahl beim Preisvergleich in Reichweite', async ({
       expect(await trial.evaluate(el => el.getBoundingClientRect().top)).toBeCloseTo(top, 0)
     }
   }
-  await page.locator('#stimmen').evaluate(el => el.scrollIntoView({ behavior: 'instant' }))
+  await page.locator('#faq').evaluate(el => el.scrollIntoView({ behavior: 'instant' }))
   await expect(one).not.toBeInViewport()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })

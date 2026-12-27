@@ -10,6 +10,11 @@ const cards = {
     path: '',
     alt: 'Pfotenpfadfinder – Hundebetreuung und Maulkorbberatung in Gevelsberg und Umgebung',
   },
+  care: {
+    version: '20261227-1',
+    path: '/hundebetreuung',
+    alt: 'Hundebetreuung für den Tag oder über Nacht – Pfotenpfadfinder in Gevelsberg',
+  },
   muzzle: {
     version: '20261227-1',
     path: '/maulkorbberatung',

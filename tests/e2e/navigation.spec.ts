@@ -21,9 +21,54 @@ for (const mobile of [false, true]) {
       reducedMotion: 'reduce',
     })
 
+    test('Das Angebot führt zu beiden Leistungen und zurück zur Auswahl', async ({ page }) => {
+      await page.goto('/')
+      await page.evaluate(() => document.fonts.ready)
+      const offer = page.locator('section#angebot')
+      const title = offer.getByRole('heading', { name: 'Angebot', level: 2, exact: true })
+      await expect(page.locator('main :is(#warum-ich, #preise, #faq)')).toHaveCount(0)
+      await expect(
+        page.locator('script[type="application/ld+json"]').filter({ hasText: 'FAQPage' }),
+      ).toHaveCount(0)
+      await expect(page.locator('header a[href="/maulkorbberatung"]')).toHaveCount(0)
+      await page.locator('#hero').getByRole('link', { name: 'Zum Angebot' }).click()
+      await expect(page).toHaveURL('/#angebot')
+      await expect(title).toBeInViewport()
+      await expect(offer.getByRole('link')).toHaveCount(2)
+      await expect(offer).not.toContainText('€')
+      for (const [path, name] of [
+        ['/hundebetreuung', 'Hundebetreuung'],
+        ['/maulkorbberatung', 'Maulkorbberatung'],
+      ] as const) {
+        const link = offer.locator('a[href="' + path + '"]')
+        await expect(link).toBeVisible()
+        if (mobile) await link.tap()
+        else await link.press('Enter')
+        await expect(page).toHaveURL(path)
+        await expect(page.getByRole('heading', { level: 1, name, exact: true })).toBeVisible()
+        if (path === '/hundebetreuung') {
+          await page.getByRole('link', { name: 'Preise & Preisrechner' }).click()
+          await expect(page).toHaveURL('/hundebetreuung#preise')
+          await expect(page.locator('#preise')).toBeInViewport()
+        }
+        await expect(page.locator('#preise')).toBeVisible()
+        await expect(page.locator('#faq')).toBeVisible()
+        await expect(page.locator('#kontakt')).toBeVisible()
+        await expect
+          .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+          .toBe(page.viewportSize()?.width)
+        const back = page.getByRole('link', { name: 'Zurück zum Angebot', exact: true })
+        await expect(back).toHaveAttribute('href', '/#angebot')
+        await back.click()
+        await expect(page).toHaveURL('/#angebot')
+        await expect(title).toBeInViewport()
+      }
+    })
+
     for (const [path, ids] of [
-      ['/', ['about', 'einblicke', 'warum-ich', 'preise', 'faq', 'kontakt', 'hero']],
-      ['/maulkorbberatung', ['preise', 'faq', 'kontakt']],
+      ['/', ['angebot', 'about', 'einblicke', 'stimmen', 'kontakt', 'hero']],
+      ['/hundebetreuung', ['warum-ich', 'preise', 'faq', 'kontakt']],
+      ['/maulkorbberatung', ['preise', 'passform', 'faq', 'kontakt']],
     ] as const) {
       test(`Wiederholte Ankersprünge auf ${path} behalten Formular und Seite`, async ({ page }) => {
         await page.goto(path)
@@ -60,6 +105,27 @@ for (const mobile of [false, true]) {
     }
   })
 }
+
+test('Der bisherige Direktlink zu den Preisen führt zur Preisübersicht der Betreuung', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#preise')
+  await expect(page).toHaveURL('/hundebetreuung#preise')
+  await expect(page.locator('#preise')).toBeInViewport()
+  await expect(page.getByRole('button', { name: 'Gesamtpreis berechnen' })).toBeVisible()
+})
+
+test('Alte Betreuungslinks behalten Suchparameter und führen zum jeweiligen Abschnitt', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const id of ['warum-ich', 'faq']) {
+    await page.goto('/?quelle=test#' + id)
+    await expect(page).toHaveURL('/hundebetreuung?quelle=test#' + id)
+    await expectSectionAtTop(page, id)
+  }
+})
 
 test('Kontakt in Kopf- und Fußzeile behält Suchparameter und den Verlauf', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })

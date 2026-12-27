@@ -11,6 +11,12 @@ const designs = {
     size: 60,
     tint: 'grass',
   },
+  care: {
+    heading: 'Hunde-\nbetreuung',
+    description: 'Für den Tag oder über Nacht',
+    size: 86,
+    tint: 'ivory',
+  },
   muzzle: {
     heading: 'Maulkorb-\nberatung',
     description: `Individuelle Beratung ab ${MUZZLE_PRICING.consultation} €`,
@@ -42,6 +48,7 @@ const svg = (data: Buffer) => 'data:image/svg+xml;base64,' + data.toString('base
 async function illustration(card: SocialCard, logo: string) {
   switch (card) {
     case 'home':
+    case 'care':
       return {
         src: svg(await readFile(join(process.cwd(), 'public/pfadfinder-rudel.svg'))),
         width: 540,
@@ -70,6 +77,7 @@ async function illustration(card: SocialCard, logo: string) {
 
 export async function createSocialImage(card: SocialCard) {
   const { heading, description, size, tint } = designs[card]
+  const showsPack = card === 'home' || card === 'care'
   // ImageResponse needs a static font. Montserrat SemiBold is the 600 instance of montserrat.woff2.
   const [mark, headingFont, bodyFont, css] = await Promise.all([
     readFile(join(process.cwd(), 'public/pfadfinder.svg')),
@@ -145,7 +153,7 @@ export async function createSocialImage(card: SocialCard) {
             <circle cx="33" cy="27" r="7" fill={honey} />
             <circle cx="85" cy="46" r="5.6" fill={honey} />
           </g>
-          {card === 'home' && (
+          {showsPack && (
             <g>
               <path
                 d="M1142 52C1095 135 994 90 1015 61C1033 33 1077 102 988 109Q934 113 901 137"
@@ -258,7 +266,7 @@ export async function createSocialImage(card: SocialCard) {
         height={art.height}
         style={{
           position: 'absolute',
-          left: (card === 'home' ? 904 : 894) - art.width / 2,
+          left: (showsPack ? 904 : 894) - art.width / 2,
           top: art.top,
           ...(card === 'imprint'
             ? {

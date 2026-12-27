@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { SITE_DATA } from '@/lib/site-data'
 
-const LAST_SIGNIFICANT_UPDATE = '2026-12-19'
+const OFFER_UPDATE = '2026-12-27'
 
 const HOME_IMAGE_PATHS = [
   '/album/links.jpeg',
@@ -23,20 +23,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: SITE_DATA.url,
-      lastModified: LAST_SIGNIFICANT_UPDATE,
+      lastModified: OFFER_UPDATE,
       images: HOME_IMAGE_PATHS.map(path => new URL(path, SITE_DATA.url).href),
     },
     {
+      url: `${SITE_DATA.url}/hundebetreuung`,
+      lastModified: OFFER_UPDATE,
+      images: [`${SITE_DATA.url}/pfoten/sofa.webp`, `${SITE_DATA.url}/pfoten/urlaub.webp`],
+    },
+    {
       url: `${SITE_DATA.url}/maulkorbberatung`,
-      lastModified: LAST_SIGNIFICANT_UPDATE,
+      lastModified: '2026-12-19',
     },
     {
       url: `${SITE_DATA.url}/impressum`,
-      lastModified: LAST_SIGNIFICANT_UPDATE,
+      lastModified: '2026-12-19',
     },
     {
       url: `${SITE_DATA.url}/datenschutz`,
-      lastModified: LAST_SIGNIFICANT_UPDATE,
+      lastModified: '2026-12-19',
     },
     { url: `${SITE_DATA.url}/agb`, lastModified: '2026-12-20' },
   ]

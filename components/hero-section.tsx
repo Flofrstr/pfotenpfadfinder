@@ -36,8 +36,8 @@ export function HeroSection() {
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[.77rem] max-[365px]:gap-x-3 max-[365px]:text-[.7rem] sm:gap-x-6 sm:text-sm md:mt-8 lg:gap-x-8 lg:text-[.95rem]">
           <CollageFilm />
           <div className="flex items-center justify-center gap-6">
-            <a href="#preise" className="text-link">
-              Unsere Services <ArrowDown className="size-4" aria-hidden="true" />
+            <a href="#angebot" className="text-link">
+              Zum Angebot <ArrowDown className="size-4" aria-hidden="true" />
             </a>
             <a
               href="#kontakt"

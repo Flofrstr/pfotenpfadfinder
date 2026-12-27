@@ -5,7 +5,7 @@ test('Kalender hat einen Tabstopp und funktioniert per Tastatur über den Monats
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.clock.setFixedTime(new Date('2026-10-30T12:00:00Z'))
-  await page.goto('/#preise')
+  await page.goto('/hundebetreuung#preise')
   await page.getByRole('button', { name: 'Gesamtpreis berechnen' }).press('Enter')
   const calendar = page.getByRole('region', { name: 'Zeitraum für die Preisberechnung' })
   const day = (label: RegExp) => calendar.getByRole('button', { name: label })
@@ -33,7 +33,7 @@ for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.clock.setFixedTime(new Date('2026-10-02T10:00:00+02:00'))
-    await page.goto('/')
+    await page.goto('/hundebetreuung')
 
     const start = page.getByRole('button', { name: 'Gesamtpreis berechnen' })
     await start.focus()

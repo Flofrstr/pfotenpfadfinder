@@ -11,19 +11,27 @@ test('Jede der 20 Zeichnungen lädt erst beim Öffnen ihr eigenes Foto statt ein
     if (url.pathname.startsWith('/album/portraits/')) originals.push(url.pathname)
   })
   const seen = new Set<string>()
-  for (const path of ['/', '/maulkorbberatung']) {
+  for (const [path, count] of [
+    ['/', 15],
+    ['/hundebetreuung', 9],
+    ['/maulkorbberatung', 2],
+  ] as const) {
     originals.length = 0
     await page.goto(path)
     if (path === '/') {
+      await expect(page.locator('#angebot [data-dog]')).toHaveCount(4)
+      await expect(page.locator('#angebot [data-dog="rauchhaar"]')).toBeVisible()
+      await expect(page.locator('#about [data-dog]')).toHaveAttribute('data-dog', 'langhaar')
+      await expect(page.locator('#einblicke [data-dog="cane-corso"]')).toBeVisible()
+    } else if (path === '/hundebetreuung') {
       await page.getByRole('button', { name: '3 Hunde auswählen' }).click()
       await expect(page.locator('#preise [data-dog]')).toHaveCount(2)
-      await expect(page.locator('#about [data-dog]')).toHaveAttribute('data-dog', 'langhaar')
       await expect(page.locator('#faq [data-dog="rauchhaar"]')).toBeVisible()
-      await expect(page.locator('#einblicke [data-dog="cane-corso"]')).toBeVisible()
+      await expect(page.locator('main [data-dog="schlappohren"]')).toBeVisible()
     }
     const modal = page.getByRole('dialog', { name: 'Foto und Zeichnung' })
     const buttons = page.locator('main [data-dog]')
-    await expect(buttons).toHaveCount(path === '/' ? 18 : 2)
+    await expect(buttons).toHaveCount(count)
     expect(originals).toEqual([])
     for (const button of await buttons.all()) {
       const id = await button.getAttribute('data-dog')
@@ -68,7 +76,7 @@ test('Jede der 20 Zeichnungen lädt erst beim Öffnen ihr eigenes Foto statt ein
 test('Mit Tastatur, Wischen und Schließen zurück zur gewählten Zeichnung', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 })
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
-  await page.goto('/#faq')
+  await page.goto('/#angebot')
   const dog = page.getByRole('button', { name: /Australian Shepherd – Originalfoto/ })
   await dog.press('Enter')
   const modal = page.getByRole('dialog', { name: 'Foto und Zeichnung' })

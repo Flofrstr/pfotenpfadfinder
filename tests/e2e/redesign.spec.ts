@@ -263,7 +263,7 @@ test('in der lokalen Vorschau verlässt keine Nachricht das Formular', async ({ 
   await send.click()
   await expect(form.getByRole('status')).toContainText('Lokale Vorschau')
   await expect(form.getByLabel('Nachricht', { exact: true })).toHaveValue('Vorschau')
-  await expect(page.locator('#faq')).not.toContainText('Noch Fragen?')
+  await expect(page.locator('#faq')).toHaveCount(0)
   await expect(page.getByRole('form', { name: 'Betreuung', exact: true })).toBeVisible()
   await expect(form.getByLabel(/Betreuungszeitraum/)).toBeVisible()
   await page.getByRole('radio', { name: 'Betreuung', exact: true }).press('ArrowRight')
@@ -434,12 +434,7 @@ test('die wichtigsten Buttons behalten gemeinsame Ecken und Abstände ohne Schla
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
-  const actions = page.locator(
-    'header .header-contact, .panorama-links a, #preise [data-slot="button"]:not([aria-pressed]), #kontakt button[type="submit"]:visible',
-  )
-  await expect(actions).toHaveCount(5)
-  for (const [width, height] of [
+  const screens = [
     [320, 640],
     [390, 844],
     [480, 820],
@@ -448,33 +443,43 @@ test('die wichtigsten Buttons behalten gemeinsame Ecken und Abstände ohne Schla
     [820, 390],
     [1024, 768],
     [1440, 900],
-  ]) {
-    await page.setViewportSize({ width, height })
-    const sizes = await actions.evaluateAll(nodes =>
-      nodes
-        .filter(el => el.clientHeight)
-        .map(el => {
-          const style = getComputedStyle(el)
-          return {
-            radius: style.borderRadius,
-            shadow: style.boxShadow,
-            height: el.getBoundingClientRect().height,
-            overflow: el.scrollWidth > el.clientWidth + 1,
-          }
-        }),
+  ] as const
+  for (const path of ['/', '/hundebetreuung']) {
+    await page.goto(path)
+    const actions = page.locator(
+      'header .header-contact, .panorama-links a, #preise [data-slot="button"]:not([aria-pressed]), #kontakt button[type="submit"]:visible',
     )
-    expect(sizes.length).toBeGreaterThanOrEqual(4)
-    for (const style of sizes) {
-      expect(style, 'Button bei ' + width + 'px').toMatchObject({
-        radius: '8px',
-        shadow: 'none',
-        overflow: false,
-      })
-      expect(style.height).toBeGreaterThanOrEqual(44)
+    const count = path === '/' ? 4 : 3
+    await expect(actions).toHaveCount(count)
+    for (const [width, height] of screens) {
+      await page.setViewportSize({ width, height })
+      const sizes = await actions.evaluateAll(nodes =>
+        nodes
+          .filter(el => el.clientHeight)
+          .map(el => {
+            const style = getComputedStyle(el)
+            return {
+              radius: style.borderRadius,
+              shadow: style.boxShadow,
+              height: el.getBoundingClientRect().height,
+              overflow: el.scrollWidth > el.clientWidth + 1,
+            }
+          }),
+      )
+      expect(sizes.length).toBeGreaterThanOrEqual(count - 1)
+      for (const style of sizes) {
+        expect(style, 'Button bei ' + width + 'px').toMatchObject({
+          radius: '8px',
+          shadow: 'none',
+          overflow: false,
+        })
+        expect(style.height).toBeGreaterThanOrEqual(44)
+      }
+      if (path === '/')
+        expect((await page.locator('.panorama-links a').first().boundingBox())?.height).toBe(
+          (await page.locator('.panorama-links a').last().boundingBox())?.height,
+        )
     }
-    expect((await page.locator('.panorama-links a').first().boundingBox())?.height).toBe(
-      (await page.locator('.panorama-links a').last().boundingBox())?.height,
-    )
   }
   await page.goto('/maulkorbberatung')
   const appointment = page.getByRole('link', { name: 'Termin anfragen', exact: true })
@@ -482,25 +487,27 @@ test('die wichtigsten Buttons behalten gemeinsame Ecken und Abstände ohne Schla
   await expect(appointment).toHaveCSS('box-shadow', 'none')
 })
 
-test('Startseite und Überschriften passen auf kleine Handys, Tablets und große Bildschirme', async ({
+test('Startseite und Hundebetreuung passen auf kleine Handys, Tablets und große Bildschirme', async ({
   page,
 }) => {
-  await page.goto('/')
-  await page.evaluate(() => document.fonts.ready)
-  for (const width of [320, 360, 375, 390, 640, 768, 820, 1024, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 820 })
-    await page.evaluate(
-      () =>
-        new Promise<void>(resolve =>
-          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-        ),
-    )
-    const overflowing = await page.evaluate(() =>
-      [document.documentElement, ...document.querySelectorAll('h1,h2,h3')]
-        .filter(e => e.scrollWidth > e.clientWidth + 1)
-        .map(e => e.id || e.tagName),
-    )
-    expect(overflowing, 'Ansicht bei ' + width + 'px').toEqual([])
+  for (const path of ['/', '/hundebetreuung']) {
+    await page.goto(path)
+    await page.evaluate(() => document.fonts.ready)
+    for (const width of [320, 360, 375, 390, 640, 768, 820, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 820 })
+      await page.evaluate(
+        () =>
+          new Promise<void>(resolve =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      )
+      const overflowing = await page.evaluate(() =>
+        [document.documentElement, ...document.querySelectorAll('h1,h2,h3')]
+          .filter(e => e.scrollWidth > e.clientWidth + 1)
+          .map(e => e.id || e.tagName),
+      )
+      expect(overflowing, path + ' bei ' + width + 'px').toEqual([])
+    }
   }
 })
 
@@ -584,11 +591,18 @@ test('die persönliche Geschichte bleibt erhalten und der frühere Gassi-Service
   await expect(about).toContainText(
     'Mein großer Traum ist es, eines Tages eine eigene Hundetagesstätte zu eröffnen',
   )
-  for (const path of ['/', '/maulkorbberatung', '/impressum', '/datenschutz', '/llms.txt']) {
+  for (const path of [
+    '/',
+    '/hundebetreuung',
+    '/maulkorbberatung',
+    '/impressum',
+    '/datenschutz',
+    '/llms.txt',
+  ]) {
     const response = await request.get(path)
     expect(await response.text()).not.toMatch(/Gassi-Service|Gassi gehen|walk-prices/i)
   }
-  await page.getByRole('link', { name: 'Maulkorbberatung', exact: true }).click()
+  await page.locator('#angebot a[href="/maulkorbberatung"]').click()
   await expect(page).toHaveURL(/\/maulkorbberatung$/)
   await expect(
     page.getByRole('heading', { level: 1, name: 'Maulkorbberatung', exact: true }),
@@ -604,9 +618,12 @@ test('Maulkorbberatung zeigt das aktuelle Angebot und die einzelnen Preise', asy
 }) => {
   await page.goto('/')
   await expect(page.getByRole('button', { name: 'Theme wechseln' })).toBeEnabled()
-  const service = page.getByRole('region', { name: 'Maulkorbberatung' })
-  await expect(service).toContainText('Individuelle Beratung ab 35 €')
-  await service.getByRole('link', { name: 'Zur Beratung und Preisliste' }).click()
+  const service = page.getByRole('region', { name: 'Angebot', exact: true })
+  await expect(
+    service.getByRole('heading', { name: 'Maulkorbberatung', exact: true }),
+  ).toBeVisible()
+  await expect(service).not.toContainText('€')
+  await service.getByRole('link', { name: /Maulkorbberatung/ }).click()
   await expect(page).toHaveURL(/\/maulkorbberatung$/)
   // Next can briefly retain the previous head during client-side navigation.
   await expect
@@ -647,7 +664,7 @@ test('Maulkorbberatung zeigt das aktuelle Angebot und die einzelnen Preise', asy
     '#kontakt',
   )
   await expect(prices.locator('a[href^="tel:"]')).toHaveCount(1)
-  for (const path of ['/', '/maulkorbberatung', '/llms.txt']) {
+  for (const path of ['/', '/hundebetreuung', '/maulkorbberatung', '/llms.txt']) {
     const res = await request.get(path)
     expect(res.ok()).toBe(true)
     expect(await res.text()).not.toMatch(/In Planung|plant eine Maulkorbberatung|Was ich vorhabe/i)
@@ -702,7 +719,7 @@ test('die Pfotenspur folgt der Scrollposition und lässt den Inhalt bedienbar', 
       .evaluateAll(
         nodes => nodes.filter(n => Number.parseFloat(getComputedStyle(n).opacity) > 0.15).length,
       )
-  for (const path of ['/', '/maulkorbberatung']) {
+  for (const path of ['/', '/hundebetreuung', '/maulkorbberatung']) {
     await page.goto(path)
     await expect(trail).toBeVisible()
     await expect(trail).toHaveAttribute('aria-hidden', 'true')
@@ -850,10 +867,7 @@ test('Sonne und Mond wechseln das Farbschema auf beiden Seiten auch per Tastatur
   await dog.hover()
   expect(await dog.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0)
 
-  await page
-    .getByRole('banner')
-    .getByRole('link', { name: 'Maulkorbberatung', exact: true })
-    .click()
+  await page.locator('#angebot a[href="/maulkorbberatung"]').click()
   await expect(page).toHaveURL('/maulkorbberatung')
   await moon.click()
   await expect(sun).toBeEnabled()
@@ -932,7 +946,7 @@ test('der Schalter im Header folgt dem System und lässt den Logo-Hund unveränd
   await control.click()
   await expect(root).toHaveClass(/\blight\b/)
   expect(await logoStyle()).toEqual(darkLogo)
-  await header.getByRole('link', { name: 'Maulkorbberatung', exact: true }).click()
+  await page.locator('#angebot a[href="/maulkorbberatung"]').click()
   await expect(page).toHaveURL('/maulkorbberatung')
   await expect(control).toBeInViewport({ ratio: 1 })
   await expect(control).not.toBeChecked()

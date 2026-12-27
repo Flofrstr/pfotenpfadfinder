@@ -11,6 +11,11 @@ const canonicalPages = [
     title: 'Pfotenpfadfinder | Hundebetreuung und Maulkorbberatung in Gevelsberg',
   },
   {
+    path: '/hundebetreuung',
+    canonical: `${SITE_DATA.url}/hundebetreuung`,
+    title: 'Hundebetreuung | Pfotenpfadfinder',
+  },
+  {
     path: '/maulkorbberatung',
     canonical: `${SITE_DATA.url}/maulkorbberatung`,
     title: 'Maulkorbberatung | Pfotenpfadfinder',
@@ -138,7 +143,9 @@ test.describe('kanonische Seiten', () => {
       const footerContact = page.locator('footer').getByRole('link', { name: 'Kontakt' })
       await expect(footerContact).toHaveAttribute(
         'href',
-        route.path === '/maulkorbberatung' ? route.path + '#kontakt' : '/#kontakt',
+        route.path === '/maulkorbberatung' || route.path === '/hundebetreuung'
+          ? route.path + '#kontakt'
+          : '/#kontakt',
       )
       assertNoBrowserErrors()
     })
@@ -203,7 +210,7 @@ test.describe('agentenlesbares initiales HTML', () => {
   })
 
   test('enthält die echten Preise bereits ohne Hydration', async ({ request }) => {
-    const response = await request.get('/')
+    const response = await request.get('/hundebetreuung')
     expect(response.status()).toBe(200)
 
     const initialHtml = await response.text()
@@ -231,10 +238,11 @@ test.describe('agentenlesbares initiales HTML', () => {
   test('enthält sämtliche FAQ-Fragen und Antworten in semantischen Details', async ({
     request,
   }) => {
-    const response = await request.get('/')
+    const response = await request.get('/hundebetreuung')
     expect(response.status()).toBe(200)
 
     const initialHtml = await response.text()
+    expect(initialHtml).toContain('"@type":"FAQPage"')
     const faqMarkup = sectionFromInitialHtml(initialHtml, 'faq')
     const faqText = htmlToText(faqMarkup)
     expect(faqText).not.toMatch(travelFee)
@@ -269,8 +277,8 @@ test('Über mich und die FAQ führen zur Übersicht der Qualifikationen', async 
   await expect(section.getByRole('listitem')).toHaveCount(13)
   expect(await section.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
 
-  // Keep the existing hash when scrolling down to the FAQ.
-  await page.locator('#faq').scrollIntoViewIfNeeded()
+  await page.goto('/hundebetreuung#faq')
+  await expect(page.locator('#faq')).not.toContainText('Noch Fragen?')
   await page.getByText('Qualifikation & Erfahrung', { exact: true }).click()
   await page.getByText('Welche Qualifikationen hast du als Hundesitter?', { exact: true }).click()
   await page.getByRole('link', { name: 'Meine Lehrgänge und Seminare ansehen' }).click()
@@ -324,13 +332,17 @@ test.describe('Crawler- und Agenten-Routen', () => {
 
     expect(urls).toEqual([
       SITE_DATA.url,
+      `${SITE_DATA.url}/hundebetreuung`,
       `${SITE_DATA.url}/maulkorbberatung`,
       `${SITE_DATA.url}/impressum`,
       `${SITE_DATA.url}/datenschutz`,
       `${SITE_DATA.url}/agb`,
     ])
     expect(urlEntries.at(-1)).toContain('<lastmod>2026-12-20</lastmod>')
-    expect(body.match(/<lastmod>2026-12-19<\/lastmod>/g)).toHaveLength(4)
+    expect(
+      urlEntries.slice(0, 2).every(entry => entry.includes('<lastmod>2026-12-27</lastmod>')),
+    ).toBe(true)
+    expect(body.match(/<lastmod>2026-12-19<\/lastmod>/g)).toHaveLength(3)
     expect(body).not.toMatch(/<(?:changefreq|priority)>/i)
 
     const homepageImages = [...urlEntries[0].matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(
@@ -352,7 +364,10 @@ test.describe('Crawler- und Agenten-Routen', () => {
       `${SITE_DATA.url}/Fiebi.jpeg`,
       `${SITE_DATA.url}/Frieda.jpeg`,
     ])
-    expect(urlEntries.slice(1).join('')).not.toContain('<image:image>')
+    expect(
+      [...urlEntries[1].matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(match => match[1]),
+    ).toEqual([`${SITE_DATA.url}/pfoten/sofa.webp`, `${SITE_DATA.url}/pfoten/urlaub.webp`])
+    expect(urlEntries.slice(2).join('')).not.toContain('<image:image>')
   })
 
   test('llms.txt beschreibt Fakten, Preise, Voraussetzungen und direkte Links', async ({
@@ -365,8 +380,20 @@ test.describe('Crawler- und Agenten-Routen', () => {
 
     for (const area of SITE_DATA.serviceAreas) expect(body).toContain(area)
     for (const requirement of SITE_DATA.requirements) expect(body).toContain(requirement)
-    for (const link of ['#about', '#preise', '#faq', '#kontakt', '/maulkorbberatung'])
-      expect(body).toContain(link)
+    for (const link of [
+      '/#about',
+      '/#angebot',
+      '/#kontakt',
+      '/hundebetreuung',
+      '/hundebetreuung#preise',
+      '/hundebetreuung#faq',
+      '/maulkorbberatung',
+      '/maulkorbberatung#preise',
+      '/maulkorbberatung#faq',
+    ])
+      expect(body).toContain(`(${SITE_DATA.url}${link})`)
+    expect(body).not.toContain('/#preise')
+    expect(body).not.toContain('/#faq')
 
     expect(body).toMatch(/35,00\s*€/)
     expect(body).toMatch(/40,00\s*€/)

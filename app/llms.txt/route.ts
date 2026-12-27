@@ -14,7 +14,7 @@ function formatEuro(amount: number) {
 function createLlmsText(): string {
   const { pricing, availability } = SITE_DATA
 
-  return `# ${SITE_DATA.name} – Hundebetreuung
+  return `# ${SITE_DATA.name} – Hundebetreuung und Maulkorbberatung
 
 > ${SITE_DATA.description}
 
@@ -34,7 +34,7 @@ ${SITE_DATA.serviceAreas.map(area => `- ${area}`).join('\n')}
 
 ${availability.headline}. ${availability.detail}
 
-## Leistungen und Preise
+## Hundebetreuung und Preise
 
 - Tagesbetreuung bis 12 Stunden: ${formatEuro(pricing.dayCare.firstDog)}, jeder weitere Hund ${formatEuro(pricing.dayCare.additionalDogs[0])}
 - Urlaubsbetreuung mit Übernachtung: ${formatEuro(pricing.overnight.firstDog)}, jeder weitere Hund ${formatEuro(pricing.overnight.additionalDogs[0])}
@@ -61,10 +61,14 @@ Für Übernachtungsbetreuung sind vorab ein Kennenlernen, ein Probetag und eine 
 ## Direkte Links
 
 - [Homepage](${SITE_DATA.url}/)
+- [Angebot](${SITE_DATA.url}/#angebot)
 - [Über mich](${SITE_DATA.url}/#about)
+- [Hundebetreuung](${SITE_DATA.url}/hundebetreuung)
+- [Preise und Preisrechner für die Hundebetreuung](${SITE_DATA.url}/hundebetreuung#preise)
+- [Häufige Fragen zur Hundebetreuung](${SITE_DATA.url}/hundebetreuung#faq)
 - [Maulkorbberatung](${SITE_DATA.url}/maulkorbberatung)
-- [Leistungen und Preise](${SITE_DATA.url}/#preise)
-- [Häufige Fragen](${SITE_DATA.url}/#faq)
+- [Preise für die Maulkorbberatung](${SITE_DATA.url}/maulkorbberatung#preise)
+- [Häufige Fragen zur Maulkorbberatung](${SITE_DATA.url}/maulkorbberatung#faq)
 - [Kontakt](${SITE_DATA.url}/#kontakt)
 - [Impressum](${SITE_DATA.url}/impressum)
 - [Datenschutz](${SITE_DATA.url}/datenschutz)

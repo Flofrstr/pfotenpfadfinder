@@ -83,8 +83,8 @@ export function HeroCopy({ composition }: { composition: Composition }) {
         )}
       >
         <Button asChild variant="sunshine" size="lg">
-          <a href="#preise">
-            Unsere Services <ArrowDown aria-hidden="true" />
+          <a href="#angebot">
+            Zum Angebot <ArrowDown aria-hidden="true" />
           </a>
         </Button>
         <Button asChild variant="outline" size="lg">

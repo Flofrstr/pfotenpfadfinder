@@ -129,7 +129,8 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         question: 'Was kostet die Hundebetreuung?',
-        answer: `Meine Preise für einen Hund:\n\n• Tagesbetreuung (max. 12 Std): ${PRICING.dayCare.firstDog} € pro Tag\n• Urlaubsbetreuung mit Übernachtung: ${PRICING.overnight.firstDog} € pro Tag\n• Kennenlernen (ca. 60 Min inkl. Gassirunde): ${PRICING.meetAndGreet.firstDog} €\n• Probetag: ${PRICING.trialDay.firstDog} €\n• Probeübernachtung: ${PRICING.trialOvernight.firstDog} €\n\nBei mehreren Hunden aus einem Haushalt reduziert sich der Preis pro weiteren Hund. Alle Details und die interaktive Preisübersicht findest du in der Services-Sektion.`,
+        relatedLink: { href: '#preise', label: 'Zu den Preisen und zum Preisrechner' },
+        answer: `Meine Preise für einen Hund\n\n• Tagesbetreuung (bis 12 Stunden) – ${PRICING.dayCare.firstDog} € pro Tag\n• Urlaubsbetreuung mit Übernachtung – ${PRICING.overnight.firstDog} € pro Tag\n• Kennenlernen mit Gassirunde (ca. 60 Minuten) – ${PRICING.meetAndGreet.firstDog} €\n• Probetag – ${PRICING.trialDay.firstDog} €\n• Probeübernachtung – ${PRICING.trialOvernight.firstDog} €\n\nFür jeden weiteren Hund aus demselben Haushalt zahlst du weniger.`,
       },
       {
         question: 'Wie läuft die Buchung für Neukunden ab?',
@@ -153,7 +154,7 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         question: 'Welche Qualifikationen hast du als Hundesitter?',
-        relatedLink: { href: '#qualifikationen', label: 'Meine Lehrgänge und Seminare ansehen' },
+        relatedLink: { href: '/#qualifikationen', label: 'Meine Lehrgänge und Seminare ansehen' },
         answer:
           'Ich bin mit Hunden aufgewachsen und habe dadurch viel Erfahrung im Umgang mit ihnen gesammelt. Ich verfüge über die erforderliche §11-Erlaubnis nach dem Tierschutzgesetz und bin in Erster Hilfe für Hunde geschult. Zudem bilde ich mich regelmäßig durch Seminare weiter und sammle bereits praktische Erfahrung durch Praktika. Seit Januar 2026 bin ich in Ausbildung zur Hundepsychologin und Hundetrainerin.',
       },
@@ -221,12 +222,15 @@ export const FAQ_CATEGORIES = [
 
 export const CONTACT_PHONE = '+4915772199639'
 
+const SITE_URL = 'https://pfotenpfadfinder-hundebetreuung.de'
+const CARE_PRICES_URL = `${SITE_URL}/hundebetreuung#preise`
+
 export const SITE_DATA = {
   name: 'Pfotenpfadfinder',
   legalName: 'Pfotenpfadfinder - Hundebetreuung Gevelsberg',
-  url: 'https://pfotenpfadfinder-hundebetreuung.de',
+  url: SITE_URL,
   description:
-    'Hundebetreuung in Gevelsberg und Umgebung. Tagesbetreuung und Urlaubsbetreuung für deinen Hund – liebevoll und zuverlässig.',
+    'Tagesbetreuung, Urlaubsbetreuung und individuelle Maulkorbberatung für deinen Hund in Gevelsberg und Umgebung.',
   owner: 'Michelle Wattenberg',
   founded: '2025-02',
   contact: {
@@ -252,25 +256,25 @@ export const SITE_DATA = {
       id: 'tagesbetreuung',
       name: 'Tagesbetreuung',
       description: 'Liebevolle Tagesbetreuung für Hunde bis zu zwölf Stunden.',
-      url: 'https://pfotenpfadfinder-hundebetreuung.de/#preise',
+      url: CARE_PRICES_URL,
     },
     {
       id: 'urlaubsbetreuung',
       name: 'Urlaubsbetreuung',
       description: 'Hundebetreuung mit Übernachtung während deines Urlaubs.',
-      url: 'https://pfotenpfadfinder-hundebetreuung.de/#preise',
+      url: CARE_PRICES_URL,
     },
     {
       id: 'kennenlernen',
       name: 'Kennenlernen und Probetermine',
       description: 'Kennenlernen mit Gassirunde, Probetag und Probeübernachtung.',
-      url: 'https://pfotenpfadfinder-hundebetreuung.de/#preise',
+      url: CARE_PRICES_URL,
     },
     {
       id: 'maulkorbberatung',
       name: 'Maulkorbberatung',
       description: 'Individuelle Maulkorbberatung, Anpassungen und Verkauf in Gevelsberg.',
-      url: 'https://pfotenpfadfinder-hundebetreuung.de/maulkorbberatung',
+      url: `${SITE_URL}/maulkorbberatung`,
     },
   ],
   pricing: PRICING,

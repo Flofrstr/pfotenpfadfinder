@@ -33,6 +33,7 @@ export const LOCAL_BUSINESS_STRUCTURED_DATA = {
   })),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
+    '@id': `${SITE_DATA.url}/#angebot`,
     name: 'Hundebetreuung und Maulkorbberatung',
     itemListElement: SITE_DATA.services.map(service => ({
       '@type': 'Offer',
@@ -79,6 +80,7 @@ export const WEBSITE_STRUCTURED_DATA = {
 export const FAQ_STRUCTURED_DATA = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  '@id': `${SITE_DATA.url}/hundebetreuung#faq`,
   mainEntity: FAQ_CATEGORIES.flatMap(category =>
     category.items.map(item => ({
       '@type': 'Question',
