@@ -27,89 +27,175 @@ function BlueEyes() {
         d="M132 235q-2-5 1-10m14 10q1-5-2-10m24 10q-1-4 2-10m14 10q2-5-1-10"
         strokeWidth="2.5"
       />
-      <path
-        className="fill-paper"
-        d="M121 71Q104 90 107 109L112 104Q100 124 105 137L111 130Q110 147 125 159L122 151Q131 164 150 170L148 164Q156 171 155 180Q176 168 183 151L182 160C201 147 204 123 200 116L206 121Q207 106 199 95L205 99Q200 80 192 74Z"
-      />
-      <path
-        className="fill-coat-cream"
-        stroke="none"
-        d="M120 84Q117 112 139 133L137 123Q146 133 156 138L152 132Q173 134 184 116L183 122Q195 113 196 97L176 76Z"
-      />
-      <path d="M128 138q4 8 11 12m41-14-4 8m-11 13-5 6" strokeWidth="2.4" />
-      <g transform="rotate(14 158 63)">
-        <path
-          className="fill-scout-coat"
-          d="M127 29C112 27 107 43 94 51L100 50Q89 63 102 79Q110 90 108 99Q119 97 120 88L122 93Q131 85 134 65ZM186 26Q210 26 217 49L222 54L217 53C226 74 214 78 216 94Q207 93 202 86L203 94Q191 86 184 63Z"
-        />
-        <path
-          className="fill-taupe"
-          stroke="none"
-          d="M120 38Q104 51 108 68L104 64Q103 75 113 85Q111 71 117 61ZM198 33Q219 45 212 69L210 62L208 73Q209 52 198 46Z"
-        />
+      {/* The head follows the 800px portrait, including the tilt and the unequal ears. */}
+      <g transform="translate(30 -53) scale(.295)" strokeWidth="12">
         <path
           className="fill-paper"
-          d="M160 13C144 8 125 15 118 36Q115 50 117 62Q113 73 110 77L116 75L112 86L120 82Q124 96 138 101L152 109L179 106Q193 99 196 85L202 90L199 78L204 81Q200 76 200 62Q205 45 197 30Q186 13 160 13Z"
+          d="M277 397Q236 413 191 398Q199 416 216 425C187 451 177 496 184 539L201 515Q178 606 204 638L213 612Q212 677 249 715L246 690Q270 747 329 764L319 746Q349 768 384 775L374 759C435 750 463 718 479 697L472 720Q535 693 564 633L560 658Q603 588 592 500L591 404L459 322Z"
+        />
+        <path
+          className="fill-coat-shade"
+          stroke="none"
+          d="M267 403Q303 565 364 580Q476 642 558 495Q571 598 502 651L520 626C483 671 405 712 292 717Q426 681 476 625L447 639Q487 608 491 574L436 604Q378 618 331 591L345 611C293 577 299 519 261 489L268 510Q235 485 216 445L236 456Q221 438 203 416Z"
         />
         <path
           className="fill-coat-cream"
           stroke="none"
-          d="M145 15Q158 16 151 27Q146 33 151 40L142 60L132 75L130 70L117 80Q125 61 119 50Q121 22 145 15ZM174 18Q184 30 173 41L168 60L185 80L187 74L199 83Q194 70 199 53Q202 26 174 18Z"
+          d="M204 469Q254 425 281 465L272 451Q306 469 315 508L325 460L278 375L219 413L237 423Q214 439 204 469ZM518 496Q577 464 565 556L553 542Q552 588 510 628L524 589L495 613Q531 561 518 496Z"
         />
         <path
-          className="fill-coat-silver"
-          stroke="none"
-          d="M121 45L137 35Q147 32 148 46L141 64L130 69L131 64L120 62ZM175 42Q178 30 193 37L198 53L192 71L179 67Z"
+          d="M235 545q-7 33 0 56m18-35-2 15m188 99q42-19 61-42"
+          strokeWidth="7"
+          className="stroke-coat-silver"
         />
         <path
           className="fill-scout-coat"
-          stroke="none"
-          d="M122 32Q128 23 138 21L133 30Q141 28 139 34Q129 39 139 41L151 46L148 58L146 55Q139 64 133 62Q136 57 130 56Q122 56 122 48L120 51Z M168 49Q175 50 179 44C186 38 197 44 197 56L193 54Q196 60 193 64Q188 57 183 60Q174 60 171 54L170 57Z"
+          d="M398 239Q366 219 324 241L335 232Q301 237 274 271L283 269C238 299 248 361 213 392Q244 405 276 393L267 399Q282 398 303 380L300 391Q354 354 398 239Z"
         />
         <path
           className="fill-taupe"
           stroke="none"
-          d="M140 26Q141 22 147 22Q150 26 144 28Q140 29 140 26ZM123 64Q122 60 129 60Q131 64 126 66ZM183 64Q186 63 188 66Q190 72 185 70Q181 67 183 64Z"
+          d="M345 237Q310 251 280 307L286 301Q266 319 251 377C257 356 278 343 290 312L282 345Q299 328 315 283L314 296Q323 270 345 237Z"
         />
-        <path d="M136 39l4-1m36-1q4-3 8-2" className="stroke-sand" strokeWidth="3.6" />
-        <Eye x={139} y={50} r={6.2} rim="blue" angle={-8} />
-        <Eye x={180} y={50} r={6.1} rim="blue" angle={6} />
+        <path
+          className="fill-scout-coat"
+          d="M559 314C654 349 615 439 614 508L606 489C605 590 556 645 512 667Q556 615 541 556Q520 535 501 493Z"
+        />
+        <path
+          d="M587 399Q609 461 577 534L582 507Q549 562 559 620Q544 575 563 507L553 517Q546 471 587 399Z"
+          stroke="none"
+          className="fill-taupe"
+        />
+        <path
+          className="fill-paper"
+          d="M280 415Q282 350 321 287Q356 214 435 226Q486 228 538 255C593 284 603 359 580 423L587 414Q576 463 533 484L544 486Q514 509 486 514L442 554L323 510Q278 485 269 439L280 446"
+          stroke="none"
+        />
+        <path
+          className="fill-coat-cream"
+          stroke="none"
+          d="M332 277Q375 236 421 232L398 260L391 287Q387 329 322 373Q284 423 324 477L271 435Q273 356 332 277ZM475 242Q526 246 565 291L591 400Q586 464 508 494L496 447Q512 381 493 331Q479 305 490 283Z"
+        />
+        <path
+          className="fill-sand"
+          stroke="none"
+          d="M539 261Q595 310 639 281L634 297L643 294Q633 320 636 347L630 345Q650 388 609 467Q591 432 562 381Z"
+        />
+        <path
+          className="fill-taupe"
+          stroke="none"
+          d="M584 313Q623 346 620 387L603 368Q623 415 609 453L574 406ZM583 312Q605 314 620 301L607 320Z"
+        />
+        <path
+          d="M533 253Q568 266 582 295Q608 298 639 281L628 299L643 294C632 316 640 340 635 350L628 342Q647 406 602 464"
+          strokeWidth="10"
+        />
+        <path
+          className="fill-coat-silver"
+          stroke="none"
+          d="M312 298Q341 259 374 257L367 267Q395 261 397 304L375 316Q359 334 328 345L334 333L303 352ZM492 293L536 282L530 292Q579 303 583 365L574 357L581 401L567 389L568 428L545 415L536 405L531 393Q514 387 515 361L505 350Z"
+        />
+        <path
+          className="fill-scout-coat"
+          stroke="none"
+          d="M292 342Q295 269 361 249L357 254L374 255Q341 263 375 270L394 285L397 305Q374 300 357 329L353 325L330 342Q350 312 331 309L327 314L315 302ZM500 301Q514 322 529 319L545 313L542 320Q568 325 573 357L561 348L566 365Q558 361 550 362Q561 374 551 387Q534 386 527 364L520 367L516 350Q507 349 502 333Z"
+        />
+        <path
+          className="fill-taupe"
+          stroke="none"
+          d="M312 310Q327 310 325 321L316 331ZM328 339Q337 331 341 333L331 344ZM503 307Q495 297 498 286L509 306ZM553 397Q565 390 570 410Q566 420 553 405ZM539 390Q546 388 551 403Q548 410 539 398ZM560 419L571 426L569 433L555 428Z"
+        />
+        <path
+          d="M321 277Q375 210 442 224Q502 231 541 257M280 396Q289 345 308 324M576 310Q593 350 585 396L592 389Q589 427 566 443"
+          strokeWidth="10"
+        />
+        <path
+          d="M353 271Q366 260 384 265M522 308Q540 292 555 312"
+          className="stroke-sand"
+          strokeWidth="7"
+        />
+        <path d="M461 298l4 6" className="stroke-coat-silver" strokeWidth="7" />
+        <path
+          className="fill-ice-blue"
+          d="M349 292C353 262 387 265 395 298Q366 315 349 292Z"
+          strokeWidth="7"
+        />
+        <path
+          className="fill-ice-blue"
+          d="M506 330C527 303 558 318 551 348Q526 363 506 330Z"
+          strokeWidth="7"
+        />
+        <path d="M346 292Q359 258 385 280M509 327Q534 300 553 333" strokeWidth="6" />
+        <g stroke="none">
+          <circle className="fill-muzzle-ink" cx="373" cy="291" r="6.4" />
+          <circle className="fill-muzzle-ink" cx="530" cy="335" r="6.4" />
+          <circle className="fill-paper" cx="367" cy="284" r="3.7" />
+          <circle className="fill-paper" cx="523" cy="328" r="3.7" />
+        </g>
         <path
           className="fill-muzzle-ink"
-          d="M134 80Q142 86 159 84Q176 88 184 80C179 98 174 111 159 111C143 111 140 95 134 80Z"
-          strokeWidth="2.8"
+          d="M312 421Q331 451 414 450L523 467C503 519 466 514 439 565Q427 606 375 593Q323 581 330 538C338 498 316 486 312 421Z"
+          strokeWidth="9"
         />
         <path
-          className="fill-tongue"
+          className="fill-rosewood"
           stroke="none"
-          d="M144 94Q150 90 159 93Q166 90 174 94Q170 108 159 108Q148 108 144 94Z"
+          d="M337 504L448 533Q431 601 376 584Q334 569 337 536Z"
         />
-        <path d="M159 93v6" strokeWidth="2.3" className="stroke-rosewood" />
         <path
           className="fill-paper"
           stroke="none"
-          d="M133 80Q134 64 150 61L159 64Q182 61 185 80Q178 90 160 85Q141 90 133 80Z"
+          d="M341 511Q373 563 435 532Q426 559 413 563L406 563Q397 570 386 565L382 565Q366 564 365 555Q349 551 341 511ZM455 473L470 480L458 512L455 500Z"
         />
-        <path d="M133 78Q138 93 159 85Q179 93 185 78M159 77V85" strokeWidth="3.1" />
-        <path d="M142 78h.1m3 3h.1m31-3h.1m-4 3h.1" strokeWidth="2" />
-        <g transform="translate(159 70)">
-          <path
-            className="fill-scout-coat"
-            d="M-14-2C-14-13 13-13 14-2C15 5 6 11 0 11Q-14 8-14-2Z"
-            strokeWidth="2.9"
-          />
-          <path
-            className="fill-nose-pink"
-            stroke="none"
-            d="M-12 0Q-13-5-8-6Q-3-7-5-3L-9 1ZM8 4Q5 1 9-3Q14-3 12 1L11 3Z"
-          />
-          <path
-            d="M-9 2q2-4 5 0m8 0q1-4 4-2M0 5v4"
-            strokeWidth="2.5"
-            className="stroke-muzzle-ink"
-          />
-          <path d="M-7-6l4-1" strokeWidth="1.9" className="stroke-paper" />
-        </g>
+        <path
+          d="M367 556l2-7m12 16 1-8m13 9v-7m12 6 1-7m11 1 1-7"
+          strokeWidth="3"
+          className="stroke-nose-pink"
+        />
+        <path
+          className="fill-tongue"
+          d="M345 450Q392 429 450 472Q463 497 447 544Q437 527 423 543C399 571 352 546 346 519Q343 501 324 510Q316 495 345 450Z"
+          strokeWidth="6.5"
+        />
+        <path
+          d="M340 480Q382 447 453 498L448 455L362 423Z"
+          className="fill-rosewood"
+          stroke="none"
+        />
+        <path d="M404 472Q397 485 395 500" className="stroke-rosewood" strokeWidth="6" />
+        <path
+          className="fill-paper"
+          d="M312 419C309 368 370 310 418 308Q495 301 520 429L522 469Q502 494 449 481Q424 477 414 456Q339 462 312 419Z"
+          stroke="none"
+        />
+        <path
+          className="fill-coat-shade"
+          stroke="none"
+          d="M328 385Q312 431 370 443L360 434Q390 446 408 438L422 415L467 422Q446 454 478 460L458 460Q479 482 510 470Q475 492 418 456Q338 464 320 431ZM389 336Q429 288 475 344Q441 314 389 336Z"
+        />
+        <path
+          d="M312 419Q332 466 413 457Q433 478 461 482Q503 491 523 467M422 428L413 457"
+          strokeWidth="9"
+        />
+        <path
+          className="fill-scout-coat"
+          d="M379 359C399 316 452 331 480 363C511 399 478 430 422 438C389 425 365 400 379 359Z"
+          strokeWidth="9"
+        />
+        <path
+          className="fill-muzzle-ink"
+          d="M380 370Q414 344 417 369Q418 383 397 386Q383 385 380 370ZM449 396Q451 373 485 388Q479 422 451 404Z"
+          stroke="none"
+        />
+        <path
+          className="fill-nose-pink"
+          d="M379 366Q381 354 402 350L413 358L405 362L405 371Q397 367 391 376Q377 376 379 366ZM476 389Q487 375 490 397Q487 408 481 410L470 405L472 398L465 392Z"
+          stroke="none"
+        />
+        <path d="M414 346Q428 345 440 351" strokeWidth="6.5" className="stroke-coat-smoke" />
+        <path d="M390 361l6-3" strokeWidth="4.3" className="stroke-paper" />
+        <path d="M435 416h.5m9-6h.5" strokeWidth="4.5" className="stroke-nose-pink" />
+        <path d="M431 401L422 432" strokeWidth="7" className="stroke-muzzle-ink" />
       </g>
     </DogPortrait>
   )
