@@ -48,12 +48,10 @@ test('Jede der 20 Zeichnungen lädt erst beim Öffnen ihr eigenes Foto statt ein
         'href',
         '#' + (await button.locator(':scope > g').getAttribute('id')),
       )
-      if (key === 'weiss' || key === 'stehohren') {
-        // The modal reuses just the individual drawing, without the parent SVG's styles.
-        await expect(button.locator(':scope > g > path')).toHaveAttribute(
-          'fill',
-          'url(#briefmotiv)',
-        )
+      if (key === 'weiss' || key === 'stehohren' || key === 'blaue-augen') {
+        // The portrait needs to work as a self-contained drawing inside the dialog.
+        await expect(button.locator('image, pattern, [fill^="url("]')).toHaveCount(0)
+        await expect(button.locator('path.fill-paper').first()).toBeVisible()
       }
       await expect
         .poll(() => modal.locator('use').evaluate((n: SVGUseElement) => n.getBBox().width))

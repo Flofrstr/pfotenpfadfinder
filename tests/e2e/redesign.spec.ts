@@ -407,13 +407,11 @@ test('Brief und Vorderpfoten reichen über die grüne Kontaktkante', async ({ pa
     expect(Math.abs(meadow.y - (box.y + box.height * 0.75))).toBeLessThan(1)
     const dogs = drawing.locator('[data-dog]')
     await expect(dogs).toHaveCount(2)
-    await expect(drawing.locator('pattern image')).toHaveAttribute(
-      'href',
-      '/illustrationen/brief.webp',
-    )
+    await expect(drawing.locator('image, pattern')).toHaveCount(0)
     for (const dog of await dogs.all()) {
       const bounds = await dog.boundingBox()
       if (!bounds) throw new Error('Briefhund fehlt')
+      expect(bounds.y).toBeGreaterThan(box.y + 6)
       expect(bounds.y).toBeLessThan(meadow.y)
       expect(bounds.y + bounds.height).toBeGreaterThan(meadow.y + box.height * 0.08)
     }
@@ -757,15 +755,15 @@ test('Hundemotive bleiben ohne Körnungsfilter und entsprechen den SVG-Dateien',
     expect(rendered).toEqual(exported)
   }
 
-  await expect(page.locator('.dog-pack [data-dog="blaue-augen"] image')).toHaveAttribute(
-    'href',
-    '/illustrationen/australian-shepherd.webp',
-  )
+  await expect(page.locator('.dog-pack [data-dog="blaue-augen"] .fill-ice-blue')).toHaveCount(2)
   await expect(page.locator('#qualifikationen image')).toHaveAttribute(
     'href',
     '/illustrationen/rucksack.webp',
   )
   const muzzle = page.locator('main img[src="/pfadfinder-maulkorb.svg"]')
+  const muzzleAsset = await request.get('/pfadfinder-maulkorb.svg')
+  expect(muzzleAsset.ok()).toBe(true)
+  expect(await muzzleAsset.text()).not.toContain('<image')
   await muzzle.scrollIntoViewIfNeeded()
   await expect(muzzle).toBeVisible()
   await muzzle.evaluate((img: HTMLImageElement) => img.decode())

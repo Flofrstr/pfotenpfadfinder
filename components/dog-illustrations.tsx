@@ -405,41 +405,181 @@ export function SleepyDog({ className }: DrawingProps) {
   )
 }
 
-export function PostDog({ className }: DrawingProps) {
-  // Both portraits share one print. Separate silhouettes preserve their individual
-  // hit areas and let the photo dialog reuse either dog without its neighbour.
+function LetterPaw({ transform }: { transform: string }) {
   return (
-    <Illustration viewBox="0 -14 1870 939" className={className}>
-      <defs>
-        <pattern id="briefmotiv" patternUnits="userSpaceOnUse" width="1870" height="841">
-          <image href="/illustrationen/brief.webp" width="1870" height="841" />
-        </pattern>
-      </defs>
-      <g>
-        <DogPortrait dog="weiss">
-          <path
-            stroke="none"
-            fill="url(#briefmotiv)"
-            d="M253 336Q224 292 285 247L246 269Q249 250 279 230L266 233C286 209 314 213 341 189L319 186Q345 168 378 167L354 160Q380 130 436 141Q503 94 575 98Q610 64 649 71L629 89Q662 70 683 84L663 92C698 88 722 77 743 88L720 97Q764 101 793 124L783 120Q809 145 798 178L791 165Q804 183 789 214L785 202Q783 228 770 247C755 287 786 346 710 308Q705 329 721 359Q725 372 708 365L719 402Q720 412 709 405L717 431Q717 438 708 432L719 467Q720 480 710 470L718 510Q730 508 741 558Q788 589 795 610L789 611L806 639C896 671 870 794 802 774Q783 786 760 776L760 807Q761 818 748 818Q570 824 397 817Q387 817 389 782Q366 788 351 776C291 794 270 704 307 665Q314 627 336 607L325 609Q330 583 377 554Q391 503 406 509L419 482Q397 496 420 460Q390 473 417 440Q396 446 411 413L411 399C391 452 350 453 324 407C308 374 283 382 267 348L268 361Q254 350 259 320Z"
-          />
-        </DogPortrait>
-        <DogPortrait dog="stehohren">
-          <path
-            stroke="none"
-            fill="url(#briefmotiv)"
-            d="M1211 210Q1266 181 1326 185C1328 143 1396 -6 1429 10C1451 19 1469 124 1455 170Q1472 206 1432 250L1417 288Q1419 335 1402 380Q1393 449 1419 535Q1435 536 1448 569C1501 606 1542 672 1537 744Q1531 792 1486 784Q1458 796 1434 779Q1404 783 1388 742Q1296 755 1194 742Q1184 784 1149 779Q1120 797 1096 781C1051 791 1027 735 1054 693Q1073 626 1141 577Q1150 531 1172 531Q1202 442 1185 395C1156 342 1174 337 1151 320Q1132 309 1119 292Q1071 283 1071 246C1036 219 1000 91 1041 103Q1105 112 1211 210Z"
-          />
-        </DogPortrait>
-        <path
-          stroke="none"
-          fill="url(#briefmotiv)"
-          d="M916 59C960 -1 1024 93 926 154C808 82 871 15 916 59Z"
-        />
-      </g>
-      <path d="M74 158l51 27m12-103 27 51M1699 135l-37 49m38 46 69-25" strokeWidth="16" />
+    <g transform={transform}>
       <path
-        d="M94 586q29 23 43 65m36-6q-4-60 25-109m4 110 35-45M1608 611l32 40m33 0q1-54 32-95m5 95 44-43"
-        strokeWidth="15"
+        className="fill-paper"
+        d="M-17 1C-18-10-10-16 0-16C11-16 18-9 17 2Q17 16 6 14Q0 19-6 14C-14 16-18 10-17 1Z"
+      />
+      <path d="M-6 14Q-8 9-6 5M6 14Q8 10 6 5" strokeWidth="2.55" />
+    </g>
+  )
+}
+
+function LetterCarrier() {
+  return (
+    <DogPortrait dog="weiss">
+      <path
+        className="fill-paper"
+        d="M62 149Q63 136 73 127L69 128Q72 122 82 117Q92 108 90 83L150 76Q147 103 154 112Q165 116 171 126L166 125Q179 136 178 151Z"
+      />
+      <path
+        className="fill-coat-cream"
+        stroke="none"
+        d="M88 109Q93 100 93 86L145 88Q141 105 121 111Q107 115 88 109Z"
+      />
+      <path
+        className="fill-petal"
+        d="M86 108C101 122 136 119 152 108Q156 110 157 119C139 132 95 132 81 118Q82 111 86 108Z"
+      />
+      <g transform="rotate(-17 147 118)" strokeWidth="2.5">
+        <rect x="138" y="110" width="18" height="15" rx="3" className="fill-honey" />
+        <path d="M143 115h8v5h-8Z" className="fill-petal" strokeWidth="1.8" />
+      </g>
+      <g transform="rotate(-14 111 64)">
+        <path
+          className="fill-paper"
+          d="M135 32Q153 30 166 38L164 39Q179 43 179 55L176 53C178 67 169 68 164 82Q160 92 145 77Z"
+        />
+        <path
+          d="M151 38Q166 40 173 51L169 50Q175 58 165 68L166 62L159 70Q159 49 151 38Z"
+          className="fill-coat-cream"
+          stroke="none"
+        />
+        <path
+          className="fill-paper"
+          d="M73 40Q85 22 112 24Q122 19 131 21L126 24L138 24L133 27C147 30 154 44 153 65L156 74L152 71L154 81L150 79Q147 93 130 102Q106 113 86 96Q78 90 74 79L71 81L72 71L69 74Q64 54 73 40Z"
+        />
+        <path
+          className="fill-coat-cream"
+          stroke="none"
+          d="M137 31Q150 37 150 56L145 49L145 55Q143 41 137 31ZM80 67Q80 80 95 90L90 88Q100 99 118 99Q90 106 80 78Z"
+        />
+        <path
+          className="fill-paper"
+          d="M87 33Q73 25 61 34L64 34Q48 37 43 51L47 49Q41 58 48 69Q53 74 55 80C60 94 76 89 76 76C76 64 69 56 77 44"
+        />
+        <path
+          className="fill-coat-cream"
+          stroke="none"
+          d="M67 39Q54 43 51 56L56 52Q50 60 58 68Q59 51 67 39ZM85 53Q94 41 101 54L93 63L83 62ZM121 54Q130 40 140 52L139 59L127 61Z"
+        />
+        <path
+          className="fill-scout-tan"
+          stroke="none"
+          d="M59 66Q63 60 66 64L69 71Q62 75 59 66ZM63 78Q64 74 68 76Q70 81 66 81Z"
+        />
+        <path
+          d="M84 49Q87 44 94 44M125 44Q132 42 136 46"
+          className="stroke-coat-silver"
+          strokeWidth="2.45"
+        />
+        <Eye x={92} y={57} r={5.15} rim="brown" angle={-6} />
+        <Eye x={131} y={55} r={5.2} rim="brown" angle={7} />
+        <path
+          className="fill-coat-shade"
+          stroke="none"
+          d="M94 84Q103 92 113 88Q122 92 133 81Q129 98 114 98Q99 98 94 84Z"
+        />
+        <path d="M93 83Q100 96 114 88Q129 95 134 81M114 81V88" strokeWidth="2.9" />
+        <path d="M99 81h.1m3 3h.1m24-4h.1m-3 3h.1" strokeWidth="1.9" />
+        <Nose x={113} y={77} scale={0.9} />
+        <path
+          d="M104 75Q107 69 116 70Q121 69 122 75L118 74L116 77L113 76L109 74Z"
+          className="fill-nose-pink"
+          stroke="none"
+        />
+        <path d="M107 72l4-1" strokeWidth="1.7" className="stroke-paper" />
+      </g>
+      <path className="fill-paper" d="M84 134Q126 135 162 133L163 181Q120 183 84 181Z" />
+      <path d="M86 136L122 161L160 135M86 179L108 155M162 179L139 155" strokeWidth="2.65" />
+      <path
+        className="fill-petal"
+        d="M122 164C116 160 105 152 112 147Q116 143 122 149Q129 142 134 148C138 153 127 162 122 164Z"
+        strokeWidth="2.8"
+      />
+      <LetterPaw transform="translate(78 154) rotate(-7)" />
+      <LetterPaw transform="translate(167 154) rotate(7)" />
+    </DogPortrait>
+  )
+}
+
+function PointyEars() {
+  return (
+    <DogPortrait dog="stehohren">
+      <path
+        className="fill-coat-chestnut"
+        d="M224 153Q225 134 246 119Q255 103 252 78L299 72Q296 101 307 118Q325 129 327 154Q282 165 224 153Z"
+      />
+      <path
+        className="fill-paper"
+        stroke="none"
+        d="M264 91L295 93L292 116L299 136L295 134Q301 141 303 156Q280 159 257 155L261 142L257 144Q268 121 264 91Z"
+      />
+      <circle cx="286" cy="142" r="7.5" className="fill-honey" strokeWidth="2.8" />
+      <path
+        className="fill-scout-coat"
+        d="M249 113Q275 131 305 111Q309 113 310 121Q281 144 244 124Q244 117 249 113Z"
+      />
+      <path d="M286 132v7M251 125l4-10 10 4-4 11Z" className="fill-taupe" strokeWidth="2.6" />
+      <g transform="rotate(-8 278 77)">
+        <path
+          className="fill-coat-chestnut"
+          d="M255 58C243 54 237 49 236 42C227 35 218 16 222 13C226 9 250 26 264 45M291 47Q309 9 318 10C324 11 324 35 319 45Q319 54 304 65"
+        />
+        <path
+          className="fill-nose-pink"
+          stroke="none"
+          d="M253 48Q245 47 242 40L242 43Q232 35 228 20Q246 31 253 48ZM300 46Q305 31 316 19Q318 35 313 44L314 42Q312 49 305 53Z"
+        />
+        <path d="M242 37l4 4m68-7-2 6" className="stroke-taupe" strokeWidth="2.3" />
+        <path
+          className="fill-coat-chestnut"
+          d="M248 52Q262 37 282 41Q298 43 305 54Q311 63 306 77C300 91 296 94 292 105Q287 115 278 116C265 116 264 106 257 96C250 85 239 70 245 57"
+        />
+        <path
+          d="M247 68Q250 54 263 59L272 69L284 68Q291 55 304 62Q307 70 294 89L286 104L267 104L257 91Z"
+          className="fill-sand"
+          stroke="none"
+        />
+        <path
+          className="fill-paper"
+          stroke="none"
+          d="M270 46L274 48L276 44L279 48L282 46C277 63 280 76 289 90Q295 102 285 112Q274 118 267 106Q262 97 269 86Q274 67 270 46Z"
+        />
+        <path
+          d="M252 62Q257 57 263 60M288 60Q293 55 300 60"
+          className="stroke-paper"
+          strokeWidth="2.3"
+        />
+        <Eye x={259} y={69} r={4.8} rim="amber" narrow angle={-7} />
+        <Eye x={294} y={68} r={4.8} rim="amber" narrow angle={6} />
+        <path
+          d="M268 97h.1m2-4h.1m17 3h.1m-2-4h.1M278 105v3m-7-1q3 4 7 1q4 3 8-2"
+          strokeWidth="2.2"
+        />
+        <Nose x={278} y={98} scale={0.71} pink />
+      </g>
+      <LetterPaw transform="translate(239 155) rotate(-5) scale(.93)" />
+      <LetterPaw transform="translate(314 155) rotate(6) scale(.93)" />
+    </DogPortrait>
+  )
+}
+
+export function PostDog({ className }: DrawingProps) {
+  return (
+    <Illustration viewBox="0 -12 400 216" className={className}>
+      <LetterCarrier />
+      <PointyEars />
+      <path
+        className="fill-petal"
+        d="M194 31C188 27 175 19 182 12Q187 7 192 13C196 5 205 8 205 15Q205 22 194 31Z"
+        strokeWidth="3"
+      />
+      <path d="M24 47l-15-6m25-6-10-14M360 42l10-14m2 25 16-5" />
+      <path
+        d="M29 145q-4-10-10-14m18 13q-1-14 5-23m2 23 8-10M350 144l-7-9m15 9q0-12 6-21m2 21 10-10"
         className="stroke-fern"
       />
     </Illustration>
