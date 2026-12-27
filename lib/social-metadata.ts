@@ -6,7 +6,7 @@ const origin = (isDeployPreview && process.env.DEPLOY_PRIME_URL) || SITE_DATA.ur
 
 const cards = {
   home: {
-    version: '20261227-2',
+    version: '20261227-3',
     path: '',
     alt: 'Pfotenpfadfinder – Hundebetreuung und Maulkorbberatung in Gevelsberg und Umgebung',
   },
