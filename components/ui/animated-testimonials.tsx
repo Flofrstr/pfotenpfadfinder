@@ -33,7 +33,7 @@ export function AnimatedTestimonials({ testimonials }: { testimonials: Testimoni
             />
           </div>
           <span className="tape tape-check" aria-hidden="true" />
-          <p className="pt-2 text-center font-note text-3xl font-bold">{name}</p>
+          <p className="pt-2 text-center text-lg font-semibold">{name}</p>
         </div>
         <div className="md:pt-5">
           <div
@@ -51,7 +51,7 @@ export function AnimatedTestimonials({ testimonials }: { testimonials: Testimoni
             >
               <ArrowLeft aria-hidden="true" />
             </Button>
-            <span className="font-note text-2xl font-bold tabular-nums">
+            <span className="text-base font-semibold tabular-nums">
               {index + 1} / {testimonials.length}
             </span>
             <Button
@@ -67,9 +67,7 @@ export function AnimatedTestimonials({ testimonials }: { testimonials: Testimoni
           </div>
           <figure aria-live="polite" aria-atomic="true">
             <blockquote className="leading-[1.8] text-pretty lg:text-lg">„{quote}“</blockquote>
-            <figcaption className="mt-5 -rotate-2 font-note text-3xl font-bold text-fern">
-              {designation}
-            </figcaption>
+            <figcaption className="mt-5 text-lg font-semibold text-fern">{designation}</figcaption>
           </figure>
         </div>
       </div>

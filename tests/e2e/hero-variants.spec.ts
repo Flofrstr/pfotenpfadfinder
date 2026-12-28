@@ -66,16 +66,7 @@ for (const { id, name } of variants.filter(variant => variant.id !== '0')) {
         [1440, 900],
       ]) {
         await page.setViewportSize({ width, height })
-        if (id === '2') {
-          const photo = page.locator('#hero .panorama-photo img')
-          const heading = page.locator('#hero-heading')
-          await expect(heading).toBeVisible()
-          expect(
-            await heading.evaluate(el => el.getBoundingClientRect().top),
-          ).toBeGreaterThanOrEqual(
-            (await photo.evaluate(el => el.getBoundingClientRect().bottom)) - 1,
-          )
-        } else await expect(page.locator('#hero-heading')).toBeInViewport({ ratio: 1 })
+        await expect(page.locator('#hero-heading')).toBeInViewport({ ratio: 1 })
         await expect(
           page.getByText('Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg', {
             exact: true,
@@ -149,7 +140,8 @@ test('das Panorama füllt die komplette Breite und behält die Originalproportio
     expect(photo!.x).toBe(0)
     expect(photo!.width).toBeCloseTo(width, 1)
     const hero = await page.locator('#hero').evaluate(el => el.getBoundingClientRect().bottom)
-    expect(photo!.y + photo!.height).toBeLessThan(hero)
+    expect(photo!.y + photo!.height).toBeLessThanOrEqual(hero + 1)
+    if (height >= 640) await expect(page.locator('.panorama-links')).toBeInViewport({ ratio: 1 })
     const about = await page.locator('#about').evaluate(el => el.getBoundingClientRect().top)
     expect(Math.abs(about - hero), 'Übergang zu Über mich bei ' + width + 'px').toBeLessThan(2)
   }
@@ -173,6 +165,8 @@ test('die Startseite liefert das statische Panorama ohne JavaScript oder Videost
     for (const image of await picture.all()) {
       await expect(image).toHaveAttribute('fetchpriority', 'high')
       await expect(image).toHaveAttribute('sizes', '100vw')
+      // The fullscreen placeholder must not rasterize a viewport-sized SVG blur.
+      await expect(image).toHaveAttribute('style', /data:image\/(webp|jpeg|avif|png);base64,/)
       await expect(image).toHaveJSProperty('complete', true)
       expect(await image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
     }

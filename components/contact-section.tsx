@@ -80,7 +80,7 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
         <div className="contents lg:sticky lg:top-28 lg:flex lg:flex-col lg:gap-10 lg:self-start">
           <VacationNotice />
           <div className="max-lg:order-last">
-            <h3 className="font-gluten text-3xl font-bold">Direkter Kontakt</h3>
+            <h3 className="subheading">Direkter Kontakt</h3>
             <div className="mt-4 flex flex-col items-start text-sm font-semibold sm:text-base">
               <a
                 href={'tel:' + contact.phone}

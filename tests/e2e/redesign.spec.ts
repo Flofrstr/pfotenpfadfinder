@@ -363,12 +363,26 @@ test('das Panorama beginnt unter der Menüzeile und blendet oben und unten sanft
     await expect(header).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
     await expect(photo).toHaveCSS('mask-image', /linear-gradient/)
     const bottom = await photo.evaluate(el => el.getBoundingClientRect().bottom)
-    const caption = await page.locator('#hero figcaption').boundingBox()
-    expect(caption!.y).toBeGreaterThanOrEqual(start)
-    expect(caption!.y + caption!.height).toBeLessThan(bottom)
-    const copy = await page.locator('.panorama-copy').boundingBox()
-    expect(copy!.y).toBeGreaterThanOrEqual(bottom - 1)
-    await expect(page.locator('#hero-heading')).toHaveCSS('text-align', 'center')
+    const lead = await page.locator('.panorama-copy .panorama-lead').boundingBox()
+    expect(lead!.y).toBeGreaterThanOrEqual(start)
+    expect(lead!.y).toBeLessThan(bottom)
+    const heading = page.locator('#hero-heading')
+    const overlay = width >= 848 || (width >= 560 && height <= 576)
+    await expect(heading).toHaveCSS('text-align', overlay ? 'left' : 'center')
+    const actions = await page.locator('.panorama-links').boundingBox()
+    if (overlay) {
+      expect(await photo.evaluate(el => getComputedStyle(el, '::after').backgroundImage)).toContain(
+        'radial-gradient',
+      )
+      expect(actions!.y + actions!.height).toBeLessThan(bottom)
+      expect(actions!.x + actions!.width).toBeLessThan(width * 0.55)
+    } else {
+      expect(lead!.y).toBeGreaterThan(start + (bottom - start) * 0.8)
+      expect(actions!.y).toBeGreaterThan(bottom)
+    }
+    expect(await photo.evaluate(el => getComputedStyle(el, '::after').backgroundImage)).toContain(
+      'linear-gradient',
+    )
     const contactColor = await contact.evaluate(el => getComputedStyle(el).backgroundColor)
     expect(contactColor).not.toBe('rgba(0, 0, 0, 0)')
     await expect(contact).toHaveCSS('text-shadow', 'none')
@@ -467,10 +481,10 @@ test('die wichtigsten Buttons behalten gemeinsame Ecken und Abstände ohne Schla
   await expect(appointment).toHaveCSS('box-shadow', 'none')
 })
 
-test('Startseite und Hundebetreuung passen auf kleine Handys, Tablets und große Bildschirme', async ({
+test('Startseite und beide Angebotsseiten passen auf kleine Handys, Tablets und große Bildschirme', async ({
   page,
 }) => {
-  for (const path of ['/', '/hundebetreuung']) {
+  for (const path of ['/', '/hundebetreuung', '/maulkorbberatung']) {
     await page.goto(path)
     await page.evaluate(() => document.fonts.ready)
     for (const width of [320, 360, 375, 390, 640, 768, 820, 1024, 1440, 1920]) {

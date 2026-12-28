@@ -51,7 +51,7 @@ export function MuzzleMeasurementSheet() {
         className="fixed inset-0 m-auto max-h-[94dvh] w-[94vw] max-w-[56rem] overflow-hidden rounded-2xl bg-card text-foreground shadow-xl backdrop:bg-ink/70"
       >
         <div className="flex items-center justify-between gap-2 border-b py-1 pr-1 pl-4 sm:pr-3 sm:pl-6">
-          <p className="font-gluten text-lg leading-tight font-bold sm:text-2xl">Messanleitung</p>
+          <p className="subheading">Messanleitung</p>
           <div className="flex">
             <Button
               type="button"

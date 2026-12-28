@@ -93,10 +93,10 @@ export function MuzzleFitGuide() {
           <ol className="divide-y divide-foreground/20">
             {fitPoints.map(({ label, description }, i) => (
               <li key={label} className="py-6 first:pt-0 last:pb-0">
-                <h3 className="flex items-center gap-3 font-gluten text-[1.4rem] leading-tight font-bold sm:text-2xl">
+                <h3 className="subheading flex items-center gap-3">
                   <span
                     aria-hidden="true"
-                    className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-honey pt-1 font-gluten text-xl leading-none font-extrabold text-ink"
+                    className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-honey text-base leading-none font-bold text-ink"
                   >
                     {i + 1}
                   </span>

@@ -150,9 +150,7 @@ export function QualificationsSection() {
     >
       <div className="paper-card relative grid rounded-3xl border border-foreground/10 bg-card md:grid-cols-2">
         <div className="flex flex-col px-5 pt-7 sm:px-9 sm:pt-10 md:border-r md:border-dashed md:border-foreground/25 md:px-6 md:pb-10 lg:px-12">
-          <h3 className="font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:text-3xl">
-            Erlaubnis &amp; Weiteres
-          </h3>
+          <h3 className="subheading text-balance text-fern">Erlaubnis &amp; Weiteres</h3>
           <ul className="mt-8 flex grow flex-col justify-between gap-8">
             {qualifications.map(
               ({ title, detail, person, provider, date, datePrefix, icon: Icon, color }) => (
@@ -205,7 +203,7 @@ export function QualificationsSection() {
               clipPath="url(#rucksack)"
             />
           </svg>
-          <h3 className="pr-24 font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:pr-28 sm:text-3xl md:pr-24 lg:pr-32">
+          <h3 className="subheading pr-24 text-balance text-fern sm:pr-28 md:pr-24 lg:pr-32">
             Seminare &amp; Workshops
           </h3>
           <ul className="mt-8 divide-y divide-foreground/15">

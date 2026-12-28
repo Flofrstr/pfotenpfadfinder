@@ -12,15 +12,11 @@ export function MuzzlePrices() {
         <dl className="text-base font-semibold sm:text-lg">
           <div className="flex items-baseline justify-between gap-4 border-b border-foreground/20 py-4">
             <dt>Individuelle Beratung</dt>
-            <dd className="font-gluten text-2xl font-bold whitespace-nowrap text-fern sm:text-3xl">
-              ab {consultation} €
-            </dd>
+            <dd className="subheading whitespace-nowrap text-fern">ab {consultation} €</dd>
           </div>
           <div className="flex items-baseline justify-between gap-4 border-b border-foreground/20 py-4">
             <dt>Maulkorb</dt>
-            <dd className="font-gluten text-2xl font-bold whitespace-nowrap text-fern sm:text-3xl">
-              ab {muzzleFrom} €
-            </dd>
+            <dd className="subheading whitespace-nowrap text-fern">ab {muzzleFrom} €</dd>
           </div>
         </dl>
         <div className="paper-card relative mt-4 rounded-3xl bg-card px-6 pt-10 pb-7 sm:px-8 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0">
@@ -28,7 +24,7 @@ export function MuzzlePrices() {
             aria-hidden="true"
             className="tape tape-check pointer-events-none -top-4 left-[33%] h-9 w-[34%] rotate-3"
           />
-          <h3 className="font-gluten text-2xl font-bold sm:text-3xl">Anpassungen</h3>
+          <h3 className="subheading">Anpassungen</h3>
           <dl className="mt-3 divide-y divide-foreground/15 font-medium">
             {adjustments.map(({ name, price }) => (
               <div key={name} className="flex items-baseline justify-between gap-3 py-3 last:pb-0">

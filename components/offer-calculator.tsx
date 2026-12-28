@@ -29,7 +29,7 @@ export function OfferCalculator({ children }: OfferCalculatorProps) {
         if (event.currentTarget.open) setLoaded(true)
       }}
       id="preisvergleich"
-      className="group/prices mx-auto mt-(--block-gap) max-w-5xl border-y border-foreground/20"
+      className="group/prices mx-auto mt-(--block-gap) max-w-[68rem] border-y border-foreground/20"
     >
       <summary className="flex min-h-16 cursor-pointer list-none items-center justify-center gap-3 py-4 text-center font-semibold text-fern hover:underline [&::-webkit-details-marker]:hidden">
         Preise &amp; Preisrechner
@@ -40,9 +40,7 @@ export function OfferCalculator({ children }: OfferCalculatorProps) {
       </summary>
       {children}
       <div className="mt-8 border-t border-foreground/15 py-8">
-        <h3 className="text-center font-gluten text-2xl font-bold text-fern sm:text-3xl">
-          Gesamtpreis berechnen
-        </h3>
+        <h3 className="subheading text-center text-fern">Gesamtpreis berechnen</h3>
         <p className="mx-auto mt-2 mb-7 max-w-[54ch] text-center leading-relaxed text-balance">
           Wähle den Zeitraum für die Betreuung. Feiertagszuschläge werden automatisch
           berücksichtigt.

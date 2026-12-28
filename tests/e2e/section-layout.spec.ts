@@ -21,6 +21,19 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await page.goto(path)
       const sections = page.locator('main > section:not(#hero)')
       await expect(sections.locator('.eyebrow')).toHaveCount(0)
+      const fonts = await page.locator('main').evaluate(main => {
+        const heading = getComputedStyle(main.querySelector('h1')!).fontFamily
+        const body = getComputedStyle(main).fontFamily
+        return {
+          distinct: heading !== body,
+          exceptions: Array.from(main.querySelectorAll('h2,h3,p,figcaption'))
+            .filter(
+              el => getComputedStyle(el).fontFamily !== (el.tagName === 'H2' ? heading : body),
+            )
+            .map(el => el.textContent?.slice(0, 40)),
+        }
+      })
+      expect(fonts, path).toEqual({ distinct: true, exceptions: [] })
       await expect(sections).not.toHaveCount(0)
       for (const screen of screens) {
         await page.setViewportSize(screen)
@@ -52,6 +65,16 @@ for (const colorScheme of ['light', 'dark'] as const) {
         for (const { id, overflow, pattern } of measurements) {
           const info = path + '#' + id + ' bei ' + screen.width + 'px'
           expect(overflow, info).toBeLessThanOrEqual(1)
+          expect(pattern.weight, info).toBe('650')
+          if (id === 'about') {
+            expect(pattern.align, info).toBe('left')
+            expect(pattern.gap, info).toBe(20)
+            const photo = await page.locator('#about img').first().boundingBox()
+            const title = await page.locator('#about-title').boundingBox()
+            if (screen.width >= 768) expect(title!.x, info).toBeGreaterThan(photo!.x + photo!.width)
+            else expect(title!.y, info).toBeGreaterThan(photo!.y + photo!.height)
+            continue
+          }
           expect(pattern.align, info).toBe('center')
           expect(pattern.inset, info).toBeGreaterThanOrEqual(64)
           expect(pattern.gap, info).toBeGreaterThanOrEqual(40)

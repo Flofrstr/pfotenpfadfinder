@@ -46,8 +46,7 @@ export default function Hundebetreuung() {
       />
       <ScrollProgress />
       <ServiceIntro
-        title="Hunde"
-        accent="betreuung"
+        title="Hundebetreuung"
         artworkClassName="max-w-[31rem]"
         artwork={
           <figure className="mx-auto mt-3 w-[95%] md:mt-0">
@@ -55,7 +54,7 @@ export default function Hundebetreuung() {
               <CarePhotos />
               <Daisy className="pointer-events-none absolute -right-[4%] -bottom-[4%] z-10 w-[12%] rotate-6" />
             </div>
-            <figcaption className="mx-auto mt-5 max-w-[33ch] text-center font-note text-2xl leading-tight font-bold text-fern">
+            <figcaption className="mx-auto mt-5 max-w-[44ch] text-center text-sm leading-relaxed font-medium text-fern">
               Zusammen dösen, entspannen, die Natur erkunden oder einfach mal zocken.
             </figcaption>
           </figure>

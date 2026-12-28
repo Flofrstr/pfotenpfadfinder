@@ -71,8 +71,7 @@ export default function Maulkorbberatung() {
     <main id="main-content" tabIndex={-1} className="overflow-clip">
       <ScrollProgress />
       <ServiceIntro
-        title="Maulkorb"
-        accent="beratung"
+        title="Maulkorbberatung"
         artworkClassName="max-w-[min(81vw,42svh,22rem)] md:w-[85%] md:max-w-[22rem]"
         artwork={
           <>

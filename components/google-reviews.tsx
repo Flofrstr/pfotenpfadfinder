@@ -30,7 +30,7 @@ export function GoogleReviews() {
     >
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-3">
-          <h3 id="google-reviews-heading" className="font-gluten text-2xl font-bold md:text-3xl">
+          <h3 id="google-reviews-heading" className="subheading">
             Liebe Worte auf Google
           </h3>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">

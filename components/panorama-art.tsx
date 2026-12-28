@@ -29,23 +29,24 @@ export function CollagePhoto({ eager = false }: { eager?: boolean }) {
   ))
 }
 
+// Use the tiny embedded preview directly. Blurring an SVG at full viewport size
+// would delay the first paint of the entire hero on large screens.
+function isPreview(url?: string): url is `data:image/${string}` {
+  return url?.startsWith('data:image/') ?? false
+}
+
 export function PanoramaArt() {
   return (
-    <figure className="panorama-frame relative isolate">
-      <div className="panorama-photo">
-        <ResponsiveImage
-          src={panorama}
-          alt="Michelle sitzt mit vier Hunden im Wald, umrahmt von einer Collage aus Hundeporträts."
-          loading="eager"
-          fetchPriority="high"
-          placeholder="blur"
-          sizes="100vw"
-          className="block h-auto w-full"
-        />
-      </div>
-      <figcaption className="absolute inset-x-0 top-0 grid place-items-center px-4 text-center leading-snug font-semibold text-balance text-paper">
-        Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg
-      </figcaption>
-    </figure>
+    <div className="panorama-photo">
+      <ResponsiveImage
+        src={panorama}
+        alt="Michelle sitzt mit vier Hunden im Wald, umrahmt von einer Collage aus Hundeporträts."
+        loading="eager"
+        fetchPriority="high"
+        placeholder={isPreview(panorama.blurDataURL) ? panorama.blurDataURL : 'empty'}
+        sizes="100vw"
+        className="block h-auto w-full"
+      />
+    </div>
   )
 }

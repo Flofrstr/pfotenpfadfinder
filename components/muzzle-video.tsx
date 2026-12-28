@@ -87,7 +87,7 @@ export function MuzzleVideo() {
           <Maximize2 aria-hidden="true" className="size-5" />
         </button>
       </div>
-      <figcaption className="mt-4 text-center font-note text-2xl leading-tight font-bold text-fern">
+      <figcaption className="mt-4 text-center text-sm leading-relaxed font-medium text-fern">
         So kann ein Maulkorb aussehen
       </figcaption>
       {failed && (
@@ -103,7 +103,7 @@ export function MuzzleVideo() {
       >
         <div className="flex w-[min(94vw,86dvh-3rem,54rem)] flex-col gap-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-note text-2xl font-bold">Maulkorb im Detail</span>
+            <span className="text-base font-semibold">Maulkorb im Detail</span>
             <Button
               type="button"
               aria-label="Video schließen"

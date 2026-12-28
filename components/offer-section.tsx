@@ -29,30 +29,29 @@ function Offer({ title, href, description, price, photo, alt, position }: OfferP
         prefetch={false}
         aria-label={'Zur Übersicht – ' + title}
         aria-describedby={priceId}
-        className="flex h-full flex-col items-center rounded-sm text-center"
+        className="flex h-full flex-col items-start rounded-xl"
       >
-        <div className="print w-[83%] max-w-[20rem] -rotate-2 p-2 group-even:rotate-2 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-active:translate-y-0 sm:w-[90%] sm:max-w-[clamp(17rem,40svh,25rem)] lg:p-2.5">
-          <div className="relative aspect-4/3">
-            <ResponsiveImage
-              src={photo}
-              alt={alt}
-              fill
-              placeholder="blur"
-              sizes="auto, (min-width: 1100px) 380px, (min-width: 640px) 38vw, (min-width: 440px) 304px, 74vw"
-              className={cn('object-cover', position)}
-            />
-          </div>
+        <div className="relative aspect-[1.4] w-full overflow-hidden rounded-xl">
+          <ResponsiveImage
+            src={photo}
+            alt={alt}
+            fill
+            placeholder="blur"
+            sizes="auto, (min-width: 1152px) 512px, (min-width: 640px) 44vw, (min-width: 560px) 512px, 90vw"
+            className={cn(
+              'object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.025]',
+              position,
+            )}
+          />
         </div>
-        <h3 className="mt-6 font-gluten text-[clamp(1.65rem,7.1vw,2.1rem)] leading-tight font-bold tracking-tight sm:text-[min(3.55vw,2.4rem)]">
-          {title}
-        </h3>
+        <h3 className="subheading mt-6 sm:max-md:text-[3vw]">{title}</h3>
         <p
           id={priceId}
-          className="mt-2 text-sm leading-relaxed font-bold text-balance text-fern sm:text-base sm:max-[70rem]:min-h-[3.25em]"
+          className="mt-2 text-sm leading-relaxed font-medium text-fern sm:max-[70rem]:min-h-[3.25em]"
         >
           {price}
         </p>
-        <p className="mt-3 max-w-[43ch] grow leading-relaxed font-medium text-pretty text-foreground/85">
+        <p className="mt-3 grow leading-relaxed font-medium text-pretty text-foreground/85">
           {description}
         </p>
         <span className="text-link mt-3 text-fern group-hover:text-accent">
@@ -78,18 +77,18 @@ export function OfferSection() {
         </>
       }
     >
-      <div className="mx-auto grid max-w-5xl gap-y-14 sm:grid-cols-2 sm:gap-x-[7%]">
+      <div className="mx-auto grid max-w-lg gap-y-12 sm:max-w-[68rem] sm:grid-cols-2 sm:gap-x-[5%]">
         <Offer
           title="Hundebetreuung"
           href="/hundebetreuung"
           price={
             <>
               <span className="whitespace-nowrap">
-                Tagesbetreuung ab {PRICING.dayCare.firstDog} €
+                Tagesbetreuung <strong>ab {PRICING.dayCare.firstDog} €</strong>
               </span>
               <span className="hidden min-[70rem]:inline"> · </span>{' '}
               <span className="block whitespace-nowrap min-[70rem]:inline">
-                Urlaubsbetreuung ab {PRICING.overnight.firstDog} €
+                Urlaubsbetreuung <strong>ab {PRICING.overnight.firstDog} €</strong>
               </span>
             </>
           }
@@ -100,7 +99,11 @@ export function OfferSection() {
         <Offer
           title="Maulkorbberatung"
           href="/maulkorbberatung"
-          price={`In Gevelsberg · ab ${MUZZLE_PRICING.consultation} €`}
+          price={
+            <>
+              In Gevelsberg · <strong>ab {MUZZLE_PRICING.consultation} €</strong>
+            </>
+          }
           description="Wir messen die Schnauze deines Hundes aus und probieren verschiedene Modelle an. Gemeinsam prüfen wir, ob der Korb gut sitzt und Platz zum Hecheln lässt."
           photo={maulkorb}
           alt="Ein schwarzer Hund mit Drahtmaulkorb neben einem hellbraunen Hund."

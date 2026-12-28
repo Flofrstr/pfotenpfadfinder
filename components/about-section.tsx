@@ -2,13 +2,9 @@ import { PageSection } from '@/components/page-section'
 import { ResponsiveImage } from '@/components/responsive-image'
 import michelle from '@/public/ueber_mich_michelle-plus-hunde.jpeg'
 import { ArrowDown, Plus } from 'lucide-react'
-import { HeartSketch, ScoutBadge } from '@/components/trail-art'
 import { PhotoCollage } from '@/components/photo-viewer'
 import waldweg from '@/public/pfoten/michelle-waldweg.webp'
 import gassirunde from '@/public/pfoten/michelle-gassirunde.webp'
-
-const portraitSizes =
-  'auto, (min-width: 1280px) 436px, (min-width: 768px) 36vw, (min-width: 540px) 436px, 78vw'
 
 export function AboutSection() {
   return (
@@ -16,69 +12,52 @@ export function AboutSection() {
       id="about"
       headingId="about-title"
       tone="sage"
-      title={
-        <>
-          Über <span>mich</span>
-        </>
+      title="Über mich"
+      portrait={
+        <div className="paper-card relative mx-auto aspect-square w-full max-w-[28.5rem] overflow-hidden rounded-xl border-[6px] border-paper md:sticky md:top-32 md:self-start">
+          <ResponsiveImage
+            src={michelle}
+            placeholder="blur"
+            alt="Michelle sitzt mit drei Hunden auf einem Baumstamm im Wald."
+            fill
+            sizes="auto, (min-width: 1152px) 444px, (min-width: 768px) 39vw, (min-width: 510px) 444px, 88vw"
+            className="object-cover object-[center_55%]"
+          />
+        </div>
       }
     >
-      <div className="grid items-start gap-y-10 md:grid-cols-[.95fr_1.05fr] md:gap-x-[7%]">
-        <div className="mx-auto w-full max-w-xl text-center md:col-start-2 md:row-start-1 md:text-left lg:pt-8">
-          <p className="font-note text-[clamp(1.8rem,3vw,2.5rem)] leading-tight font-bold text-balance text-fern">
-            Ich bin Michelle, 25 Jahre alt und Gründerin von Pfotenpfadfinder.
-          </p>
-          <p className="copy mt-4">
-            In Gevelsberg betreue ich höchstens drei Hunde gleichzeitig. Bevor dein Hund zum ersten
-            Mal bei mir bleibt, lernen wir uns bei einer gemeinsamen Gassirunde kennen.
-          </p>
-          <a href="#qualifikationen" className="text-link mt-4 text-fern">
-            Zu meinen Qualifikationen <ArrowDown aria-hidden="true" className="size-4" />
-          </a>
-          <Story />
-        </div>
-        <div className="relative row-start-1 mx-auto w-[92%] max-w-[31rem] md:sticky md:top-32 md:col-start-1 md:w-full">
-          <div className="print relative mx-auto w-[94%] -rotate-3 p-[3.6%]">
-            <div className="relative block aspect-[.98] overflow-hidden">
-              <ResponsiveImage
-                src={michelle}
-                placeholder="blur"
-                alt="Michelle sitzt mit drei Hunden auf einem Baumstamm im Wald."
-                fill
-                sizes={portraitSizes}
-                className="object-cover object-[center_55%]"
-              />
-            </div>
-            <span className="tape tape-check" aria-hidden="true" />
-            <ScoutBadge />
-            <p className="flex items-center justify-center gap-2 pt-3 pr-[10%] font-note text-[clamp(1.45rem,6.2vw,2.1rem)] font-bold md:text-[min(2.6vw,2.12rem)]">
-              Mit Herz &amp; Pfote <HeartSketch className="w-[1em] rotate-[7deg]" />
-            </p>
-          </div>
-        </div>
+      <div className="copy space-y-3">
+        <p>Ich bin Michelle, 25 Jahre alt und Gründerin von Pfotenpfadfinder.</p>
+        <p>
+          In Gevelsberg betreue ich höchstens drei Hunde gleichzeitig. Bevor dein Hund zum ersten
+          Mal bei mir bleibt, lernen wir uns bei einer gemeinsamen Gassirunde kennen.
+        </p>
       </div>
+      <a
+        href="#qualifikationen"
+        className="mt-5 flex min-h-12 items-center justify-between gap-3 border-t border-foreground/20 py-3 font-semibold text-fern hover:text-accent"
+      >
+        Zu meinen Qualifikationen <ArrowDown aria-hidden="true" className="size-5 shrink-0" />
+      </a>
+      <Story />
     </PageSection>
   )
 }
 
 function Story() {
   return (
-    <details
-      id="geschichte"
-      className="group mt-5 scroll-mt-4 border-y border-foreground/25 text-left"
-    >
-      <summary className="flex list-none items-center justify-between gap-4 py-4 font-bold hover:text-accent sm:text-xl [&::-webkit-details-marker]:hidden">
+    <details id="geschichte" className="group scroll-mt-4 border-y border-foreground/20 text-left">
+      <summary className="flex min-h-12 list-none items-center justify-between gap-3 py-3 font-semibold text-fern hover:text-accent [&::-webkit-details-marker]:hidden">
         Zu meiner Geschichte
         <Plus
           aria-hidden="true"
-          className="size-6 shrink-0 text-accent group-open:rotate-45 motion-safe:transition-transform"
+          className="size-5 shrink-0 group-open:rotate-45 motion-safe:transition-transform"
         />
       </summary>
       <div className="space-y-9 pt-3 pb-7">
         {/* Geschichte */}
         <div>
-          <h3 className="mb-3 font-gluten text-[clamp(1.6rem,2.2vw,2.15rem)] leading-tight font-bold text-fern">
-            Meine Geschichte mit Hunden
-          </h3>
+          <h3 className="subheading mb-3 text-fern">Meine Geschichte mit Hunden</h3>
           <div className="space-y-4 text-[1rem] leading-[1.8] lg:text-[1.04rem]">
             <p>
               Schon seit meiner Kindheit begleiten mich Hunde durchs Leben. Besonders geprägt hat
@@ -116,9 +95,7 @@ function Story() {
         />
         {/* Selbstständigkeit */}
         <div>
-          <h3 className="mb-3 font-gluten text-[clamp(1.6rem,2.2vw,2.15rem)] leading-tight font-bold text-fern">
-            Der Weg zur Selbstständigkeit
-          </h3>
+          <h3 className="subheading mb-3 text-fern">Der Weg zur Selbstständigkeit</h3>
           <div className="space-y-4 text-[1rem] leading-[1.8] lg:text-[1.04rem]">
             <p>
               Beruflich arbeite ich als Medizinisch-Technische Laboratoriumsassistentin. Seit Januar
@@ -134,9 +111,7 @@ function Story() {
 
         {/* Vision */}
         <div>
-          <h3 className="mb-3 font-gluten text-[clamp(1.6rem,2.2vw,2.15rem)] leading-tight font-bold text-fern">
-            Meine Vision
-          </h3>
+          <h3 className="subheading mb-3 text-fern">Meine Vision</h3>
           <div className="space-y-4 text-[1rem] leading-[1.8] lg:text-[1.04rem]">
             <p>
               Mein großer Traum ist es, eines Tages eine eigene Hundetagesstätte zu eröffnen – einen
@@ -145,7 +120,7 @@ function Story() {
           </div>
         </div>
 
-        <p className="border-t border-foreground/25 pt-7 font-note text-3xl leading-tight font-semibold lg:text-4xl">
+        <p className="copy border-t border-foreground/20 pt-6">
           Bis dahin begleite ich dich und deinen Vierbeiner gerne mit Herz, Geduld und Spaß beim
           Hundesitting.
         </p>

@@ -111,7 +111,7 @@ export function MuzzleMeasurements({ disabled }: MuzzleMeasurementsProps) {
     >
       <legend className="sr-only">Maße deines Hundes in Zentimetern (Pflichtfelder)</legend>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-        <h3 className="font-gluten text-2xl font-semibold">So misst du richtig</h3>
+        <h3 className="subheading">So misst du richtig</h3>
         <a
           className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-fern underline underline-offset-4"
           href="/messanleitung/Pfotenpfadfinder-Messanleitung-Maulkorb.pdf"
@@ -211,7 +211,7 @@ export function MuzzleMeasurements({ disabled }: MuzzleMeasurementsProps) {
             <p className="mb-1 text-xs font-semibold text-fern">
               Schritt {step + 1} von {measures.length}
             </p>
-            <h3 id="measure-title" className="font-gluten text-xl font-semibold sm:text-2xl">
+            <h3 id="measure-title" className="subheading">
               {current.label}
             </h3>
           </div>

@@ -15,33 +15,33 @@ export function HeroCopy({ composition }: { composition: Composition }) {
         full ? 'panorama-copy' : 'max-md:text-center',
       )}
     >
-      {!full && (
-        <p
-          className={cn(
-            'flex items-center gap-1.5 text-[.8rem] leading-snug font-semibold text-balance max-md:justify-center sm:gap-2 sm:text-base md:text-[clamp(.78rem,1.36vw,1.08rem)]',
-            album && 'order-1 mt-5',
-          )}
-        >
-          <MapPin className="size-[1.3em] shrink-0 text-accent" aria-hidden="true" />
-          Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg
-        </p>
-      )}
+      <p
+        className={cn(
+          full
+            ? 'panorama-lead'
+            : 'flex items-center gap-1.5 text-[.8rem] leading-snug font-semibold text-balance max-md:justify-center sm:gap-2 sm:text-base md:text-[clamp(.78rem,1.36vw,1.08rem)]',
+          album && 'order-1 mt-5',
+        )}
+      >
+        {!full && <MapPin className="size-[1.3em] shrink-0 text-accent" aria-hidden="true" />}
+        Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg
+      </p>
       <h1
         id="hero-heading"
         className={cn(
-          'font-gluten font-extrabold tracking-[-.041em]',
-          !full && 'mt-5 lg:mt-7',
-          !full && 'text-[min(8.68vw,3.5rem)] md:text-[min(4.24vw,3.76rem)]',
-          'leading-[1.05]',
+          !full &&
+            'mt-5 text-[min(8.68vw,3.5rem)] leading-[1.05] font-extrabold tracking-[-.041em] md:text-[min(4.24vw,3.76rem)] lg:mt-7',
         )}
       >
-        Der familiäre <span className="pen-mark text-fern">Wohlfühlort</span>{' '}
-        <span className="block">für deinen Hund</span>
+        Der familiäre{' '}
+        <span className={full ? 'text-sunshine' : 'pen-mark text-fern'}>Wohlfühlort</span>{' '}
+        <span className={full ? 'inline-block' : 'block'}>für deinen Hund</span>
       </h1>
       <p
         className={cn(
-          'mt-4 font-note text-[clamp(1.35rem,5.9vw,2.1rem)] leading-tight font-bold md:mt-6 md:text-[min(2.4vw,2.2rem)]',
-          !full && '-rotate-2 text-accent',
+          full
+            ? 'panorama-motto'
+            : 'mt-4 text-base leading-tight font-medium text-accent md:mt-6 md:text-xl',
           album && 'order-first mt-0 text-berry md:mt-0',
         )}
       >
@@ -49,8 +49,8 @@ export function HeroCopy({ composition }: { composition: Composition }) {
       </p>
       <div
         className={cn(
-          'pointer-events-auto order-2 mt-5 flex flex-wrap items-center gap-3 lg:mt-9',
-          full ? 'panorama-links' : 'max-md:justify-center',
+          'pointer-events-auto order-2 flex flex-wrap items-center gap-3',
+          full ? 'panorama-links' : 'mt-5 max-md:justify-center lg:mt-9',
         )}
       >
         <Button asChild variant="sunshine" size="lg">
@@ -58,7 +58,14 @@ export function HeroCopy({ composition }: { composition: Composition }) {
             Mein Angebot <ArrowDown aria-hidden="true" />
           </a>
         </Button>
-        <Button asChild variant="outline" size="lg">
+        <Button
+          asChild
+          variant="outline"
+          size="lg"
+          className={cn(
+            full && 'border-transparent bg-paper text-ink hover:bg-ivory hover:text-ink',
+          )}
+        >
           <a href="#kontakt">Jetzt Kontakt aufnehmen</a>
         </Button>
       </div>
@@ -71,7 +78,7 @@ export function PanoramaHero() {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="panorama-hero relative isolate bg-grass"
+      className="panorama-hero relative isolate grid grid-cols-1 bg-grass"
     >
       <PanoramaArt />
       <HeroCopy composition="panorama" />

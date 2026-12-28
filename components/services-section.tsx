@@ -253,10 +253,7 @@ function ServiceCard({ id, title, icon: Icon, children }: ServiceCardProps) {
           <span className="text-accent">
             <Icon aria-hidden="true" className="size-5 text-accent" />
           </span>
-          <h3
-            id={`${id}-heading`}
-            className="font-gluten text-2xl leading-none font-bold tracking-tight max-[360px]:text-[1.375rem]"
-          >
+          <h3 id={`${id}-heading`} className="subheading">
             {title}
           </h3>
         </div>

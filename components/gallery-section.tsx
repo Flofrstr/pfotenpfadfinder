@@ -223,7 +223,7 @@ export function GallerySection({ cover }: GalleryProps) {
             <ArrowLeft aria-hidden="true" />
           </Button>
           <span
-            className="relative font-note text-2xl font-bold tabular-nums"
+            className="relative text-base font-semibold tabular-nums"
             aria-live="polite"
             aria-atomic="true"
           >

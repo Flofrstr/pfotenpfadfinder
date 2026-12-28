@@ -9,7 +9,7 @@ interface PriceListProps {
 function PriceList({ title, rows }: PriceListProps) {
   return (
     <div>
-      <h3 className="font-gluten text-2xl font-bold text-fern sm:text-3xl">{title}</h3>
+      <h3 className="subheading text-fern">{title}</h3>
       <dl className="mt-3 divide-y divide-foreground/15 text-sm font-medium sm:text-base">
         {rows.map(([label, price]) => (
           <div className="flex items-baseline justify-between gap-3 py-3" key={label}>

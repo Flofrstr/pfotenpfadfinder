@@ -66,15 +66,12 @@ export function AvailabilityDialog() {
         />
       </div>
       <div className="px-5 pt-4 pb-6 sm:px-9 sm:pb-8 short-landscape:py-4">
-        <p
-          id="availability-service"
-          className="font-note text-2xl leading-tight font-bold text-fern"
-        >
+        <p id="availability-service" className="text-sm leading-snug font-semibold text-fern">
           Hundebetreuung
         </p>
         <h2
           id="availability-title"
-          className="mt-2 text-3xl leading-none font-extrabold tracking-tight text-balance sm:text-4xl short-landscape:text-2xl"
+          className="mt-2 text-3xl leading-tight font-[650] tracking-[-.02em] text-balance sm:text-4xl short-landscape:text-2xl"
         >
           {CARE_AVAILABILITY.headline}
         </h2>

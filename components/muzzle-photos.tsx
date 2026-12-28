@@ -154,7 +154,7 @@ export function MuzzlePhotos({ disabled }: MuzzlePhotosProps) {
   return (
     <fieldset disabled={disabled} className="@container mt-2 min-w-0 border-t pt-5 sm:col-span-2">
       <legend className="sr-only">Fotos deines Hundes (Pflichtfelder)</legend>
-      <h3 className="font-gluten text-2xl font-semibold">Fotos deines Hundes</h3>
+      <h3 className="subheading">Fotos deines Hundes</h3>
       <p className="mt-2 text-sm leading-relaxed">
         Für die Beratung brauche ich alle drei Fotos. Zeig mir bei Tageslicht den ganzen Kopf deines
         Hundes. Achte darauf, dass Nase und Ohren gut zu sehen sind.
