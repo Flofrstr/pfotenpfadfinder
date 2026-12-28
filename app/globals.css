@@ -191,6 +191,29 @@
 }
 
 @layer components {
+  :is(.section-link, .header-contact, .menu-contact) .pen-mark::after {
+    bottom: -0.15em;
+    height: max(0.13em, 0.25rem);
+    border-top-width: max(0.075em, 2px);
+    scale: 0 1;
+    transform-origin: left center;
+    transition: scale 180ms var(--ease-out);
+  }
+  :is(.section-link, .header-contact, .menu-contact)[aria-current] .pen-mark::after,
+  .section-link:focus-visible .pen-mark::after {
+    scale: 1;
+  }
+  :is(.header-contact, .menu-contact) .pen-mark::after {
+    border-color: var(--taupe);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .section-link:hover {
+      color: var(--fern);
+    }
+    .section-link:hover .pen-mark::after {
+      scale: 1;
+    }
+  }
   .text-link {
     @apply inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-blush decoration-2 underline-offset-6 transition-colors hover:text-accent;
   }

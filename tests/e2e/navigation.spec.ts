@@ -80,7 +80,7 @@ for (const mobile of [false, true]) {
     })
 
     for (const [path, ids] of [
-      ['/', ['angebot', 'about', 'einblicke', 'stimmen', 'kontakt', 'hero']],
+      ['/', ['angebot', 'about', 'qualifikationen', 'einblicke', 'stimmen', 'kontakt', 'hero']],
       ['/hundebetreuung', ['warum-ich', 'preise', 'faq', 'kontakt']],
       ['/maulkorbberatung', ['preise', 'messanleitung', 'passform', 'faq', 'kontakt']],
     ] as const) {
@@ -119,6 +119,87 @@ for (const mobile of [false, true]) {
     }
   })
 }
+
+test('Desktop- und Mobilmenü folgen den Abschnitten und markieren das gleiche Ziel', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const [path, anchor, labels] of [
+    [
+      '/',
+      'qualifikationen',
+      ['Angebote', 'Über mich', 'Qualifikationen', 'Fotoalbum', 'Kundenstimmen'],
+    ],
+    ['/hundebetreuung', 'preise', ['Angebote', 'Betreuung', 'Preise & Services', 'Häufige Fragen']],
+    [
+      '/maulkorbberatung',
+      'passform',
+      ['Angebote', 'Preise', 'Messanleitung', 'Passform', 'Häufige Fragen'],
+    ],
+  ] as const) {
+    await page.setViewportSize({ width: 1024, height: 768 })
+    await page.goto(path + '#' + anchor)
+    await page.evaluate(() => document.fonts.ready)
+    const header = page.getByRole('banner')
+    const desktop = header.getByRole('navigation')
+    await expect(desktop.getByRole('link')).toHaveText([...labels])
+    await expect(desktop.locator('[aria-current="location"]')).toHaveAttribute(
+      'href',
+      path + '#' + anchor,
+    )
+    const expected = await page
+      .locator('main > section.page-section')
+      .evaluateAll(nodes => nodes.map(node => '#' + node.id))
+    for (const width of [1024, 1152, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 800 })
+      expect(
+        await header.evaluate(el => el.scrollWidth <= el.clientWidth),
+        path + ' ' + width,
+      ).toBe(true)
+      const positions = await header
+        .locator('a:visible,button:visible')
+        .evaluateAll(elements => elements.map(element => element.getBoundingClientRect()))
+      for (let i = 1; i < positions.length; i++)
+        expect(positions[i].left).toBeGreaterThan(positions[i - 1].right)
+    }
+
+    await page.setViewportSize({ width: 375, height: 760 })
+    await page.goto(path + '#' + anchor)
+    await expectSectionAtTop(page, anchor)
+    // Use the visible button position: locator.click() can scroll a sticky header
+    // away from the section under test when the root has scroll-padding-top.
+    const openHere = async () => {
+      const button = page.getByRole('button', { name: 'Mobiles Menü öffnen' })
+      const box = await button.boundingBox()
+      if (!box) throw new Error('Menübutton fehlt')
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+      await expect(page.getByRole('dialog')).toBeVisible()
+    }
+    await openHere()
+    await expectSectionAtTop(page, anchor)
+    const menu = page.getByRole('navigation', { name: 'Mobile Hauptnavigation' })
+    await expect(menu.getByRole('link')).toHaveText([...labels, 'Kontakt'])
+    const links = await menu
+      .getByRole('link')
+      .evaluateAll(elements => elements.map(element => element.getAttribute('href')))
+    expect(links.filter(href => href?.startsWith(path + '#'))).toEqual(
+      expected.map(hash => path + hash),
+    )
+    await expect(menu.locator('[aria-current="location"]')).toHaveAttribute(
+      'href',
+      path + '#' + anchor,
+    )
+    await menu.getByRole('link', { name: 'Kontakt' }).click()
+    await expectSectionAtTop(page, 'kontakt')
+    await openHere()
+    await expectSectionAtTop(page, 'kontakt')
+    await expect(menu.getByRole('link', { name: 'Kontakt' })).toHaveAttribute(
+      'aria-current',
+      'location',
+    )
+    await page.keyboard.press('Escape')
+  }
+})
 
 test('Der bisherige Direktlink zu den Preisen führt zur Preisübersicht der Betreuung', async ({
   page,

@@ -692,7 +692,7 @@ test('Passform und Beratungsfragen sind auch auf dem Handy und per Tastatur erre
   await expect(guide).toContainText('Hecheln')
   await expect(guide).toContainText('trinken')
   await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).click()
-  await page.getByRole('dialog').getByRole('link', { name: 'FAQ', exact: true }).click()
+  await page.getByRole('dialog').getByRole('link', { name: 'Häufige Fragen', exact: true }).click()
   await expect(page).toHaveURL(/\/maulkorbberatung#faq$/)
   const faq = page.locator('#faq')
   await expect(faq).toBeInViewport()

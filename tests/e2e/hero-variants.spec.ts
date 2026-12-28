@@ -70,7 +70,7 @@ for (const { id, name } of variants.filter(variant => variant.id !== '0')) {
     }
     await page.setViewportSize({ width: 390, height: 844 })
     await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).click()
-    await page.getByRole('dialog').getByRole('link', { name: 'Einblicke' }).click()
+    await page.getByRole('dialog').getByRole('link', { name: 'Fotoalbum' }).click()
     await expect(page).toHaveURL('/entwurf/' + id + '#einblicke')
     await expect(page.locator('#gallery-title')).toBeInViewport()
   })

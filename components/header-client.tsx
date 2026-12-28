@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { SiteLink } from '@/components/site-link'
+import { NavigationBar, SectionLinks } from '@/components/section-links'
 import MobileMenuDrawer from '@/components/mobile-menu-drawer'
 import { useGreeting } from '@/components/scout-greeting'
 import { usePathname, useRouter } from 'next/navigation'
@@ -100,7 +101,6 @@ export function HeaderClient({ children }: HeaderClientProps) {
   }, [pathname, router])
 
   useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 64rem)')
     const sections = [...navigation.map(item => item.id), 'kontakt'].filter(
       id => previewLink(pathname, '/#' + id) === pathname + '#' + id,
     )
@@ -108,8 +108,7 @@ export function HeaderClient({ children }: HeaderClientProps) {
     const update = () => {
       frame = 0
       setScrolled(window.scrollY > 0)
-      if (!desktop.matches) return
-      const threshold = window.innerHeight * 0.35
+      const threshold = Math.max(100, window.innerHeight * 0.35)
       const current = sections.findLast(id => {
         const section = document.getElementById(id)
         return section && section.getBoundingClientRect().top <= threshold
@@ -122,10 +121,12 @@ export function HeaderClient({ children }: HeaderClientProps) {
     update()
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
+    window.addEventListener('hashchange', schedule)
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
+      window.removeEventListener('hashchange', schedule)
     }
   }, [pathname, navigation])
 
@@ -136,37 +137,20 @@ export function HeaderClient({ children }: HeaderClientProps) {
         data-scrolled={scrolled}
         className="site-header @container sticky top-0 z-50 bg-background transition-[background-color,color,box-shadow] duration-200 ease-out data-[scrolled=true]:shadow-[0_1px_0_var(--border)]"
       >
-        <div className="container flex h-(--header-height) items-center justify-between gap-2 lg:max-xl:px-[3vw] @max-[390px]:px-3 @min-[390px]:max-sm:px-4">
+        <NavigationBar>
           <SiteLink
             href="/#hero"
             aria-label="Pfotenpfadfinder – Startseite"
             {...greeting}
-            className="nav-brand inline-flex shrink-0"
+            className="nav-brand inline-flex shrink-0 lg:max-xl:[&>span]:text-[1.7rem]"
           >
             {children}
           </SiteLink>
           <nav
             aria-label="Hauptnavigation"
-            className="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-[min(1.9vw,2rem)]"
+            className="hidden items-center gap-[clamp(1rem,calc(5vw-2.25rem),2.25rem)] text-sm font-semibold whitespace-nowrap lg:flex xl:text-[.94rem]"
           >
-            {navigation.map(item => (
-              <SiteLink
-                key={item.id}
-                href={'/#' + item.id}
-                aria-current={item.id === active ? 'location' : undefined}
-                className="group relative py-3 text-sm font-semibold transition-colors hover:text-accent xl:text-[.94rem]"
-              >
-                {item.label}
-                <svg
-                  viewBox="0 0 64 9"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-1 h-2 w-full origin-left scale-x-0 fill-blush transition-transform duration-200 ease-out group-hover:scale-x-100 group-aria-[current=location]:scale-x-100"
-                >
-                  <path d="M1 6Q25-2 61 3Q67 5 60 6Q30 4 2 9Z" />
-                </svg>
-              </SiteLink>
-            ))}
+            <SectionLinks navigation={navigation} active={active} />
           </nav>
           <div className="flex shrink-0 items-center gap-1 @min-[365px]:gap-2 @min-[480px]:gap-3">
             <HeaderThemeSwitch />
@@ -176,9 +160,12 @@ export function HeaderClient({ children }: HeaderClientProps) {
               variant="sunshine"
               className="header-contact lg:max-xl:px-3 lg:max-xl:text-sm @max-[390px]:size-11 @max-[390px]:p-0 @max-[320px]:hidden @min-[390px]:max-sm:px-3"
             >
-              <SiteLink href="/#kontakt">
+              <SiteLink
+                href="/#kontakt"
+                aria-current={active === 'kontakt' ? 'location' : undefined}
+              >
                 <Mail className="size-[1.2em] @min-[390px]:max-sm:hidden" aria-hidden="true" />
-                <span className="@max-[390px]:sr-only">Kontakt</span>
+                <span className="pen-mark @max-[390px]:sr-only">Kontakt</span>
               </SiteLink>
             </Button>
             <button
@@ -193,11 +180,12 @@ export function HeaderClient({ children }: HeaderClientProps) {
               {isMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
             </button>
           </div>
-        </div>
+        </NavigationBar>
       </header>
       {menu && (
         <MobileMenuDrawer
           navigation={navigation}
+          active={active}
           keyboard={menu === 'keyboard'}
           onClose={() => setMenu(null)}
           logo={children}
