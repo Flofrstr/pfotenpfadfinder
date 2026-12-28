@@ -346,20 +346,12 @@ body:has(.preview-switch) {
   .panorama-hero {
     color: var(--paper);
   }
-  /* Ease the desktop photo into the paper behind the offers. */
-  .panorama-hero::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: clamp(1rem, 2.65vw, 3rem);
-    translate: 0 70%;
-    pointer-events: none;
-    background: var(--background);
-    mask: url('/album/papierkante.svg') center / 100% 100% no-repeat;
-  }
   .panorama-photo {
     grid-area: 1/1;
+    /* Keep the print edge outside the photo so the bottom row stays visible. */
+    box-shadow:
+      0 0.5rem 0 var(--card),
+      0 0.875rem 1rem -0.75rem var(--depth-shadow);
   }
   .panorama-photo::after {
     content: '';
