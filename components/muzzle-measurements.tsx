@@ -103,7 +103,11 @@ export function MuzzleMeasurements({ disabled }: MuzzleMeasurementsProps) {
   }
 
   return (
-    <fieldset disabled={disabled} className="@container mt-2 min-w-0 border-t pt-5 sm:col-span-2">
+    <fieldset
+      id="messanleitung"
+      disabled={disabled}
+      className="@container mt-2 min-w-0 border-t pt-5 sm:col-span-2"
+    >
       <legend className="sr-only">Maße deines Hundes in Zentimetern (Pflichtfelder)</legend>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <h3 className="font-gluten text-2xl font-semibold">So misst du richtig</h3>

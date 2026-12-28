@@ -71,8 +71,9 @@ export default function PortraitAlbum({ origin, onClose }: AlbumProps) {
       aria-label="Foto und Zeichnung"
       data-keyboard={album.keyboard}
       className="portrait-album fixed inset-0 m-auto max-h-[94dvh] w-[min(94vw,39rem)] max-w-none overscroll-contain rounded-3xl bg-card text-foreground shadow-2xl backdrop:bg-ink/75"
-      onClose={e => {
-        if (!e.currentTarget.open) onClose()
+      onCancel={event => {
+        event.preventDefault()
+        onClose()
       }}
       onPointerDown={e => {
         if (e.target !== e.currentTarget) return
@@ -83,7 +84,7 @@ export default function PortraitAlbum({ origin, onClose }: AlbumProps) {
           e.clientY < rect.top ||
           e.clientY > rect.bottom
         )
-          e.currentTarget.close()
+          onClose()
       }}
       onKeyDown={e => {
         e.stopPropagation()
@@ -98,7 +99,7 @@ export default function PortraitAlbum({ origin, onClose }: AlbumProps) {
           variant="outline"
           size="icon"
           aria-label="Porträt schließen"
-          onClick={() => ref.current?.close()}
+          onClick={onClose}
         >
           <X />
         </Button>

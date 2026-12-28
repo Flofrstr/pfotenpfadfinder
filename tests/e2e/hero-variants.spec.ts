@@ -17,7 +17,9 @@ test('alle Einstiege sind aus der Vorschauleiste und über Direktlinks erreichba
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'Mit Herz und Pfote an der Seite deines Lieblings',
     )
-    await expect(page.locator('#hero')).toContainText('Professionelle Hundebetreuung in Gevelsberg')
+    await expect(page.locator('#hero')).toContainText(
+      'Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg',
+    )
     await expect(page.locator('#hero a[href="#angebot"]')).toHaveText('Zum Angebot')
     await expect(page.locator('header a[href$="#angebot"]')).toHaveAttribute(
       'href',
@@ -60,7 +62,9 @@ for (const { id, name } of variants.filter(variant => variant.id !== '0')) {
       await page.setViewportSize({ width, height })
       await expect(page.locator('#hero-heading')).toBeInViewport({ ratio: 1 })
       await expect(
-        page.getByText('Professionelle Hundebetreuung in Gevelsberg', { exact: true }),
+        page.getByText('Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg', {
+          exact: true,
+        }),
       ).toBeInViewport({ ratio: 1 })
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
     }
@@ -77,7 +81,7 @@ test('Auf das Panorama folgt direkt das Angebot ohne Picknicklandschaft', async 
     await page.goto(path)
     await expect(page.locator('#landschaft, .picnic, [data-landscape]')).toHaveCount(0)
     const offer = page.locator('#hero.panorama-hero + #angebot')
-    await expect(offer.getByRole('heading', { name: 'Angebot', exact: true })).toBeVisible()
+    await expect(offer.getByRole('heading', { name: 'Meine Angebote', exact: true })).toBeVisible()
     await expect(offer.getByRole('link')).toHaveCount(2)
   }
 })

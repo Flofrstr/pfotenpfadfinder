@@ -2,18 +2,22 @@
 
 import { Button } from '@/components/ui/button'
 import { useEffect, useRef, useState } from 'react'
-import type { ReactNode, TouchEvent } from 'react'
+import type { ReactNode } from 'react'
 import Image from 'next/image'
-import { ArrowLeft, ArrowRight, Images, LoaderCircle, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Images, LoaderCircle } from 'lucide-react'
+import { usePhotoSwipe, usePhotoViewer } from '@/components/photo-viewer'
 import { cn } from '@/lib/utils'
 import { Daisy, HeartSketch } from '@/components/trail-art'
 import { moments, type AlbumPhoto } from '@/lib/album-photos'
-import { canPrefetchPhotos, prefetchPhoto } from '@/lib/photo-loading'
+import { canPrefetchPhotos } from '@/lib/photo-loading'
 
-const printsPerPage = 12
-const pages = Array.from({ length: Math.ceil(moments.length / printsPerPage) }, (_, i) =>
-  moments.slice(i * printsPerPage, (i + 1) * printsPerPage),
-)
+// A sheet holds 12 prints, or 9 with a second full-size print. Avoid a half-empty last sheet.
+const pages: { start: number; photos: AlbumPhoto[] }[] = []
+for (let start = 0; start < moments.length;) {
+  const size = moments.length - start === 18 ? 9 : 12
+  pages.push({ start, photos: moments.slice(start, start + size) })
+  start += size
+}
 const angles = [
   '-rotate-2',
   'rotate-1',
@@ -32,27 +36,6 @@ const angles = [
 interface GalleryProps {
   cover?: ReactNode
   mascot: ReactNode
-}
-
-function usePhotoSwipe(advance: (step: number) => void) {
-  const start = useRef<{ x: number; y: number } | null>(null)
-  return {
-    onTouchStart(event: TouchEvent) {
-      const { clientX, clientY } = event.touches[0]
-      start.current = event.touches.length === 1 ? { x: clientX, y: clientY } : null
-    },
-    onTouchCancel() {
-      start.current = null
-    },
-    onTouchEnd(event: TouchEvent) {
-      if (!start.current) return
-      const { clientX, clientY } = event.changedTouches[0]
-      const dx = clientX - start.current.x
-      const dy = clientY - start.current.y
-      start.current = null
-      if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) advance(dx < 0 ? 1 : -1)
-    },
-  }
 }
 
 interface SheetProps {
@@ -160,7 +143,7 @@ function AlbumSheet({ photos, active, requested, onReady, onOpen, children }: Sh
 }
 
 export function GallerySection({ cover, mascot }: GalleryProps) {
-  const sheets = useRef<HTMLDivElement>(null)
+  const { open, viewer, sheets } = usePhotoViewer(moments)
   const pagination = useRef<HTMLDivElement>(null)
   const [near, setNear] = useState(false)
   const [{ page, target, ready }, setAlbum] = useState({
@@ -168,7 +151,6 @@ export function GallerySection({ cover, mascot }: GalleryProps) {
     target: 0,
     ready: new Set<number>(),
   })
-  const start = page * printsPerPage
 
   useEffect(() => {
     const controls = pagination.current
@@ -195,20 +177,7 @@ export function GallerySection({ cover, mascot }: GalleryProps) {
     }))
   }
 
-  const dialog = useRef<HTMLDialogElement>(null)
-  const [selection, setSelection] = useState<{ index: number; preview?: string } | null>(null)
-  const index = selection?.index ?? 0
-  const current = moments[index]
-  function open(i: number) {
-    const thumb = sheets.current?.querySelector<HTMLImageElement>(
-      `img[data-photo="${moments[i].image.src}"]`,
-    )
-    setSelection({ index: i, preview: thumb?.naturalWidth ? thumb.currentSrc : undefined })
-    if (!dialog.current?.open) dialog.current?.showModal()
-  }
-  const move = (step: number) => open((index + step + moments.length) % moments.length)
   const pageSwipe = usePhotoSwipe(turn)
-  const photoSwipe = usePhotoSwipe(move)
   return (
     <section
       id="einblicke"
@@ -252,7 +221,7 @@ export function GallerySection({ cover, mascot }: GalleryProps) {
             cover ? 'mt-24 lg:mt-36' : 'mt-24 lg:mt-14',
           )}
         >
-          {pages.map((photos, number) => {
+          {pages.map(({ photos, start }, number) => {
             const active = page === number
             const requested = target === number
             const preload =
@@ -265,7 +234,7 @@ export function GallerySection({ cover, mascot }: GalleryProps) {
                 active={active}
                 requested={requested}
                 onReady={() => markReady(number)}
-                onOpen={i => open(number * printsPerPage + i)}
+                onOpen={i => open(start + i)}
               >
                 {active && mascot}
               </AlbumSheet>
@@ -319,84 +288,13 @@ export function GallerySection({ cover, mascot }: GalleryProps) {
             className="text-link"
             type="button"
             aria-haspopup="dialog"
-            onClick={() => open(start)}
+            onClick={() => open(pages[page].start)}
           >
             Alle {moments.length} Fotos ansehen <Images className="size-5" aria-hidden="true" />
           </button>
         </div>
       </div>
-      <dialog
-        ref={dialog}
-        aria-label="Fotoalbum"
-        onClose={() => setSelection(null)}
-        onKeyDown={event => {
-          if (event.key === 'ArrowRight') move(1)
-          if (event.key === 'ArrowLeft') move(-1)
-        }}
-        className="fixed inset-0 m-auto max-h-none max-w-none bg-transparent p-0 text-paper backdrop:bg-ink/95"
-      >
-        <div className="flex h-dvh w-screen flex-col items-center gap-3 p-4">
-          <div className="flex w-full max-w-5xl shrink-0 items-center justify-between gap-5">
-            <p aria-live="polite" aria-atomic="true" className="text-sm font-bold tabular-nums">
-              {index + 1} / {moments.length}
-            </p>
-            <Button
-              type="button"
-              aria-label="Fotoalbum schließen"
-              onClick={() => dialog.current?.close()}
-              variant="outline"
-              size="icon"
-              className="text-lg"
-            >
-              <X />
-            </Button>
-          </div>
-          {selection && (
-            <div
-              className="relative min-h-0 w-full max-w-5xl flex-1 touch-pan-y touch-pinch-zoom"
-              {...photoSwipe}
-            >
-              <Image
-                key={current.image.src}
-                src={current.image}
-                alt={current.alt}
-                fill
-                unoptimized
-                placeholder={selection.preview ? 'empty' : 'blur'}
-                style={{
-                  objectFit: 'contain',
-                  backgroundImage: selection.preview ? `url("${selection.preview}")` : undefined,
-                }}
-                className="bg-contain bg-center bg-no-repeat"
-                loading="eager"
-                onLoad={() => prefetchPhoto(moments[(index + 1) % moments.length].image.src)}
-              />
-            </div>
-          )}
-          <div className="flex w-full shrink-0 items-center justify-center gap-8 pb-2">
-            <Button
-              variant="outline"
-              size="icon"
-              className="text-lg"
-              aria-label="Vorheriges Foto"
-              type="button"
-              onClick={() => move(-1)}
-            >
-              <ArrowLeft />
-            </Button>
-            <Button
-              variant="outline"
-              size="icon"
-              className="text-lg"
-              aria-label="Nächstes Foto"
-              type="button"
-              onClick={() => move(1)}
-            >
-              <ArrowRight />
-            </Button>
-          </div>
-        </div>
-      </dialog>
+      {viewer}
     </section>
   )
 }

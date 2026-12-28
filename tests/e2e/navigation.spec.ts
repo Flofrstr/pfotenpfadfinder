@@ -25,7 +25,7 @@ for (const mobile of [false, true]) {
       await page.goto('/')
       await page.evaluate(() => document.fonts.ready)
       const offer = page.locator('section#angebot')
-      const title = offer.getByRole('heading', { name: 'Angebot', level: 2, exact: true })
+      const title = offer.getByRole('heading', { name: 'Meine Angebote', level: 2, exact: true })
       await expect(page.locator('main :is(#warum-ich, #preise, #faq)')).toHaveCount(0)
       await expect(
         page.locator('script[type="application/ld+json"]').filter({ hasText: 'FAQPage' }),
@@ -35,6 +35,10 @@ for (const mobile of [false, true]) {
       await expect(page).toHaveURL('/#angebot')
       await expect(title).toBeInViewport()
       await expect(offer.getByRole('link')).toHaveCount(2)
+      await expect(offer.getByRole('link', { name: 'Betreuung & Preisrechner' })).toHaveAttribute(
+        'href',
+        '/hundebetreuung',
+      )
       await expect(offer).not.toContainText('€')
       await expect(offer.locator('img')).toHaveCount(2)
       for (const [path, name, subject] of [

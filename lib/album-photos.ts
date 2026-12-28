@@ -1,4 +1,13 @@
 import type { StaticImageData } from 'next/image'
+import abendlicht from '@/public/pfoten/abendlicht.webp'
+import buntedecke from '@/public/pfoten/buntedecke.webp'
+import holzzaun from '@/public/pfoten/holzzaun.webp'
+import nasenpolster from '@/public/pfoten/nasenpolster.webp'
+import planschbecken from '@/public/pfoten/planschbecken.webp'
+import sofapause from '@/public/pfoten/sofapause.webp'
+import sonnenfleck from '@/public/pfoten/sonnenfleck.webp'
+import terrassenpaar from '@/public/pfoten/terrassenpaar.webp'
+import waldbach from '@/public/pfoten/waldbach.webp'
 import ausruhen from '@/public/pfoten/ausruhen.webp'
 import bauchkraulen from '@/public/pfoten/bauchkraulen.webp'
 import baumstamm from '@/public/pfoten/baumstamm.webp'
@@ -70,8 +79,9 @@ export const moments: AlbumPhoto[] = [
     position: 'object-[50%_62%]',
   },
   {
-    image: eingerollt,
-    alt: 'Zwei braune Hunde schlafen eng aneinandergekuschelt an der Terrassentür.',
+    image: terrassenpaar,
+    alt: 'Ein weißer und ein hellbrauner Hund sitzen auf der Terrasse.',
+    position: 'object-[50%_36%]',
   },
   {
     image: schlappohren,
@@ -85,9 +95,9 @@ export const moments: AlbumPhoto[] = [
     position: 'object-[50%_53%]',
   },
   {
-    image: rudel,
-    alt: 'Drei Hunde schauen auf der Wiese nach oben.',
-    position: 'object-[50%_32%]',
+    image: waldbach,
+    alt: 'Ein dunkler Hund mit bernsteinfarbenen Augen steht am Waldbach.',
+    position: 'object-[50%_37%]',
   },
   {
     image: kraulen,
@@ -100,14 +110,12 @@ export const moments: AlbumPhoto[] = [
     position: 'object-[50%_10%]',
   },
   {
-    image: dackel,
-    alt: 'Ein kleiner Hund mit braunem Bart auf der Wiese.',
-    position: 'object-[50%_62%]',
+    image: planschbecken,
+    alt: 'Ein brauner Hund kühlt sich im blauen Planschbecken ab.',
   },
   {
-    image: schlaf,
-    alt: 'Ein lockiger Hund ruht mit dem Kopf auf den Pfoten.',
-    position: 'object-[50%_60%]',
+    image: holzzaun,
+    alt: 'Zwei Hunde schauen am Holzzaun in die Kamera.',
   },
   { image: runde, alt: 'Zwei Hunde mit flauschigen Ohren sitzen auf dem Weg.' },
   { image: zuhause, alt: 'Ein heller Hund legt Kopf und Pfote auf einen Schoß.' },
@@ -249,6 +257,47 @@ export const moments: AlbumPhoto[] = [
     image: koerbchen,
     alt: 'Zwei Hunde legen ihre Köpfe auf gegenüberliegenden Seiten des Körbchens ab.',
     position: 'object-[50%_60%]',
+  },
+
+  {
+    image: eingerollt,
+    alt: 'Zwei braune Hunde schlafen eng aneinandergekuschelt an der Terrassentür.',
+  },
+  {
+    image: rudel,
+    alt: 'Drei Hunde schauen auf der Wiese nach oben.',
+    position: 'object-[50%_32%]',
+  },
+  {
+    image: abendlicht,
+    alt: 'Drei Hunde genießen das Abendlicht im Garten.',
+    position: 'object-[50%_31%]',
+  },
+  {
+    image: schlaf,
+    alt: 'Ein lockiger Hund ruht mit dem Kopf auf den Pfoten.',
+    position: 'object-[50%_60%]',
+  },
+  {
+    image: nasenpolster,
+    alt: 'Ein brauner Hund mit orangefarbenem Nasenpolster am Maulkorb schaut nach oben.',
+    position: 'object-[50%_65%]',
+  },
+  { image: sofapause, alt: 'Ein dreifarbiger Hund döst auf einer Decke neben dem Sofa.' },
+  {
+    image: dackel,
+    alt: 'Ein kleiner Hund mit braunem Bart auf der Wiese.',
+    position: 'object-[50%_62%]',
+  },
+  {
+    image: sonnenfleck,
+    alt: 'Ein kleiner Hund schläft zusammengerollt in einem Sonnenfleck.',
+    position: 'object-[50%_29%]',
+  },
+  {
+    image: buntedecke,
+    alt: 'Ein schwarzer Hund schläft auf einer bunten Decke.',
+    position: 'object-[50%_70%]',
   },
 
   {

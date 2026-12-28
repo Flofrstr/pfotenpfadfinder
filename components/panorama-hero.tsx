@@ -18,7 +18,7 @@ export function HeroCopy({ composition }: { composition: Composition }) {
       <p
         className={cn(
           'flex items-center gap-1.5 text-[.8rem] leading-snug font-semibold text-balance sm:gap-2 sm:text-base md:text-[clamp(.78rem,1.36vw,1.08rem)]',
-          !full && 'max-md:justify-center',
+          full ? 'max-w-[24em]' : 'max-md:justify-center',
           album && 'order-1 mt-5',
         )}
       >
@@ -28,7 +28,7 @@ export function HeroCopy({ composition }: { composition: Composition }) {
             aria-hidden="true"
           />
         )}
-        Professionelle Hundebetreuung in Gevelsberg
+        Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg
       </p>
       <h1
         id="hero-heading"

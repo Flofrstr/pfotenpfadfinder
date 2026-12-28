@@ -7,7 +7,7 @@ interface ServiceIntroProps {
   title: string
   accent: string
   artwork: ReactNode
-  artworkFirst?: boolean
+  artworkClassName?: string
   children: ReactNode
 }
 
@@ -15,7 +15,7 @@ export function ServiceIntro({
   title,
   accent,
   artwork,
-  artworkFirst,
+  artworkClassName,
   children,
 }: ServiceIntroProps) {
   return (
@@ -23,7 +23,7 @@ export function ServiceIntro({
       <Link
         prefetch={false}
         href="/#angebot"
-        className="my-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline"
+        className="my-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline md:my-4"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
         Zurück zum Angebot
@@ -42,15 +42,15 @@ export function ServiceIntro({
             <span className="pen-mark text-fern">{accent}</span>
           </h1>
         </div>
-        <div className="self-start">{children}</div>
         <div
           className={cn(
-            'relative mx-auto aspect-[1.04] w-[76%] max-w-[17rem] md:col-start-2 md:row-span-2 md:row-start-1 md:w-full md:max-w-[25rem]',
-            artworkFirst && 'max-md:row-start-2',
+            'relative mx-auto w-full md:col-start-2 md:row-span-2 md:row-start-1',
+            artworkClassName,
           )}
         >
           {artwork}
         </div>
+        <div className="self-start">{children}</div>
       </div>
     </div>
   )

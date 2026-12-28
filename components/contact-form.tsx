@@ -289,16 +289,18 @@ interface ContactFormsProps {
 export function ContactForms({ initialForm, availability }: ContactFormsProps) {
   const [activeForm, setActiveForm] = useState(initialForm)
 
-  // The price list and calculator always refer to the current page’s service.
+  // Reveal the right form before the browser follows a service-specific anchor.
   useEffect(() => {
-    const prices = document.getElementById('preise')
     const selectService = (event: MouseEvent) => {
-      if (event.target instanceof Element && event.target.closest('a[href="#kontakt"]')) {
+      if (!(event.target instanceof Element)) return
+      if (event.target.closest('a[href="#messanleitung"]')) {
+        setActiveForm('maulkorbberatung')
+      } else if (event.target.closest('#preise a[href="#kontakt"]')) {
         setActiveForm(initialForm)
       }
     }
-    prices?.addEventListener('click', selectService)
-    return () => prices?.removeEventListener('click', selectService)
+    document.addEventListener('click', selectService)
+    return () => document.removeEventListener('click', selectService)
   }, [initialForm])
 
   return (

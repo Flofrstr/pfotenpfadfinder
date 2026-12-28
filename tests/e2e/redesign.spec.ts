@@ -1,6 +1,6 @@
 import { expect, test, type Locator } from './fixtures'
 
-const sheetSizes = [12, 12, 12, 12, 9]
+const sheetSizes = [12, 12, 12, 12, 9, 9]
 const sheetCount = sheetSizes.length
 const photoCount = sheetSizes.reduce((sum, size) => sum + size, 0)
 
@@ -185,7 +185,7 @@ test('die letzte Albumseite füllt auf dem Desktop das Raster mit zwei großen A
   expect(await second.evaluate(node => node.clientWidth)).toBeGreaterThan(2 * smallWidth)
   await second.click()
   const album = page.getByRole('dialog', { name: 'Fotoalbum' })
-  await expect(album).toHaveText('55 / ' + photoCount)
+  await expect(album).toHaveText('64 / ' + photoCount)
   await expect(album.getByRole('img')).toHaveAttribute('alt', /Baumstumpf im Park/)
 })
 
@@ -212,7 +212,8 @@ test('die Albumseiten zeigen alle Motive und öffnen das richtige Bild auf dem H
     }
     await prints.nth(2).click()
     const album = gallery.getByRole('dialog')
-    await expect(album).toHaveText(i * 12 + 3 + ' / ' + photoCount)
+    const offset = sheetSizes.slice(0, i).reduce((sum, length) => sum + length, 0)
+    await expect(album).toHaveText(offset + 3 + ' / ' + photoCount)
     await page.keyboard.press('Escape')
     await next.click()
   }
@@ -588,6 +589,23 @@ test('die persönliche Geschichte bleibt erhalten und der frühere Gassi-Service
   )
   await expect(about).toContainText('Schon seit meiner Kindheit begleiten mich Hunde durchs Leben.')
   await expect(about).toContainText('Der Weg zur Selbstständigkeit')
+  await expect(about).toContainText('höchstens drei Hunde gleichzeitig')
+  await expect(about).toContainText('gemeinsamen Gassirunde')
+  const story = about.locator('summary').filter({ hasText: 'Meine Geschichte' })
+  const career = about.getByText('Der Weg zur Selbstständigkeit', { exact: true })
+  await expect(career).toBeHidden()
+  await story.press('Enter')
+  await expect(career).toBeVisible()
+  const walks = about.getByRole('button', { name: /Foto vergrößern/ })
+  await expect(walks).toHaveCount(2)
+  await walks.first().click()
+  const album = about.getByRole('dialog', { name: 'Fotoalbum' })
+  await expect(album.getByRole('img')).toHaveAttribute('alt', /braunen Hund/)
+  await page.keyboard.press('ArrowRight')
+  await expect(album.getByRole('img')).toHaveAttribute('alt', /zwei Hunden/)
+  await page.keyboard.press('Escape')
+  await story.press('Space')
+  await expect(career).toBeHidden()
   await expect(about).toContainText(
     'Mein großer Traum ist es, eines Tages eine eigene Hundetagesstätte zu eröffnen',
   )
@@ -618,12 +636,12 @@ test('Maulkorbberatung zeigt das aktuelle Angebot und die einzelnen Preise', asy
 }) => {
   await page.goto('/')
   await expect(page.getByRole('button', { name: 'Theme wechseln' })).toBeEnabled()
-  const service = page.getByRole('region', { name: 'Angebot', exact: true })
+  const service = page.getByRole('region', { name: 'Meine Angebote', exact: true })
   await expect(
     service.getByRole('heading', { name: 'Maulkorbberatung', exact: true }),
   ).toBeVisible()
   await expect(service).not.toContainText('€')
-  await service.getByRole('link', { name: /Maulkorbberatung/ }).click()
+  await service.getByRole('link', { name: 'Beratung & Preise' }).click()
   await expect(page).toHaveURL(/\/maulkorbberatung$/)
   // Next can briefly retain the previous head during client-side navigation.
   await expect

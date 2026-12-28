@@ -10,6 +10,8 @@ const HOME_IMAGE_PATHS = [
   '/pfoten/wald.webp',
   '/pfoten/tag.webp',
   '/ueber_mich_michelle-plus-hunde.jpeg',
+  '/pfoten/michelle-waldweg.webp',
+  '/pfoten/michelle-gassirunde.webp',
   '/Wilma.jpeg',
   '/Pino.jpeg',
   '/Filou.jpeg',
@@ -18,6 +20,8 @@ const HOME_IMAGE_PATHS = [
   '/Fiebi.jpeg',
   '/Frieda.jpeg',
 ] as const
+
+const CARE_IMAGES = ['pause', 'sonne', 'waldtrio', 'wiesenfreunde', 'wiesenlauf']
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -28,12 +32,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_DATA.url}/hundebetreuung`,
-      lastModified: '2026-12-27',
-      images: [`${SITE_DATA.url}/pfoten/sofa.webp`, `${SITE_DATA.url}/pfoten/urlaub.webp`],
+      lastModified: '2026-12-28',
+      images: CARE_IMAGES.map(name => `${SITE_DATA.url}/pfoten/${name}.webp`),
     },
     {
       url: `${SITE_DATA.url}/maulkorbberatung`,
-      lastModified: '2026-12-19',
+      lastModified: '2026-12-28',
+      images: [`${SITE_DATA.url}/album/drahtmaulkorb.jpg`],
     },
     {
       url: `${SITE_DATA.url}/impressum`,

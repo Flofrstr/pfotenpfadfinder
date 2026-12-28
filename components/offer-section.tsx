@@ -24,7 +24,7 @@ function Offer({ title, href, description, action, photo, alt, position }: Offer
         aria-label={action}
         className="flex h-full flex-col items-center rounded-sm text-center"
       >
-        <div className="print w-[clamp(11rem,50svh-11.5rem,19rem)] max-w-[80%] -rotate-2 p-1.5 group-even:rotate-2 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-active:translate-y-0 sm:w-full sm:max-w-[88%] sm:p-2 lg:max-w-[clamp(21rem,47svh,26rem)] lg:p-2.5">
+        <div className="print w-[clamp(10.5rem,50svh-13rem,19rem)] max-w-[80%] -rotate-2 p-1.5 group-even:rotate-2 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-active:translate-y-0 sm:w-full sm:max-w-[88%] sm:p-2 lg:max-w-[clamp(20rem,45svh,26rem)] lg:p-2.5">
           <div className="relative aspect-4/3">
             <Image
               src={photo}
@@ -36,10 +36,10 @@ function Offer({ title, href, description, action, photo, alt, position }: Offer
             />
           </div>
         </div>
-        <h3 className="mt-4 font-gluten text-[clamp(1.5rem,7.25vw,2.4rem)] leading-tight font-bold tracking-tight sm:mt-8 sm:text-[min(4.05vw,3rem)]">
+        <h3 className="mt-3 font-gluten text-[clamp(1.5rem,7.25vw,2.4rem)] leading-tight font-bold tracking-tight sm:mt-6 sm:text-[min(4.05vw,3rem)]">
           {title}
         </h3>
-        <p className="my-1 max-w-[35ch] grow text-sm leading-snug font-medium text-balance text-foreground/85 sm:text-[.94rem] sm:leading-relaxed md:text-base lg:text-lg">
+        <p className="my-1 max-w-[42ch] grow text-sm leading-snug font-medium text-balance text-foreground/85 sm:text-[.94rem] sm:leading-normal md:text-base lg:text-lg">
           {description}
         </p>
         <span className="text-link text-fern group-hover:text-accent max-sm:min-h-8 max-sm:text-sm">
@@ -65,24 +65,24 @@ export function OfferSection() {
       >
         <path d="M0 -3H1200V20C1032 80 941 -11 713 20S347 1 173 32Q53 48 0 22Z" />
       </svg>
-      <div className="container pt-5 pb-7 sm:py-10 lg:pb-14">
-        <h2 className="section-title text-center" id="offer-title">
-          <span className="pen-mark">Angebot</span>
+      <div className="container pt-4 pb-7 sm:py-8 lg:pb-14">
+        <h2 className="section-title text-center max-sm:text-[min(9.1vw,2.4rem)]" id="offer-title">
+          Meine <span className="pen-mark">Angebote</span>
         </h2>
-        <div className="mx-auto mt-7 grid max-w-6xl gap-y-6 sm:mt-12 sm:grid-cols-2 sm:gap-x-[5%]">
+        <div className="mx-auto mt-6 grid max-w-6xl gap-y-5 sm:mt-10 sm:grid-cols-2 sm:gap-x-[5%]">
           <Offer
             title="Hundebetreuung"
             href="/hundebetreuung"
-            description="Ich betreue deinen Hund bei mir zu Hause, tagsüber oder auch über Nacht."
-            action="Betreuung & Preise"
+            description="Dein Hund verbringt den Tag bei mir oder bleibt über Nacht. Spaziergänge, Spielzeit und Ruhepausen passe ich individuell an seine Bedürfnisse an."
+            action="Betreuung & Preisrechner"
             photo={wiese}
             alt="Vier Hunde nebeneinander auf einer Wiese."
           />
           <Offer
             title="Maulkorbberatung"
             href="/maulkorbberatung"
-            description="Wir suchen gemeinsam einen Maulkorb aus oder ich passe euren eigenen an."
-            action="Zur Maulkorbberatung"
+            description="Gemeinsam finden wir einen Maulkorb, der bequem sitzt und ausreichend Platz zum Hecheln lässt. Auch euren vorhandenen Korb passe ich gerne an."
+            action="Beratung & Preise"
             photo={maulkorb}
             alt="Ein schwarzer Hund mit Drahtmaulkorb neben einem hellbraunen Hund."
             position="object-[50%_17%]"

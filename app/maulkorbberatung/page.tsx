@@ -5,6 +5,7 @@ import { MuzzlePrices } from '@/components/muzzle-prices'
 import { ContactSection } from '@/components/contact-section'
 import { ArrowDown, ArrowLeft, ChevronDown } from 'lucide-react'
 import { MuzzleDog } from '@/components/muzzle-dog'
+import { MuzzleVideo } from '@/components/muzzle-video'
 import { ServiceIntro } from '@/components/service-intro'
 import { ScrollProgress } from '@/components/scroll-progress'
 import { SkyToggle } from '@/components/sky-toggle'
@@ -73,29 +74,20 @@ export default function Maulkorbberatung() {
       <ServiceIntro
         title="Maulkorb"
         accent="beratung"
-        artworkFirst
+        artworkClassName="mt-6 max-w-[min(76vw,38svh,22rem)] md:mt-3 md:w-[85%] md:max-w-[24rem]"
         artwork={
           <>
-            <svg
-              viewBox="0 0 420 410"
-              className="absolute inset-0 w-full -rotate-6 fill-petal"
-              aria-hidden="true"
-            >
-              <path d="M94 85C45-8 168-23 184 45C215-36 325 14 288 79C371 0 434 109 365 146C458 148 427 254 378 249C449 308 350 389 305 329C336 418 220 432 200 369C146 445 70 392 94 322C-7 367-35 239 49 237C-24 220-7 108 77 146Q23 88 94 85Z" />
-            </svg>
-            <MuzzleDog className="absolute top-[10%] -left-[3%] w-[112%]" />
-            <SkyToggle className="-top-[5%] right-0 w-[25%] rotate-6" />
-            <Daisies className="meadow-flowers absolute bottom-[13%] -left-[10%] w-[22%]" />
+            <MuzzleVideo />
+            <MuzzleDog className="ink-drawing pointer-events-none absolute -top-[11%] -left-[12%] w-[34%] -rotate-6" />
+            <SkyToggle className="-top-[7%] -right-[9%] w-[20%] rotate-6" />
+            <Daisies className="meadow-flowers pointer-events-none absolute right-[-14%] bottom-[25%] w-[17%]" />
           </>
         }
       >
         <p className="copy max-w-lg">
-          Kurze Schnauze, lange Nase, schmaler Kopf, breite Backen. Jeder Hund sieht anders aus. Und
-          das macht die Suche nach einem passenden Maulkorb manchmal ganz schön knifflig.
-        </p>
-        <p className="copy mt-4 max-w-lg">
-          Gemeinsam schauen wir, welcher Korb zu deinem Hund passt. Du kannst bei mir einen neuen
-          Maulkorb kaufen oder euren vorhandenen Korb individuell anpassen lassen.
+          Wir probieren gemeinsam verschiedene Modelle an und schauen, welcher Maulkorb zu deinem
+          Hund passt. Du kannst bei mir einen neuen Korb kaufen oder euren bisherigen anpassen
+          lassen.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
           <a href="#preise" className="text-link">
@@ -103,6 +95,9 @@ export default function Maulkorbberatung() {
           </a>
           <a href="#passform" className="text-link">
             Zur Passform <ArrowDown className="size-4" aria-hidden="true" />
+          </a>
+          <a href="#messanleitung" className="text-link">
+            Zur Messanleitung <ArrowDown className="size-4" aria-hidden="true" />
           </a>
         </div>
       </ServiceIntro>

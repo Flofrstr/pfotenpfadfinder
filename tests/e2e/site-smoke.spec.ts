@@ -340,8 +340,9 @@ test.describe('Crawler- und Agenten-Routen', () => {
     ])
     expect(urlEntries.at(-1)).toContain('<lastmod>2026-12-20</lastmod>')
     expect(urlEntries[0]).toContain('<lastmod>2026-12-28</lastmod>')
-    expect(urlEntries[1]).toContain('<lastmod>2026-12-27</lastmod>')
-    expect(body.match(/<lastmod>2026-12-19<\/lastmod>/g)).toHaveLength(3)
+    expect(urlEntries[1]).toContain('<lastmod>2026-12-28</lastmod>')
+    expect(urlEntries[2]).toContain('<lastmod>2026-12-28</lastmod>')
+    expect(body.match(/<lastmod>2026-12-19<\/lastmod>/g)).toHaveLength(2)
     expect(body).not.toMatch(/<(?:changefreq|priority)>/i)
 
     const homepageImages = [...urlEntries[0].matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(
@@ -357,6 +358,8 @@ test.describe('Crawler- und Agenten-Routen', () => {
       `${SITE_DATA.url}/pfoten/wald.webp`,
       `${SITE_DATA.url}/pfoten/tag.webp`,
       `${SITE_DATA.url}/ueber_mich_michelle-plus-hunde.jpeg`,
+      `${SITE_DATA.url}/pfoten/michelle-waldweg.webp`,
+      `${SITE_DATA.url}/pfoten/michelle-gassirunde.webp`,
       `${SITE_DATA.url}/Wilma.jpeg`,
       `${SITE_DATA.url}/Pino.jpeg`,
       `${SITE_DATA.url}/Filou.jpeg`,
@@ -367,8 +370,15 @@ test.describe('Crawler- und Agenten-Routen', () => {
     ])
     expect(
       [...urlEntries[1].matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(match => match[1]),
-    ).toEqual([`${SITE_DATA.url}/pfoten/sofa.webp`, `${SITE_DATA.url}/pfoten/urlaub.webp`])
-    expect(urlEntries.slice(2).join('')).not.toContain('<image:image>')
+    ).toEqual(
+      ['pause', 'sonne', 'waldtrio', 'wiesenfreunde', 'wiesenlauf'].map(
+        name => `${SITE_DATA.url}/pfoten/${name}.webp`,
+      ),
+    )
+    expect(urlEntries[2]).toContain(
+      `<image:loc>${SITE_DATA.url}/album/drahtmaulkorb.jpg</image:loc>`,
+    )
+    expect(urlEntries.slice(3).join('')).not.toContain('<image:image>')
   })
 
   test('llms.txt beschreibt Fakten, Preise, Voraussetzungen und direkte Links', async ({
