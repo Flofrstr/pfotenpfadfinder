@@ -46,7 +46,7 @@ export function MuzzleVideo() {
 
   return (
     <figure>
-      <div className="print relative rounded-2xl p-2">
+      <div className="relative overflow-hidden rounded-2xl shadow-md">
         <video
           {...clip}
           muted
@@ -67,7 +67,7 @@ export function MuzzleVideo() {
           type="button"
           aria-label={playing ? 'Video pausieren' : 'Maulkorbvideo abspielen'}
           onClick={toggle}
-          className="absolute inset-2 flex items-end rounded-xl p-1 focus-visible:outline-paper"
+          className="absolute inset-0 flex items-end rounded-xl p-3 focus-visible:outline-paper"
         >
           <span className={control}>
             {playing ? (
@@ -87,7 +87,7 @@ export function MuzzleVideo() {
           <Maximize2 aria-hidden="true" className="size-5" />
         </button>
       </div>
-      <figcaption className="mt-4 text-center font-note text-2xl leading-tight font-bold text-fern">
+      <figcaption className="mt-3 text-center text-sm font-medium text-fern">
         So kann ein Maulkorb aussehen
       </figcaption>
       {failed && (

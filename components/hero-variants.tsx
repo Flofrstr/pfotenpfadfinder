@@ -4,7 +4,7 @@ import { DepthPortrait } from '@/components/depth-portrait'
 import { ScoutSticker } from '@/components/dog-collage'
 import { HeroCopy } from '@/components/panorama-hero'
 import { CollageFilm } from '@/components/film-hero'
-import { Daisy, HeartSketch, DogDivider } from '@/components/trail-art'
+import { Daisy, HeartSketch } from '@/components/trail-art'
 
 export function PortraitHero() {
   return (
@@ -44,7 +44,6 @@ export function PortraitHero() {
           <Daisy className="absolute bottom-[13%] -left-[1%] w-[9%] rotate-12" />
         </div>
       </div>
-      <DogDivider className="mt-1 h-[clamp(4.2rem,9vw,9rem)] md:mt-0" />
     </section>
   )
 }

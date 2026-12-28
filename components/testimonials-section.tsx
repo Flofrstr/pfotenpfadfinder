@@ -1,4 +1,3 @@
-import { RetrieverGroup } from '@/components/retriever-group'
 import { AnimatedTestimonials } from '@/components/ui/animated-testimonials'
 import { GoogleReviews } from '@/components/google-reviews'
 
@@ -71,10 +70,9 @@ export function TestimonialsSection() {
 
   return (
     <section id="stimmen" aria-labelledby="testimonials-title" className="overflow-clip bg-grass">
-      <RetrieverGroup />
-      <div className="container pt-7 pb-16 md:pt-10 md:pb-20">
+      <div className="container py-14 md:py-20">
         <h2 id="testimonials-title" className="section-title text-center">
-          Das sagen meine <span className="pen-mark">Kunden</span>
+          Das sagen meine <span className="text-fern">Kunden</span>
         </h2>
         <p className="copy mt-5 mb-12 text-center">
           Erfahre, was Hundebesitzer über meinen Service denken
@@ -82,14 +80,6 @@ export function TestimonialsSection() {
         <AnimatedTestimonials testimonials={testimonials} />
         <GoogleReviews />
       </div>
-      <svg
-        viewBox="0 0 1440 68"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="-mb-px h-10 w-full fill-background md:h-16"
-      >
-        <path d="M0 36Q280-20 603 29C880 69 1190 5 1440 38V74H0Z" />
-      </svg>
     </section>
   )
 }

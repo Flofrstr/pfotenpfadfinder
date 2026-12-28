@@ -15,12 +15,12 @@ test('alle Einstiege sind aus der Vorschauleiste und über Direktlinks erreichba
     await expect(page.locator('head meta[name="robots"]')).toHaveCount(1)
     await expect(page.locator('head meta[name="robots"]')).toHaveAttribute('content', /noindex/)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Mit Herz und Pfote an der Seite deines Lieblings',
+      'Der familiäre Wohlfühlort für deinen Hund',
     )
     await expect(page.locator('#hero')).toContainText(
       'Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg',
     )
-    await expect(page.locator('#hero a[href="#angebot"]')).toHaveText('Zum Angebot')
+    await expect(page.locator('#hero a[href="#angebot"]')).toHaveText('Mein Angebot')
     await expect(page.locator('header a[href$="#angebot"]')).toHaveAttribute(
       'href',
       '/entwurf/' + id + '#angebot',
@@ -76,13 +76,17 @@ for (const { id, name } of variants.filter(variant => variant.id !== '0')) {
   })
 }
 
-test('Auf das Panorama folgt direkt das Angebot ohne Picknicklandschaft', async ({ page }) => {
+test('Auf das Panorama folgen Michelle, die beiden Angebote und das Fotoalbum', async ({
+  page,
+}) => {
   for (const path of ['/', '/entwurf/2']) {
     await page.goto(path)
     await expect(page.locator('#landschaft, .picnic, [data-landscape]')).toHaveCount(0)
-    const offer = page.locator('#hero.panorama-hero + #angebot')
+    await expect(page.locator('#hero.panorama-hero + #about')).toBeVisible()
+    const offer = page.locator('#about + #angebot')
     await expect(offer.getByRole('heading', { name: 'Meine Angebote', exact: true })).toBeVisible()
     await expect(offer.getByRole('link')).toHaveCount(2)
+    await expect(page.locator('#angebot + #einblicke + #stimmen + #faq + #kontakt')).toBeVisible()
   }
 })
 
@@ -106,6 +110,9 @@ test('das Panorama füllt die komplette Breite und behält die Originalproportio
     [320, 568],
     [390, 844],
     [768, 1024],
+    [851, 600],
+    [852, 600],
+    [1024, 1366],
     [1024, 768],
     [1280, 720],
     [1440, 900],
@@ -146,8 +153,22 @@ test('das Panorama füllt die komplette Breite und behält die Originalproportio
     expect(right.width).toBeCloseTo(width / 2, 1)
     // A wide, uncut photograph can extend below the fold. The hero must include its last row.
     const hero = await page.locator('#hero').evaluate(el => el.getBoundingClientRect().bottom)
-    const offer = await page.locator('#angebot').evaluate(el => el.getBoundingClientRect().top)
-    expect(Math.abs(offer - hero), 'Übergang zum Angebot bei ' + width + 'px').toBeLessThan(3)
+    const about = await page.locator('#about').evaluate(el => el.getBoundingClientRect().top)
+    expect(Math.abs(about - hero), 'Übergang zu Über mich bei ' + width + 'px').toBeLessThan(3)
+    const header = page.getByRole('banner')
+    const headerBottom = await header.evaluate(el => el.getBoundingClientRect().bottom)
+    expect(left.top).toBeCloseTo(headerBottom, 0)
+    await expect(header).toHaveCSS(
+      'background-color',
+      await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor),
+    )
+    const title = await page.locator('#hero-heading').evaluate(el => el.getBoundingClientRect().top)
+    if (width >= 852 && width >= height) {
+      expect(title).toBeGreaterThan(left.top)
+      expect(title).toBeLessThan(left.bottom)
+    } else {
+      expect(title).toBeGreaterThan(left.bottom)
+    }
     expect(right.bottom).toBeLessThanOrEqual(hero + 0.1)
     expect(left.bottom).toBeCloseTo(right.bottom, 1)
   }
@@ -205,13 +226,24 @@ test('das Foto bleibt bei Mausbewegungen still und lädt weder Film noch Zeichnu
   expect(media).toEqual([])
 })
 
-test('die Hunde am Rand der Preistabelle folgen der Auswahl', async ({ page }) => {
-  await page.goto('/hundebetreuung#preise')
-  const tableDogs = page.locator('#preise .ink-drawing')
+test('Preistabelle und Rechner zeigen die gleiche Auswahl an Hunden', async ({ page }) => {
+  await page.goto('/preise')
+  const rates = page.locator('#preise-betreuung')
+  const calculator = page.locator('#preisrechner')
   for (const count of [1, 3, 2, 1]) {
-    await page
-      .getByRole('button', { name: count === 1 ? '1 Hund auswählen' : count + ' Hunde auswählen' })
-      .click()
-    await expect(tableDogs.locator('g[data-puppy]')).toHaveCount(count)
+    const dogs = count === 1 ? '1 Hund' : count + ' Hunde'
+    const name = dogs + ' auswählen'
+    await rates.getByRole('button', { name }).click()
+    await expect(rates.getByRole('button', { name })).toHaveAttribute('aria-pressed', 'true')
+    await expect(
+      rates.getByText(count === 1 ? 'Preis für 1 Hund' : 'Gesamtpreis für ' + dogs),
+    ).toBeVisible()
+    await expect(calculator.getByRole('button', { name })).toHaveAttribute('aria-pressed', 'true')
   }
+  await calculator.getByRole('button', { name: '2 Hunde auswählen' }).click()
+  await expect(rates.getByRole('button', { name: '2 Hunde auswählen' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(rates.locator('data')).toHaveText(['60', '70', '25', '55', '65'])
 })

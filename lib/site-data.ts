@@ -154,7 +154,7 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         question: 'Welche Qualifikationen hast du als Hundesitter?',
-        relatedLink: { href: '/#qualifikationen', label: 'Meine Lehrgänge und Seminare ansehen' },
+        relatedLink: { href: '/qualifikationen', label: 'Meine Lehrgänge und Seminare ansehen' },
         answer:
           'Ich bin mit Hunden aufgewachsen und habe dadurch viel Erfahrung im Umgang mit ihnen gesammelt. Ich verfüge über die erforderliche §11-Erlaubnis nach dem Tierschutzgesetz und bin in Erster Hilfe für Hunde geschult. Zudem bilde ich mich regelmäßig durch Seminare weiter und sammle bereits praktische Erfahrung durch Praktika. Seit Januar 2026 bin ich in Ausbildung zur Hundepsychologin und Hundetrainerin.',
       },

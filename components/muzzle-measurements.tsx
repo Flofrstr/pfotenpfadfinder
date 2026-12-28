@@ -104,7 +104,7 @@ export function MuzzleMeasurements({ disabled }: MuzzleMeasurementsProps) {
 
   return (
     <fieldset
-      id="messanleitung"
+      id="masse"
       disabled={disabled}
       className="@container mt-2 min-w-0 border-t pt-5 sm:col-span-2"
     >

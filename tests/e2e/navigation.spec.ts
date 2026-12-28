@@ -26,12 +26,15 @@ for (const mobile of [false, true]) {
       await page.evaluate(() => document.fonts.ready)
       const offer = page.locator('section#angebot')
       const title = offer.getByRole('heading', { name: 'Meine Angebote', level: 2, exact: true })
-      await expect(page.locator('main :is(#warum-ich, #preise, #faq)')).toHaveCount(0)
+      await expect(page.locator('main :is(#warum-ich, #preise)')).toHaveCount(0)
+      await expect(page.locator('#faq')).toBeVisible()
       await expect(
         page.locator('script[type="application/ld+json"]').filter({ hasText: 'FAQPage' }),
       ).toHaveCount(0)
-      await expect(page.locator('header a[href="/maulkorbberatung"]')).toHaveCount(0)
-      await page.locator('#hero').getByRole('link', { name: 'Zum Angebot' }).click()
+      await expect(page.locator('header nav a[href="/maulkorbberatung"]')).toHaveText(
+        'Maulkorbberatung',
+      )
+      await page.locator('#hero').getByRole('link', { name: 'Mein Angebot' }).click()
       await expect(page).toHaveURL('/#angebot')
       await expect(title).toBeInViewport()
       await expect(offer.getByRole('link')).toHaveCount(2)
@@ -39,7 +42,13 @@ for (const mobile of [false, true]) {
         'href',
         '/hundebetreuung',
       )
-      await expect(offer).not.toContainText('€')
+      await expect(offer.getByRole('link', { name: 'Beratung & Preise' })).toHaveAttribute(
+        'href',
+        '/maulkorbberatung',
+      )
+      await expect(offer.locator('strong')).toHaveText(['ab 35 €', 'ab 40 €', 'ab 35 €'])
+      await expect(offer).toContainText('Tagesbetreuung ab 35 € · Urlaubsbetreuung ab 40 €')
+      await expect(offer).toContainText('In Gevelsberg · ab 35 €')
       await expect(offer.locator('img')).toHaveCount(2)
       for (const [path, name, subject] of [
         ['/hundebetreuung', 'Hundebetreuung', /Vier Hunde.*Wiese/],
@@ -75,9 +84,9 @@ for (const mobile of [false, true]) {
     })
 
     for (const [path, ids] of [
-      ['/', ['angebot', 'about', 'einblicke', 'stimmen', 'kontakt', 'hero']],
+      ['/', ['about', 'angebot', 'einblicke', 'faq', 'kontakt', 'hero']],
       ['/hundebetreuung', ['warum-ich', 'preise', 'faq', 'kontakt']],
-      ['/maulkorbberatung', ['preise', 'passform', 'faq', 'kontakt']],
+      ['/maulkorbberatung', ['preise', 'passform', 'messanleitung', 'faq', 'kontakt']],
     ] as const) {
       test(`Wiederholte Ankersprünge auf ${path} behalten Formular und Seite`, async ({ page }) => {
         await page.goto(path)
@@ -125,15 +134,73 @@ test('Der bisherige Direktlink zu den Preisen führt zur Preisübersicht der Bet
   await expect(page.getByRole('button', { name: 'Gesamtpreis berechnen' })).toBeVisible()
 })
 
-test('Alte Betreuungslinks behalten Suchparameter und führen zum jeweiligen Abschnitt', async ({
-  page,
-}) => {
+test('Alte Links behalten Suchparameter und führen zum jeweiligen Abschnitt', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  for (const id of ['warum-ich', 'faq']) {
+  for (const id of ['warum-ich', 'preise']) {
     await page.goto('/?quelle=test#' + id)
     await expect(page).toHaveURL('/hundebetreuung?quelle=test#' + id)
     await expectSectionAtTop(page, id)
   }
+  for (const id of ['faq', 'stimmen']) {
+    await page.goto('/?quelle=test#' + id)
+    await expect(page).toHaveURL('/?quelle=test#' + id)
+    await expectSectionAtTop(page, id)
+  }
+  for (const id of ['geschichte', 'qualifikationen']) {
+    await page.goto('/?quelle=test#' + id)
+    await expect(page).toHaveURL('/' + id + '?quelle=test')
+    await expect(page.locator('#' + id + ' h1')).toBeInViewport()
+  }
+})
+
+test('Über mich verlinkt auf die beiden Profilseiten und zurück', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#about')
+  for (const [label, path, title] of [
+    ['Zu meinen Qualifikationen', '/qualifikationen', 'Meine Qualifikationen'],
+    ['Zu meiner Geschichte', '/geschichte', 'Meine Geschichte'],
+  ]) {
+    const link = page.locator('#about').getByRole('link', { name: label })
+    await expect(link).toHaveAttribute('href', path)
+    await link.click()
+    await expect(page).toHaveURL(path)
+    await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
+    await page.getByRole('link', { name: 'Zurück zu „Über mich“' }).click()
+    await expect(page).toHaveURL('/#about')
+    await expectSectionAtTop(page, 'about')
+  }
+})
+
+test('Die Preisübersicht verbindet beide Leistungen mit der Messanleitung und dem Rechner', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const prices = page.getByRole('banner').getByRole('link', { name: 'Preise', exact: true })
+  await expect(prices).toHaveAttribute('href', '/preise')
+  await prices.click()
+  await expect(page).toHaveURL('/preise')
+  await expect(page.getByRole('heading', { level: 1, name: 'Preise' })).toBeVisible()
+  await expect(prices).toHaveAttribute('aria-current', 'page')
+  const cards = page.locator('#preise')
+  await expect(cards.getByRole('link', { name: 'Zur Hundebetreuung' })).toHaveAttribute(
+    'href',
+    '/hundebetreuung',
+  )
+  await expect(cards.getByRole('link', { name: 'Zur Maulkorbberatung' })).toHaveAttribute(
+    'href',
+    '/maulkorbberatung',
+  )
+  await expect(cards.getByRole('link', { name: 'Zur Messanleitung' })).toHaveAttribute(
+    'href',
+    '/maulkorbberatung#messanleitung',
+  )
+  await page.getByRole('link', { name: 'Gesamtpreis berechnen' }).click()
+  await expect(page).toHaveURL('/preise#preisrechner')
+  await expect(page.getByRole('heading', { name: 'Gesamtpreisrechner' })).toBeInViewport()
+  await page.getByRole('link', { name: 'Zurück zu meinen Angeboten' }).click()
+  await expect(page).toHaveURL('/#angebot')
+  await expectSectionAtTop(page, 'angebot')
 })
 
 test('Kontakt in Kopf- und Fußzeile behält Suchparameter und den Verlauf', async ({ page }) => {

@@ -4,13 +4,10 @@ import { MuzzleFitGuide } from '@/components/muzzle-fit-guide'
 import { MuzzlePrices } from '@/components/muzzle-prices'
 import { ContactSection } from '@/components/contact-section'
 import { ArrowDown, ArrowLeft, ChevronDown } from 'lucide-react'
-import { MuzzleDog } from '@/components/muzzle-dog'
 import { MuzzleVideo } from '@/components/muzzle-video'
 import { ServiceIntro } from '@/components/service-intro'
 import { ScrollProgress } from '@/components/scroll-progress'
-import { SkyToggle } from '@/components/sky-toggle'
-import { Daisies, MeadowEdge } from '@/components/meadow-edge'
-import { DogDivider } from '@/components/trail-art'
+import { Button } from '@/components/ui/button'
 import { pageRobots } from '@/lib/deploy-preview'
 import { MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
 import { socialImage } from '@/lib/social-metadata'
@@ -74,15 +71,8 @@ export default function Maulkorbberatung() {
       <ServiceIntro
         title="Maulkorb"
         accent="beratung"
-        artworkClassName="mt-6 max-w-[min(76vw,38svh,22rem)] md:mt-3 md:w-[85%] md:max-w-[24rem]"
-        artwork={
-          <>
-            <MuzzleVideo />
-            <MuzzleDog className="ink-drawing pointer-events-none absolute -top-[11%] -left-[12%] w-[34%] -rotate-6" />
-            <SkyToggle className="-top-[7%] -right-[9%] w-[20%] rotate-6" />
-            <Daisies className="meadow-flowers pointer-events-none absolute right-[-14%] bottom-[25%] w-[17%]" />
-          </>
-        }
+        artworkClassName="max-w-[min(81vw,42svh,22rem)] md:w-[85%] md:max-w-[22rem]"
+        artwork={<MuzzleVideo />}
       >
         <p className="copy max-w-lg">
           Wir probieren gemeinsam verschiedene Modelle an und schauen, welcher Maulkorb zu deinem
@@ -90,35 +80,28 @@ export default function Maulkorbberatung() {
           lassen.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
-          <a href="#preise" className="text-link">
-            Zur Preisliste <ArrowDown className="size-4" aria-hidden="true" />
-          </a>
-          <a href="#passform" className="text-link">
-            Zur Passform <ArrowDown className="size-4" aria-hidden="true" />
-          </a>
+          <Button asChild size="lg" variant="sunshine">
+            <a href="#preise">
+              Zur Preisliste <ArrowDown className="size-4" aria-hidden="true" />
+            </a>
+          </Button>
           <a href="#messanleitung" className="text-link">
             Zur Messanleitung <ArrowDown className="size-4" aria-hidden="true" />
           </a>
         </div>
       </ServiceIntro>
-      <MeadowEdge />
       <MuzzlePrices />
       <MuzzleFitGuide />
-      <DogDivider className="mt-0 bg-background text-meadow" />
-      <section
-        className="-mt-px bg-meadow pt-16 pb-6 text-paper md:pt-24"
-        id="faq"
-        aria-labelledby="questions-title"
-      >
+      <section className="bg-background py-14 md:py-20" id="faq" aria-labelledby="questions-title">
         <div className="container">
-          <div className="mx-auto max-w-4xl">
-            <h2 id="questions-title" className="section-title mb-9">
-              Kommt dir das bekannt vor?
+          <div className="mx-auto max-w-4xl border-t border-border pt-12">
+            <h2 id="questions-title" className="section-title mb-9 text-center">
+              Häufige <span className="text-fern">Fragen</span>
             </h2>
             {questions.map(([question, answer]) => (
               <details
                 key={question}
-                className="group border-t border-paper/40 last-of-type:border-b"
+                className="group border-t border-foreground/20 last-of-type:border-b"
               >
                 <summary className="flex list-none items-center justify-between gap-5 py-5 text-lg font-bold [&::-webkit-details-marker]:hidden">
                   {question}

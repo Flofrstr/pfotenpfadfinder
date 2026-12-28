@@ -36,8 +36,10 @@ ${availability.headline}. ${availability.detail}
 
 ## Hundebetreuung und Preise
 
-- Tagesbetreuung bis 12 Stunden: ${formatEuro(pricing.dayCare.firstDog)}, jeder weitere Hund ${formatEuro(pricing.dayCare.additionalDogs[0])}
-- Urlaubsbetreuung mit Übernachtung: ${formatEuro(pricing.overnight.firstDog)}, jeder weitere Hund ${formatEuro(pricing.overnight.additionalDogs[0])}
+Michelle betreut in Gevelsberg höchstens drei Hunde gleichzeitig. Vor der ersten Betreuung findet eine gemeinsame Gassirunde statt.
+
+- Tagesbetreuung bis 12 Stunden: ab ${formatEuro(pricing.dayCare.firstDog)}, jeder weitere Hund ${formatEuro(pricing.dayCare.additionalDogs[0])}
+- Urlaubsbetreuung mit Übernachtung: ab ${formatEuro(pricing.overnight.firstDog)}, jeder weitere Hund ${formatEuro(pricing.overnight.additionalDogs[0])}
 - Kennenlernen mit Gassirunde: ${formatEuro(pricing.meetAndGreet.firstDog)}
 - Probetag: ab ${formatEuro(pricing.trialDay.firstDog)}
 - Probeübernachtung: ab ${formatEuro(pricing.trialOvernight.firstDog)}
@@ -61,14 +63,22 @@ Für Übernachtungsbetreuung sind vorab ein Kennenlernen, ein Probetag und eine 
 ## Direkte Links
 
 - [Homepage](${SITE_DATA.url}/)
-- [Angebot](${SITE_DATA.url}/#angebot)
 - [Über mich](${SITE_DATA.url}/#about)
+- [Qualifikationen](${SITE_DATA.url}/qualifikationen)
+- [Geschichte](${SITE_DATA.url}/geschichte)
+- [Angebote](${SITE_DATA.url}/#angebot)
+- [Preise für beide Angebote](${SITE_DATA.url}/preise)
+- [Preisrechner](${SITE_DATA.url}/preise#preisrechner)
 - [Hundebetreuung](${SITE_DATA.url}/hundebetreuung)
 - [Preise und Preisrechner für die Hundebetreuung](${SITE_DATA.url}/hundebetreuung#preise)
 - [Häufige Fragen zur Hundebetreuung](${SITE_DATA.url}/hundebetreuung#faq)
 - [Maulkorbberatung](${SITE_DATA.url}/maulkorbberatung)
+- [Messanleitung für den Maulkorb](${SITE_DATA.url}/maulkorbberatung#messanleitung)
 - [Preise für die Maulkorbberatung](${SITE_DATA.url}/maulkorbberatung#preise)
 - [Häufige Fragen zur Maulkorbberatung](${SITE_DATA.url}/maulkorbberatung#faq)
+- [Fotoalbum](${SITE_DATA.url}/#einblicke)
+- [Kundenstimmen](${SITE_DATA.url}/#stimmen)
+- [Häufige Fragen](${SITE_DATA.url}/#faq)
 - [Kontakt](${SITE_DATA.url}/#kontakt)
 - [Impressum](${SITE_DATA.url}/impressum)
 - [Datenschutz](${SITE_DATA.url}/datenschutz)

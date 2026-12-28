@@ -1,5 +1,4 @@
 import { BookOpen, GraduationCap, HeartPulse, PawPrint, ShieldCheck } from 'lucide-react'
-import { ScoutLogoDrawing } from '@/components/brand'
 import { cn } from '@/lib/utils'
 
 // Keep the originals private. The operating permit is separate from the theory exam.
@@ -120,7 +119,7 @@ interface CourseDateProps {
 
 function CourseDate({ date, startDate, prefix }: CourseDateProps) {
   return (
-    <span className="font-medium whitespace-nowrap text-fern">
+    <span className="font-semibold text-fern">
       {prefix && `${prefix} `}
       {startDate && (
         <>
@@ -132,139 +131,81 @@ function CourseDate({ date, startDate, prefix }: CourseDateProps) {
   )
 }
 
-function ReadingScout() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 230 138"
-      className="ink-drawing mx-auto mt-5 w-36 text-ink lg:w-44"
-      stroke="currentColor"
-      strokeWidth="2.6"
-      strokeLinejoin="round"
-      strokeLinecap="round"
-      fill="none"
-    >
-      <path d="M14 128q88 3 202-1" className="stroke-coat-silver" />
-      <path
-        d="M30 90Q76 86 115 102Q150 84 201 90L209 124Q159 117 115 132Q76 118 21 124Z"
-        className="fill-sage"
-      />
-      <path
-        d="M34 84Q81 78 115 100Q154 78 196 85L202 117Q151 111 115 126Q81 111 29 117Z"
-        className="fill-paper"
-      />
-      <path d="M115 100v26m-75-16q32-3 50 3m46 2q20-8 51-6" className="stroke-coat-silver" />
-      <path d="M151 109l12-1 2 24-6-4-6 5Z" className="fill-petal" />
-      <g transform="translate(62 1)" strokeWidth="2.45">
-        <ScoutLogoDrawing />
-      </g>
-      <path d="M42 67l-10-4m17-5-7-10m146 14 9-7m-6 16 13-2" />
-    </svg>
-  )
-}
-
 export function QualificationsSection() {
   return (
-    <section
-      id="qualifikationen"
-      aria-labelledby="qualifications-title"
-      className="overflow-clip bg-grass pt-14 md:pt-20"
-    >
-      <div className="container">
-        <h2
-          id="qualifications-title"
-          className="section-title text-center max-sm:text-[min(9.2vw,2.4rem)]"
-        >
-          Meine <span className="pen-mark text-fern">Qualifikationen</span>
-        </h2>
-        <div className="paper-card relative mx-auto mt-9 grid max-w-6xl rounded-3xl border border-foreground/10 bg-card md:mt-12 md:grid-cols-2">
-          <div className="flex flex-col px-5 pt-7 sm:px-9 sm:pt-10 md:border-r md:border-dashed md:border-foreground/25 md:pb-6 lg:px-12">
-            <h3 className="font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:text-3xl">
-              Erlaubnis &amp; Weiteres
-            </h3>
-            <ul className="mt-6 flex grow flex-col justify-between gap-6">
-              {qualifications.map(
-                ({ title, detail, person, provider, date, datePrefix, icon: Icon, color }) => (
-                  <li
-                    key={title}
-                    className="grid grid-cols-[auto_1fr] items-center gap-x-3 sm:gap-x-4"
-                  >
-                    <span
-                      className={cn(
-                        'grid size-9 shrink-0 place-items-center rounded-full text-ink sm:size-11 lg:row-span-3 lg:self-start',
-                        color,
-                      )}
-                    >
-                      <Icon aria-hidden="true" className="size-5 sm:size-6" />
-                    </span>
-                    <h4 className="leading-snug font-bold text-pretty">{title}</h4>
-                    {detail && (
-                      <p className="mt-1 text-sm leading-relaxed text-pretty max-lg:col-span-2 lg:col-start-2">
-                        {detail}
-                        {person && <span className="block">{person}</span>}
-                      </p>
-                    )}
-                    <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground max-lg:col-span-2 lg:col-start-2">
-                      {provider && <span className="block">{provider}</span>}
-                      <CourseDate date={date} prefix={datePrefix} />
-                    </p>
-                  </li>
-                ),
-              )}
-            </ul>
-            <div className="mt-auto">
-              <ReadingScout />
-            </div>
-          </div>
-          <div className="relative px-5 py-7 max-md:mt-5 max-md:border-t max-md:border-dashed max-md:border-foreground/25 sm:px-9 sm:py-10 lg:px-12">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 1254 1254"
-              className="pointer-events-none absolute -top-3 right-1 size-22 rotate-6 select-none sm:-top-6 sm:right-3 sm:size-30 md:-top-10 md:right-0 lg:-top-14 lg:right-3 lg:size-37"
-            >
-              <defs>
-                <clipPath id="rucksack">
-                  <path
-                    clipRule="evenodd"
-                    d="M303 324C210 257 262 103 388 105L467 106Q511 86 560 107L702 102Q749 74 793 94C923 70 970 220 893 301C945 344 967 430 913 474L939 616Q970 681 937 730Q951 828 940 933C1094 874 1200 1117 1045 1175Q976 1202 910 1165C851 1255 712 1234 678 1122L486 1134Q435 1141 398 1120Q240 1136 230 980C62 874 61 526 275 398Q275 345 303 324ZM251 550C193 640 181 759 232 833Z"
-                  />
-                </clipPath>
-              </defs>
-              <image
-                href="/illustrationen/rucksack.webp"
-                width="1254"
-                height="1254"
-                clipPath="url(#rucksack)"
-              />
-            </svg>
-            <h3 className="pr-20 font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:pr-24 sm:text-3xl md:pr-20 lg:pr-28">
-              Seminare &amp; Workshops
-            </h3>
-            <ul className="mt-6 divide-y divide-foreground/15">
-              {courses.map(({ title, format, instructors, provider, date, startDate }) => (
-                <li key={`${date}-${title}`} className="py-3 first:pt-0 last:pb-0">
-                  <h4 className="leading-snug font-bold text-pretty">{title}</h4>
-                  <p className="mt-1 text-sm leading-relaxed text-pretty">
-                    {format ? `${format} mit` : 'Mit'} {instructors}
+    <div className="grid rounded-[1.3rem] border bg-card text-pretty min-[59rem]:grid-cols-2 [&_h2]:text-[clamp(1.25rem,5.5vw,1.65rem)] [&_h2]:leading-[1.13] [&_h2]:font-bold [&_h2]:text-balance [&_h2]:text-fern md:[&_h2]:text-[clamp(1.55rem,2.55vw,2rem)] [&_h3]:leading-snug [&_h3]:font-bold [&_p]:mt-1 [&_p]:text-[.91rem] [&_p]:leading-relaxed">
+      <div className="px-4 py-6 md:p-[clamp(1.4rem,3.4vw,3rem)]">
+        <h2>Erlaubnis &amp; Weiteres</h2>
+        <ul className="mt-6 divide-y">
+          {qualifications.map(
+            ({ title, detail, person, provider, date, datePrefix, icon: Icon, color }) => (
+              <li
+                key={title}
+                className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5 py-4 first:pt-0 last:pb-0 md:items-start md:gap-x-4"
+              >
+                <span
+                  className={cn(
+                    'grid size-8.5 place-items-center self-start rounded-full text-ink md:row-span-3 md:size-10.5',
+                    color,
+                  )}
+                >
+                  <Icon aria-hidden="true" className="size-5 md:size-6" />
+                </span>
+                <h3>{title}</h3>
+                {detail && (
+                  <p className="max-md:col-span-2 md:col-start-2">
+                    {detail}
+                    {person && <span className="block">{person}</span>}
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">
-                    {provider && `${provider} · `}
-                    <CourseDate date={date} startDate={startDate} />
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+                )}
+                <p className="text-muted-foreground max-md:col-span-2 md:col-start-2">
+                  {provider && <span className="block">{provider}</span>}
+                  <CourseDate date={date} prefix={datePrefix} />
+                </p>
+              </li>
+            ),
+          )}
+        </ul>
       </div>
-      <svg
-        viewBox="0 0 1440 67"
-        preserveAspectRatio="none"
-        className="relative top-px mt-10 h-10 w-full fill-background md:h-16"
-        aria-hidden="true"
-      >
-        <path d="M0 25C305 100 492 -20 846 19S1205 78 1440 5V73H0Z" />
-      </svg>
-    </section>
+      <div className="relative border-dashed px-4 py-6 max-[59rem]:mt-6 max-[59rem]:border-t md:p-[clamp(1.4rem,3.4vw,3rem)] min-[59rem]:border-l">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1254 1254"
+          className="pointer-events-none absolute -top-8 right-[.6%] w-[clamp(6.7rem,30vw,7.6rem)] rotate-[5deg] select-none md:top-[clamp(-3.35rem,-3.9vw,-2.7rem)] md:w-[clamp(8.15rem,12.5vw,10.6rem)]"
+        >
+          <defs>
+            <clipPath id="rucksack">
+              <path
+                clipRule="evenodd"
+                d="M303 324C210 257 262 103 388 105L467 106Q511 86 560 107L702 102Q749 74 793 94C923 70 970 220 893 301C945 344 967 430 913 474L939 616Q970 681 937 730Q951 828 940 933C1094 874 1200 1117 1045 1175Q976 1202 910 1165C851 1255 712 1234 678 1122L486 1134Q435 1141 398 1120Q240 1136 230 980C62 874 61 526 275 398Q275 345 303 324ZM251 550C193 640 181 759 232 833Z"
+              />
+            </clipPath>
+          </defs>
+          <image
+            href="/illustrationen/rucksack.webp"
+            width="1254"
+            height="1254"
+            clipPath="url(#rucksack)"
+          />
+        </svg>
+        <h2 className="min-h-14 pr-[clamp(5.3rem,24vw,6.45rem)] md:min-h-17 md:pr-28 min-[59rem]:min-h-[clamp(2.95rem,3.8vw,3.5rem)] min-[59rem]:pr-[clamp(5.65rem,9vw,8.15rem)]">
+          Seminare &amp; Workshops
+        </h2>
+        <ul className="mt-6 divide-y">
+          {courses.map(({ title, format, instructors, provider, date, startDate }) => (
+            <li key={`${date}-${title}`} className="py-4 first:pt-0 last:pb-0">
+              <h3>{title}</h3>
+              <p>
+                {format ? `${format} mit` : 'Mit'} {instructors}
+              </p>
+              <p className="text-muted-foreground">
+                {provider && `${provider} · `}
+                <CourseDate date={date} startDate={startDate} />
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   )
 }

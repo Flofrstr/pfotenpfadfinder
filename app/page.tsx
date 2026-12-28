@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { AvailabilityDialog } from '@/components/availability-dialog'
-import { Scout } from '@/components/brand'
 import { PanoramaHero } from '@/components/panorama-hero'
 import { HomeContent } from '@/components/home-content'
 import { pageRobots } from '@/lib/deploy-preview'
@@ -50,7 +49,7 @@ export default function Home() {
   return (
     <>
       <HomeContent hero={<PanoramaHero />} />
-      <AvailabilityDialog mascot={<Scout className="relative mx-auto w-20 sm:w-24" />} />
+      <AvailabilityDialog />
     </>
   )
 }

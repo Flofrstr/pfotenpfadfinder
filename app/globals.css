@@ -187,17 +187,13 @@
   .text-link {
     @apply inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-blush decoration-2 underline-offset-6 transition-colors hover:text-accent;
   }
-  .dark .dog-pack,
-  .ink-drawing {
-    filter: drop-shadow(1.1px 0 var(--paper)) drop-shadow(-1.1px 0 var(--paper))
-      drop-shadow(0 1.1px var(--paper)) drop-shadow(0 -1.1px var(--paper));
+  .section-title {
+    @apply text-[clamp(2rem,3.8vw,3.5rem)] leading-[1.12] font-[680] tracking-[-.02em] text-balance;
   }
   .eyebrow {
     @apply flex items-center gap-2.5 text-[.7rem] font-bold tracking-[.14em] text-accent uppercase sm:text-xs;
   }
-  .section-title {
-    @apply text-[clamp(2.4rem,4.6vw,4.4rem)] leading-[.99] font-extrabold tracking-[-.031em] text-balance;
-  }
+
   .copy {
     @apply text-base leading-[1.8] font-medium text-pretty text-foreground/85 lg:text-[1.075rem];
   }
@@ -276,127 +272,93 @@ body:has(.preview-switch) {
   scroll-margin-top: var(--preview-height, 0px);
 }
 
-.panorama-heart {
-  color: var(--berry);
-}
 .panorama-hero {
-  z-index: 1;
   grid-template-columns: minmax(0, 1fr);
+  background: var(--grass);
+}
+.panorama-photo {
+  background: var(--grass);
+  mask-image: linear-gradient(to bottom, transparent, black 1.4%, black 97%, transparent);
 }
 .panorama-copy {
   align-items: center;
   text-align: center;
-  padding: clamp(1.5rem, 5svh, 3.5rem) 1rem clamp(1rem, 3svh, 2rem);
+  padding: 1.5rem 1rem 2rem;
 }
 .panorama-copy h1 {
   margin-top: 0.4em;
-  font-size: min(8.65vw, 3rem);
-  line-height: 1.1;
+  font-size: min(8vw, 3rem);
+  font-weight: 680;
+  line-height: 1.04;
+}
+.panorama-heart {
+  color: var(--fern);
 }
 .panorama-copy p:first-child {
-  font-size: clamp(0.65rem, 3.2vw, 1.05rem);
+  font-size: clamp(0.78rem, 3.2vw, 1rem);
 }
 .panorama-copy p.font-note {
-  margin-top: 0.6em;
-  font-size: min(6.6vw, 2rem);
-  color: var(--accent);
+  margin-top: 0.8rem;
+  font: 500 clamp(0.9rem, 3.4vw, 1.2rem)/1.5 var(--font-sans);
 }
 .panorama-links {
   justify-content: center;
-  align-items: stretch;
-  margin-top: 1.55rem;
+  margin-top: 1.45rem;
 }
 @media (width < 30rem) {
   .panorama-links {
     width: min(100%, 19rem);
     flex-direction: column;
+    align-items: stretch;
   }
 }
-/* Only the desktop navigation overlays the panorama. Keep the entire photo clear on mobile. */
-@media (width >= 64rem) and (aspect-ratio >= 1) {
-  body:has(.panorama-hero) .site-header {
-    margin-bottom: calc(-1 * var(--header-height));
-  }
-  body:has(.panorama-hero) .site-header[data-scrolled='false'] {
-    background-color: transparent;
-    color: var(--paper);
-    text-shadow: 0 1px 5px var(--letter-shadow);
-    & .header-contact {
-      text-shadow: none;
-    }
-    @media (hover: hover) {
-      & :is(nav a, button[aria-controls]):hover {
-        background: transparent;
-        color: var(--sunshine);
-      }
-    }
-  }
-  .panorama-photo::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: calc(var(--header-height) * 1.45);
-    background: linear-gradient(
-      to bottom,
-      var(--photo-shade),
-      color-mix(in srgb, var(--photo-shade) 68%, transparent) 43%,
-      transparent
-    );
-  }
-  .panorama-hero {
-    color: var(--paper);
-  }
-  .panorama-photo {
+@media (width >= 53.25rem) and (aspect-ratio >= 1) {
+  .panorama-photo,
+  .panorama-copy {
     grid-area: 1/1;
-    /* Keep the print edge outside the photo so the bottom row stays visible. */
-    box-shadow:
-      0 0.5rem 0 var(--card),
-      0 0.875rem 1rem -0.75rem var(--depth-shadow);
   }
   .panorama-photo::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgb(0 0 0 / 44%), rgb(0 0 0 / 48%) 34%, transparent 62%);
+    background: radial-gradient(
+      ellipse 63% 58% at 13% 48%,
+      var(--photo-shade) 8%,
+      var(--letter-shadow) 47%,
+      transparent 88%
+    );
+  }
+  .panorama-copy {
+    align-items: flex-start;
+    justify-self: start;
+    justify-content: center;
+    align-self: start;
+    min-height: min(100%, calc(100svh - var(--header-height) - var(--preview-height, 0px)));
+    color: var(--paper);
+    text-shadow: 0 2px 6px var(--letter-shadow);
+    text-align: left;
+    padding: 2rem 0 2rem 5.5vw;
+  }
+  .panorama-copy p:first-child {
+    font-size: clamp(0.85rem, 1.22vw, 1.18rem);
+    line-height: 1.5;
+  }
+  .panorama-copy h1 {
+    font-size: clamp(2rem, min(4.35vw, 8svh), 5rem);
   }
   .panorama-heart {
     color: var(--sunshine);
   }
-  .panorama-copy {
-    grid-area: 1/1;
-    align-self: start;
-    justify-content: center;
-    min-height: min(100%, calc(100svh - var(--preview-height, 0px)));
-    text-align: left;
-    align-items: start;
-    padding: calc(var(--header-height) + 1rem) 5.5vw 1.75rem;
-    text-shadow:
-      0 1px 3px var(--letter-shadow),
-      0 1px 14px var(--letter-shadow);
-  }
-  .panorama-copy h1 {
-    font-size: clamp(2rem, min(4.05vw, 7.8svh), 5rem);
-    line-height: 1.06;
-    letter-spacing: -0.025em;
-    text-shadow:
-      0 2px 6px var(--letter-shadow),
-      0 4px 26px var(--letter-shadow);
-  }
-  .panorama-copy p:first-child {
-    font-size: clamp(0.8rem, 1.2vw, 1.12rem);
-  }
   .panorama-copy p.font-note {
-    font-size: clamp(1.5rem, 2.25vw, 2.7rem);
-    color: var(--paper);
+    font-size: clamp(0.95rem, 1.32vw, 1.35rem);
   }
   .panorama-links {
     justify-content: start;
-    margin-top: clamp(1rem, 3.5svh, 3rem);
+    text-shadow: none;
   }
   .panorama-links a {
     font-size: clamp(0.8rem, 1.1vw, 0.94rem);
     padding-inline: clamp(0.75rem, 1.4vw, 1.25rem);
-    text-shadow: none;
   }
   .panorama-links a:last-child {
     border-color: transparent;
@@ -406,14 +368,6 @@ body:has(.preview-switch) {
   @media (hover: hover) {
     .panorama-links a:last-child:hover {
       background-color: var(--ivory);
-    }
-  }
-  @media (width < 65rem) {
-    .panorama-copy {
-      padding: var(--header-height) 3.25vw 1rem;
-    }
-    .panorama-copy h1 {
-      font-size: clamp(1.65rem, 3.54vw, 1.95rem);
     }
   }
 }
@@ -426,28 +380,10 @@ body:has(.preview-switch) {
   --check: color-mix(in srgb, var(--petal) 58%, transparent);
   opacity: 0.94;
 }
-.portrait-trigger,
-.scout-trigger {
-  cursor: pointer;
-  pointer-events: visiblePainted;
-  touch-action: manipulation;
-  outline-offset: 3px;
-  transform-origin: center bottom;
-  transform-box: fill-box;
-}
-:is(.portrait-trigger, .scout-trigger):focus-visible {
-  outline: 3px dashed var(--berry);
-}
-:is(.portrait-trigger, .scout-trigger):focus:not(:focus-visible) {
-  outline: none;
-}
 .portrait-sticker {
   filter: drop-shadow(2px 0 var(--paper)) drop-shadow(-2px 0 var(--paper))
     drop-shadow(0 2px var(--paper)) drop-shadow(0 -2px var(--paper))
     drop-shadow(0 6px 5px color-mix(in srgb, var(--ink) 16%, transparent));
-}
-body:has(.portrait-album[open]) {
-  overflow: hidden;
 }
 .scout-eyes,
 .scout-under-hat {
@@ -469,63 +405,16 @@ body:has(.portrait-album[open]) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .portrait-album[open][data-keyboard='false'] {
-    animation: portrait-in 190ms var(--ease-out);
-  }
-  .portrait-trigger {
-    transition: transform 150ms var(--ease-out);
-  }
-  .portrait-trigger:active {
-    transform: scale(0.97);
-  }
   [data-greeting='peek'] .scout-hat {
     animation: scout-tip 1250ms var(--ease-out) both;
   }
   [data-greeting='peek'] :is(.scout-eyes, .scout-under-hat) {
     animation: scout-peek 1250ms ease both;
   }
-  .trail-tail {
-    transform-origin: 130px 130px;
-  }
-  .scout-trigger[data-greeting='peek'] .trail-tail {
-    animation: tail-wag 415ms ease-in-out 3;
-  }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .portrait-trigger:hover {
-    transform: translateY(-2px) scale(1.025);
-  }
-  .portrait-trigger:active {
-    transform: scale(0.97);
-  }
-  .scout-trigger:hover .scout-ears,
   a:hover .scout-logo .scout-ears {
     animation: ear-flick 520ms ease-in-out;
-  }
-  :where(.scout-trigger):hover .trail-tail {
-    animation: tail-hello 580ms ease-in-out;
-  }
-  .sky-toggle:enabled:hover {
-    transform: rotate(9deg);
-  }
-}
-
-@keyframes portrait-in {
-  from {
-    opacity: 0;
-    transform: translateY(7px) scale(0.98);
-  }
-}
-@keyframes tail-hello {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  31% {
-    transform: rotate(-9deg);
-  }
-  70% {
-    transform: rotate(4deg);
   }
 }
 @keyframes ear-flick {
@@ -570,23 +459,7 @@ body:has(.portrait-album[open]) {
     opacity: 1;
   }
 }
-.dark .meadow-flowers {
-  filter: drop-shadow(1px 0 var(--ivory)) drop-shadow(-1px 0 var(--ivory))
-    drop-shadow(0 1px var(--ivory)) drop-shadow(0 -1px var(--ivory));
-}
 
-@keyframes tail-wag {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  36% {
-    transform: rotate(-15deg);
-  }
-  72% {
-    transform: rotate(7deg);
-  }
-}
 @layer components {
   .pen-mark {
     position: relative;

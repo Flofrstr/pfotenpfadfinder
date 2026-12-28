@@ -1,18 +1,16 @@
 'use client'
 
+import Image from 'next/image'
+import aussie from '@/public/album/portraits/blaue-augen.webp'
 import { X } from 'lucide-react'
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { CARE_AVAILABILITY } from '@/lib/site-data'
 
 const sessionKey = 'care-availability-seen'
 
-interface AvailabilityDialogProps {
-  mascot: ReactNode
-}
-
-export function AvailabilityDialog({ mascot }: AvailabilityDialogProps) {
+export function AvailabilityDialog() {
   const ref = useRef<HTMLDialogElement>(null)
   const close = () => ref.current?.close()
 
@@ -38,7 +36,7 @@ export function AvailabilityDialog({ mascot }: AvailabilityDialogProps) {
       aria-modal="true"
       aria-labelledby="availability-service availability-title"
       aria-describedby="availability-details"
-      className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto overscroll-contain rounded-[2rem] bg-card text-center text-foreground shadow-2xl backdrop:bg-ink/60 motion-safe:open:animate-in motion-safe:open:duration-200 motion-safe:open:ease-out motion-safe:open:zoom-in-95 motion-safe:open:fade-in dark:backdrop:bg-coat-night/80"
+      className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto overscroll-contain rounded-2xl bg-card text-center text-foreground shadow-2xl backdrop:bg-ink/60 motion-safe:open:animate-in motion-safe:open:duration-200 motion-safe:open:ease-out motion-safe:open:zoom-in-95 motion-safe:open:fade-in dark:backdrop:bg-coat-night/80"
     >
       <Button
         type="button"
@@ -50,17 +48,13 @@ export function AvailabilityDialog({ mascot }: AvailabilityDialogProps) {
       >
         <X aria-hidden="true" className="size-5" />
       </Button>
-      <div className="relative bg-grass pt-4 short-landscape:hidden">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 448 24"
-          preserveAspectRatio="none"
-          className="absolute inset-x-0 bottom-0 h-6 w-full fill-card"
-        >
-          <path d="M0 9Q75 29 207 12T448 11V24H0Z" />
-        </svg>
-        {mascot}
-      </div>
+      <Image
+        src={aussie}
+        alt="Hund mit blauen Augen vor rosa Blüten"
+        sizes="104px"
+        placeholder="blur"
+        className="mx-auto mt-6 size-24 rounded-full object-cover sm:size-26 short-landscape:hidden"
+      />
       <div className="px-5 pt-4 pb-6 sm:px-9 sm:pb-8 short-landscape:py-4">
         <p id="availability-service" className="eyebrow justify-center">
           Hundebetreuung

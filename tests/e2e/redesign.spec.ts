@@ -1,6 +1,6 @@
 import { expect, test, type Locator } from './fixtures'
 
-const sheetSizes = [12, 12, 12, 12, 9, 9]
+const sheetSizes = [8, 8, 8, 8, 8, 8, 9, 9]
 const sheetCount = sheetSizes.length
 const photoCount = sheetSizes.reduce((sum, size) => sum + size, 0)
 
@@ -22,10 +22,10 @@ test('das Album öffnet alle Fotos, reagiert auf Pfeiltasten und gibt den Fokus 
   const album = page.getByRole('dialog', { name: 'Fotoalbum' })
   await expect(album).toBeVisible()
   await expect(album.getByText('1 / ' + photoCount)).toBeVisible()
-  await expect(album.getByRole('img')).toHaveAttribute('alt', /Zwei angeleinte Hunde/)
+  await expect(album.getByRole('img')).toHaveAttribute('alt', /Drei Hunde genießen das Abendlicht/)
   await page.keyboard.press('ArrowLeft')
   await expect(album.getByText(photoCount + ' / ' + photoCount)).toBeVisible()
-  await expect(album.getByRole('img')).toHaveAttribute('alt', /Baumstamm im Wald/)
+  await expect(album.getByRole('img')).toHaveAttribute('alt', /zusammen in einem Körbchen/)
   await page.keyboard.press('ArrowRight')
   const sources = new Set<string>()
   for (let i = 0; i < photoCount; i++) {
@@ -40,7 +40,7 @@ test('das Album öffnet alle Fotos, reagiert auf Pfeiltasten und gibt den Fokus 
   await expect(openButton).toBeFocused()
 })
 
-test('die Albumvorschau lädt die zwölf Fotos erst beim Annähern', async ({ page }) => {
+test('die Albumvorschau lädt die acht Fotos erst beim Annähern', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const requests: string[] = []
@@ -49,17 +49,17 @@ test('die Albumvorschau lädt die zwölf Fotos erst beim Annähern', async ({ pa
   })
   await page.goto('/')
   const grid = page.locator('#album-photos')
-  await expect(grid.locator('img')).toHaveCount(12)
+  await expect(grid.locator('img')).toHaveCount(sheetSizes[0])
   await page.evaluate(() => document.fonts.ready)
   expect(await loadedPhotos(grid)).toBe(0)
   expect(
-    requests.some(url => /(freunde|neugier|regen|dackelpaar|gross-und-klein)\./.test(url)),
+    requests.some(url => /\b(abendlicht|freunde|holzzaun|rudel|kuschelzeit)\./.test(url)),
   ).toBe(false)
   await grid.scrollIntoViewIfNeeded()
-  await expect.poll(() => loadedPhotos(grid), { timeout: 10000 }).toBe(12)
-  await expect.poll(() => requests.some(url => url.includes('neugier.'))).toBe(true)
-  expect(requests.some(url => /(regen|dackelpaar|gross-und-klein)\./.test(url))).toBe(false)
-  expect(requests.some(url => /\/(freunde|neugier)\./.test(new URL(url).pathname))).toBe(false)
+  await expect.poll(() => loadedPhotos(grid), { timeout: 10000 }).toBe(sheetSizes[0])
+  await expect.poll(() => requests.some(url => url.includes('/freunde.'))).toBe(true)
+  expect(requests.some(url => /(holzzaun|rudel|kuschelzeit)\./.test(url))).toBe(false)
+  expect(requests.some(url => /\/(abendlicht|freunde)\./.test(new URL(url).pathname))).toBe(false)
 })
 
 test('eine langsame Albumseite ersetzt die sichtbaren Fotos erst nach dem Laden', async ({
@@ -67,7 +67,7 @@ test('eine langsame Albumseite ersetzt die sichtbaren Fotos erst nach dem Laden'
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const gate = Promise.withResolvers<void>()
-  await page.route(/neugier\./, async route => {
+  await page.route(/freunde\./, async route => {
     await gate.promise
     await route.continue()
   })
@@ -77,21 +77,21 @@ test('eine langsame Albumseite ersetzt die sichtbaren Fotos erst nach dem Laden'
   const back = page.getByRole('button', { name: 'Vorherige Albumseite' })
   const first = grid.locator('img').first()
   await grid.scrollIntoViewIfNeeded()
-  await expect.poll(() => loadedPhotos(grid)).toBe(12)
+  await expect.poll(() => loadedPhotos(grid)).toBe(sheetSizes[0])
   try {
     await next.click()
     await expect(grid).toHaveAttribute('aria-busy', 'true')
-    await expect(first).toHaveAttribute('alt', /Zwei angeleinte Hunde/)
-    expect(await loadedPhotos(grid)).toBe(12)
-    await expect(page.getByRole('button', { name: /Foto öffnen –/ })).toHaveCount(12)
+    await expect(first).toHaveAttribute('alt', /Drei Hunde genießen das Abendlicht/)
+    expect(await loadedPhotos(grid)).toBe(sheetSizes[0])
+    await expect(page.getByRole('button', { name: /Foto öffnen –/ })).toHaveCount(sheetSizes[0])
     await back.click()
     await expect(grid).toHaveAttribute('aria-busy', 'false')
     await next.click()
   } finally {
     gate.resolve()
   }
-  await expect(first).toHaveAttribute('alt', /Rauhaardackel/)
-  expect(await loadedPhotos(grid)).toBe(12)
+  await expect(first).toHaveAttribute('alt', /Zwei angeleinte Hunde/)
+  expect(await loadedPhotos(grid)).toBe(sheetSizes[1])
   await expect(grid).toHaveAttribute('aria-busy', 'false')
 })
 
@@ -102,17 +102,17 @@ test('Datensparmodus lädt nur angeforderte Seiten und ein Bildfehler blockiert 
     Object.defineProperty(navigator, 'connection', { value: { saveData: true } })
   })
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.route(/neugier\./, route => route.abort())
+  await page.route(/freunde\./, route => route.abort())
   await page.goto('/#einblicke')
   const grid = page.locator('#album-photos')
   await grid.scrollIntoViewIfNeeded()
-  await expect.poll(() => loadedPhotos(grid)).toBe(12)
-  await expect(page.locator('#einblicke img')).toHaveCount(12)
+  await expect.poll(() => loadedPhotos(grid)).toBe(sheetSizes[0])
+  await expect(page.locator('#einblicke img')).toHaveCount(sheetSizes[0])
   const next = page.getByRole('button', { name: 'Nächste Albumseite' })
   await next.click()
   await expect(page.getByText('Albumseite 2 / ' + sheetCount)).toBeVisible()
-  await expect(grid.locator('img')).toHaveCount(11)
-  await expect(grid.locator('button').first()).toHaveAccessibleName(/Rauhaardackel/)
+  await expect(grid.locator('img')).toHaveCount(sheetSizes[1] - 1)
+  await expect(grid.locator('button').first()).toHaveAccessibleName(/Zwei angeleinte Hunde/)
   await next.click()
   await expect(page.getByText('Albumseite 3 / ' + sheetCount)).toBeVisible()
 })
@@ -121,7 +121,7 @@ test('die Großansicht zeigt die passende Vorschau, während das Original lädt'
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const gate = Promise.withResolvers<void>()
   await page.route(
-    url => /\/freunde\./.test(url.pathname),
+    url => /\/abendlicht\./.test(url.pathname),
     async route => {
       await gate.promise
       await route.continue()
@@ -146,12 +146,15 @@ test('die Großansicht zeigt die passende Vorschau, während das Original lädt'
   await large.evaluate((image: HTMLImageElement) => image.decode())
 })
 
-test('die Fotoabzüge haben keine Sprüche und lassen sich über ihre Bildbeschreibung öffnen', async ({
+test('die Fotos haben keine Sprüche und lassen sich über ihre Bildbeschreibung öffnen', async ({
   page,
 }) => {
   await page.goto('/')
-  const prints = page.locator('#einblicke button.print')
-  await expect(prints).toHaveCount(12)
+  const prints = page.locator('#album-photos button')
+  await expect(prints).toHaveCount(sheetSizes[0])
+  await expect(prints.nth(0)).toHaveAccessibleName(/Abendlicht im Garten/)
+  await expect(prints.nth(1)).toHaveAccessibleName(/auf der Terrasse/)
+  await expect(prints.nth(2)).toHaveAccessibleName(/am Waldbach/)
   for (const print of await prints.all()) {
     await expect(print).toHaveText('')
     await expect(print).toHaveAccessibleName(/Foto öffnen – .+/)
@@ -159,12 +162,39 @@ test('die Fotoabzüge haben keine Sprüche und lassen sich über ihre Bildbeschr
   await prints.nth(2).click()
   const album = page.getByRole('dialog', { name: 'Fotoalbum' })
   await expect(album).toHaveText('3 / ' + photoCount)
-  await expect(album.getByRole('img')).toHaveAttribute('alt', /ausgebreiteten Ohren/)
+  await expect(album.getByRole('img')).toHaveAttribute('alt', /am Waldbach/)
   await page.keyboard.press('Escape')
   await expect(prints.nth(2)).toBeFocused()
 })
 
-test('die letzte Albumseite füllt auf dem Desktop das Raster mit zwei großen Abzügen', async ({
+async function expectMosaic(grid: Locator, columns: number) {
+  const layout = await grid.evaluate(node => {
+    const tiles = Array.from(node.querySelectorAll('button'))
+    const rects = tiles.map(tile => tile.getBoundingClientRect())
+    const bounds = node.getBoundingClientRect()
+    return {
+      columns: new Set(rects.map(rect => rect.left)).size,
+      heights: new Set(rects.map(rect => Math.round(rect.height))).size,
+      fullColumns: rects.filter(rect => Math.abs(rect.bottom - bounds.bottom) < 1).length,
+      borderless: tiles.every(tile => {
+        const style = getComputedStyle(tile)
+        const image = tile.querySelector('img')
+        return (
+          style.rotate === 'none' &&
+          Number.parseFloat(style.borderRadius) > 0 &&
+          tile.clientWidth === image?.clientWidth &&
+          tile.clientHeight === image.clientHeight
+        )
+      }),
+    }
+  })
+  expect(layout.columns).toBe(columns)
+  expect(layout.heights).toBeGreaterThan(1)
+  expect(layout.fullColumns).toBe(columns)
+  expect(layout.borderless).toBe(true)
+}
+
+test('erste und letzte Albumseite füllen auf dem Desktop drei gleich hohe Spalten', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -172,21 +202,18 @@ test('die letzte Albumseite füllt auf dem Desktop das Raster mit zwei großen A
   await page.goto('/#einblicke')
   const grid = page.locator('#album-photos')
   const height = await grid.evaluate(node => node.clientHeight)
+  await expectMosaic(grid, 3)
+  const group = grid.locator('img').first()
+  await expect(group).toHaveCSS('object-position', '50% 44%')
+  expect(await group.evaluate(img => img.clientHeight / img.clientWidth)).toBeGreaterThan(1.4)
   await page.getByRole('button', { name: 'Vorherige Albumseite' }).click()
   await expect(grid.locator('button')).toHaveCount(9)
   expect(await grid.evaluate(node => node.clientHeight)).toBe(height)
-  const smallWidth = await grid
-    .locator('button')
-    .first()
-    .evaluate(node => node.clientWidth)
-  const main = grid.locator('button').nth(2)
-  const second = grid.locator('button').nth(6)
-  expect(await main.evaluate(node => node.clientWidth)).toBeGreaterThan(2 * smallWidth)
-  expect(await second.evaluate(node => node.clientWidth)).toBeGreaterThan(2 * smallWidth)
-  await second.click()
+  await expectMosaic(grid, 3)
+  await grid.locator('button').nth(6).click()
   const album = page.getByRole('dialog', { name: 'Fotoalbum' })
   await expect(album).toHaveText('64 / ' + photoCount)
-  await expect(album.getByRole('img')).toHaveAttribute('alt', /Baumstumpf im Park/)
+  await expect(album.getByRole('img')).toHaveAttribute('alt', /mit Maulkorb/)
 })
 
 test('die Albumseiten zeigen alle Motive und öffnen das richtige Bild auf dem Handy', async ({
@@ -206,6 +233,7 @@ test('die Albumseiten zeigen alle Motive und öffnen das richtige Bild auf dem H
     await expect(gallery.getByText('Albumseite ' + (i + 1) + ' / ' + sheetCount)).toBeVisible()
     await expect(prints).toHaveCount(size)
     expect(await grid.evaluate(node => node.clientHeight)).toBe(height)
+    await expectMosaic(grid, 2)
     for (const print of await prints.all()) {
       await expect(print).toBeVisible()
       photos.add((await print.locator('img').getAttribute('alt')) ?? '')
@@ -264,7 +292,7 @@ test('in der lokalen Vorschau verlässt keine Nachricht das Formular', async ({ 
   await send.click()
   await expect(form.getByRole('status')).toContainText('Lokale Vorschau')
   await expect(form.getByLabel('Nachricht', { exact: true })).toHaveValue('Vorschau')
-  await expect(page.locator('#faq')).toHaveCount(0)
+  await expect(page.locator('#faq')).toHaveCount(1)
   await expect(page.getByRole('form', { name: 'Betreuung', exact: true })).toBeVisible()
   await expect(form.getByLabel(/Betreuungszeitraum/)).toBeVisible()
   await page.getByRole('radio', { name: 'Betreuung', exact: true }).press('ArrowRight')
@@ -336,9 +364,7 @@ test('Kontakt und Terminanfrage öffnen direkt das Beratungsformular', async ({ 
   await expect(advice).toBeInViewport()
 })
 
-test('das Panorama beginnt mobil unter dem Menü und nur am Desktop hinter der Navigation', async ({
-  page,
-}) => {
+test('das Panorama beginnt auf allen Bildschirmgrößen unter der Navigation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   const header = page.getByRole('banner')
@@ -355,14 +381,9 @@ test('das Panorama beginnt mobil unter dem Menü und nur am Desktop hinter der N
     [1280, 844],
   ]) {
     await page.setViewportSize({ width, height })
-    const desktop = width >= 1024 && width >= height
-    const start = desktop ? 0 : await header.evaluate(el => el.getBoundingClientRect().bottom)
-    if (desktop) {
-      await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
-      await expect(header).toHaveCSS('color', 'rgb(255, 252, 245)')
-    } else {
-      await expect(header).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
-      expect(await photo.evaluate(el => getComputedStyle(el, '::before').content)).toBe('none')
+    const start = await header.evaluate(el => el.getBoundingClientRect().bottom)
+    await expect(header).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    if (width < 852 || width < height) {
       const bottom = await photo.evaluate(el => el.getBoundingClientRect().bottom)
       expect((await page.locator('.panorama-copy').boundingBox())?.y).toBeGreaterThanOrEqual(bottom)
     }
@@ -396,38 +417,12 @@ test('das Panorama beginnt mobil unter dem Menü und nur am Desktop hinter der N
   await expect(header).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
 })
 
-test('Brief und Vorderpfoten reichen über die grüne Kontaktkante', async ({ page }) => {
-  await page.goto('/')
-  const divider = page.locator('.mail-divider')
-  for (const width of [320, 390, 940, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 900 })
-    const meadow = await divider.locator(':scope > svg').first().boundingBox()
-    const drawing = divider.locator(':scope > svg').last()
-    const box = await drawing.boundingBox()
-    if (!meadow || !box) throw new Error('Der Übergang zum Kontakt fehlt.')
-    expect(Math.abs(meadow.y - (box.y + box.height * 0.75))).toBeLessThan(1)
-    const dogs = drawing.locator('[data-dog]')
-    await expect(dogs).toHaveCount(2)
-    await expect(drawing.locator('image, pattern')).toHaveCount(0)
-    for (const dog of await dogs.all()) {
-      const bounds = await dog.boundingBox()
-      if (!bounds) throw new Error('Briefhund fehlt')
-      expect(bounds.y).toBeGreaterThan(box.y + 6)
-      expect(bounds.y).toBeLessThan(meadow.y)
-      expect(bounds.y + bounds.height).toBeGreaterThan(meadow.y + box.height * 0.08)
-    }
-    expect(box.x).toBeGreaterThanOrEqual(0)
-    expect(box.x + box.width).toBeLessThanOrEqual(width)
-    if (width === 940) {
-      await test.info().attach('Kontakt-Hunde', {
-        body: await divider.screenshot({
-          path: test.info().outputPath('Kontakt-Hunde.jpg'),
-          type: 'jpeg',
-          quality: 95,
-        }),
-        contentType: 'image/jpeg',
-      })
-    }
+test('Die Fragen gehen ohne dekorative Hunde direkt in den Kontakt über', async ({ page }) => {
+  for (const path of ['/', '/hundebetreuung', '/maulkorbberatung']) {
+    await page.goto(path)
+    await expect(page.locator('#faq + #kontakt')).toBeVisible()
+    await expect(page.locator('.mail-divider, [data-dog], .portrait-trigger')).toHaveCount(0)
+    await expect(page.locator('#kontakt form:visible')).toHaveCount(1)
   }
 })
 
@@ -587,29 +582,31 @@ test('die persönliche Geschichte bleibt erhalten und der frühere Gassi-Service
   await expect(about).toContainText(
     'Ich bin Michelle, 25 Jahre alt und Gründerin von Pfotenpfadfinder.',
   )
-  await expect(about).toContainText('Schon seit meiner Kindheit begleiten mich Hunde durchs Leben.')
-  await expect(about).toContainText('Der Weg zur Selbstständigkeit')
   await expect(about).toContainText('höchstens drei Hunde gleichzeitig')
   await expect(about).toContainText('gemeinsamen Gassirunde')
-  const story = about.locator('summary').filter({ hasText: 'Meine Geschichte' })
-  const career = about.getByText('Der Weg zur Selbstständigkeit', { exact: true })
-  await expect(career).toBeHidden()
-  await story.press('Enter')
-  await expect(career).toBeVisible()
-  const walks = about.getByRole('button', { name: /Foto vergrößern/ })
-  await expect(walks).toHaveCount(2)
-  await walks.first().click()
-  const album = about.getByRole('dialog', { name: 'Fotoalbum' })
+  await about.getByRole('link', { name: 'Zu meiner Geschichte' }).press('Enter')
+  await expect(page).toHaveURL('/geschichte')
+  const story = page.locator('#geschichte')
+  await expect(story).toContainText('Schon seit meiner Kindheit begleiten mich Hunde durchs Leben.')
+  await expect(story).toContainText('Der Weg zur Selbstständigkeit')
+  await expect(story).toContainText(
+    'Mein großer Traum ist es, eines Tages eine eigene Hundetagesstätte zu eröffnen',
+  )
+  const walks = story.getByRole('button', { name: /Foto vergrößern/ })
+  await expect(walks).toHaveCount(3)
+  await walks.nth(1).press('Enter')
+  const album = story.getByRole('dialog', { name: 'Fotoalbum' })
   await expect(album.getByRole('img')).toHaveAttribute('alt', /braunen Hund/)
   await page.keyboard.press('ArrowRight')
   await expect(album.getByRole('img')).toHaveAttribute('alt', /zwei Hunden/)
   await page.keyboard.press('Escape')
-  await story.press('Space')
-  await expect(career).toBeHidden()
-  await expect(about).toContainText(
-    'Mein großer Traum ist es, eines Tages eine eigene Hundetagesstätte zu eröffnen',
-  )
+  await expect(walks.nth(1)).toBeFocused()
+  await page.getByRole('link', { name: /Zurück zu „Über mich“/ }).click()
+  await expect(page).toHaveURL('/#about')
   for (const path of [
+    '/geschichte',
+    '/qualifikationen',
+    '/preise',
     '/',
     '/hundebetreuung',
     '/maulkorbberatung',
@@ -640,7 +637,7 @@ test('Maulkorbberatung zeigt das aktuelle Angebot und die einzelnen Preise', asy
   await expect(
     service.getByRole('heading', { name: 'Maulkorbberatung', exact: true }),
   ).toBeVisible()
-  await expect(service).not.toContainText('€')
+  await expect(service).toContainText('In Gevelsberg · ab 35 €')
   await service.getByRole('link', { name: 'Beratung & Preise' }).click()
   await expect(page).toHaveURL(/\/maulkorbberatung$/)
   // Next can briefly retain the previous head during client-side navigation.
@@ -701,11 +698,14 @@ test('Passform und Beratungsfragen sind auch auf dem Handy und per Tastatur erre
   await page.goto('/maulkorbberatung')
   await expect(page.getByRole('button', { name: 'Theme wechseln' })).toBeEnabled()
   const guide = page.getByRole('region', { name: 'Sitzt der Maulkorb richtig?' })
-  await page.getByRole('link', { name: 'Zur Passform' }).press('Enter')
+  await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).click()
+  await page.getByRole('dialog').getByRole('link', { name: 'Passform', exact: true }).press('Enter')
   await expect(page).toHaveURL(/\/maulkorbberatung#passform$/)
   await expect(guide).toBeInViewport()
   await expect(guide.getByRole('listitem')).toHaveCount(3)
-  await expect(guide.locator('svg text')).toHaveText(['1', '2', '3'])
+  await expect(
+    page.locator('#messanleitung').getByRole('img', { name: /Drahtmaulkorb/ }),
+  ).toBeVisible()
   await expect(guide).toContainText('Hecheln')
   await expect(guide).toContainText('trinken')
   await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).click()
@@ -761,129 +761,31 @@ test('die Pfotenspur folgt der Scrollposition und lässt den Inhalt bedienbar', 
   await expect(trail).toBeHidden()
 })
 
-test('Hundemotive bleiben ohne Körnungsfilter und entsprechen den SVG-Dateien', async ({
+test('Die Wortmarke und der Rucksack bleiben als Gestaltungselemente erhalten', async ({
   page,
   request,
 }) => {
-  // The standalone artwork uses the flower pin shown in spring.
   await page.clock.setFixedTime(new Date('2026-04-10T12:00:00+02:00'))
-  await page.goto('/')
-  await expect(page.locator('header .nav-brand svg')).toHaveCSS('filter', 'none')
+  await page.goto('/qualifikationen')
   await expect(page.locator('#qualifikationen image')).toHaveAttribute(
     'href',
     '/illustrationen/rucksack.webp',
   )
-  await expect(page.locator('svg :is(feTurbulence, feDisplacementMap)')).toHaveCount(0)
-
-  await page.goto('/hundebetreuung#faq')
-  await expect(page.locator('#faq .dog-pack')).toBeVisible()
-  await expect(page.locator('svg :is(feTurbulence, feDisplacementMap)')).toHaveCount(0)
-  for (const [file, selector] of [
-    ['pfadfinder', 'header .nav-brand svg'],
-    ['pfadfinder-rudel', '.dog-pack'],
-  ]) {
-    const response = await request.get('/' + file + '.svg')
-    expect(response.ok()).toBe(true)
-    const xml = await response.text()
-    expect(xml).not.toMatch(/feTurbulence|feDisplacementMap/)
-    const [rendered, exported] = await page.locator(selector).evaluate((element, source) => {
+  const logo = page.locator('header .nav-brand svg')
+  await expect(logo).toHaveCSS('filter', 'none')
+  const response = await request.get('/pfadfinder.svg')
+  expect(response.ok()).toBe(true)
+  const [rendered, exported] = await logo.evaluate(
+    (element, source) => {
       const standalone = new DOMParser().parseFromString(source, 'image/svg+xml')
       return [element, standalone].map(root =>
         Array.from(root.querySelectorAll('path'), path => path.getAttribute('d')),
       )
-    }, xml)
-    expect(rendered.length).toBeGreaterThan(0)
-    expect(rendered).toEqual(exported)
-  }
-
-  await expect(page.locator('.dog-pack [data-dog="blaue-augen"] .fill-ice-blue')).toHaveCount(2)
-  const muzzle = page.locator('main img[src="/pfadfinder-maulkorb.svg"]')
-  const muzzleAsset = await request.get('/pfadfinder-maulkorb.svg')
-  expect(muzzleAsset.ok()).toBe(true)
-  expect(await muzzleAsset.text()).not.toContain('<image')
-  await page.goto('/maulkorbberatung')
-  await expect(muzzle).toHaveCount(2)
-  for (const image of await muzzle.all()) {
-    await image.scrollIntoViewIfNeeded()
-    await expect(image).toBeVisible()
-    await image.evaluate((img: HTMLImageElement) => img.decode())
-  }
-  const guide = page.locator('#passform .ink-drawing')
-  await expect(guide.locator('img')).toHaveAttribute('src', '/pfadfinder-maulkorb.svg')
-  await expect(guide.locator('svg text')).toHaveText(['1', '2', '3'])
-  await expect(page.locator('svg :is(feTurbulence, feDisplacementMap)')).toHaveCount(0)
-})
-
-test('Die Motive der Maulkorbberatung folgen der Berliner Uhrzeit und der Jahreszeit', async ({
-  page,
-}) => {
-  await page.emulateMedia({ colorScheme: 'dark' })
-  await page.clock.install({ time: new Date('2026-08-31T21:59:20Z') })
-  await page.goto('/maulkorbberatung')
-  const sky = page.locator('.sky-toggle')
-  await expect(page.locator('.meadow-flowers[data-season=summer]')).toHaveCount(2)
-  await expect(sky).toHaveAttribute('data-sky', 'night')
-  await page.clock.fastForward(61_000)
-  await expect(page.locator('.meadow-flowers[data-season=autumn]')).toHaveCount(2)
-  await page.clock.fastForward(12 * 60 * 60 * 1000)
-  await expect(sky).toHaveAttribute('data-sky', 'day')
-  await expect(page.locator('html')).toHaveClass(/dark/)
-  await page.locator('header').getByRole('switch').click()
-  await expect(sky).toHaveAttribute('data-sky', 'day')
-})
-
-test('Zum Jahreswechsel verschwindet der Baumschmuck und das Wintermotiv bleibt', async ({
-  page,
-}) => {
-  await page.clock.install({ time: new Date('2026-12-31T23:59:30+01:00') })
-  await page.goto('/maulkorbberatung')
-  const trees = page.locator('.meadow-flowers[data-season=winter]')
-  const stars = trees.locator('path.fill-sunshine')
-  await expect(stars).toHaveCount(2)
-  await page.clock.fastForward(31_000)
-  await expect(stars).toHaveCount(0)
-  await expect(trees).toHaveCount(2)
-})
-
-test('Der Himmel wechselt an den Sonnenzeiten in Gevelsberg unabhängig vom Farbschema', async ({
-  page,
-}) => {
-  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
-  await page.clock.install({ time: new Date('2026-12-17T08:29:30+01:00') })
-  await page.goto('/maulkorbberatung')
-  const sky = page.locator('.sky-toggle')
-  await expect(sky).toHaveAttribute('data-sky', 'night')
-  await page.clock.fastForward(31_000)
-  await expect(sky).toHaveAttribute('data-sky', 'day')
-  await expect(page.locator('html')).toHaveClass(/dark/)
-  await page.getByRole('banner').getByRole('switch').click()
-  await expect(page.locator('html')).toHaveClass(/light/)
-  await page.clock.fastForward((7 * 60 + 52) * 60_000)
-  await expect(sky).toHaveAttribute('data-sky', 'day')
-  await page.clock.fastForward(60_000)
-  await expect(sky).toHaveAttribute('data-sky', 'night')
-  await page.getByRole('banner').getByRole('switch').click()
-  await expect(sky).toHaveAttribute('data-sky', 'night')
-})
-
-test('Sonne und Mond auf der Beratungsseite wechseln das Farbschema auch per Tastatur', async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' })
-  await page.goto('/')
-  await expect(page.locator('.sky-toggle')).toHaveCount(0)
-  await page.locator('#angebot a[href="/maulkorbberatung"]').click()
-  await expect(page).toHaveURL('/maulkorbberatung')
-  const sun = page.getByRole('button', { name: 'Dunkles Farbschema einschalten' })
-  const moon = page.getByRole('button', { name: 'Helles Farbschema einschalten' })
-  await expect(sun).toBeEnabled()
-  await sun.press('Enter')
-  await expect(moon).toBeFocused()
-  await expect(page.locator('html')).toHaveClass(/\bdark\b/)
-  await expect(page.getByRole('banner').getByRole('switch')).toBeChecked()
-  await moon.click()
-  await expect(sun).toBeEnabled()
-  await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
+    },
+    await response.text(),
+  )
+  expect(rendered.length).toBeGreaterThan(0)
+  expect(rendered).toEqual(exported)
 })
 
 test('der Schalter im Header folgt dem System und lässt den Logo-Hund unverändert', async ({

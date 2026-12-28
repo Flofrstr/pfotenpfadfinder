@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { Plus, ChevronDown } from 'lucide-react'
-import { DogPack } from '@/components/dog-pack'
 import { FAQ_CATEGORIES } from '@/lib/site-data'
 
 function RelatedLink({ href, label }: { href: string; label: string }) {
@@ -17,30 +16,18 @@ function RelatedLink({ href, label }: { href: string; label: string }) {
   )
 }
 
-export function FAQSection() {
-  return (
-    <section
-      id="faq"
-      aria-labelledby="faq-title"
-      className="container pt-16 pb-6 md:pt-24 md:pb-10"
-    >
-      <div className="mx-auto grid max-w-6xl items-start gap-8 md:grid-cols-[.8fr_1.2fr] md:gap-[6%]">
-        <div className="md:sticky md:top-32">
-          <p className="eyebrow mb-4">FAQ</p>
-          <h2 className="section-title" id="faq-title">
-            Häufig gestellte Fragen
-          </h2>
-          <p className="copy mt-4">
-            Hier findest du Antworten auf die wichtigsten Fragen rund um meine Hundebetreuung. Falls
-            deine Frage nicht dabei ist, kontaktiere mich gerne direkt!
-          </p>
+interface FAQSectionProps {
+  onHomepage?: boolean
+}
 
-          <DogPack className="dog-pack mx-auto mt-7 w-full max-w-[23rem] text-ink md:mx-0" />
-          <p className="mx-auto mt-1 max-w-[23rem] text-center font-note text-[1.4rem] leading-tight font-bold text-fern md:mx-0">
-            Tipp auf die Hunde für ihre Fotos.
-          </p>
-        </div>
-        <div className="border-t border-foreground/30">
+export function FAQSection({ onHomepage = false }: FAQSectionProps) {
+  return (
+    <section id="faq" aria-labelledby="faq-title" className="container py-14 md:py-20">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="section-title mb-9 text-center sm:mb-12" id="faq-title">
+          Häufig gestellte <span className="text-fern">Fragen</span>
+        </h2>
+        <div className="border-t border-foreground/20">
           {FAQ_CATEGORIES.map(category => (
             <details key={category.id} className="group/category border-b border-foreground/30">
               <summary className="flex list-none items-center justify-between gap-4 py-6 font-bold hover:text-accent sm:text-xl [&::-webkit-details-marker]:hidden">
@@ -62,7 +49,16 @@ export function FAQSection() {
                     </summary>
                     <p className="pb-6 text-[.96rem] leading-relaxed whitespace-pre-line">
                       {item.answer}
-                      {'relatedLink' in item && <RelatedLink {...item.relatedLink} />}
+                      {'relatedLink' in item && (
+                        <RelatedLink
+                          {...item.relatedLink}
+                          href={
+                            onHomepage && item.relatedLink.href === '#preise'
+                              ? '/preise'
+                              : item.relatedLink.href
+                          }
+                        />
+                      )}
                     </p>
                   </details>
                 ))}

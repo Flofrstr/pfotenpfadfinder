@@ -19,7 +19,6 @@ const PreviewSwitch = dynamic(() =>
 
 interface HeaderClientProps {
   children: ReactNode
-  menuDog: ReactNode
 }
 
 // Keep native hash navigation, including history, focus and repeated links.
@@ -71,7 +70,7 @@ function useAnchorScrolling() {
   }, [])
 }
 
-export function HeaderClient({ children, menuDog }: HeaderClientProps) {
+export function HeaderClient({ children }: HeaderClientProps) {
   useAnchorScrolling()
   const [menu, setMenu] = useState<'keyboard' | 'pointer' | null>(null)
   const isMenuOpen = menu !== null
@@ -87,8 +86,10 @@ export function HeaderClient({ children, menuDog }: HeaderClientProps) {
     if (pathname !== '/' && !isDraft(pathname)) return undefined
     const redirect = () => {
       const { hash, search } = window.location
-      if (['#preise', '#warum-ich', '#faq'].includes(hash))
+      if (hash === '#preise' || hash === '#warum-ich')
         router.replace('/hundebetreuung' + search + hash)
+      if (hash === '#qualifikationen' || hash === '#geschichte')
+        router.replace('/' + hash.slice(1) + search)
     }
     redirect()
     window.addEventListener('hashchange', redirect)
@@ -130,7 +131,7 @@ export function HeaderClient({ children, menuDog }: HeaderClientProps) {
       {isDraft(pathname) && <PreviewSwitch />}
       <header
         data-scrolled={scrolled}
-        className="site-header @container sticky top-0 z-50 bg-background transition-[background-color,color,box-shadow] duration-200 ease-out data-[scrolled=true]:shadow-[0_1px_0_var(--border)]"
+        className="site-header @container sticky top-0 z-50 bg-background shadow-[0_1px_0_var(--border)] transition-[background-color,color,box-shadow] duration-200 ease-out"
       >
         <div className="container flex h-(--header-height) items-center justify-between gap-2 lg:max-xl:px-[3vw] @max-[390px]:px-3 @min-[390px]:max-sm:px-4">
           <SiteLink
@@ -143,21 +144,23 @@ export function HeaderClient({ children, menuDog }: HeaderClientProps) {
           </SiteLink>
           <nav
             aria-label="Hauptnavigation"
-            className="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-[min(1.9vw,2rem)]"
+            className="hidden items-center gap-3 whitespace-nowrap lg:flex xl:gap-[min(1.75vw,2rem)]"
           >
             {navigation.map(item => (
               <SiteLink
                 key={item.id}
-                href={'/#' + item.id}
-                aria-current={item.id === active ? 'location' : undefined}
-                className="group relative py-3 text-sm font-semibold transition-colors hover:text-accent xl:text-[.94rem]"
+                href={item.href ?? '/#' + item.id}
+                aria-current={
+                  item.href === pathname ? 'page' : item.id === active ? 'location' : undefined
+                }
+                className="group relative py-3 text-[.8rem] font-semibold transition-colors hover:text-accent xl:text-[.94rem]"
               >
                 {item.label}
                 <svg
                   viewBox="0 0 64 9"
                   preserveAspectRatio="none"
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-1 h-2 w-full origin-left scale-x-0 fill-blush transition-transform duration-200 ease-out group-hover:scale-x-100 group-aria-[current=location]:scale-x-100"
+                  className="absolute inset-x-0 bottom-1 h-2 w-full origin-left scale-x-0 fill-blush transition-transform duration-200 ease-out group-hover:scale-x-100 group-aria-[current=location]:scale-x-100 group-aria-[current=page]:scale-x-100"
                 >
                   <path d="M1 6Q25-2 61 3Q67 5 60 6Q30 4 2 9Z" />
                 </svg>
@@ -197,7 +200,6 @@ export function HeaderClient({ children, menuDog }: HeaderClientProps) {
           keyboard={menu === 'keyboard'}
           onClose={() => setMenu(null)}
           logo={children}
-          dog={menuDog}
         />
       )}
     </>

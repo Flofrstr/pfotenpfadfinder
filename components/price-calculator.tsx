@@ -64,17 +64,24 @@ const WEEKDAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
 interface PriceCalculatorContentProps {
   numberOfDogs: number
   onNumberOfDogsChange: (count: number) => void
+  singleCare: boolean
+  onSingleCareChange: (value: boolean) => void
+  contactHref?: string
+  vacationHref?: string
 }
 
 export function PriceCalculatorContent({
   numberOfDogs,
   onNumberOfDogsChange,
+  singleCare,
+  onSingleCareChange,
+  contactHref = '#kontakt',
+  vacationHref = '#urlaubszeiten',
 }: PriceCalculatorContentProps) {
   const [startDate, setStartDate] = useState<Date | null>(null)
   const [endDate, setEndDate] = useState<Date | null>(null)
   const [departureTime, setDepartureTime] = useState<DepartureTime>('vor12')
   const [includeNieAllein, setIncludeNieAllein] = useState(false)
-  const [singleCare, setSingleCare] = useState(false)
   const [today] = useState(() => {
     const date = new Date()
     return new Date(date.getFullYear(), date.getMonth(), date.getDate())
@@ -82,11 +89,6 @@ export function PriceCalculatorContent({
   const [viewMonth, setViewMonth] = useState<Date>(
     () => new Date(today.getFullYear(), today.getMonth(), 1),
   )
-
-  const changeDogCount = (count: number) => {
-    onNumberOfDogsChange(count)
-    setSingleCare(false)
-  }
 
   const billingDogs = singleCare && numberOfDogs === 1 ? 2 : numberOfDogs
   const overnightPrice = getTieredPrice(PRICING.overnight, billingDogs)
@@ -148,7 +150,11 @@ export function PriceCalculatorContent({
       <div className="grid items-start gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-8">
         <div className="min-w-0 space-y-5">
           <CalculatorStep number={1} title="Wie viele Hunde?">
-            <DogCount value={numberOfDogs} onChange={changeDogCount} className="mt-5 sm:gap-3" />
+            <DogCount
+              value={numberOfDogs}
+              onChange={onNumberOfDogsChange}
+              className="mt-5 sm:gap-3"
+            />
             <p className="mt-3 text-xs text-muted-foreground">
               Staffelpreise gelten für Hunde aus einem Haushalt.
             </p>
@@ -162,7 +168,7 @@ export function PriceCalculatorContent({
                 type="checkbox"
                 disabled={numberOfDogs !== 1}
                 checked={singleCare}
-                onChange={event => setSingleCare(event.target.checked)}
+                onChange={event => onSingleCareChange(event.target.checked)}
                 className="mt-0.5 size-4 shrink-0 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               />
               <span>
@@ -206,7 +212,7 @@ export function PriceCalculatorContent({
                 Belegungskalender verbunden. Auch belegte Tage sind auswählbar.
               </p>
               <a
-                href={vacationDates ? '#urlaubszeiten' : '#kontakt'}
+                href={vacationDates ? vacationHref : contactHref}
                 className="mt-2 inline-flex min-h-8 items-center gap-2 rounded-sm text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
               >
                 {vacationDates ? 'Meine Urlaubszeiten' : 'Wunschtermin anfragen'}
@@ -433,7 +439,7 @@ export function PriceCalculatorContent({
               {calculation && (
                 <fieldset className="mb-5 lg:hidden">
                   <legend className="sr-only">Hundeanzahl für den Gesamtpreis</legend>
-                  <DogCount value={numberOfDogs} onChange={changeDogCount} comparison />
+                  <DogCount value={numberOfDogs} onChange={onNumberOfDogsChange} comparison />
                 </fieldset>
               )}
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -473,7 +479,7 @@ export function PriceCalculatorContent({
                       persönlich.
                     </p>
                     <Button asChild size="lg" variant="sunshine" className="mt-3 w-full">
-                      <a href="#kontakt">Verfügbarkeit anfragen</a>
+                      <a href={contactHref}>Verfügbarkeit anfragen</a>
                     </Button>
                   </>
                 ))}

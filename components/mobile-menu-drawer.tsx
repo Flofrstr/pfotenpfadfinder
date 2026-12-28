@@ -6,18 +6,16 @@ import { SiteLink } from '@/components/site-link'
 import { useTheme } from '@/components/theme-provider'
 
 interface MobileMenuDrawerProps {
-  navigation: { id: string; label: string }[]
+  navigation: { id: string; label: string; href?: string }[]
   keyboard: boolean
   onClose: () => void
   logo: ReactNode
-  dog: ReactNode
 }
 
 export default function MobileMenuDrawer({
   keyboard,
   onClose,
   logo,
-  dog,
   navigation,
 }: MobileMenuDrawerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -70,7 +68,7 @@ export default function MobileMenuDrawer({
             {[...navigation, { id: 'kontakt', label: 'Kontakt' }].map(item => (
               <SiteLink
                 key={item.id}
-                href={'/#' + item.id}
+                href={item.href ?? '/#' + item.id}
                 className="grid min-h-11 w-full place-items-center py-2 text-center font-gluten text-[min(7.5vw,1.875rem)] leading-[1.2] font-bold wrap-anywhere transition-colors hover:text-primary short-landscape:text-[min(3.9vw,1.6rem)] [@media(max-height:41rem)]:py-1"
                 onClick={close}
               >
@@ -78,7 +76,6 @@ export default function MobileMenuDrawer({
               </SiteLink>
             ))}
           </nav>
-          {dog}
           <div className="mx-auto flex w-full max-w-sm flex-col gap-3 border-t pt-5 text-center [@media(max-height:41rem)]:pt-2">
             <span className="text-sm text-muted-foreground short-landscape:sr-only">
               Farbschema

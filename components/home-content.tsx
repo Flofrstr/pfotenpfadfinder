@@ -1,10 +1,9 @@
 import type { ReactNode } from 'react'
 import { AboutSection } from '@/components/about-section'
 import { ContactSection } from '@/components/contact-section'
-import { CaneCorso } from '@/components/dog-illustrations'
+import { FAQSection } from '@/components/faq-section'
 import { GallerySection } from '@/components/gallery-section'
 import { OfferSection } from '@/components/offer-section'
-import { QualificationsSection } from '@/components/qualifications-section'
 import { ScrollProgress } from '@/components/scroll-progress'
 import { TestimonialsSection } from '@/components/testimonials-section'
 import {
@@ -34,11 +33,11 @@ export function HomeContent({ hero, albumCover }: HomeContentProps) {
       />
       <ScrollProgress />
       {hero}
-      <OfferSection />
       <AboutSection />
-      <QualificationsSection />
-      <GallerySection cover={albumCover} mascot={<CaneCorso className="w-full" />} />
+      <OfferSection />
+      <GallerySection cover={albumCover} />
       <TestimonialsSection />
+      <FAQSection onHomepage />
       <ContactSection />
     </main>
   )

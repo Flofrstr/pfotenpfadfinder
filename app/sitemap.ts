@@ -4,14 +4,12 @@ import { SITE_DATA } from '@/lib/site-data'
 const HOME_IMAGE_PATHS = [
   '/album/links.jpeg',
   '/album/rechts.jpeg',
+  '/ueber_mich_michelle-plus-hunde.jpeg',
   '/pfoten/wiese.webp',
   '/pfoten/maulkorb.webp',
-  '/pfoten/schlappohren.webp',
-  '/pfoten/wald.webp',
-  '/pfoten/tag.webp',
-  '/ueber_mich_michelle-plus-hunde.jpeg',
-  '/pfoten/michelle-waldweg.webp',
-  '/pfoten/michelle-gassirunde.webp',
+  '/pfoten/abendlicht.webp',
+  '/pfoten/terrassenpaar.webp',
+  '/pfoten/waldbach.webp',
   '/Wilma.jpeg',
   '/Pino.jpeg',
   '/Filou.jpeg',
@@ -38,8 +36,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${SITE_DATA.url}/maulkorbberatung`,
       lastModified: '2026-12-28',
-      images: [`${SITE_DATA.url}/album/drahtmaulkorb.jpg`],
+      images: [
+        `${SITE_DATA.url}/album/drahtmaulkorb.jpg`,
+        `${SITE_DATA.url}/pfoten/nasenpolster.webp`,
+      ],
     },
+    {
+      url: `${SITE_DATA.url}/geschichte`,
+      lastModified: '2026-12-28',
+      images: [
+        `${SITE_DATA.url}/ueber_mich_michelle-plus-hunde.jpeg`,
+        `${SITE_DATA.url}/pfoten/michelle-waldweg.webp`,
+        `${SITE_DATA.url}/pfoten/michelle-gassirunde.webp`,
+      ],
+    },
+    { url: `${SITE_DATA.url}/qualifikationen`, lastModified: '2026-12-28' },
+    { url: `${SITE_DATA.url}/preise`, lastModified: '2026-12-28' },
     {
       url: `${SITE_DATA.url}/impressum`,
       lastModified: '2026-12-19',

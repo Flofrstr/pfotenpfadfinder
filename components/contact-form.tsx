@@ -293,7 +293,7 @@ export function ContactForms({ initialForm, availability }: ContactFormsProps) {
   useEffect(() => {
     const selectService = (event: MouseEvent) => {
       if (!(event.target instanceof Element)) return
-      if (event.target.closest('a[href="#messanleitung"]')) {
+      if (event.target.closest('a[href="#masse"]')) {
         setActiveForm('maulkorbberatung')
       } else if (event.target.closest('#preise a[href="#kontakt"]')) {
         setActiveForm(initialForm)

@@ -30,16 +30,14 @@ export function ServiceIntro({
       </Link>
       <div className="mx-auto grid max-w-6xl items-center gap-y-6 pt-2 pb-10 md:grid-cols-[1.2fr_1fr] md:gap-x-16 md:pt-5 lg:py-12">
         <div className="self-end">
-          <p className="mb-4 inline-block -rotate-3 font-note text-3xl font-bold text-berry lg:text-4xl">
-            In Gevelsberg
-          </p>
+          <p className="eyebrow mb-4 text-fern">In Gevelsberg</p>
           <h1
             aria-label={title + accent}
-            className="text-[clamp(2.4rem,14vw,5.8rem)] leading-[.93] font-extrabold tracking-[-.04em] md:text-[min(7.08vw,5.9rem)]"
+            className="text-[clamp(2.4rem,14vw,5.8rem)] leading-[.93] font-bold tracking-[-.025em] md:text-[min(7.08vw,5.9rem)]"
           >
             {title}&shy;
             <wbr />
-            <span className="pen-mark text-fern">{accent}</span>
+            <span className="text-fern">{accent}</span>
           </h1>
         </div>
         <div

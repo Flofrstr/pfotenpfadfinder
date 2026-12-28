@@ -39,7 +39,7 @@ export function ScrollProgress() {
   return (
     <div
       aria-hidden="true"
-      className="paw-trail pointer-events-none fixed top-(--header-height) right-[clamp(.65rem,1.3vw,1.5rem)] bottom-0 z-30 hidden w-5 flex-col justify-between py-5 text-accent md:flex"
+      className="paw-trail pointer-events-none fixed top-(--header-height) right-[clamp(.65rem,1.3vw,1.5rem)] bottom-0 z-30 hidden w-3.5 flex-col justify-between py-5 text-accent opacity-40 md:flex"
     >
       {Array.from({ length: pawCount }, (_, index) => (
         <span

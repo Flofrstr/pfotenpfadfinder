@@ -1,16 +1,12 @@
 import type { Metadata } from 'next'
 import { ArrowDown } from 'lucide-react'
-import { ScoutLogoDrawing } from '@/components/brand'
 import { CarePhotos } from '@/components/care-photos'
 import { ContactSection } from '@/components/contact-section'
-import { SleepyDog } from '@/components/dog-illustrations'
 import { FAQSection } from '@/components/faq-section'
 import { FeaturesHighlightSection } from '@/components/features-highlight-section'
-import { ScoutGreeting } from '@/components/scout-greeting'
 import { ScrollProgress } from '@/components/scroll-progress'
 import { ServiceIntro } from '@/components/service-intro'
 import { ServicesSection } from '@/components/services-section'
-import { Daisy } from '@/components/trail-art'
 import { Button } from '@/components/ui/button'
 import { pageRobots } from '@/lib/deploy-preview'
 import { SITE_DATA } from '@/lib/site-data'
@@ -53,13 +49,9 @@ export default function Hundebetreuung() {
         accent="betreuung"
         artworkClassName="max-w-[31rem]"
         artwork={
-          <figure className="relative mx-auto mt-3 w-[95%] pt-[11%] md:mt-0">
-            <SleepyDog className="absolute top-0 left-[8%] z-10 w-[32%] -rotate-4" />
-            <div className="relative">
-              <CarePhotos />
-              <Daisy className="pointer-events-none absolute -right-[4%] -bottom-[4%] z-10 w-[12%] rotate-6" />
-            </div>
-            <figcaption className="mx-auto mt-5 max-w-[33ch] text-center font-note text-2xl leading-tight font-bold text-fern">
+          <figure className="mx-auto mt-3 w-[95%] md:mt-0">
+            <CarePhotos />
+            <figcaption className="mx-auto mt-5 max-w-[38ch] text-center text-sm leading-relaxed font-medium text-foreground/80">
               Zusammen dösen, die Natur erkunden oder einfach mal toben.
             </figcaption>
           </figure>
@@ -81,15 +73,7 @@ export default function Hundebetreuung() {
         </div>
       </ServiceIntro>
       <FeaturesHighlightSection />
-      <ServicesSection
-        mascot={
-          <g data-puppy="" transform="translate(245 -1) scale(.96)" strokeWidth="2.45">
-            <ScoutGreeting>
-              <ScoutLogoDrawing />
-            </ScoutGreeting>
-          </g>
-        }
-      />
+      <ServicesSection />
       <FAQSection />
       <ContactSection />
     </main>

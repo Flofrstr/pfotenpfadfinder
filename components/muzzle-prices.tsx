@@ -1,53 +1,72 @@
 import { Mail, Phone } from 'lucide-react'
+import Link from 'next/link'
+import { PriceRow, PriceSheet } from '@/components/price-list'
 import { Button } from '@/components/ui/button'
 import { MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
 
+function MuzzleRates() {
+  const { consultation, muzzleFrom } = MUZZLE_PRICING
+  return (
+    <dl>
+      <PriceRow title="Individuelle Beratung">ab {consultation} €</PriceRow>
+      <PriceRow title="Hochwertiger Maulkorb">ab {muzzleFrom} €</PriceRow>
+    </dl>
+  )
+}
+
+function Adjustments() {
+  return (
+    <div>
+      <h3 className="mb-1 text-lg font-bold sm:text-xl">Anpassungen</h3>
+      <dl>
+        {MUZZLE_PRICING.adjustments.map(({ name, price }) => (
+          <PriceRow key={name} title={name}>
+            ab {price} €
+          </PriceRow>
+        ))}
+      </dl>
+    </div>
+  )
+}
+
+export function MuzzlePriceSheet() {
+  return (
+    <PriceSheet id="preise-maulkorb" title="Maulkorbberatung" href="/maulkorbberatung">
+      <p className="mb-2 text-sm leading-relaxed sm:text-base">
+        Wir probieren verschiedene Modelle an oder schauen gemeinsam, wie sich euer bisheriger
+        Maulkorb anpassen lässt.
+      </p>
+      <MuzzleRates />
+      <div className="mt-6">
+        <Adjustments />
+      </div>
+      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+        Für die Anprobe brauche ich vier Maße und drei Fotos deines Hundes.
+      </p>
+      <Link
+        prefetch={false}
+        className="text-link mt-1 self-start text-sm text-fern"
+        href="/maulkorbberatung#messanleitung"
+      >
+        Zur Messanleitung
+      </Link>
+    </PriceSheet>
+  )
+}
+
 export function MuzzlePrices() {
-  const { consultation, muzzleFrom, adjustments } = MUZZLE_PRICING
   const { contact } = SITE_DATA
   return (
-    <section
-      id="preise"
-      aria-labelledby="muzzle-prices"
-      className="-mt-px bg-grass pt-4 pb-14 md:pt-6 md:pb-22"
-    >
+    <section id="preise" aria-labelledby="muzzle-prices" className="bg-grass py-14 md:py-20">
       <div className="container">
         <div className="mx-auto max-w-6xl">
           <h2 id="muzzle-prices" className="section-title">
             Preise
           </h2>
           <div className="mt-6 grid items-start gap-8 md:mt-8 md:grid-cols-2 md:gap-x-[7%]">
-            <dl className="text-base font-semibold sm:text-lg">
-              <div className="flex items-baseline justify-between gap-4 border-b border-foreground/20 py-4">
-                <dt>Individuelle Beratung</dt>
-                <dd className="font-gluten text-2xl font-bold whitespace-nowrap text-fern sm:text-3xl">
-                  ab {consultation} €
-                </dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-4 border-b border-foreground/20 py-4">
-                <dt>Hochwertiger Maulkorb</dt>
-                <dd className="font-gluten text-2xl font-bold whitespace-nowrap text-fern sm:text-3xl">
-                  ab {muzzleFrom} €
-                </dd>
-              </div>
-            </dl>
-            <div className="paper-card relative mt-4 rounded-3xl bg-card px-6 pt-10 pb-7 sm:px-8 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0">
-              <span
-                aria-hidden="true"
-                className="tape tape-check pointer-events-none -top-4 left-[33%] h-9 w-[34%] rotate-3"
-              />
-              <h3 className="font-gluten text-2xl font-bold sm:text-3xl">Anpassungen</h3>
-              <dl className="mt-3 divide-y divide-foreground/15 font-medium">
-                {adjustments.map(({ name, price }) => (
-                  <div
-                    key={name}
-                    className="flex items-baseline justify-between gap-3 py-3 last:pb-0"
-                  >
-                    <dt>{name}</dt>
-                    <dd className="shrink-0 font-bold tabular-nums">ab {price} €</dd>
-                  </div>
-                ))}
-              </dl>
+            <MuzzleRates />
+            <div className="rounded-2xl bg-card p-5 sm:p-8 md:col-start-2 md:row-span-2 md:row-start-1">
+              <Adjustments />
             </div>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:col-start-1 md:row-start-2">
               <Button asChild variant="sunshine" size="lg">
