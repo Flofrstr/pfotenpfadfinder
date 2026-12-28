@@ -12,20 +12,20 @@ test('Jede der 20 Zeichnungen lädt erst beim Öffnen ihr eigenes Foto statt ein
   })
   const seen = new Set<string>()
   for (const [path, count] of [
-    ['/', 15],
+    ['/', 11],
     ['/hundebetreuung', 9],
     ['/maulkorbberatung', 2],
   ] as const) {
     originals.length = 0
     await page.goto(path)
     if (path === '/') {
-      await expect(page.locator('#angebot [data-dog]')).toHaveCount(4)
-      await expect(page.locator('#angebot [data-dog="rauchhaar"]')).toBeVisible()
+      await expect(page.locator('#angebot [data-dog]')).toHaveCount(0)
       await expect(page.locator('#about [data-dog]')).toHaveAttribute('data-dog', 'langhaar')
       await expect(page.locator('#einblicke [data-dog="cane-corso"]')).toBeVisible()
     } else if (path === '/hundebetreuung') {
       await page.getByRole('button', { name: '3 Hunde auswählen' }).click()
       await expect(page.locator('#preise [data-dog]')).toHaveCount(2)
+      await expect(page.locator('#faq [data-dog]')).toHaveCount(4)
       await expect(page.locator('#faq [data-dog="rauchhaar"]')).toBeVisible()
       await expect(page.locator('main [data-dog="schlappohren"]')).toBeVisible()
     }
@@ -76,8 +76,10 @@ test('Jede der 20 Zeichnungen lädt erst beim Öffnen ihr eigenes Foto statt ein
 test('Mit Tastatur, Wischen und Schließen zurück zur gewählten Zeichnung', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 })
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
-  await page.goto('/#angebot')
+  await page.goto('/hundebetreuung#faq')
+  await expect(page.getByRole('switch', { name: 'Dunkelmodus' })).toBeChecked()
   const dog = page.getByRole('button', { name: /Australian Shepherd – Originalfoto/ })
+  await expect(dog).toBeInViewport()
   await dog.press('Enter')
   const modal = page.getByRole('dialog', { name: 'Foto und Zeichnung' })
   await expect(modal).toBeVisible()

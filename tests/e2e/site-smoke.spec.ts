@@ -339,9 +339,8 @@ test.describe('Crawler- und Agenten-Routen', () => {
       `${SITE_DATA.url}/agb`,
     ])
     expect(urlEntries.at(-1)).toContain('<lastmod>2026-12-20</lastmod>')
-    expect(
-      urlEntries.slice(0, 2).every(entry => entry.includes('<lastmod>2026-12-27</lastmod>')),
-    ).toBe(true)
+    expect(urlEntries[0]).toContain('<lastmod>2026-12-28</lastmod>')
+    expect(urlEntries[1]).toContain('<lastmod>2026-12-27</lastmod>')
     expect(body.match(/<lastmod>2026-12-19<\/lastmod>/g)).toHaveLength(3)
     expect(body).not.toMatch(/<(?:changefreq|priority)>/i)
 
@@ -352,6 +351,8 @@ test.describe('Crawler- und Agenten-Routen', () => {
     expect(homepageImages).toEqual([
       `${SITE_DATA.url}/album/links.jpeg`,
       `${SITE_DATA.url}/album/rechts.jpeg`,
+      `${SITE_DATA.url}/pfoten/wiese.webp`,
+      `${SITE_DATA.url}/pfoten/maulkorb.webp`,
       `${SITE_DATA.url}/pfoten/schlappohren.webp`,
       `${SITE_DATA.url}/pfoten/wald.webp`,
       `${SITE_DATA.url}/pfoten/tag.webp`,

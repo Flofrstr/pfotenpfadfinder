@@ -36,13 +36,18 @@ for (const mobile of [false, true]) {
       await expect(title).toBeInViewport()
       await expect(offer.getByRole('link')).toHaveCount(2)
       await expect(offer).not.toContainText('€')
-      for (const [path, name] of [
-        ['/hundebetreuung', 'Hundebetreuung'],
-        ['/maulkorbberatung', 'Maulkorbberatung'],
+      await expect(offer.locator('img')).toHaveCount(2)
+      for (const [path, name, subject] of [
+        ['/hundebetreuung', 'Hundebetreuung', /Vier Hunde.*Wiese/],
+        ['/maulkorbberatung', 'Maulkorbberatung', /Hund mit Drahtmaulkorb/],
       ] as const) {
         const link = offer.locator('a[href="' + path + '"]')
         await expect(link).toBeVisible()
-        if (mobile) await link.tap()
+        const photo = link.getByRole('img', { name: subject })
+        await photo.scrollIntoViewIfNeeded()
+        await photo.evaluate((img: HTMLImageElement) => img.decode())
+        await expect(photo).toBeVisible()
+        if (mobile) await photo.tap()
         else await link.press('Enter')
         await expect(page).toHaveURL(path)
         await expect(page.getByRole('heading', { level: 1, name, exact: true })).toBeVisible()

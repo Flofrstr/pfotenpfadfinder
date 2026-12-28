@@ -751,9 +751,15 @@ test('Hundemotive bleiben ohne Körnungsfilter und entsprechen den SVG-Dateien',
   await page.clock.setFixedTime(new Date('2026-04-10T12:00:00+02:00'))
   await page.goto('/')
   await expect(page.locator('header .nav-brand svg')).toHaveCSS('filter', 'none')
-  await expect(page.locator('#angebot .dog-pack')).toBeVisible()
+  await expect(page.locator('#qualifikationen image')).toHaveAttribute(
+    'href',
+    '/illustrationen/rucksack.webp',
+  )
   await expect(page.locator('svg :is(feTurbulence, feDisplacementMap)')).toHaveCount(0)
 
+  await page.goto('/hundebetreuung#faq')
+  await expect(page.locator('#faq .dog-pack')).toBeVisible()
+  await expect(page.locator('svg :is(feTurbulence, feDisplacementMap)')).toHaveCount(0)
   for (const [file, selector] of [
     ['pfadfinder', 'header .nav-brand svg'],
     ['pfadfinder-rudel', '.dog-pack'],
@@ -773,17 +779,10 @@ test('Hundemotive bleiben ohne Körnungsfilter und entsprechen den SVG-Dateien',
   }
 
   await expect(page.locator('.dog-pack [data-dog="blaue-augen"] .fill-ice-blue')).toHaveCount(2)
-  await expect(page.locator('#qualifikationen image')).toHaveAttribute(
-    'href',
-    '/illustrationen/rucksack.webp',
-  )
   const muzzle = page.locator('main img[src="/pfadfinder-maulkorb.svg"]')
   const muzzleAsset = await request.get('/pfadfinder-maulkorb.svg')
   expect(muzzleAsset.ok()).toBe(true)
   expect(await muzzleAsset.text()).not.toContain('<image')
-  await muzzle.scrollIntoViewIfNeeded()
-  await expect(muzzle).toBeVisible()
-  await muzzle.evaluate((img: HTMLImageElement) => img.decode())
   await page.goto('/maulkorbberatung')
   await expect(muzzle).toHaveCount(2)
   for (const image of await muzzle.all()) {
