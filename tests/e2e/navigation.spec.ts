@@ -212,8 +212,13 @@ test('Desktop- und Mobilmenü folgen den Abschnitten und markieren das gleiche Z
       const positions = await header
         .locator('a:visible,button:visible')
         .evaluateAll(elements => elements.map(element => element.getBoundingClientRect()))
-      for (let i = 1; i < positions.length; i++)
-        expect(positions[i].left).toBeGreaterThan(positions[i - 1].right)
+      for (let i = 1; i < positions.length; i++) {
+        const gap = positions[i].left - positions[i - 1].right
+        // The two controls on the right form a group. Keep at least 1rem between all other targets.
+        expect(gap, path + ' at ' + width + ' px, gap ' + i).toBeGreaterThanOrEqual(
+          i === positions.length - 1 ? 12 : 16,
+        )
+      }
     }
 
     await page.setViewportSize({ width: 375, height: 760 })
