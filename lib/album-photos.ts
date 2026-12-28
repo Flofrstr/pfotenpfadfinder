@@ -271,7 +271,7 @@ export const moments: AlbumPhoto[] = [
   {
     image: abendlicht,
     alt: 'Drei Hunde genießen das Abendlicht im Garten.',
-    position: 'object-[50%_31%]',
+    position: 'object-[50%_38%]',
   },
   {
     image: schlaf,
