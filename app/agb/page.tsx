@@ -47,15 +47,11 @@ export default function TermsPage() {
   )
 
   return (
-    <main
-      id="main-content"
-      tabIndex={-1}
-      className="container py-10 wrap-anywhere hyphens-auto md:py-16"
-    >
+    <main id="main-content" tabIndex={-1} className="legal-page container">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-5 border-b pb-6 md:mb-12 md:pb-9">
+        <div className="mb-(--block-gap) flex flex-wrap items-end justify-between gap-6 border-b pb-(--block-gap)">
           <div className="min-w-0">
-            <h1 className="font-gluten text-[clamp(1.3rem,6.65vw,3.2rem)] leading-[1.08] font-bold tracking-tight hyphens-manual">
+            <h1>
               Allgemeine
               <br />
               Geschäftsbedingungen (AGB)
@@ -112,14 +108,14 @@ export default function TermsPage() {
               {contents}
             </details>
           </nav>
-          <article className="max-w-3xl min-w-0 space-y-12 leading-[1.75] sm:hyphens-manual">
+          <article className="max-w-3xl min-w-0 space-y-(--heading-gap) sm:hyphens-manual">
             {sections.map(section => (
               <section
                 key={section.number}
                 id={'paragraf-' + section.number}
                 className="scroll-mt-6 space-y-4 [&_h3]:mt-7 [&_h3]:text-lg [&_h3]:leading-snug [&_h3]:font-bold"
               >
-                <h2 className="text-[clamp(1.3rem,6.2vw,2.05rem)] leading-tight font-bold text-balance text-fern">
+                <h2>
                   § {section.number} {section.title}
                 </h2>
                 {section.content}

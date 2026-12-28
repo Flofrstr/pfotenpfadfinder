@@ -128,7 +128,7 @@
     --accent: #efbcb2;
     --blush: #d89c92;
     --berry: #f0aca6;
-    --meadow: #25392e;
+    --meadow: #192b22;
     --muted-foreground: #d5c6b7;
     --border: #594f43;
     --input: #7d7061;
@@ -139,6 +139,13 @@
   }
   html {
     @apply motion-safe:scroll-smooth;
+    --section-space: clamp(4.5rem, 8vw, 7.5rem);
+    --heading-gap: clamp(2.75rem, 4.5vw, 4.25rem);
+    --block-gap: clamp(2rem, 3.2vw, 3rem);
+    @media (width >= 64rem) and (height < 54rem) {
+      --section-space: clamp(4.5rem, 10svh, 5.25rem);
+      --heading-gap: clamp(2.75rem, 6svh, 3.25rem);
+    }
     --header-height: 4.7rem;
     scroll-padding-top: var(--header-height);
     &[data-instant-anchor] {
@@ -187,11 +194,49 @@
   .text-link {
     @apply inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-blush decoration-2 underline-offset-6 transition-colors hover:text-accent;
   }
-  .section-title {
-    @apply text-[clamp(2.4rem,4.6vw,4.4rem)] leading-[.99] font-extrabold tracking-[-.031em] text-balance;
+  .page-section {
+    position: relative;
+    padding-block: var(--section-space);
+    background: var(--surface);
   }
-  .eyebrow {
-    @apply flex items-center gap-2.5 text-[.7rem] font-bold tracking-[.14em] text-accent uppercase sm:text-xs;
+  .section-heading {
+    margin-bottom: var(--heading-gap);
+    text-align: center;
+  }
+  .section-title {
+    @apply mx-auto max-w-[21em] text-[clamp(1.75rem,min(9vw,1.5rem+2.55vw),4rem)] leading-[1.1] font-extrabold tracking-[-.03em] text-balance;
+  }
+  .section-heading h2 > span {
+    color: var(--heading-accent, var(--fern));
+  }
+  .panorama-hero + .page-section .section-wave {
+    display: none;
+  }
+  .page-section:nth-of-type(even) .section-wave {
+    scale: -1 1;
+  }
+  .legal-page {
+    padding-block: var(--section-space);
+    hyphenate-limit-chars: 10 5 5;
+    @apply leading-[1.75] wrap-anywhere hyphens-auto;
+  }
+  .legal-page h1 {
+    @apply text-[clamp(1.2rem,6.05vw,3.2rem)] leading-[1.1] font-extrabold tracking-tight hyphens-manual;
+  }
+  .legal-page h2 {
+    @apply text-[clamp(1.375rem,6.2vw,2.05rem)] leading-tight font-bold text-balance text-fern;
+  }
+  .legal-copy {
+    @apply mx-auto max-w-3xl;
+  }
+  .legal-copy h1 {
+    @apply mb-(--block-gap) border-b pb-(--block-gap);
+  }
+  .legal-copy h2 {
+    @apply mt-(--heading-gap) mb-6;
+  }
+  .legal-copy h2:first-child {
+    margin-top: 0;
   }
 
   .copy {
@@ -508,11 +553,13 @@ body:has(.preview-switch) {
 }
 
 @layer components {
-  .pen-mark {
+  .pen-mark,
+  .section-heading h2 > span {
     position: relative;
     display: inline-block;
   }
-  .pen-mark::after {
+  .pen-mark::after,
+  .section-heading h2 > span::after {
     content: '';
     position: absolute;
     inset: auto 1% -0.08em 0;

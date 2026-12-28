@@ -1,3 +1,4 @@
+import { PageSection } from '@/components/page-section'
 import Image from 'next/image'
 import michelle from '@/public/ueber_mich_michelle-plus-hunde.jpeg'
 import { ArrowDown, Plus } from 'lucide-react'
@@ -17,56 +18,56 @@ const portraitSources = [256, 320, 384, 480, michelle.width]
 
 export function AboutSection() {
   return (
-    <section
+    <PageSection
       id="about"
-      aria-labelledby="about-title"
-      className="relative -mt-px overflow-clip bg-grass pt-12 text-foreground md:pt-16"
+      headingId="about-title"
+      tone="sage"
+      title={
+        <>
+          Über <span>mich</span>
+        </>
+      }
     >
-      <div className="container">
-        <h2 id="about-title" className="section-title text-center">
-          Über mich
-        </h2>
-        <div className="mx-auto mt-6 grid max-w-6xl items-start gap-y-8 md:mt-14 md:grid-cols-[.8fr_1.2fr] md:gap-x-[7%]">
-          <div className="mx-auto w-full max-w-xl text-center md:col-start-2 md:row-start-1 md:text-left lg:pt-6 xl:pt-10">
-            <p className="font-note text-[clamp(1.8rem,3vw,2.5rem)] leading-tight font-bold text-balance text-fern">
-              Ich bin Michelle, 25 Jahre alt und Gründerin von Pfotenpfadfinder.
+      <div className="grid items-start gap-y-10 md:grid-cols-[.8fr_1.2fr] md:gap-x-[7%]">
+        <div className="mx-auto w-full max-w-xl text-center md:col-start-2 md:row-start-1 md:text-left lg:pt-8">
+          <p className="font-note text-[clamp(1.8rem,3vw,2.5rem)] leading-tight font-bold text-balance text-fern">
+            Ich bin Michelle, 25 Jahre alt und Gründerin von Pfotenpfadfinder.
+          </p>
+          <p className="copy mt-4">
+            Bei mir zu Hause in Gevelsberg betreue ich höchstens drei Hunde gleichzeitig. Bevor dein
+            Hund zum ersten Mal bei mir bleibt, lernen wir uns bei einer gemeinsamen Gassirunde
+            kennen.
+          </p>
+          <a href="#qualifikationen" className="text-link mt-4 text-fern">
+            Zu meinen Qualifikationen <ArrowDown aria-hidden="true" className="size-4" />
+          </a>
+          <Story />
+        </div>
+        <div className="relative row-start-1 mx-auto w-[86%] max-w-md md:sticky md:top-32 md:col-start-1 md:w-[94%]">
+          <div className="print relative mx-auto w-[94%] -rotate-3 p-[3.6%]">
+            <picture className="relative block aspect-[.98] overflow-hidden">
+              {process.env.NETLIFY === 'true' && (
+                <source type="image/avif" srcSet={portraitSources} sizes={portraitSizes} />
+              )}
+              <Image
+                src={michelle}
+                placeholder="blur"
+                alt="Michelle sitzt mit drei Hunden auf einem Baumstamm im Wald."
+                fill
+                sizes={portraitSizes}
+                fetchPriority="low"
+                className="object-cover object-[center_55%]"
+              />
+            </picture>
+            <span className="tape tape-check" aria-hidden="true" />
+            <ScoutBadge />
+            <p className="flex items-center justify-center gap-2 pt-3 pr-[10%] font-note text-[clamp(1.45rem,6.2vw,2.1rem)] font-bold md:text-[min(2.6vw,2.12rem)]">
+              Mit Herz &amp; Pfote <HeartSketch className="w-[1em] rotate-[7deg]" />
             </p>
-            <p className="copy mt-4">
-              Bei mir zu Hause in Gevelsberg betreue ich höchstens drei Hunde gleichzeitig. Bevor
-              dein Hund zum ersten Mal bei mir bleibt, lernen wir uns bei einer gemeinsamen
-              Gassirunde kennen.
-            </p>
-            <a href="#qualifikationen" className="text-link mt-2 text-sm text-fern">
-              Zu meinen Qualifikationen <ArrowDown aria-hidden="true" className="size-4" />
-            </a>
-            <Story />
-          </div>
-          <div className="relative mx-auto mt-4 w-[94%] max-w-md md:sticky md:top-32 md:col-start-1 md:row-start-1 md:mt-0">
-            <div className="print relative mx-auto w-[94%] -rotate-3 p-[3.6%]">
-              <picture className="relative block aspect-[.98] overflow-hidden">
-                {process.env.NETLIFY === 'true' && (
-                  <source type="image/avif" srcSet={portraitSources} sizes={portraitSizes} />
-                )}
-                <Image
-                  src={michelle}
-                  placeholder="blur"
-                  alt="Michelle sitzt mit drei Hunden auf einem Baumstamm im Wald."
-                  fill
-                  sizes={portraitSizes}
-                  fetchPriority="low"
-                  className="object-cover object-[center_55%]"
-                />
-              </picture>
-              <span className="tape tape-check" aria-hidden="true" />
-              <ScoutBadge />
-              <p className="flex items-center justify-center gap-2 pt-3 pr-[10%] font-note text-[clamp(1.45rem,6.2vw,2.1rem)] font-bold md:text-[min(2.6vw,2.12rem)]">
-                Mit Herz &amp; Pfote <HeartSketch className="w-[1em] rotate-[7deg]" />
-              </p>
-            </div>
           </div>
         </div>
       </div>
-    </section>
+    </PageSection>
   )
 }
 
@@ -74,7 +75,7 @@ function Story() {
   return (
     <details
       id="geschichte"
-      className="group mt-3 scroll-mt-4 border-y border-foreground/25 text-left"
+      className="group mt-5 scroll-mt-4 border-y border-foreground/25 text-left"
     >
       <summary className="flex list-none items-center justify-between gap-4 py-4 font-bold hover:text-accent sm:text-xl [&::-webkit-details-marker]:hidden">
         Meine Geschichte

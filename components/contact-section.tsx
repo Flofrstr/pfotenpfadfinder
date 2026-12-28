@@ -1,3 +1,4 @@
+import { PageSection } from '@/components/page-section'
 import { CalendarOff, Mail, Phone } from 'lucide-react'
 
 import { ContactForms } from '@/components/contact-form'
@@ -16,7 +17,7 @@ function VacationNotice() {
       <aside
         id="urlaubszeiten"
         aria-labelledby="vacation-title"
-        className="max-w-lg scroll-mt-6 rounded-2xl bg-ink/20 px-5 py-4 sm:px-6"
+        className="scroll-mt-6 rounded-3xl bg-ink/20 p-6 sm:p-8"
       >
         <h3
           id="vacation-title"
@@ -64,73 +65,58 @@ interface ContactSectionProps {
 export function ContactSection({ initialForm = 'contact' }: ContactSectionProps) {
   const { contact, availability, social } = SITE_DATA
   return (
-    <section
+    <PageSection
       id="kontakt"
-      aria-labelledby="contact-title"
-      className="relative bg-meadow py-12 text-paper lg:py-16"
+      headingId="contact-title"
+      tone="meadow"
+      title={
+        <>
+          Lass uns <span>quatschen</span>
+        </>
+      }
+      intro="Hast du Fragen oder möchtest du einen Termin vereinbaren? Ich freue mich auf deine Nachricht!"
     >
-      <svg
-        viewBox="0 0 1440 52"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-[calc(100%-1px)] h-7 w-full fill-meadow md:h-11"
-      >
-        <path d="M0 27Q162 61 385 24C691 -18 905 68 1163 22Q1302 3 1440 23V56H0Z" />
-      </svg>
-      <div className="container">
-        <div className="mx-auto grid max-w-6xl gap-y-8 lg:grid-cols-[1fr_1.04fr] lg:gap-x-[7%]">
-          <div className="contents lg:sticky lg:top-28 lg:flex lg:flex-col lg:gap-6 lg:self-start">
-            <div>
-              <p className="eyebrow mb-5 text-ivory">Kontakt</p>
-              <h2 className="section-title" id="contact-title">
-                Lass uns <span className="text-sunshine">quatschen</span>
-              </h2>
-              <p className="mt-5 max-w-lg text-base leading-relaxed font-medium lg:text-lg">
-                Hast du Fragen oder möchtest du einen Termin vereinbaren? Ich freue mich auf deine
-                Nachricht!
-              </p>
-            </div>
-            <VacationNotice />
-            <div className="max-lg:order-last">
-              <h3 className="text-xl font-bold">Direkter Kontakt</h3>
-              <p className="mt-1 text-sm">Du kannst mich auch direkt erreichen</p>
-              <div className="mt-4 flex flex-col items-start text-sm font-semibold sm:text-base">
-                <a
-                  href={'tel:' + contact.phone}
-                  className="inline-flex min-h-11 items-center gap-3 hover:underline"
-                >
-                  <Phone aria-hidden="true" className="size-5" />
-                  <span className="font-normal">Telefon</span>
-                  {contact.phoneDisplay}
-                </a>
-                <a
-                  href={'mailto:' + contact.email}
-                  className="inline-flex min-h-11 max-w-full items-center gap-3 hover:underline"
-                >
-                  <Mail aria-hidden="true" className="size-5 shrink-0" />
-                  <span className="font-normal">E-Mail</span>
-                  <span className="break-all">{contact.email}</span>
-                </a>
-                <a
-                  href={social.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-3 hover:underline"
-                >
-                  <InstagramIcon className="size-5" />
-                  <span className="font-normal">Instagram</span>
-                  {social.instagramHandle}
-                </a>
-              </div>
+      <div className="mx-auto grid max-w-2xl gap-y-(--block-gap) lg:max-w-6xl lg:grid-cols-[.85fr_1.15fr] lg:gap-x-[7%]">
+        <div className="contents lg:sticky lg:top-28 lg:flex lg:flex-col lg:gap-10 lg:self-start">
+          <VacationNotice />
+          <div className="max-lg:order-last">
+            <h3 className="font-gluten text-3xl font-bold">Direkter Kontakt</h3>
+            <div className="mt-4 flex flex-col items-start text-sm font-semibold sm:text-base">
+              <a
+                href={'tel:' + contact.phone}
+                className="inline-flex min-h-11 items-center gap-3 hover:underline"
+              >
+                <Phone aria-hidden="true" className="size-5" />
+                <span className="font-normal">Telefon</span>
+                {contact.phoneDisplay}
+              </a>
+              <a
+                href={'mailto:' + contact.email}
+                className="inline-flex min-h-11 max-w-full items-center gap-3 hover:underline"
+              >
+                <Mail aria-hidden="true" className="size-5 shrink-0" />
+                <span className="font-normal">E-Mail</span>
+                <span className="break-all">{contact.email}</span>
+              </a>
+              <a
+                href={social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-3 hover:underline"
+              >
+                <InstagramIcon className="size-5" />
+                <span className="font-normal">Instagram</span>
+                {social.instagramHandle}
+              </a>
             </div>
           </div>
-          <Card className="paper-card relative min-w-0 self-center rounded-[2rem] border-0 text-foreground lg:col-start-2 lg:row-start-1">
-            <CardContent className="p-5 sm:p-9 sm:pt-6">
-              <ContactForms initialForm={initialForm} availability={availability} />
-            </CardContent>
-          </Card>
         </div>
+        <Card className="paper-card relative min-w-0 self-start rounded-3xl border-0 text-foreground lg:col-start-2 lg:row-start-1">
+          <CardContent className="p-5 sm:p-9 sm:pt-7">
+            <ContactForms initialForm={initialForm} availability={availability} />
+          </CardContent>
+        </Card>
       </div>
-    </section>
+    </PageSection>
   )
 }

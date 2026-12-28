@@ -1,3 +1,4 @@
+import { PageSection } from '@/components/page-section'
 import { Sparkles, Heart, Home, ShieldCheck, Cross, Settings, Handshake, Bell } from 'lucide-react'
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
@@ -76,77 +77,59 @@ export function FeaturesHighlightSection() {
   ]
 
   return (
-    <section
+    <PageSection
       id="warum-ich"
-      aria-labelledby="care-title"
-      className="relative overflow-clip bg-secondary pt-12 pb-16 md:pt-14 md:pb-20"
+      headingId="care-title"
+      tone="sage"
+      title={
+        <>
+          Was mir bei der <span>Betreuung</span> wichtig ist
+        </>
+      }
     >
-      <svg
-        viewBox="0 0 1200 58"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="absolute inset-x-0 -top-px h-10 w-full fill-background md:h-14"
-      >
-        <path d="M0 -6H1200V52Q1130 60 1080 28C940 -42 813 70 582 39C292 0 218 101 0 24Z" />
-      </svg>
-      <div className="container pt-12">
-        <h2 className="section-title text-center" id="care-title">
-          Was mir bei der <span className="pen-mark">Betreuung</span> wichtig ist
-        </h2>
-        <div className="mx-auto mt-8 grid max-w-4xl grid-cols-3 gap-2 sm:gap-5 md:mt-12">
-          {moments.map(({ photo, alt, position }) => (
-            <div
-              className="print relative aspect-[.78] -rotate-2 p-1 last:rotate-2 even:rotate-1 sm:aspect-square sm:p-2"
-              key={photo.src}
-            >
-              <div className="relative size-full">
-                <Image
-                  src={photo}
-                  alt={alt}
-                  fill
-                  sizes="auto, (min-width: 1024px) 270px, 30vw"
-                  placeholder="blur"
-                  className={cn('object-cover', position)}
-                />
-              </div>
+      <div className="mx-auto grid max-w-4xl grid-cols-3 gap-3 sm:gap-7">
+        {moments.map(({ photo, alt, position }) => (
+          <div
+            className="print relative aspect-[.78] -rotate-2 p-1 last:rotate-2 even:rotate-1 sm:aspect-square sm:p-2"
+            key={photo.src}
+          >
+            <div className="relative size-full">
+              <Image
+                src={photo}
+                alt={alt}
+                fill
+                sizes="auto, (min-width: 1024px) 270px, 30vw"
+                placeholder="blur"
+                className={cn('object-cover', position)}
+              />
             </div>
-          ))}
-        </div>
-
-        <div className="mx-auto mt-10 grid max-w-6xl gap-8 sm:grid-cols-2 md:mt-14 lg:gap-x-16">
-          {features.map(({ icon: Icon, title, description }, i) => (
-            <article key={title} className="flex items-start gap-4">
-              <span
-                className={cn(
-                  'grid size-12 shrink-0 place-items-center rounded-[39%_61%_55%_45%/58%_44%_56%_42%] text-ink',
-                  [
-                    '-rotate-[8deg] bg-petal',
-                    'rotate-6 bg-honey',
-                    'rotate-3 bg-sage',
-                    '-rotate-6 bg-sand',
-                  ][i % 4],
-                )}
-              >
-                <Icon className="size-6" aria-hidden="true" />
-              </span>
-              <div>
-                <h3 className="mb-2 text-base leading-tight font-bold sm:text-lg">{title}</h3>
-                <p className="text-[.94rem] leading-relaxed text-pretty wrap-anywhere">
-                  {description}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
-      <svg
-        viewBox="0 0 1200 52"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="absolute inset-x-0 -bottom-px h-8 w-full fill-background md:h-12"
-      >
-        <path d="M0 22C211 85 277 -31 565 23S1011 -8 1200 23V56H0Z" />
-      </svg>
-    </section>
+
+      <div className="mt-(--heading-gap) grid gap-(--block-gap) md:grid-cols-2 lg:gap-x-16">
+        {features.map(({ icon: Icon, title, description }, i) => (
+          <article key={title} className="flex items-start gap-4">
+            <span
+              className={cn(
+                'grid size-12 shrink-0 place-items-center rounded-[39%_61%_55%_45%/58%_44%_56%_42%] text-ink',
+                [
+                  '-rotate-[8deg] bg-petal',
+                  'rotate-6 bg-honey',
+                  'rotate-3 bg-sage',
+                  '-rotate-6 bg-sand',
+                ][i % 4],
+              )}
+            >
+              <Icon className="size-6" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="mb-2 text-base leading-tight font-bold sm:text-lg">{title}</h3>
+              <p className="text-base leading-relaxed text-pretty wrap-anywhere">{description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </PageSection>
   )
 }

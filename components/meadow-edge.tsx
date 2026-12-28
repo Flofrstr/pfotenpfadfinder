@@ -5,7 +5,7 @@ interface MotifProps {
   className?: string
 }
 
-function Daisies({ className }: MotifProps) {
+export function Daisies({ className }: MotifProps) {
   return (
     <SeasonArt className={className} landscape>
       <svg
@@ -35,21 +35,5 @@ function Daisies({ className }: MotifProps) {
         <circle cx="85" cy="46" r="5.6" className="fill-honey" />
       </svg>
     </SeasonArt>
-  )
-}
-
-// The hills stretch to the edge of the page, the flowers keep their proportions.
-export function MeadowEdge({ className }: MotifProps) {
-  return (
-    <div aria-hidden="true" className={cn('relative h-[clamp(4rem,8vw,8rem)]', className)}>
-      <svg
-        className="absolute inset-0 size-full fill-grass"
-        viewBox="0 0 1440 108"
-        preserveAspectRatio="none"
-      >
-        <path d="M0 50Q196 84 411 56C753 6 963 105 1222 50Q1364 23 1440 40V114H0Z" />
-      </svg>
-      <Daisies className="meadow-flowers absolute top-0 right-[10%] h-[78%] -scale-x-100" />
-    </div>
   )
 }

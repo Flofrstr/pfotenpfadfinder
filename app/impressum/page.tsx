@@ -37,36 +37,30 @@ export const metadata: Metadata = {
 export default function Impressum() {
   return (
     <div className="min-h-screen bg-background">
-      <main
-        id="main-content"
-        tabIndex={-1}
-        className="container mx-auto max-w-4xl px-4 py-16 wrap-anywhere hyphens-auto md:px-8"
-      >
-        <div>
-          <h1 className="mb-8 text-4xl font-bold text-foreground md:text-5xl">Impressum</h1>
+      <main id="main-content" tabIndex={-1} className="legal-page container">
+        <div className="legal-copy">
+          <h1>Impressum</h1>
 
           <div className="prose prose-lg max-w-none">
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
-              Informationspflicht nach § 5 DDG
-            </h2>
+            <h2>Informationspflicht nach § 5 DDG</h2>
 
             <div className="mb-12 rounded-lg bg-accent/5 p-6">
               <p className="mb-2 font-semibold text-foreground">Pfotenpfadfinder</p>
-              <p className="text-foreground/70">Michelle Wattenberg</p>
-              <p className="text-foreground/70">Geerstraße 34</p>
-              <p className="mb-4 text-foreground/70">58285 Gevelsberg</p>
+              <p className="text-foreground/90">Michelle Wattenberg</p>
+              <p className="text-foreground/90">Geerstraße 34</p>
+              <p className="mb-4 text-foreground/90">58285 Gevelsberg</p>
             </div>
 
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">Kontakt</h2>
+            <h2>Kontakt</h2>
 
             <div className="mb-12 rounded-lg bg-accent/5 p-6">
-              <p className="text-foreground/70">
+              <p className="text-foreground/90">
                 Mobil:{' '}
                 <a href="tel:+4915772199639" className="text-accent underline underline-offset-4">
                   0157 72199639
                 </a>
               </p>
-              <p className="text-foreground/70">
+              <p className="text-foreground/90">
                 E-Mail:{' '}
                 <a
                   href="mailto:pfotenpfadfinder@gmail.com"
@@ -77,12 +71,10 @@ export default function Impressum() {
               </p>
             </div>
 
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
-              Haftungsausschluss
-            </h2>
+            <h2>Haftungsausschluss</h2>
 
             <h3 className="mb-3 text-xl font-bold text-foreground">Haftung für Inhalte</h3>
-            <p className="mb-6 leading-relaxed text-foreground/70">
+            <p className="mb-6 text-foreground/90">
               Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit,
               Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen.
               Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten
@@ -97,7 +89,7 @@ export default function Impressum() {
             </p>
 
             <h3 className="mb-3 text-xl font-bold text-foreground">Haftung für Links</h3>
-            <p className="mb-6 leading-relaxed text-foreground/70">
+            <p className="mb-6 text-foreground/90">
               Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir
               keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr
               übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter
@@ -110,7 +102,7 @@ export default function Impressum() {
             </p>
 
             <h3 className="mb-3 text-xl font-bold text-foreground">Urheberrecht</h3>
-            <p className="mb-12 leading-relaxed text-foreground/70">
+            <p className="mb-12 text-foreground/90">
               Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten
               unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung
               und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der

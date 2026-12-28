@@ -1,5 +1,6 @@
 'use client'
 
+import { PageSection } from '@/components/page-section'
 import { Button } from '@/components/ui/button'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
@@ -7,7 +8,7 @@ import Image from 'next/image'
 import { ArrowLeft, ArrowRight, Images, LoaderCircle } from 'lucide-react'
 import { usePhotoSwipe, usePhotoViewer } from '@/components/photo-viewer'
 import { cn } from '@/lib/utils'
-import { Daisy, HeartSketch } from '@/components/trail-art'
+import { Daisy } from '@/components/trail-art'
 import { moments, type AlbumPhoto } from '@/lib/album-photos'
 import { canPrefetchPhotos } from '@/lib/photo-loading'
 
@@ -63,7 +64,7 @@ function AlbumSheet({ photos, active, requested, onReady, onOpen }: SheetProps) 
       aria-hidden={!active}
       inert={!active}
       className={cn(
-        'grid grid-flow-dense auto-rows-fr grid-cols-3 gap-3 md:grid-cols-5 md:gap-4 lg:gap-5',
+        'grid grid-flow-dense auto-rows-fr grid-cols-3 gap-3 sm:gap-5 md:grid-cols-5 lg:gap-6',
         active ? 'relative' : 'pointer-events-none absolute inset-0 opacity-0',
       )}
     >
@@ -174,117 +175,89 @@ export function GallerySection({ cover }: GalleryProps) {
 
   const pageSwipe = usePhotoSwipe(turn)
   return (
-    <section
+    <PageSection
       id="einblicke"
-      className="overflow-clip py-16 md:py-24"
-      aria-labelledby="gallery-title"
+      headingId="gallery-title"
+      title={
+        <>
+          Aus meinem <span>Fotoalbum</span>
+        </>
+      }
+      intro="Solche kleinen Momente schicke ich dir gerne zwischendurch per WhatsApp. So siehst du, wie es deinem Hund bei uns geht."
     >
-      <div className="container text-center">
-        <div
-          className={cn(
-            'mx-auto max-w-6xl',
-            cover && 'grid items-center gap-8 md:grid-cols-[.8fr_1.2fr]',
-          )}
-        >
-          <div>
-            <p className="eyebrow mb-4 justify-center">
-              <Images aria-hidden="true" className="size-5" /> Einblicke
-            </p>
-            <h2
-              className={cn('section-title text-balance', cover && 'md:text-[min(4.25vw,3.65rem)]')}
-              id="gallery-title"
-            >
-              Aus meinem{' '}
-              <span className="relative inline-block text-fern max-sm:mr-[.75em]">
-                Fotoalbum
-                <HeartSketch className="absolute -top-3 -right-[.73em] w-[.7em] rotate-12 text-berry" />
-              </span>
-            </h2>
-            <p className="copy mx-auto mt-4 max-w-[38rem] text-pretty">
-              Solche kleinen Momente schicke ich dir gerne zwischendurch per WhatsApp. So siehst du,
-              wie es deinem Hund bei uns geht.
-            </p>
-          </div>
-          {cover && <div className="relative mx-auto w-[86%] md:w-full">{cover}</div>}
-        </div>
+      {cover && <div className="relative mx-auto mb-(--heading-gap) w-[86%] max-w-xl">{cover}</div>}
+      <div ref={sheets} {...pageSwipe} className="relative touch-pan-y touch-pinch-zoom">
+        {pages.map(({ photos, start }, number) => {
+          const active = page === number
+          const requested = target === number
+          const preload =
+            near && page === target && ready.has(page) && number === (page + 1) % pages.length
+          if (!active && !requested && !ready.has(number) && !preload) return null
+          return (
+            <AlbumSheet
+              key={photos[0].image.src}
+              photos={photos}
+              active={active}
+              requested={requested}
+              onReady={() => markReady(number)}
+              onOpen={i => open(start + i)}
+            />
+          )
+        })}
+      </div>
 
-        <div
-          ref={sheets}
-          {...pageSwipe}
-          className="relative mx-auto mt-10 max-w-6xl touch-pan-y touch-pinch-zoom md:mt-14"
-        >
-          {pages.map(({ photos, start }, number) => {
-            const active = page === number
-            const requested = target === number
-            const preload =
-              near && page === target && ready.has(page) && number === (page + 1) % pages.length
-            if (!active && !requested && !ready.has(number) && !preload) return null
-            return (
-              <AlbumSheet
-                key={photos[0].image.src}
-                photos={photos}
-                active={active}
-                requested={requested}
-                onReady={() => markReady(number)}
-                onOpen={i => open(start + i)}
-              />
-            )
-          })}
-        </div>
-
-        <div
-          ref={pagination}
-          className="mt-9 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 sm:mt-12"
-        >
-          <div className="flex items-center gap-4">
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              className="text-lg"
-              aria-controls="album-photos"
-              aria-label="Vorherige Albumseite"
-              onClick={() => turn(-1)}
-            >
-              <ArrowLeft aria-hidden="true" />
-            </Button>
-            <span
-              className="relative font-note text-2xl font-bold tabular-nums"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              <span className="sr-only">Albumseite </span>
-              {page + 1} / {pages.length}
-              {page !== target && (
-                <span className="absolute inset-x-0 bottom-full grid place-items-center text-fern">
-                  <LoaderCircle aria-hidden="true" className="size-4 motion-safe:animate-spin" />
-                  <span className="sr-only">Seite {target + 1} wird geladen</span>
-                </span>
-              )}
-            </span>
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              className="text-lg"
-              aria-controls="album-photos"
-              aria-label="Nächste Albumseite"
-              onClick={() => turn(1)}
-            >
-              <ArrowRight aria-hidden="true" />
-            </Button>
-          </div>
-          <button
-            className="text-link"
+      <div
+        ref={pagination}
+        className="mt-(--block-gap) flex flex-wrap items-center justify-center gap-x-10 gap-y-4"
+      >
+        <div className="flex items-center gap-4">
+          <Button
             type="button"
-            aria-haspopup="dialog"
-            onClick={() => open(pages[page].start)}
+            variant="outline"
+            size="icon"
+            className="text-lg"
+            aria-controls="album-photos"
+            aria-label="Vorherige Albumseite"
+            onClick={() => turn(-1)}
           >
-            Alle {moments.length} Fotos ansehen <Images className="size-5" aria-hidden="true" />
-          </button>
+            <ArrowLeft aria-hidden="true" />
+          </Button>
+          <span
+            className="relative font-note text-2xl font-bold tabular-nums"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <span className="sr-only">Albumseite </span>
+            {page + 1} / {pages.length}
+            {page !== target && (
+              <span className="absolute inset-x-0 bottom-full grid place-items-center text-fern">
+                <LoaderCircle aria-hidden="true" className="size-4 motion-safe:animate-spin" />
+                <span className="sr-only">Seite {target + 1} wird geladen</span>
+              </span>
+            )}
+          </span>
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            className="text-lg"
+            aria-controls="album-photos"
+            aria-label="Nächste Albumseite"
+            onClick={() => turn(1)}
+          >
+            <ArrowRight aria-hidden="true" />
+          </Button>
         </div>
+        <button
+          className="text-link"
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => open(pages[page].start)}
+        >
+          Alle {moments.length} Fotos ansehen <Images className="size-5" aria-hidden="true" />
+        </button>
       </div>
       {viewer}
-    </section>
+    </PageSection>
   )
 }

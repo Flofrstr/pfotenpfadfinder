@@ -1,3 +1,4 @@
+import { PageSection } from '@/components/page-section'
 import { BookOpen, GraduationCap, HeartPulse, PawPrint, ShieldCheck } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -133,103 +134,92 @@ function CourseDate({ date, startDate, prefix }: CourseDateProps) {
 
 export function QualificationsSection() {
   return (
-    <section
+    <PageSection
       id="qualifikationen"
-      aria-labelledby="qualifications-title"
-      className="overflow-clip bg-grass pt-14 md:pt-20"
+      headingId="qualifications-title"
+      tone="sage"
+      title={
+        <>
+          Meine <span>Qualifikationen</span>
+        </>
+      }
     >
-      <div className="container">
-        <h2
-          id="qualifications-title"
-          className="section-title text-center max-sm:text-[min(9.2vw,2.4rem)]"
-        >
-          Meine <span className="pen-mark text-fern">Qualifikationen</span>
-        </h2>
-        <div className="paper-card relative mx-auto mt-9 grid max-w-6xl rounded-3xl border border-foreground/10 bg-card md:mt-12 md:grid-cols-2">
-          <div className="flex flex-col px-5 pt-7 sm:px-9 sm:pt-10 md:border-r md:border-dashed md:border-foreground/25 md:pb-10 lg:px-12">
-            <h3 className="font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:text-3xl">
-              Erlaubnis &amp; Weiteres
-            </h3>
-            <ul className="mt-6 flex grow flex-col justify-between gap-6">
-              {qualifications.map(
-                ({ title, detail, person, provider, date, datePrefix, icon: Icon, color }) => (
-                  <li
-                    key={title}
-                    className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 sm:gap-x-4"
-                  >
-                    <span
-                      className={cn(
-                        'grid size-9 shrink-0 place-items-center rounded-full text-ink sm:size-11 lg:row-span-3 lg:self-start',
-                        color,
-                      )}
-                    >
-                      <Icon aria-hidden="true" className="size-5 sm:size-6" />
-                    </span>
-                    <h4 className="leading-snug font-bold text-pretty">{title}</h4>
-                    {detail && (
-                      <p className="mt-1 text-sm leading-relaxed text-pretty max-lg:col-span-2 lg:col-start-2">
-                        {detail}
-                        {person && <span className="block">{person}</span>}
-                      </p>
+      <div className="paper-card relative grid rounded-3xl border border-foreground/10 bg-card md:grid-cols-2">
+        <div className="flex flex-col px-5 pt-7 sm:px-9 sm:pt-10 md:border-r md:border-dashed md:border-foreground/25 md:px-6 md:pb-10 lg:px-12">
+          <h3 className="font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:text-3xl">
+            Erlaubnis &amp; Weiteres
+          </h3>
+          <ul className="mt-8 flex grow flex-col justify-between gap-8">
+            {qualifications.map(
+              ({ title, detail, person, provider, date, datePrefix, icon: Icon, color }) => (
+                <li
+                  key={title}
+                  className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 sm:gap-x-4"
+                >
+                  <span
+                    className={cn(
+                      'grid size-9 shrink-0 place-items-center rounded-full text-ink sm:size-11 lg:row-span-3 lg:self-start',
+                      color,
                     )}
-                    <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground max-lg:col-span-2 lg:col-start-2">
-                      {provider && <span className="block">{provider}</span>}
-                      <CourseDate date={date} prefix={datePrefix} />
-                    </p>
-                  </li>
-                ),
-              )}
-            </ul>
-          </div>
-          <div className="relative px-5 py-7 max-md:mt-5 max-md:border-t max-md:border-dashed max-md:border-foreground/25 sm:px-9 sm:py-10 lg:px-12">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 1254 1254"
-              className="pointer-events-none absolute -top-6 right-0 size-26 rotate-6 select-none sm:-top-8 sm:right-3 sm:size-32 md:-top-10 md:right-0 lg:-top-14 lg:right-3 lg:size-39"
-            >
-              <defs>
-                <clipPath id="rucksack">
-                  <path
-                    clipRule="evenodd"
-                    d="M303 324C210 257 262 103 388 105L467 106Q511 86 560 107L702 102Q749 74 793 94C923 70 970 220 893 301C945 344 967 430 913 474L939 616Q970 681 937 730Q951 828 940 933C1094 874 1200 1117 1045 1175Q976 1202 910 1165C851 1255 712 1234 678 1122L486 1134Q435 1141 398 1120Q240 1136 230 980C62 874 61 526 275 398Q275 345 303 324ZM251 550C193 640 181 759 232 833Z"
-                  />
-                </clipPath>
-              </defs>
-              <image
-                href="/illustrationen/rucksack.webp"
-                width="1254"
-                height="1254"
-                clipPath="url(#rucksack)"
-              />
-            </svg>
-            <h3 className="pr-20 font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:pr-24 sm:text-3xl md:pr-20 lg:pr-28">
-              Seminare &amp; Workshops
-            </h3>
-            <ul className="mt-6 divide-y divide-foreground/15">
-              {courses.map(({ title, format, instructors, provider, date, startDate }) => (
-                <li key={`${date}-${title}`} className="py-3 first:pt-0 last:pb-0">
+                  >
+                    <Icon aria-hidden="true" className="size-5 sm:size-6" />
+                  </span>
                   <h4 className="leading-snug font-bold text-pretty">{title}</h4>
-                  <p className="mt-1 text-sm leading-relaxed text-pretty">
-                    {format ? `${format} mit` : 'Mit'} {instructors}
-                  </p>
-                  <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">
-                    {provider && `${provider} · `}
-                    <CourseDate date={date} startDate={startDate} />
+                  {detail && (
+                    <p className="mt-1 text-sm leading-relaxed text-pretty max-lg:col-span-2 lg:col-start-2">
+                      {detail}
+                      {person && <span className="block">{person}</span>}
+                    </p>
+                  )}
+                  <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground max-lg:col-span-2 lg:col-start-2">
+                    {provider && <span className="block">{provider}</span>}
+                    <CourseDate date={date} prefix={datePrefix} />
                   </p>
                 </li>
-              ))}
-            </ul>
-          </div>
+              ),
+            )}
+          </ul>
+        </div>
+        <div className="relative px-5 py-7 max-md:mt-10 max-md:border-t max-md:border-dashed max-md:border-foreground/25 sm:px-9 sm:py-10 md:px-6 lg:px-12">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1254 1254"
+            className="pointer-events-none absolute -top-6 right-0 size-26 rotate-6 select-none sm:-top-8 sm:right-3 sm:size-32 md:-top-6 md:right-0 lg:-top-10 lg:right-3 lg:size-39"
+          >
+            <defs>
+              <clipPath id="rucksack">
+                <path
+                  clipRule="evenodd"
+                  d="M303 324C210 257 262 103 388 105L467 106Q511 86 560 107L702 102Q749 74 793 94C923 70 970 220 893 301C945 344 967 430 913 474L939 616Q970 681 937 730Q951 828 940 933C1094 874 1200 1117 1045 1175Q976 1202 910 1165C851 1255 712 1234 678 1122L486 1134Q435 1141 398 1120Q240 1136 230 980C62 874 61 526 275 398Q275 345 303 324ZM251 550C193 640 181 759 232 833Z"
+                />
+              </clipPath>
+            </defs>
+            <image
+              href="/illustrationen/rucksack.webp"
+              width="1254"
+              height="1254"
+              clipPath="url(#rucksack)"
+            />
+          </svg>
+          <h3 className="pr-20 font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:pr-24 sm:text-3xl md:pr-20 lg:pr-28">
+            Seminare &amp; Workshops
+          </h3>
+          <ul className="mt-8 divide-y divide-foreground/15">
+            {courses.map(({ title, format, instructors, provider, date, startDate }) => (
+              <li key={`${date}-${title}`} className="py-5 first:pt-0 last:pb-0">
+                <h4 className="leading-snug font-bold text-pretty">{title}</h4>
+                <p className="mt-1 text-sm leading-relaxed text-pretty">
+                  {format ? `${format} mit` : 'Mit'} {instructors}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">
+                  {provider && `${provider} · `}
+                  <CourseDate date={date} startDate={startDate} />
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-      <svg
-        viewBox="0 0 1440 67"
-        preserveAspectRatio="none"
-        className="relative top-px mt-10 h-10 w-full fill-background md:h-16"
-        aria-hidden="true"
-      >
-        <path d="M0 25C305 100 492 -20 846 19S1205 78 1440 5V73H0Z" />
-      </svg>
-    </section>
+    </PageSection>
   )
 }

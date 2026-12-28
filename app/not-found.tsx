@@ -11,17 +11,18 @@ export default function NotFound() {
     <main
       id="main-content"
       tabIndex={-1}
-      className="container flex min-h-[65svh] flex-col items-center justify-center gap-5 py-12 text-center"
+      className="container flex min-h-[65svh] flex-col items-center justify-center gap-6 py-(--section-space) text-center"
     >
       <Image
         src={dackel}
         alt="Langhaardackel auf einer Bank"
         sizes="160px"
-        className="size-40 rounded-full"
+        className="size-40 rounded-full border-4 border-paper shadow-md"
       />
-      <p className="eyebrow">Fehler 404</p>
-      <h1 className="section-title">Vom Weg abgekommen?</h1>
-      <p>Diese Seite konnte ich leider nicht finden.</p>
+      <h1 className="section-title mt-3">
+        Vom Weg <span className="pen-mark text-fern">abgekommen?</span>
+      </h1>
+      <p className="copy">Diese Seite konnte ich leider nicht finden (Fehler 404).</p>
       <Button asChild variant="sunshine" size="lg">
         <Link prefetch={false} href="/">
           Zur Startseite

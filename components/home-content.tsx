@@ -18,7 +18,7 @@ interface HomeContentProps {
 }
 export function HomeContent({ hero, albumCover }: HomeContentProps) {
   return (
-    <main id="main-content" tabIndex={-1} className="relative">
+    <main id="main-content" tabIndex={-1} className="relative overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

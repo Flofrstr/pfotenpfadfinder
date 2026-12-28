@@ -19,7 +19,7 @@ export function Footer({ children, initialYear }: FooterProps) {
   const currentYear = today.slice(0, 4) || initialYear
   return (
     <footer className="border-t bg-background">
-      <div className="container flex flex-col items-center justify-between gap-6 py-9 text-sm xl:flex-row">
+      <div className="container flex flex-col items-center justify-between gap-8 py-12 text-sm xl:flex-row">
         <SiteLink href="/#hero" aria-label="Pfotenpfadfinder – Startseite" {...greeting}>
           {children}
         </SiteLink>

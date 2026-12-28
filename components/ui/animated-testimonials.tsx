@@ -18,7 +18,7 @@ export function AnimatedTestimonials({ testimonials }: { testimonials: Testimoni
   const { name, designation, src, quote, alt } = testimonials[index]
   return (
     <div className="mx-auto max-w-5xl">
-      <div className="grid items-start gap-8 md:grid-cols-[.8fr_1.2fr] md:gap-16">
+      <div className="grid items-start gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
         <div className="print relative mx-auto w-[70%] max-w-[19rem] -rotate-[4deg] self-center p-3 pb-2 md:w-full">
           <div className="relative aspect-square">
             <Image
@@ -50,7 +50,7 @@ export function AnimatedTestimonials({ testimonials }: { testimonials: Testimoni
             >
               <ArrowLeft aria-hidden="true" />
             </Button>
-            <span className="text-sm font-bold tabular-nums">
+            <span className="font-note text-2xl font-bold tabular-nums">
               {index + 1} / {testimonials.length}
             </span>
             <Button
@@ -65,7 +65,7 @@ export function AnimatedTestimonials({ testimonials }: { testimonials: Testimoni
             </Button>
           </div>
           <figure aria-live="polite" aria-atomic="true">
-            <blockquote className="leading-relaxed text-pretty lg:text-lg">„{quote}“</blockquote>
+            <blockquote className="leading-[1.8] text-pretty lg:text-lg">„{quote}“</blockquote>
             <figcaption className="mt-5 -rotate-2 font-note text-3xl font-bold text-fern">
               {designation}
             </figcaption>

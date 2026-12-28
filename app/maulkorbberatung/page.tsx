@@ -3,8 +3,9 @@ import Link from 'next/link'
 import { MuzzleFitGuide } from '@/components/muzzle-fit-guide'
 import { MuzzlePrices } from '@/components/muzzle-prices'
 import { ContactSection } from '@/components/contact-section'
-import { ArrowDown, ArrowLeft, ChevronDown } from 'lucide-react'
-import { MeadowEdge } from '@/components/meadow-edge'
+import { ArrowDown, ArrowLeft } from 'lucide-react'
+import { FAQSection } from '@/components/faq-section'
+import { Daisies } from '@/components/meadow-edge'
 import { MuzzleVideo } from '@/components/muzzle-video'
 import { ServiceIntro } from '@/components/service-intro'
 import { ScrollProgress } from '@/components/scroll-progress'
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description, images },
 }
 
-const questions = [
+const questions: [string, string][] = [
   [
     'Wir suchen unseren ersten Maulkorb.',
     'Was habt ihr zusammen vor? Vielleicht steht die erste gemeinsame Zugreise an oder ihr wollt euch auf einen Tierarztbesuch vorbereiten. Mich interessiert, wann dein Hund seinen Korb tragen soll und wie er auf neue Dinge reagiert.',
@@ -73,14 +74,19 @@ export default function Maulkorbberatung() {
         title="Maulkorb"
         accent="beratung"
         artworkClassName="max-w-[min(81vw,42svh,22rem)] md:w-[85%] md:max-w-[22rem]"
-        artwork={<MuzzleVideo />}
+        artwork={
+          <>
+            <MuzzleVideo />
+            <Daisies className="meadow-flowers pointer-events-none absolute -right-[6%] bottom-[10%] w-[16%]" />
+          </>
+        }
       >
         <p className="copy max-w-lg">
           Wir probieren gemeinsam verschiedene Modelle an und schauen, welcher Maulkorb zu deinem
           Hund passt. Du kannst bei mir einen neuen Korb kaufen oder euren bisherigen anpassen
           lassen.
         </p>
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Button asChild size="lg" variant="sunshine">
             <a href="#preise">
               Zur Preisliste <ArrowDown className="size-4" aria-hidden="true" />
@@ -91,41 +97,14 @@ export default function Maulkorbberatung() {
           </a>
         </div>
       </ServiceIntro>
-      <MeadowEdge />
       <MuzzlePrices />
       <MuzzleFitGuide />
-      <section className="bg-background py-14 md:py-20" id="faq" aria-labelledby="questions-title">
-        <div className="container">
-          <div className="mx-auto max-w-4xl border-t border-border pt-12">
-            <h2 id="questions-title" className="section-title mb-9 text-center">
-              Häufige <span className="pen-mark text-fern">Fragen</span>
-            </h2>
-            {questions.map(([question, answer]) => (
-              <details
-                key={question}
-                className="group border-t border-foreground/20 last-of-type:border-b"
-              >
-                <summary className="flex list-none items-center justify-between gap-5 py-5 text-lg font-bold [&::-webkit-details-marker]:hidden">
-                  {question}
-                  <ChevronDown
-                    className="size-6 shrink-0 transition-transform group-open:rotate-180"
-                    aria-hidden="true"
-                  />
-                </summary>
-                <p className="max-w-[65ch] pb-6 leading-relaxed">{answer}</p>
-              </details>
-            ))}
-            <Link
-              prefetch={false}
-              href="/#einblicke"
-              className="mt-12 inline-flex min-h-11 items-center gap-3 font-semibold hover:underline"
-            >
-              <ArrowLeft className="size-5" aria-hidden="true" />
-              Zum Fotoalbum
-            </Link>
-          </div>
-        </div>
-      </section>
+      <FAQSection questions={questions}>
+        <Link prefetch={false} href="/#einblicke" className="text-link mt-(--block-gap) text-fern">
+          <ArrowLeft className="size-5" aria-hidden="true" />
+          Zum Fotoalbum
+        </Link>
+      </FAQSection>
       <ContactSection initialForm="maulkorbberatung" />
     </main>
   )

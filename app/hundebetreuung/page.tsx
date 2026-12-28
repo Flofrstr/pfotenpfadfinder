@@ -65,7 +65,7 @@ export default function Hundebetreuung() {
           Dein Hund ist bei mir zu Hause Teil der Familie, ob für einen Tag oder über Nacht. Bei
           einer gemeinsamen Gassirunde lernen wir uns vorab in Ruhe kennen.
         </p>
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 md:gap-x-6">
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Button asChild size="lg" variant="sunshine">
             <a href="#preise">
               Preise &amp; Preisrechner <ArrowDown aria-hidden="true" />

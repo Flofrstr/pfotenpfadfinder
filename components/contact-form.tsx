@@ -100,7 +100,7 @@ function ContactForm({ name }: ContactFormProps) {
           if (status !== 'submitting') setStatus('idle')
         }}
         aria-busy={isSubmitting}
-        className="grid gap-x-4 gap-y-4 sm:grid-cols-2"
+        className="grid gap-5 sm:grid-cols-2 sm:gap-y-6"
       >
         {!isDeployPreview && <input type="hidden" name="form-name" value={name} />}
         <p

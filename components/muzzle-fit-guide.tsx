@@ -1,3 +1,4 @@
+import { PageSection } from '@/components/page-section'
 import Image from 'next/image'
 import { ArrowDown, Download } from 'lucide-react'
 import { contactFields } from '@/components/contact-form-fields'
@@ -26,27 +27,18 @@ const measures = contactFields('maulkorbberatung').filter(field => field.measure
 export function MuzzleFitGuide() {
   return (
     <>
-      <section
+      <PageSection
         id="messanleitung"
-        aria-labelledby="measure-heading"
-        className="container pt-14 md:pt-20"
+        headingId="measure-heading"
+        title={<span>Messanleitung</span>}
+        intro="Mit diesen vier Maßen kann ich passende Modelle für die Anprobe aussuchen. Du brauchst ein Lineal und ein weiches Maßband."
       >
-        <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-x-[7%]">
+        <div className="grid items-center gap-(--block-gap) md:grid-cols-[1.1fr_1fr] md:gap-x-[7%]">
           <div>
-            <h2
-              className="section-title max-md:text-[min(9.2vw,2.4rem)] md:text-[min(4.4vw,4.2rem)]"
-              id="measure-heading"
-            >
-              <span className="pen-mark">Messanleitung</span>
-            </h2>
-            <p className="copy mt-4">
-              Mit diesen vier Maßen kann ich passende Modelle für die Anprobe aussuchen. Du brauchst
-              ein Lineal und ein weiches Maßband.
-            </p>
-            <ol className="mt-6 list-decimal space-y-4 pl-5 leading-relaxed text-pretty marker:font-bold marker:text-fern">
+            <ol className="list-decimal space-y-6 pl-5 leading-relaxed text-pretty marker:font-bold marker:text-fern">
               {measures.map(({ name, label, measurement }) => (
                 <li className="pl-1" key={name}>
-                  <h3 className="font-bold">{label}</h3>
+                  <h3 className="mb-1 font-bold">{label}</h3>
                   {measurement}
                 </li>
               ))}
@@ -78,34 +70,35 @@ export function MuzzleFitGuide() {
             <span className="tape tape-check" aria-hidden="true" />
           </div>
         </div>
-      </section>
-      <section id="passform" aria-labelledby="fit-heading" className="container pt-14 md:pt-20">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="section-title text-center" id="fit-heading">
-            Sitzt der Maulkorb richtig?
-          </h2>
-          <p className="copy mx-auto mt-4 max-w-[60ch] text-center">
-            Auch zwei Hunde derselben Rasse können unterschiedliche Körbe brauchen. Entscheidend
-            sind die Länge und Breite der Schnauze und wie weit dein Hund sein Maul öffnet.
-          </p>
-          <ol className="mt-8 grid gap-6 md:grid-cols-3 md:gap-9">
-            {fitPoints.map(({ label, description }, i) => (
-              <li key={label} className="border-t border-border pt-5">
-                <h3 className="flex items-center gap-3 font-gluten text-[1.4rem] leading-tight font-bold sm:text-2xl">
-                  <span
-                    aria-hidden="true"
-                    className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-honey pt-1 font-gluten text-xl leading-none font-extrabold text-ink"
-                  >
-                    {i + 1}
-                  </span>
-                  {label}
-                </h3>
-                <p className="mt-3 leading-relaxed text-pretty text-foreground/90">{description}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      </PageSection>
+      <PageSection
+        id="passform"
+        headingId="fit-heading"
+        tone="sage"
+        title={
+          <>
+            Sitzt der <span>Maulkorb</span> richtig?
+          </>
+        }
+        intro="Auch zwei Hunde derselben Rasse können unterschiedliche Körbe brauchen. Entscheidend sind die Länge und Breite der Schnauze und wie weit dein Hund sein Maul öffnet."
+      >
+        <ol className="grid gap-(--block-gap) md:grid-cols-3">
+          {fitPoints.map(({ label, description }, i) => (
+            <li key={label} className="border-t border-foreground/20 pt-6">
+              <h3 className="flex items-center gap-3 font-gluten text-[1.4rem] leading-tight font-bold sm:text-2xl">
+                <span
+                  aria-hidden="true"
+                  className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-honey pt-1 font-gluten text-xl leading-none font-extrabold text-ink"
+                >
+                  {i + 1}
+                </span>
+                {label}
+              </h3>
+              <p className="mt-3 leading-relaxed text-pretty text-foreground/90">{description}</p>
+            </li>
+          ))}
+        </ol>
+      </PageSection>
     </>
   )
 }

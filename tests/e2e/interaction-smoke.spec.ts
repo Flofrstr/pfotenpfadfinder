@@ -156,7 +156,7 @@ test('Preisübersicht und Rechner sind verständlich bedienbar', async ({ page }
   await expect(trialCard.locator('data')).toHaveText(['25', '45', '50'])
   await expect(trialCard).not.toContainText('Zahlungseingang')
   await expect(trialCard.getByText('Probetag', { exact: true })).toBeVisible()
-  await expect(careCard.getByText('+10€', { exact: true })).toBeVisible()
+  await expect(careCard.getByText('+10 €', { exact: true })).toBeVisible()
   await expect(prices).not.toContainText(/Fahrtkosten|1,60\s*€/i)
   await twoDogs.focus()
   await twoDogs.press('Enter')

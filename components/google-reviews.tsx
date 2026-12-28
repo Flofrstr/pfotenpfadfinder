@@ -26,7 +26,7 @@ export function GoogleReviews() {
     <section
       id="google-rezensionen"
       aria-labelledby="google-reviews-heading"
-      className="relative mx-auto mt-12 max-w-6xl border-t border-foreground/20 pt-9 md:mt-16"
+      className="relative mt-(--heading-gap) border-t border-foreground/20 pt-(--block-gap)"
     >
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-3">
@@ -53,9 +53,9 @@ export function GoogleReviews() {
         </Button>
       </div>
 
-      <div className="mt-7 grid gap-4 md:grid-cols-3">
+      <div className="mt-8 grid gap-6 md:grid-cols-3">
         {GOOGLE_REVIEWS.excerpts.map(review => (
-          <figure key={review.url} className="flex flex-col rounded-3xl bg-card p-5 md:p-6">
+          <figure key={review.url} className="flex flex-col rounded-3xl bg-card p-6 md:p-5 lg:p-7">
             <ReviewStars />
             <blockquote cite={review.url} className="mt-4 flex-1 text-sm leading-relaxed">
               <p>„{review.quote}“</p>
@@ -73,7 +73,7 @@ export function GoogleReviews() {
                   href={review.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-8 items-center gap-1 rounded-sm text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  className="inline-flex min-h-10 items-center gap-1 rounded-sm text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                 >
                   Rezension auf Google
                   <ArrowUpRight aria-hidden="true" className="size-3" />
