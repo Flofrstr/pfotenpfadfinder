@@ -47,10 +47,13 @@ test('Die Menüpunkte passen auch auf den kleinsten Displays jeweils in eine Zei
   await page.goto('/')
   await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).click()
   const nav = page.getByRole('navigation', { name: 'Mobile Hauptnavigation' })
-  await expect(nav.getByRole('link', { name: 'Angebote', exact: true })).toBeVisible()
+  await expect(nav.getByRole('button', { name: 'Angebote', exact: true })).toHaveAttribute(
+    'aria-expanded',
+    'false',
+  )
   await expect(nav.getByRole('link', { name: 'Maulkorbberatung' })).toHaveCount(0)
   await page.evaluate(() => document.fonts.ready)
-  for (const link of await nav.getByRole('link').all()) {
+  for (const link of await nav.locator('a:visible,button:visible').all()) {
     expect(
       await link.evaluate(element => {
         const text = document.createRange()

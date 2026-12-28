@@ -1,4 +1,5 @@
 import { PageSection } from '@/components/page-section'
+import { MuzzleMeasurementSheet } from '@/components/muzzle-measurement-sheet'
 import Image from 'next/image'
 import { ArrowDown, Download } from 'lucide-react'
 import { contactFields } from '@/components/contact-form-fields'
@@ -33,7 +34,8 @@ export function MuzzleFitGuide() {
         title={<span>Messanleitung</span>}
         intro="Mit diesen vier Maßen kann ich passende Modelle für die Anprobe aussuchen. Du brauchst ein Lineal und ein weiches Maßband."
       >
-        <div className="grid items-center gap-(--block-gap) md:grid-cols-[1.1fr_1fr] md:gap-x-[7%]">
+        <div className="grid items-start gap-(--block-gap) md:grid-cols-[1.1fr_1fr] md:gap-x-[7%]">
+          <MuzzleMeasurementSheet />
           <div>
             <ol className="list-decimal space-y-6 pl-5 leading-relaxed text-pretty marker:font-bold marker:text-fern">
               {measures.map(({ name, label, measurement }) => (
@@ -43,6 +45,10 @@ export function MuzzleFitGuide() {
                 </li>
               ))}
             </ol>
+            <p className="mt-6 leading-relaxed text-pretty">
+              Miss jedes Maß zweimal und trage die Werte in Zentimetern ohne Zugaben ein. Für die
+              Anfrage brauche ich außerdem je ein Foto von vorne, von oben und von der Seite.
+            </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 text-sm sm:text-base">
               <a className="text-link text-fern" href="#masse">
                 Maße eintragen <ArrowDown className="size-4" aria-hidden="true" />
@@ -55,19 +61,6 @@ export function MuzzleFitGuide() {
                 Messanleitung als PDF <Download className="size-4" aria-hidden="true" />
               </a>
             </div>
-          </div>
-          <div className="print relative mx-auto aspect-[1.14] w-[94%] max-w-[27rem] rotate-2 p-2.5 md:aspect-[4/5]">
-            <div className="relative size-full">
-              <Image
-                src={nasenpolster}
-                alt="Ein brauner Hund trägt einen Drahtmaulkorb mit orangefarbenem Nasenpolster."
-                placeholder="blur"
-                sizes="auto, (min-width: 1100px) 464px, (min-width: 768px) 40vw, 88vw"
-                fill
-                className="object-cover object-[50%_64%]"
-              />
-            </div>
-            <span className="tape tape-check" aria-hidden="true" />
           </div>
         </div>
       </PageSection>
@@ -82,22 +75,37 @@ export function MuzzleFitGuide() {
         }
         intro="Auch zwei Hunde derselben Rasse können unterschiedliche Körbe brauchen. Entscheidend sind die Länge und Breite der Schnauze und wie weit dein Hund sein Maul öffnet."
       >
-        <ol className="grid gap-(--block-gap) md:grid-cols-3">
-          {fitPoints.map(({ label, description }, i) => (
-            <li key={label} className="border-t border-foreground/20 pt-6">
-              <h3 className="flex items-center gap-3 font-gluten text-[1.4rem] leading-tight font-bold sm:text-2xl">
-                <span
-                  aria-hidden="true"
-                  className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-honey pt-1 font-gluten text-xl leading-none font-extrabold text-ink"
-                >
-                  {i + 1}
-                </span>
-                {label}
-              </h3>
-              <p className="mt-3 leading-relaxed text-pretty text-foreground/90">{description}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="grid items-center gap-(--block-gap) md:grid-cols-[.9fr_1.1fr] md:gap-x-[7%]">
+          <div className="print relative mx-auto aspect-[1.14] w-[94%] max-w-[25rem] -rotate-2 p-2.5 md:aspect-[.95]">
+            <div className="relative size-full">
+              <Image
+                src={nasenpolster}
+                alt="Ein brauner Hund trägt einen Drahtmaulkorb mit orangefarbenem Nasenpolster."
+                placeholder="blur"
+                sizes="auto, (min-width: 1100px) 380px, (min-width: 768px) 37vw, 82vw"
+                fill
+                className="object-cover object-[50%_64%]"
+              />
+            </div>
+            <span className="tape tape-check" aria-hidden="true" />
+          </div>
+          <ol className="divide-y divide-foreground/20">
+            {fitPoints.map(({ label, description }, i) => (
+              <li key={label} className="py-6 first:pt-0 last:pb-0">
+                <h3 className="flex items-center gap-3 font-gluten text-[1.4rem] leading-tight font-bold sm:text-2xl">
+                  <span
+                    aria-hidden="true"
+                    className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-honey pt-1 font-gluten text-xl leading-none font-extrabold text-ink"
+                  >
+                    {i + 1}
+                  </span>
+                  {label}
+                </h3>
+                <p className="mt-3 leading-relaxed text-pretty text-foreground/90">{description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </PageSection>
     </>
   )

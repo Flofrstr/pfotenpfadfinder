@@ -59,6 +59,45 @@ test('Maulkorbvideo lädt erst beim Abspielen und pausiert beim Schließen', asy
   await expect(expand).toBeFocused()
 })
 
+for (const width of [375, 1280]) {
+  test(
+    'Messblatt außerhalb des Formulars vergrößern und herunterladen bei ' + width + ' px',
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 812 })
+      await page.emulateMedia({ colorScheme: width === 375 ? 'dark' : 'light' })
+      await page.goto('/maulkorbberatung#messanleitung')
+      const section = page.locator('main > #messanleitung')
+      const preview = section.getByRole('button', { name: 'Messanleitung vergrößern' })
+      await expect(preview).toBeInViewport()
+      await preview.locator('img').evaluate((img: HTMLImageElement) => img.decode())
+      if (width === 375) await preview.tap()
+      else await preview.press('Enter')
+      const dialog = page.getByRole('dialog', { name: 'Messanleitung für den Maulkorb' })
+      const sheet = dialog.getByRole('img', { name: /Messblatt mit vier Zeichnungen/ })
+      await expect(sheet).toBeVisible()
+      await sheet.evaluate((img: HTMLImageElement) => img.decode())
+      const initial = await sheet.evaluate(img => img.clientWidth)
+      await dialog.getByRole('button', { name: 'Weiter vergrößern' }).click()
+      await expect.poll(() => sheet.evaluate(img => img.clientWidth)).toBeGreaterThan(initial)
+      // A whole column of the two-column sheet must fit even on small screens.
+      expect(
+        await sheet.evaluate(img => img.clientWidth / 2 - img.parentElement!.clientWidth),
+      ).toBeLessThan(1)
+      await dialog.getByRole('button', { name: 'Auf Breite anpassen' }).click()
+      await expect.poll(() => sheet.evaluate(img => img.clientWidth)).toBe(initial)
+      if (width === 375) await dialog.getByRole('button', { name: 'Messanleitung schließen' }).tap()
+      else await page.keyboard.press('Escape')
+      await expect(dialog).toBeHidden()
+      await expect(preview).toBeFocused()
+      const download = page.waitForEvent('download')
+      await section.getByRole('link', { name: 'Messanleitung als PDF' }).click()
+      expect((await download).suggestedFilename()).toBe(
+        'Pfotenpfadfinder-Messanleitung-Maulkorb.pdf',
+      )
+    },
+  )
+}
+
 test('Die Messanleitung ist auch nach Formularwechsel wieder direkt erreichbar', async ({
   page,
 }) => {

@@ -200,6 +200,7 @@
     transition: scale 180ms var(--ease-out);
   }
   :is(.section-link, .header-contact, .menu-contact)[aria-current] .pen-mark::after,
+  .section-link[aria-expanded='true'] .pen-mark::after,
   .section-link:focus-visible .pen-mark::after {
     scale: 1;
   }
@@ -389,7 +390,7 @@ body:has(.preview-switch) {
       text-shadow: none;
     }
     @media (hover: hover) {
-      & :is(nav a, button[aria-controls]):hover {
+      & :is(.section-link, button[aria-controls]):hover {
         background: transparent;
         color: var(--sunshine);
       }

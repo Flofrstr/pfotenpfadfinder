@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
-import { ArrowLeft } from 'lucide-react'
+import { OfferMenu } from '@/components/offer-menu'
 import { SiteLink } from '@/components/site-link'
 import type { NavigationItem } from '@/lib/navigation'
 
@@ -29,16 +29,19 @@ interface SectionLinksProps {
 }
 
 export function SectionLinks({ navigation, active, onNavigate }: SectionLinksProps) {
-  return navigation.map(({ id, label, back }) => (
-    <SiteLink
-      key={id}
-      href={'/#' + id}
-      aria-current={id === active ? 'location' : undefined}
-      className="section-link flex min-h-11 items-center justify-center gap-2 rounded-sm aria-[current=location]:text-fern"
-      onClick={onNavigate}
-    >
-      {back && <ArrowLeft aria-hidden="true" className="size-[1.05em] max-lg:size-[.8em]" />}
-      <span className="pen-mark">{label}</span>
-    </SiteLink>
-  ))
+  return navigation.map(({ id, label }) =>
+    id === 'angebot' ? (
+      <OfferMenu key={id} label={label} active={active === id} onNavigate={onNavigate} />
+    ) : (
+      <SiteLink
+        key={id}
+        href={'/#' + id}
+        aria-current={id === active ? 'location' : undefined}
+        className="section-link flex min-h-11 items-center justify-center gap-2 rounded-sm aria-[current=location]:text-fern"
+        onClick={onNavigate}
+      >
+        <span className="pen-mark">{label}</span>
+      </SiteLink>
+    ),
+  )
 }

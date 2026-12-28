@@ -15,7 +15,7 @@ test('Echte Fotos ersetzen die dekorativen Hunde auf den öffentlichen Seiten', 
 test('Echte Bilder zeigen Betreuungsalltag und Maulkorb im Einsatz', async ({ page }) => {
   for (const [path, region, n] of [
     ['/hundebetreuung#warum-ich', '#warum-ich', 3],
-    ['/maulkorbberatung#messanleitung', '#messanleitung', 1],
+    ['/maulkorbberatung#passform', '#passform', 1],
   ] as const) {
     await page.goto(path)
     const images = page.locator(region).getByRole('img')

@@ -686,9 +686,7 @@ test('Passform und Beratungsfragen sind auch auf dem Handy und per Tastatur erre
   await expect(page).toHaveURL(/\/maulkorbberatung#passform$/)
   await expect(guide).toBeInViewport()
   await expect(guide.getByRole('listitem')).toHaveCount(3)
-  await expect(
-    page.locator('#messanleitung').getByRole('img', { name: /Drahtmaulkorb/ }),
-  ).toBeVisible()
+  await expect(guide.getByRole('img', { name: /Drahtmaulkorb/ })).toBeVisible()
   await expect(guide).toContainText('Hecheln')
   await expect(guide).toContainText('trinken')
   await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).click()

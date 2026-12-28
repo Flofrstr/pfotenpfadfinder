@@ -21,6 +21,50 @@ for (const mobile of [false, true]) {
       reducedMotion: 'reduce',
     })
 
+    test('Angebote öffnet beide Leistungen direkt und lässt sich separat schließen', async ({
+      page,
+    }) => {
+      await page.goto('/')
+      const nav = page.getByRole('navigation', {
+        name: mobile ? 'Mobile Hauptnavigation' : 'Hauptnavigation',
+        exact: true,
+      })
+      const trigger = nav.getByRole('button', { name: 'Angebote', exact: true })
+      const care = nav.getByRole('link', { name: 'Hundebetreuung', exact: true })
+      const muzzle = nav.getByRole('link', { name: 'Maulkorbberatung', exact: true })
+      const openMenu = page.getByRole('button', { name: 'Mobiles Menü öffnen' })
+      if (mobile) await openMenu.tap()
+      await trigger.press('ArrowDown')
+      await expect(care).toBeFocused()
+      await care.press('ArrowDown')
+      await expect(muzzle).toBeFocused()
+      await page.keyboard.press('Escape')
+      await expect(trigger).toBeFocused()
+      await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+      if (mobile) await trigger.tap()
+      else {
+        await trigger.click()
+        await page.locator('#hero h1').click()
+        await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+        await trigger.click()
+      }
+      await expect(nav.getByRole('link', { name: 'Alle Angebote' })).toHaveAttribute(
+        'href',
+        '/#angebot',
+      )
+      if (mobile) await care.tap()
+      else await care.press('Enter')
+      await expect(page).toHaveURL('/hundebetreuung')
+      if (mobile) await openMenu.tap()
+      await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+      await trigger.click()
+      await expect(care).toHaveAttribute('aria-current', 'page')
+      if (mobile) await muzzle.tap()
+      else await muzzle.click()
+      await expect(page).toHaveURL('/maulkorbberatung')
+      await expect(page.getByRole('dialog')).toBeHidden()
+    })
+
     test('Das Angebot führt zu beiden Leistungen und zurück zur Auswahl', async ({ page }) => {
       await page.goto('/')
       await page.evaluate(() => document.fonts.ready)
@@ -30,7 +74,7 @@ for (const mobile of [false, true]) {
       await expect(
         page.locator('script[type="application/ld+json"]').filter({ hasText: 'FAQPage' }),
       ).toHaveCount(0)
-      await expect(page.locator('header a[href="/maulkorbberatung"]')).toHaveCount(0)
+      await expect(page.locator('header a[href="/maulkorbberatung"]')).toBeHidden()
       await page.locator('#hero').getByRole('link', { name: 'Zum Angebot' }).click()
       await expect(page).toHaveURL('/#angebot')
       await expect(title).toBeInViewport()
@@ -104,9 +148,10 @@ for (const mobile of [false, true]) {
             }
             const menu = mobile && id !== 'hero'
             if (menu) await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).tap()
-            const link = page
-              .locator(menu ? '#mobile-navigation-dialog' : 'header')
-              .locator(`a[href="${path}#${id}"]`)
+            const navigation = page.locator(menu ? '#mobile-navigation-dialog' : 'header')
+            if (id === 'angebot')
+              await navigation.getByRole('button', { name: 'Angebote', exact: true }).click()
+            const link = navigation.locator(`a[href="${path}#${id}"]`)
             if (mobile) await link.tap()
             else await link.click()
             await expect(page).toHaveURL(path + '#' + id)
@@ -142,7 +187,7 @@ test('Desktop- und Mobilmenü folgen den Abschnitten und markieren das gleiche Z
     await page.evaluate(() => document.fonts.ready)
     const header = page.getByRole('banner')
     const desktop = header.getByRole('navigation')
-    await expect(desktop.getByRole('link')).toHaveText([...labels])
+    await expect(desktop.locator('.section-link:visible')).toHaveText([...labels])
     await expect(desktop.locator('[aria-current="location"]')).toHaveAttribute(
       'href',
       path + '#' + anchor,
@@ -178,10 +223,16 @@ test('Desktop- und Mobilmenü folgen den Abschnitten und markieren das gleiche Z
     await openHere()
     await expectSectionAtTop(page, anchor)
     const menu = page.getByRole('navigation', { name: 'Mobile Hauptnavigation' })
-    await expect(menu.getByRole('link')).toHaveText([...labels, 'Kontakt'])
+    await expect(menu.locator('.section-link:visible, .menu-contact')).toHaveText([
+      ...labels,
+      'Kontakt',
+    ])
+    const offers = menu.getByRole('button', { name: 'Angebote', exact: true })
+    await offers.click()
     const links = await menu
       .getByRole('link')
       .evaluateAll(elements => elements.map(element => element.getAttribute('href')))
+    await offers.click()
     expect(links.filter(href => href?.startsWith(path + '#'))).toEqual(
       expected.map(hash => path + hash),
     )
