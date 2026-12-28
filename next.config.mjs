@@ -1,4 +1,5 @@
 import path from 'node:path'
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url))
@@ -7,6 +8,7 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url))
 // same policies on responses handled by the framework runtime.
 const preview = process.env.NEXT_PUBLIC_DEPLOY_PREVIEW === 'true'
 const production = process.env.NODE_ENV === 'production'
+const photoSources = path.join(projectRoot, 'build/photo-sources.json')
 
 // Static Next.js pages use inline bootstrap scripts. Keep the Netlify toolbar
 // confined to previews. Local development also needs the HMR connection.
@@ -45,6 +47,10 @@ const policies = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: {
+    PHOTO_SOURCES:
+      production && existsSync(photoSources) ? readFileSync(photoSources, 'utf8') : '{}',
+  },
   poweredByHeader: false,
   devIndicators: false,
   async redirects() {

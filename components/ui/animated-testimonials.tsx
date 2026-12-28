@@ -2,7 +2,8 @@
 
 import { Button } from '@/components/ui/button'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import Image, { type StaticImageData } from 'next/image'
+import { ResponsiveImage } from '@/components/responsive-image'
+import type { StaticImageData } from 'next/image'
 import { useState } from 'react'
 
 interface Testimonial {
@@ -21,7 +22,7 @@ export function AnimatedTestimonials({ testimonials }: { testimonials: Testimoni
       <div className="grid items-start gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
         <div className="print relative mx-auto w-[70%] max-w-[19rem] -rotate-[4deg] self-center p-3 pb-2 md:w-full">
           <div className="relative aspect-square">
-            <Image
+            <ResponsiveImage
               key={src.src}
               src={src}
               placeholder="blur"

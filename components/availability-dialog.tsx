@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { ResponsiveImage } from '@/components/responsive-image'
 import aussie from '@/public/album/portraits/blaue-augen.webp'
 import { X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
@@ -57,7 +57,7 @@ export function AvailabilityDialog() {
         >
           <path d="M0 9Q75 29 207 12T448 11V36H0Z" />
         </svg>
-        <Image
+        <ResponsiveImage
           src={aussie}
           alt="Hund mit blauen Augen vor rosa Blüten"
           sizes="104px"

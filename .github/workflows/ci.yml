@@ -36,6 +36,9 @@ jobs:
       - name: Production build
         run: npm run build
 
+      - name: Initial JavaScript budgets
+        run: npm run perf:js -- --static
+
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 

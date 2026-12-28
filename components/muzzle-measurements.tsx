@@ -1,6 +1,7 @@
 'use client'
 
 import { ChevronLeft, ChevronRight, Download, X, ZoomIn } from 'lucide-react'
+import { ResponsiveImage } from '@/components/responsive-image'
 import Image from 'next/image'
 import { useRef, useState } from 'react'
 
@@ -146,7 +147,7 @@ export function MuzzleMeasurements({ disabled }: MuzzleMeasurementsProps) {
                   dialog.current?.showModal()
                 }}
               >
-                <Image
+                <ResponsiveImage
                   src={'/messanleitung/' + field.name + '.png'}
                   onLoad={({ currentTarget }) => {
                     const src = currentTarget.currentSrc

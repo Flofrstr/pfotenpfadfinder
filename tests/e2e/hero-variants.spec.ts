@@ -21,10 +21,14 @@ test('alle Einstiege sind aus der Vorschauleiste und über Direktlinks erreichba
       'Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg',
     )
     await expect(page.locator('#hero a[href="#angebot"]')).toHaveText('Zum Angebot')
-    await expect(page.locator('header a[href$="#angebot"]')).toHaveAttribute(
-      'href',
-      '/entwurf/' + id + '#angebot',
-    )
+    await expect(page.locator('header nav a')).toHaveText([
+      'Hundebetreuung',
+      'Maulkorbberatung',
+      'Über mich',
+      'Qualifikationen',
+      'Fotoalbum',
+      'Kundenstimmen',
+    ])
     if (id === '2') {
       await expect(page.locator('#hero .panorama-photo img')).toHaveCount(2)
       await expect(page.locator('video, [data-plane]')).toHaveCount(0)
@@ -92,7 +96,8 @@ test('das Panorama füllt die komplette Breite und behält die Originalproportio
   const requests: string[] = []
   page.on('request', request => {
     const url = new URL(request.url())
-    const src = url.searchParams.get('url') ?? url.pathname
+    const avif = url.pathname.match(/^\/bilder\/\d+-(links|rechts)\.[a-f0-9]+\.avif$/)
+    const src = avif ? '/album/' + avif[1] + '.jpeg' : (url.searchParams.get('url') ?? url.pathname)
     if (src === '/album/links.jpeg' || src === '/album/rechts.jpeg') requests.push(src)
   })
   await page.goto('/')

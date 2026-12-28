@@ -1,5 +1,6 @@
 'use client'
 
+import { ResponsiveImage } from '@/components/responsive-image'
 import Image from 'next/image'
 import { X, ZoomIn, ZoomOut } from 'lucide-react'
 import { useRef, useState } from 'react'
@@ -29,7 +30,7 @@ export function MuzzleMeasurementSheet() {
         className="group w-full cursor-zoom-in rounded-2xl"
         onClick={() => dialog.current?.showModal()}
       >
-        <Image
+        <ResponsiveImage
           src={sheet}
           alt={description}
           placeholder="blur"

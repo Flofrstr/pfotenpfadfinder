@@ -1,5 +1,5 @@
 import { PageSection } from '@/components/page-section'
-import Image from 'next/image'
+import { ResponsiveImage } from '@/components/responsive-image'
 import michelle from '@/public/ueber_mich_michelle-plus-hunde.jpeg'
 import { ArrowDown, Plus } from 'lucide-react'
 import { HeartSketch, ScoutBadge } from '@/components/trail-art'
@@ -9,12 +9,6 @@ import gassirunde from '@/public/pfoten/michelle-gassirunde.webp'
 
 const portraitSizes =
   'auto, (min-width: 1280px) 360px, (min-width: 768px) 30vw, (min-width: 480px) 392px, 78vw'
-const portraitSources = [256, 320, 384, 480, michelle.width]
-  .map(
-    width =>
-      `/.netlify/images?url=${encodeURIComponent(michelle.src)}&w=${width}&fm=avif&q=50 ${width}w`,
-  )
-  .join(', ')
 
 export function AboutSection() {
   return (
@@ -45,11 +39,8 @@ export function AboutSection() {
         </div>
         <div className="relative row-start-1 mx-auto w-[86%] max-w-md md:sticky md:top-32 md:col-start-1 md:w-[94%]">
           <div className="print relative mx-auto w-[94%] -rotate-3 p-[3.6%]">
-            <picture className="relative block aspect-[.98] overflow-hidden">
-              {process.env.NETLIFY === 'true' && (
-                <source type="image/avif" srcSet={portraitSources} sizes={portraitSizes} />
-              )}
-              <Image
+            <div className="relative block aspect-[.98] overflow-hidden">
+              <ResponsiveImage
                 src={michelle}
                 placeholder="blur"
                 alt="Michelle sitzt mit drei Hunden auf einem Baumstamm im Wald."
@@ -58,7 +49,7 @@ export function AboutSection() {
                 fetchPriority="low"
                 className="object-cover object-[center_55%]"
               />
-            </picture>
+            </div>
             <span className="tape tape-check" aria-hidden="true" />
             <ScoutBadge />
             <p className="flex items-center justify-center gap-2 pt-3 pr-[10%] font-note text-[clamp(1.45rem,6.2vw,2.1rem)] font-bold md:text-[min(2.6vw,2.12rem)]">

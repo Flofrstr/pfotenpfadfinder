@@ -1,6 +1,6 @@
 import { PageSection } from '@/components/page-section'
 import { MuzzleMeasurementSheet } from '@/components/muzzle-measurement-sheet'
-import Image from 'next/image'
+import { ResponsiveImage } from '@/components/responsive-image'
 import { ArrowDown, Download } from 'lucide-react'
 import { contactFields } from '@/components/contact-form-fields'
 import nasenpolster from '@/public/pfoten/nasenpolster.webp'
@@ -78,7 +78,7 @@ export function MuzzleFitGuide() {
         <div className="grid items-center gap-(--block-gap) md:grid-cols-[.9fr_1.1fr] md:gap-x-[7%]">
           <div className="print relative mx-auto aspect-[1.14] w-[94%] max-w-[25rem] -rotate-2 p-2.5 md:aspect-[.95]">
             <div className="relative size-full">
-              <Image
+              <ResponsiveImage
                 src={nasenpolster}
                 alt="Ein brauner Hund trägt einen Drahtmaulkorb mit orangefarbenem Nasenpolster."
                 placeholder="blur"

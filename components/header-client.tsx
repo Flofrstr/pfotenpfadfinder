@@ -142,13 +142,13 @@ export function HeaderClient({ children }: HeaderClientProps) {
             href="/#hero"
             aria-label="Pfotenpfadfinder – Startseite"
             {...greeting}
-            className="nav-brand inline-flex shrink-0 lg:max-xl:[&>span]:text-[1.7rem]"
+            className="nav-brand inline-flex shrink-0 min-[72rem]:max-xl:[&>span]:text-[1.7rem] lg:max-[72rem]:[&>span>span]:sr-only"
           >
             {children}
           </SiteLink>
           <nav
             aria-label="Hauptnavigation"
-            className="hidden items-center gap-[clamp(1rem,calc(5vw-2.25rem),2.25rem)] text-sm font-semibold whitespace-nowrap lg:flex xl:text-[.94rem]"
+            className="hidden items-center gap-[clamp(1rem,calc(4vw-2rem),1.5rem)] text-sm font-semibold whitespace-nowrap lg:flex min-[85rem]:text-[.94rem]"
           >
             <SectionLinks navigation={navigation} active={active} />
           </nav>
@@ -158,14 +158,16 @@ export function HeaderClient({ children }: HeaderClientProps) {
               asChild
               size="lg"
               variant="sunshine"
-              className="header-contact lg:max-xl:px-3 lg:max-xl:text-sm @max-[390px]:size-11 @max-[390px]:p-0 @max-[320px]:hidden @min-[390px]:max-sm:px-3"
+              className="header-contact lg:max-xl:text-sm lg:max-[75rem]:size-12 lg:max-[75rem]:p-0 min-[75rem]:max-xl:px-3 @max-[390px]:size-11 @max-[390px]:p-0 @max-[320px]:hidden @min-[390px]:max-sm:px-3"
             >
               <SiteLink
                 href="/#kontakt"
                 aria-current={active === 'kontakt' ? 'location' : undefined}
               >
                 <Mail className="size-[1.2em] @min-[390px]:max-sm:hidden" aria-hidden="true" />
-                <span className="pen-mark @max-[390px]:sr-only">Kontakt</span>
+                <span className="pen-mark lg:max-[75rem]:sr-only @max-[390px]:sr-only">
+                  Kontakt
+                </span>
               </SiteLink>
             </Button>
             <button

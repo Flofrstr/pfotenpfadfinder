@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState, type TouchEvent } from 'react'
+import { ResponsiveImage } from '@/components/responsive-image'
 import Image from 'next/image'
 import { ArrowLeft, ArrowRight, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -33,7 +34,7 @@ export function PhotoCollage({ photos, className, sizes, eager }: PhotoCollagePr
             onClick={() => open(i)}
           >
             <span className="relative block size-full">
-              <Image
+              <ResponsiveImage
                 src={image}
                 data-photo={image.src}
                 alt={alt}

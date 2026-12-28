@@ -1,6 +1,6 @@
 import { PageSection } from '@/components/page-section'
 import { Sparkles, Heart, Home, ShieldCheck, Cross, Settings, Handshake, Bell } from 'lucide-react'
-import Image from 'next/image'
+import { ResponsiveImage } from '@/components/responsive-image'
 import { cn } from '@/lib/utils'
 import sofa from '@/public/pfoten/sofa.webp'
 import freunde from '@/public/pfoten/freunde.webp'
@@ -94,7 +94,7 @@ export function FeaturesHighlightSection() {
             key={photo.src}
           >
             <div className="relative size-full">
-              <Image
+              <ResponsiveImage
                 src={photo}
                 alt={alt}
                 fill

@@ -66,10 +66,10 @@ export default function MobileMenuDrawer({
           </SiteLink>
         </NavigationBar>
 
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-5 pt-6 pb-8 [@media(max-height:41rem)]:py-2">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-5 pt-6 pb-8 short-landscape:py-0 [@media(max-height:41rem)]:py-2">
           <nav
             aria-label="Mobile Hauptnavigation"
-            className="mx-auto my-auto grid w-full max-w-sm shrink-0 gap-y-[clamp(.75rem,2svh,1.5rem)] pb-8 text-center font-gluten text-[clamp(1.5rem,7.5vw,2rem)] leading-[1.15] font-bold tracking-tight short-landscape:max-w-2xl short-landscape:grid-cols-2 short-landscape:gap-x-5 short-landscape:text-[min(3.9vw,1.5rem)] [@media(max-height:41rem)]:gap-y-1 [@media(max-height:41rem)]:pb-3"
+            className="mx-auto my-auto grid w-full max-w-sm shrink-0 gap-y-[clamp(.75rem,2svh,1.5rem)] pb-8 text-center font-gluten text-[clamp(1.5rem,7.5vw,2rem)] leading-[1.15] font-bold tracking-tight short-landscape:max-w-2xl short-landscape:grid-cols-2 short-landscape:gap-x-5 short-landscape:text-[min(3.9vw,1.5rem)] short-landscape:[&>.menu-contact]:h-10 short-landscape:[&>.section-link]:min-h-10 [@media(max-height:41rem)]:gap-y-1 [@media(max-height:41rem)]:pb-3"
           >
             <SectionLinks navigation={navigation} active={active} onNavigate={close} />
             <Button

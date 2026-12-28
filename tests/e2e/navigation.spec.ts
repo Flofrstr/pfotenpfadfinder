@@ -21,43 +21,24 @@ for (const mobile of [false, true]) {
       reducedMotion: 'reduce',
     })
 
-    test('Angebote öffnet beide Leistungen direkt und lässt sich separat schließen', async ({
-      page,
-    }) => {
+    test('Beide Leistungen sind ohne Untermenü direkt erreichbar', async ({ page }) => {
       await page.goto('/')
       const nav = page.getByRole('navigation', {
         name: mobile ? 'Mobile Hauptnavigation' : 'Hauptnavigation',
         exact: true,
       })
-      const trigger = nav.getByRole('button', { name: 'Angebote', exact: true })
       const care = nav.getByRole('link', { name: 'Hundebetreuung', exact: true })
       const muzzle = nav.getByRole('link', { name: 'Maulkorbberatung', exact: true })
       const openMenu = page.getByRole('button', { name: 'Mobiles Menü öffnen' })
       if (mobile) await openMenu.tap()
-      await trigger.press('ArrowDown')
-      await expect(care).toBeFocused()
-      await care.press('ArrowDown')
-      await expect(muzzle).toBeFocused()
-      await page.keyboard.press('Escape')
-      await expect(trigger).toBeFocused()
-      await expect(trigger).toHaveAttribute('aria-expanded', 'false')
-      if (mobile) await trigger.tap()
-      else {
-        await trigger.click()
-        await page.locator('#hero h1').click()
-        await expect(trigger).toHaveAttribute('aria-expanded', 'false')
-        await trigger.click()
-      }
-      await expect(nav.getByRole('link', { name: 'Alle Angebote' })).toHaveAttribute(
-        'href',
-        '/#angebot',
-      )
+      await expect(nav.getByText(/^(Alle )?Angebote$/)).toHaveCount(0)
+      await expect(nav.getByRole('button')).toHaveCount(0)
+      await expect(care).toHaveAttribute('href', '/hundebetreuung')
+      await expect(muzzle).toHaveAttribute('href', '/maulkorbberatung')
       if (mobile) await care.tap()
       else await care.press('Enter')
       await expect(page).toHaveURL('/hundebetreuung')
       if (mobile) await openMenu.tap()
-      await expect(trigger).toHaveAttribute('aria-expanded', 'false')
-      await trigger.click()
       await expect(care).toHaveAttribute('aria-current', 'page')
       if (mobile) await muzzle.tap()
       else await muzzle.click()
@@ -74,7 +55,7 @@ for (const mobile of [false, true]) {
       await expect(
         page.locator('script[type="application/ld+json"]').filter({ hasText: 'FAQPage' }),
       ).toHaveCount(0)
-      await expect(page.locator('header a[href="/maulkorbberatung"]')).toBeHidden()
+      await expect(page.locator('header a[href="/maulkorbberatung"]')).toHaveCount(1)
       await page.locator('#hero').getByRole('link', { name: 'Zum Angebot' }).click()
       await expect(page).toHaveURL('/#angebot')
       await expect(title).toBeInViewport()
@@ -146,12 +127,13 @@ for (const mobile of [false, true]) {
                 window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }),
               )
             }
-            const menu = mobile && id !== 'hero'
+            const menu = mobile && id !== 'hero' && id !== 'angebot'
             if (menu) await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).tap()
             const navigation = page.locator(menu ? '#mobile-navigation-dialog' : 'header')
-            if (id === 'angebot')
-              await navigation.getByRole('button', { name: 'Angebote', exact: true }).click()
-            const link = navigation.locator(`a[href="${path}#${id}"]`)
+            const link =
+              id === 'angebot'
+                ? page.getByRole('link', { name: 'Zum Angebot', exact: true })
+                : navigation.locator(`a[href="${path}#${id}"]`)
             if (mobile) await link.tap()
             else await link.click()
             await expect(page).toHaveURL(path + '#' + id)
@@ -173,13 +155,37 @@ test('Desktop- und Mobilmenü folgen den Abschnitten und markieren das gleiche Z
     [
       '/',
       'qualifikationen',
-      ['Angebote', 'Über mich', 'Qualifikationen', 'Fotoalbum', 'Kundenstimmen'],
+      [
+        'Hundebetreuung',
+        'Maulkorbberatung',
+        'Über mich',
+        'Qualifikationen',
+        'Fotoalbum',
+        'Kundenstimmen',
+      ],
     ],
-    ['/hundebetreuung', 'preise', ['Angebote', 'Betreuung', 'Preise & Services', 'Häufige Fragen']],
+    [
+      '/hundebetreuung',
+      'preise',
+      [
+        'Hundebetreuung',
+        'Maulkorbberatung',
+        'Was mir wichtig ist',
+        'Preise & Services',
+        'Häufige Fragen',
+      ],
+    ],
     [
       '/maulkorbberatung',
       'passform',
-      ['Angebote', 'Preise', 'Messanleitung', 'Passform', 'Häufige Fragen'],
+      [
+        'Hundebetreuung',
+        'Maulkorbberatung',
+        'Preise',
+        'Messanleitung',
+        'Passform',
+        'Häufige Fragen',
+      ],
     ],
   ] as const) {
     await page.setViewportSize({ width: 1024, height: 768 })
@@ -193,9 +199,11 @@ test('Desktop- und Mobilmenü folgen den Abschnitten und markieren das gleiche Z
       path + '#' + anchor,
     )
     const expected = await page
-      .locator('main > section.page-section')
+      .locator('main > section.page-section:not(#angebot)')
       .evaluateAll(nodes => nodes.map(node => '#' + node.id))
-    for (const width of [1024, 1152, 1280, 1440]) {
+    // Account for a desktop browser with a classic scrollbar.
+    await page.addStyleTag({ content: '.site-header { width: calc(100% - 15px) }' })
+    for (const width of [1024, 1152, 1200, 1280, 1360, 1400, 1440]) {
       await page.setViewportSize({ width, height: 800 })
       expect(
         await header.evaluate(el => el.scrollWidth <= el.clientWidth),
@@ -227,12 +235,9 @@ test('Desktop- und Mobilmenü folgen den Abschnitten und markieren das gleiche Z
       ...labels,
       'Kontakt',
     ])
-    const offers = menu.getByRole('button', { name: 'Angebote', exact: true })
-    await offers.click()
     const links = await menu
       .getByRole('link')
       .evaluateAll(elements => elements.map(element => element.getAttribute('href')))
-    await offers.click()
     expect(links.filter(href => href?.startsWith(path + '#'))).toEqual(
       expected.map(hash => path + hash),
     )

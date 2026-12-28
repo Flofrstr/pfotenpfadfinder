@@ -24,11 +24,18 @@ function initialScriptUrls(html) {
   return [...urls]
 }
 
-async function measureRoute({ path, limitKilobytes }) {
+async function pageHtml(path) {
+  if (process.argv.includes('--static')) {
+    const route = path === '/' ? 'index' : path.slice(1)
+    return readFile(new URL('../.next/server/app/' + route + '.html', import.meta.url), 'utf8')
+  }
   const response = await fetch(new URL(path, baseUrl))
   if (!response.ok) throw new Error(`${path} antwortet mit HTTP ${response.status}.`)
+  return response.text()
+}
 
-  const scripts = initialScriptUrls(await response.text())
+async function measureRoute({ path, limitKilobytes }) {
+  const scripts = initialScriptUrls(await pageHtml(path))
   let rawBytes = 0
   let gzipBytes = 0
   const assets = []
@@ -46,6 +53,7 @@ async function measureRoute({ path, limitKilobytes }) {
     assets.push({ pathname, rawBytes: content.byteLength, gzipBytes: compressedBytes })
   }
 
+  if (!assets.length) throw new Error('Keine JavaScript-Dateien gefunden für ' + path)
   const gzipKilobytes = gzipBytes / 1024
   const result = {
     path,

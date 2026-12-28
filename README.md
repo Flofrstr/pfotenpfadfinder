@@ -71,7 +71,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 ## Scripts
 
 - `npm run dev` - Start development server
-- `npm run build` - Build for production
+- `npm run build` - Generate the Netlify form, responsive AVIF previews and production site
 - `npm run start` - Start production server
 - `npm run lint` - Run Oxlint with type-aware Next.js, React, and accessibility rules
 - `npm run typecheck` - Run the stable TypeScript compiler
@@ -79,7 +79,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 - `npm run test:watch` - Run unit tests in watch mode
 - `npm run test:e2e` - Run Playwright smoke tests
 - `npm run generate:form` - Regenerate the Netlify form blueprint from the shared field data
-- `npm run perf:js` - Check the production pages against their initial JavaScript budgets
+- `npm run perf:js` - Check initial JavaScript budgets on a running production server. Use `npm run perf:js -- --static` after the build to check the generated pages directly, as in CI.
 - `npm run format` - Format code with Oxfmt and sort Tailwind classes
 - `npm run format:check` - Check formatting without writing files
 - `npm run knip` - Find unused files, exports, and dependencies

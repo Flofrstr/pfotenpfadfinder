@@ -3,25 +3,25 @@ export interface NavigationItem {
   label: string
 }
 
-const offer = { id: 'angebot', label: 'Angebote' }
+export const serviceLinks = [
+  { href: '/hundebetreuung', label: 'Hundebetreuung' },
+  { href: '/maulkorbberatung', label: 'Maulkorbberatung' },
+]
 const prices = { id: 'preise', label: 'Preise' }
 const faq = { id: 'faq', label: 'Häufige Fragen' }
 
 const home = [
-  offer,
   { id: 'about', label: 'Über mich' },
   { id: 'qualifikationen', label: 'Qualifikationen' },
   { id: 'einblicke', label: 'Fotoalbum' },
   { id: 'stimmen', label: 'Kundenstimmen' },
 ]
 const care = [
-  offer,
-  { id: 'warum-ich', label: 'Betreuung' },
+  { id: 'warum-ich', label: 'Was mir wichtig ist' },
   { ...prices, label: 'Preise & Services' },
   faq,
 ]
 const muzzle = [
-  offer,
   prices,
   { id: 'messanleitung', label: 'Messanleitung' },
   { id: 'passform', label: 'Passform' },

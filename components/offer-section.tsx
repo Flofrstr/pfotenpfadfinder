@@ -1,5 +1,6 @@
 import { PageSection } from '@/components/page-section'
-import Image, { type StaticImageData } from 'next/image'
+import { ResponsiveImage } from '@/components/responsive-image'
+import type { StaticImageData } from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { MUZZLE_PRICING, PRICING } from '@/lib/site-data'
@@ -31,7 +32,7 @@ function Offer({ title, href, description, action, price, photo, alt, position }
       >
         <div className="print w-[83%] max-w-[20rem] -rotate-2 p-2 group-even:rotate-2 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-active:translate-y-0 sm:w-[90%] sm:max-w-[clamp(17rem,40svh,25rem)] lg:p-2.5">
           <div className="relative aspect-4/3">
-            <Image
+            <ResponsiveImage
               src={photo}
               alt={alt}
               fill

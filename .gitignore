@@ -9,6 +9,7 @@
 
 # production
 /build
+/public/bilder/
 
 # test output
 /playwright-report/

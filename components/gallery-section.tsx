@@ -4,7 +4,7 @@ import { PageSection } from '@/components/page-section'
 import { Button } from '@/components/ui/button'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import Image from 'next/image'
+import { ResponsiveImage } from '@/components/responsive-image'
 import { ArrowLeft, ArrowRight, Images, LoaderCircle } from 'lucide-react'
 import { usePhotoSwipe, usePhotoViewer } from '@/components/photo-viewer'
 import { cn } from '@/lib/utils'
@@ -95,7 +95,7 @@ function AlbumSheet({ photos, active, requested, onReady, onOpen }: SheetProps) 
                   <Images aria-hidden="true" />
                 </span>
               ) : (
-                <Image
+                <ResponsiveImage
                   data-photo={src}
                   fetchPriority={active || requested ? 'auto' : 'low'}
                   onLoad={() => finish(src)}

@@ -200,7 +200,6 @@
     transition: scale 180ms var(--ease-out);
   }
   :is(.section-link, .header-contact, .menu-contact)[aria-current] .pen-mark::after,
-  .section-link[aria-expanded='true'] .pen-mark::after,
   .section-link:focus-visible .pen-mark::after {
     scale: 1;
   }
