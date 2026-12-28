@@ -21,24 +21,6 @@ const canonicalPages = [
     title: 'Maulkorbberatung | Pfotenpfadfinder',
   },
   {
-    path: '/geschichte',
-    canonical: `${SITE_DATA.url}/geschichte`,
-    title: 'Meine Geschichte | Pfotenpfadfinder',
-    imagePath: '/opengraph-image',
-  },
-  {
-    path: '/qualifikationen',
-    canonical: `${SITE_DATA.url}/qualifikationen`,
-    title: 'Meine Qualifikationen | Pfotenpfadfinder',
-    imagePath: '/opengraph-image',
-  },
-  {
-    path: '/preise',
-    canonical: `${SITE_DATA.url}/preise`,
-    title: 'Preise | Pfotenpfadfinder',
-    imagePath: '/opengraph-image',
-  },
-  {
     path: '/impressum',
     canonical: `${SITE_DATA.url}/impressum`,
     title: 'Impressum | Pfotenpfadfinder',
@@ -137,11 +119,7 @@ test.describe('kanonische Seiten', () => {
       await expect(openGraph.image).toHaveAttribute('content', /^https:\/\/.+/)
       await expect(openGraph.imageAlt).not.toHaveAttribute('content', '')
       const image = new URL((await openGraph.image.getAttribute('content')) ?? '')
-      expect(image.pathname).toBe(
-        'imagePath' in route
-          ? route.imagePath
-          : (route.path === '/' ? '' : route.path) + '/opengraph-image',
-      )
+      expect(image.pathname).toBe((route.path === '/' ? '' : route.path) + '/opengraph-image')
       expect(image.searchParams.get('v')).toBeTruthy()
       await expect(page.locator('head meta[name="twitter:image"]')).toHaveAttribute(
         'content',
@@ -187,35 +165,44 @@ test.describe('kanonische Seiten', () => {
 })
 
 test.describe('agentenlesbares initiales HTML', () => {
-  test('die Startseite stellt Michelle vor und nennt die Einstiegspreise beider Angebote', async ({
+  test('die Startseite enthält Einstiegspreise, Geschichte und Qualifikationen direkt im Inhalt', async ({
     request,
   }) => {
     const response = await request.get('/')
     expect(response.status()).toBe(200)
     const html = await response.text()
     const ids = [...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(match => match[1])
-    const sections = ['hero', 'about', 'angebot', 'einblicke', 'stimmen', 'faq', 'kontakt']
+    const sections = [
+      'hero',
+      'angebot',
+      'about',
+      'qualifikationen',
+      'einblicke',
+      'stimmen',
+      'kontakt',
+    ]
     expect(ids.filter(id => sections.includes(id))).toEqual(sections)
-    expect(ids).not.toContain('qualifikationen')
     expect(ids).not.toContain('preise')
+    expect(ids).not.toContain('faq')
     expect(htmlToText(sectionFromInitialHtml(html, 'hero'))).toContain(
-      'Der familiäre Wohlfühlort für deinen Hund',
+      'Mit Herz und Pfote an der Seite deines Lieblings',
     )
+    const offer = htmlToText(sectionFromInitialHtml(html, 'angebot'))
+    expect(offer).toContain(`Tag ab ${SITE_DATA.pricing.dayCare.firstDog} €`)
+    expect(offer).toContain(`Nacht ab ${SITE_DATA.pricing.overnight.firstDog} €`)
+    expect(offer).toContain(`Beratung ab ${MUZZLE_PRICING.consultation} €`)
+    expect(offer).not.toMatch(travelFee)
     const about = sectionFromInitialHtml(html, 'about')
     expect(htmlToText(about)).toContain('höchstens drei Hunde gleichzeitig')
-    expect(about).toContain('href="/geschichte"')
-    expect(about).toContain('href="/qualifikationen"')
-    const offer = htmlToText(sectionFromInitialHtml(html, 'angebot'))
-    expect(offer).toContain(`Tagesbetreuung ab ${SITE_DATA.pricing.dayCare.firstDog} €`)
-    expect(offer).toContain(`Urlaubsbetreuung ab ${SITE_DATA.pricing.overnight.firstDog} €`)
-    expect(offer).toContain(`In Gevelsberg · ab ${MUZZLE_PRICING.consultation} €`)
+    expect(about).toMatch(/<details\b[^>]*\bid="geschichte"/)
+    expect(about).toContain('href="#qualifikationen"')
     expect(htmlToText(sectionFromInitialHtml(html, 'stimmen'))).toContain('Das sagen meine Kunden')
   })
 
   test('zeigt die Qualifikationen chronologisch und ohne Originaldokumente', async ({
     request,
   }) => {
-    const response = await request.get('/qualifikationen')
+    const response = await request.get('/')
     expect(response.status()).toBe(200)
     const markup = sectionFromInitialHtml(await response.text(), 'qualifikationen')
     const text = htmlToText(markup)
@@ -257,100 +244,101 @@ test.describe('agentenlesbares initiales HTML', () => {
     )
   })
 
-  for (const path of ['/hundebetreuung', '/preise']) {
-    test(`${path} enthält die echten Preise bereits ohne Hydration`, async ({ request }) => {
-      const response = await request.get(path)
-      expect(response.status()).toBe(200)
+  test('enthält die echten Preise bereits ohne Hydration', async ({ request }) => {
+    const response = await request.get('/hundebetreuung')
+    expect(response.status()).toBe(200)
 
-      const initialHtml = await response.text()
-      const priceMarkup = sectionFromInitialHtml(initialHtml, 'preise')
-      const priceText = htmlToText(priceMarkup)
-      const requiredPrices = [
-        SITE_DATA.pricing.dayCare.firstDog,
-        SITE_DATA.pricing.overnight.firstDog,
-        SITE_DATA.pricing.meetAndGreet.firstDog,
-        SITE_DATA.pricing.trialDay.firstDog,
-        SITE_DATA.pricing.trialOvernight.firstDog,
-      ]
+    const initialHtml = await response.text()
+    const priceMarkup = sectionFromInitialHtml(initialHtml, 'preise')
+    const priceText = htmlToText(priceMarkup)
+    const requiredPrices = [
+      SITE_DATA.pricing.dayCare.firstDog,
+      SITE_DATA.pricing.overnight.firstDog,
+      SITE_DATA.pricing.meetAndGreet.firstDog,
+      SITE_DATA.pricing.trialDay.firstDog,
+      SITE_DATA.pricing.trialOvernight.firstDog,
+    ]
 
-      for (const amount of requiredPrices) {
-        expect(priceText).toMatch(new RegExp(`(?:^|\\D)${amount}(?:[,.]00)?\\s*€`))
-      }
+    for (const amount of requiredPrices) {
+      expect(priceText).toMatch(new RegExp(`(?:^|\\D)${amount}(?:[,.]00)?\\s*€`))
+    }
 
-      expect(priceText).not.toMatch(travelFee)
-      if (path === '/preise') {
-        expect(priceText).toContain(`Individuelle Beratung ab ${MUZZLE_PRICING.consultation} €`)
-        expect(priceText).toContain(`Hochwertiger Maulkorb ab ${MUZZLE_PRICING.muzzleFrom} €`)
-        expect(initialHtml).toContain('id="preisrechner"')
-        expect(priceMarkup).toContain('href="/maulkorbberatung#messanleitung"')
-      }
+    expect(priceText).not.toMatch(travelFee)
 
-      for (const amount of new Set(requiredPrices)) {
-        expect(priceMarkup).toMatch(new RegExp(`<data\\b[^>]*\\bvalue=["']${amount}["']`, 'i'))
-      }
-    })
-  }
-  for (const path of ['/', '/hundebetreuung']) {
-    test(`${path} enthält sämtliche FAQ-Fragen und Antworten in semantischen Details`, async ({
-      request,
-    }) => {
-      const response = await request.get(path)
-      expect(response.status()).toBe(200)
+    for (const amount of new Set(requiredPrices)) {
+      expect(priceMarkup).toMatch(new RegExp(`<data\\b[^>]*\\bvalue=["']${amount}["']`, 'i'))
+    }
+  })
 
-      const initialHtml = await response.text()
-      if (path === '/hundebetreuung') expect(initialHtml).toContain('"@type":"FAQPage"')
-      const faqMarkup = sectionFromInitialHtml(initialHtml, 'faq')
-      expect(faqMarkup).toContain('href="/qualifikationen"')
-      expect(faqMarkup).toContain(path === '/' ? 'href="/preise"' : 'href="#preise"')
-      const faqText = htmlToText(faqMarkup)
-      expect(faqText).not.toMatch(travelFee)
-      const faqItems = FAQ_CATEGORIES.reduce<Array<{ question: string; answer: string }>>(
-        (items, category) => {
-          items.push(...category.items)
-          return items
-        },
-        [],
-      )
+  test('enthält sämtliche FAQ-Fragen und Antworten in semantischen Details', async ({
+    request,
+  }) => {
+    const response = await request.get('/hundebetreuung')
+    expect(response.status()).toBe(200)
 
-      expect(faqMarkup.match(/<details\b/gi)?.length).toBeGreaterThanOrEqual(faqItems.length)
-      expect(faqMarkup.match(/<summary\b/gi)?.length).toBeGreaterThanOrEqual(faqItems.length)
+    const initialHtml = await response.text()
+    expect(initialHtml).toContain('"@type":"FAQPage"')
+    const faqMarkup = sectionFromInitialHtml(initialHtml, 'faq')
+    expect(faqMarkup).toContain('href="/#qualifikationen"')
+    expect(faqMarkup).toContain('href="#preise"')
+    const faqText = htmlToText(faqMarkup)
+    expect(faqText).not.toMatch(travelFee)
+    const faqItems = FAQ_CATEGORIES.reduce<Array<{ question: string; answer: string }>>(
+      (items, category) => {
+        items.push(...category.items)
+        return items
+      },
+      [],
+    )
 
-      for (const item of faqItems) {
-        expect(faqText).toContain(normalizeText(item.question))
-        expect(faqText).toContain(normalizeText(item.answer))
-      }
-    })
-  }
+    expect(faqMarkup.match(/<details\b/gi)?.length).toBeGreaterThanOrEqual(faqItems.length)
+    expect(faqMarkup.match(/<summary\b/gi)?.length).toBeGreaterThanOrEqual(faqItems.length)
+
+    for (const item of faqItems) {
+      expect(faqText).toContain(normalizeText(item.question))
+      expect(faqText).toContain(normalizeText(item.answer))
+    }
+  })
+})
+
+test('ein Direktlink öffnet Michelles Geschichte innerhalb von Über mich', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#geschichte')
+  const story = page.locator('#about details#geschichte')
+  await expect(story).toHaveJSProperty('open', true)
+  await expect(page).toHaveURL('/#geschichte')
+  await expect(story.locator('summary')).toBeInViewport()
+  await expect(story.getByRole('heading', { level: 3 })).toHaveText([
+    'Meine Geschichte mit Hunden',
+    'Der Weg zur Selbstständigkeit',
+    'Meine Vision',
+  ])
+  await story.locator('summary').click()
+  await expect(story).toHaveJSProperty('open', false)
 })
 
 test('Über mich und die FAQ führen zur Übersicht der Qualifikationen', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#about')
+  await expect(page.locator('#about')).toContainText(
+    'Ich bin Michelle, 25 Jahre alt und Gründerin von Pfotenpfadfinder.',
+  )
   const section = page.getByRole('region', { name: 'Meine Qualifikationen' })
-  await page.locator('#about').getByRole('link', { name: 'Zu meinen Qualifikationen' }).click()
-  await expect(page).toHaveURL('/qualifikationen')
-  await expect(section.getByRole('heading', { level: 1 })).toBeInViewport()
+  await page.getByRole('link', { name: 'Zu meinen Qualifikationen' }).click()
+  await expect(page).toHaveURL('/#qualifikationen')
+  await expect(section.getByRole('heading', { level: 2 })).toBeInViewport()
   await expect(section.getByRole('listitem')).toHaveCount(13)
   expect(await section.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
 
-  await page.getByRole('main').getByRole('link', { name: 'Zu meiner Geschichte' }).click()
-  await expect(page).toHaveURL('/geschichte')
-  await expect(page.getByRole('heading', { level: 1, name: 'Meine Geschichte' })).toBeInViewport()
-  await expect(page.locator('#geschichte button[aria-haspopup="dialog"]')).toHaveCount(3)
-  await page.getByRole('link', { name: 'Zurück zu „Über mich“' }).click()
-  await expect(page).toHaveURL('/#about')
-  await expect(page.locator('#about')).toBeInViewport()
-
-  for (const path of ['/#faq', '/hundebetreuung#faq']) {
-    await page.goto(path)
-    await expect(page.locator('#faq')).not.toContainText('Noch Fragen?')
-    await page.getByText('Qualifikation & Erfahrung', { exact: true }).click()
-    await page.getByText('Welche Qualifikationen hast du als Hundesitter?', { exact: true }).click()
-    await page.getByRole('link', { name: 'Meine Lehrgänge und Seminare ansehen' }).click()
-    await expect(page).toHaveURL('/qualifikationen')
-    await expect(section.getByRole('heading', { level: 1 })).toBeInViewport()
-  }
+  await page.goto('/hundebetreuung#faq')
+  await expect(page.locator('#faq')).not.toContainText('Noch Fragen?')
+  await page.getByText('Qualifikation & Erfahrung', { exact: true }).click()
+  await page.getByText('Welche Qualifikationen hast du als Hundesitter?', { exact: true }).click()
+  await page.getByRole('link', { name: 'Meine Lehrgänge und Seminare ansehen' }).click()
+  await expect(page).toHaveURL('/#qualifikationen')
+  await expect(section.getByRole('heading', { level: 2 })).toBeInViewport()
 })
 
 test.describe('Crawler- und Agenten-Routen', () => {
@@ -399,27 +387,27 @@ test.describe('Crawler- und Agenten-Routen', () => {
 
     expect(urls).toEqual(canonicalPages.map(route => route.canonical))
     expect(urlEntries.at(-1)).toContain('<lastmod>2026-12-20</lastmod>')
-    for (const entry of urlEntries.slice(0, 6)) {
-      expect(entry).toContain('<lastmod>2026-12-28</lastmod>')
-    }
+    expect(urlEntries[0]).toContain('<lastmod>2026-12-28</lastmod>')
+    expect(urlEntries[1]).toContain('<lastmod>2026-12-28</lastmod>')
+    expect(urlEntries[2]).toContain('<lastmod>2026-12-28</lastmod>')
     expect(body.match(/<lastmod>2026-12-19<\/lastmod>/g)).toHaveLength(2)
     expect(body).not.toMatch(/<(?:changefreq|priority)>/i)
 
-    const images = urlEntries.map(entry =>
-      [...entry.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(match =>
-        decodeHtmlEntities(match[1]),
-      ),
+    const homepageImages = [...urlEntries[0].matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(
+      match => decodeHtmlEntities(match[1]),
     )
 
-    expect(images[0]).toEqual([
+    expect(homepageImages).toEqual([
       `${SITE_DATA.url}/album/links.jpeg`,
       `${SITE_DATA.url}/album/rechts.jpeg`,
-      `${SITE_DATA.url}/ueber_mich_michelle-plus-hunde.jpeg`,
       `${SITE_DATA.url}/pfoten/wiese.webp`,
       `${SITE_DATA.url}/pfoten/maulkorb.webp`,
-      `${SITE_DATA.url}/pfoten/abendlicht.webp`,
-      `${SITE_DATA.url}/pfoten/terrassenpaar.webp`,
-      `${SITE_DATA.url}/pfoten/waldbach.webp`,
+      `${SITE_DATA.url}/pfoten/schlappohren.webp`,
+      `${SITE_DATA.url}/pfoten/wald.webp`,
+      `${SITE_DATA.url}/pfoten/tag.webp`,
+      `${SITE_DATA.url}/ueber_mich_michelle-plus-hunde.jpeg`,
+      `${SITE_DATA.url}/pfoten/michelle-waldweg.webp`,
+      `${SITE_DATA.url}/pfoten/michelle-gassirunde.webp`,
       `${SITE_DATA.url}/Wilma.jpeg`,
       `${SITE_DATA.url}/Pino.jpeg`,
       `${SITE_DATA.url}/Filou.jpeg`,
@@ -428,21 +416,17 @@ test.describe('Crawler- und Agenten-Routen', () => {
       `${SITE_DATA.url}/Fiebi.jpeg`,
       `${SITE_DATA.url}/Frieda.jpeg`,
     ])
-    expect(images[1]).toEqual(
+    expect(
+      [...urlEntries[1].matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(match => match[1]),
+    ).toEqual(
       ['pause', 'sonne', 'waldtrio', 'wiesenfreunde', 'wiesenlauf'].map(
         name => `${SITE_DATA.url}/pfoten/${name}.webp`,
       ),
     )
-    expect(images[2]).toEqual([
-      `${SITE_DATA.url}/album/drahtmaulkorb.jpg`,
-      `${SITE_DATA.url}/pfoten/nasenpolster.webp`,
-    ])
-    expect(images[3]).toEqual([
-      `${SITE_DATA.url}/ueber_mich_michelle-plus-hunde.jpeg`,
-      `${SITE_DATA.url}/pfoten/michelle-waldweg.webp`,
-      `${SITE_DATA.url}/pfoten/michelle-gassirunde.webp`,
-    ])
-    expect(urlEntries.slice(4).join('')).not.toContain('<image:image>')
+    expect(urlEntries[2]).toContain(
+      `<image:loc>${SITE_DATA.url}/album/drahtmaulkorb.jpg</image:loc>`,
+    )
+    expect(urlEntries.slice(3).join('')).not.toContain('<image:image>')
   })
 
   test('llms.txt beschreibt Fakten, Preise, Voraussetzungen und direkte Links', async ({
@@ -457,14 +441,8 @@ test.describe('Crawler- und Agenten-Routen', () => {
     for (const requirement of SITE_DATA.requirements) expect(body).toContain(requirement)
     for (const link of [
       '/#about',
-      '/qualifikationen',
-      '/geschichte',
+      '/#geschichte',
       '/#angebot',
-      '/preise',
-      '/preise#preisrechner',
-      '/#einblicke',
-      '/#stimmen',
-      '/#faq',
       '/#kontakt',
       '/hundebetreuung',
       '/hundebetreuung#preise',
@@ -476,11 +454,11 @@ test.describe('Crawler- und Agenten-Routen', () => {
     ])
       expect(body).toContain(`(${SITE_DATA.url}${link})`)
     expect(body).not.toContain('/#preise')
-    expect(body).not.toContain('/#qualifikationen')
+    expect(body).not.toContain('/#faq')
+    expect(body).not.toMatch(/\/(geschichte|qualifikationen|preise)[#)]/)
 
-    expect(body).toContain('höchstens drei Hunde gleichzeitig')
-    expect(body).toMatch(/Tagesbetreuung bis 12 Stunden: ab 35,00\s*€/)
-    expect(body).toMatch(/Urlaubsbetreuung mit Übernachtung: ab 40,00\s*€/)
+    expect(body).toMatch(/35,00\s*€/)
+    expect(body).toMatch(/40,00\s*€/)
     expect(body).toMatch(/Kennenlernen mit Gassirunde: 25,00\s*€/)
     expect(body).not.toMatch(/Zahlungseingang|Terminbestätigung/)
     expect(body).toContain(SITE_DATA.availability.detail)

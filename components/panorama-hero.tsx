@@ -33,14 +33,38 @@ export function HeroCopy({ composition }: { composition: Composition }) {
       <h1
         id="hero-heading"
         className={cn(
-          'mt-5 font-gluten font-bold tracking-[-.025em] lg:mt-7',
+          'mt-5 font-gluten font-extrabold tracking-[-.041em] lg:mt-7',
           !full && 'text-[min(8.68vw,3.5rem)] md:text-[min(4.24vw,3.76rem)]',
           'leading-[1.05]',
         )}
       >
-        Der familiäre <br />
-        <span className={full ? 'panorama-heart' : 'text-fern'}>Wohlfühlort</span> <br />
-        für deinen Hund
+        Mit{' '}
+        <span className={cn('relative inline-block', full ? 'panorama-heart' : 'text-berry')}>
+          Herz
+          {full ? (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 174 19"
+              preserveAspectRatio="none"
+              className="absolute -bottom-[.04em] left-0 h-[.24em] w-full fill-none stroke-current"
+              strokeLinecap="round"
+            >
+              <path d="M4 13Q75 -1 170 8M38 16Q83 10 126 12" strokeWidth="5" />
+            </svg>
+          ) : (
+            <svg
+              viewBox="0 0 170 18"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              className="absolute -bottom-[.015em] left-0 h-[.21em] w-full fill-blush"
+            >
+              <path d="M1 12Q58-3 167 9Q173 14 164 14Q67 7 5 17Z" />
+            </svg>
+          )}
+        </span>{' '}
+        und <br />
+        <span className={cn(!full && 'text-fern')}>Pfote</span> an der Seite <br />
+        deines Lieblings
       </h1>
       <p
         className={cn(
@@ -59,7 +83,7 @@ export function HeroCopy({ composition }: { composition: Composition }) {
       >
         <Button asChild variant="sunshine" size="lg">
           <a href="#angebot">
-            Mein Angebot <ArrowDown aria-hidden="true" />
+            Zum Angebot <ArrowDown aria-hidden="true" />
           </a>
         </Button>
         <Button asChild variant="outline" size="lg">

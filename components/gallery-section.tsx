@@ -7,40 +7,31 @@ import Image from 'next/image'
 import { ArrowLeft, ArrowRight, Images, LoaderCircle } from 'lucide-react'
 import { usePhotoSwipe, usePhotoViewer } from '@/components/photo-viewer'
 import { cn } from '@/lib/utils'
+import { Daisy, HeartSketch } from '@/components/trail-art'
 import { moments, type AlbumPhoto } from '@/lib/album-photos'
 import { canPrefetchPhotos } from '@/lib/photo-loading'
 
-// Each column fills 20 tracks on phones or 12 on larger screens.
-const mosaic = [
-  'row-span-6',
-  'row-span-4 sm:row-span-3',
-  'row-span-6 sm:row-span-5',
-  'row-span-5',
-  'row-span-4 sm:row-span-3',
-  'row-span-5 sm:row-span-6',
-  'row-span-6 sm:row-span-4',
-  'row-span-4',
-]
-const compactMosaic = [
-  'row-span-5',
-  'row-span-4 sm:row-span-3',
-  'row-span-4',
-  'row-span-5',
-  'row-span-4 sm:row-span-3',
-  'row-span-5 sm:row-span-3',
-  'row-span-4 sm:row-span-5',
-  'row-span-5 sm:row-span-4',
-  'row-span-4',
-]
-
-// Distribute the extra photos over the final pages instead of leaving a nearly empty one.
+// A sheet holds 12 prints, or 9 with a second full-size print. Avoid a half-empty last sheet.
 const pages: { start: number; photos: AlbumPhoto[] }[] = []
-const pageCount = Math.max(1, Math.floor(moments.length / mosaic.length))
 for (let start = 0; start < moments.length;) {
-  const size = Math.floor((moments.length - start) / (pageCount - pages.length))
+  const size = moments.length - start === 18 ? 9 : 12
   pages.push({ start, photos: moments.slice(start, start + size) })
   start += size
 }
+const angles = [
+  '-rotate-2',
+  'rotate-1',
+  '-rotate-1',
+  'rotate-3',
+  'rotate-1',
+  '-rotate-2',
+  'rotate-2',
+  '-rotate-3',
+  'rotate-1',
+  '-rotate-1',
+  'rotate-2',
+  '-rotate-2',
+]
 
 interface GalleryProps {
   cover?: ReactNode
@@ -57,7 +48,6 @@ interface SheetProps {
 // Next calls onLoad after decoding. Reveal the actual responsive images together
 // so the counter, open buttons and photos all change in the same frame.
 function AlbumSheet({ photos, active, requested, onReady, onOpen }: SheetProps) {
-  const layout = photos.length === compactMosaic.length ? compactMosaic : mosaic
   const settled = useRef(new Set<string>())
   const [failed, setFailed] = useState(() => new Set<string>())
   function finish(src: string) {
@@ -73,12 +63,15 @@ function AlbumSheet({ photos, active, requested, onReady, onOpen }: SheetProps) 
       aria-hidden={!active}
       inert={!active}
       className={cn(
-        'grid aspect-[41/100] w-full grid-cols-2 grid-rows-20 gap-[clamp(.75rem,3vw,1.1rem)] sm:aspect-[101/100] sm:grid-cols-3 sm:grid-rows-12 sm:gap-[clamp(1rem,1.9vw,1.6rem)]',
+        'grid grid-flow-dense auto-rows-fr grid-cols-3 gap-3 md:grid-cols-5 md:gap-4 lg:gap-5',
         active ? 'relative' : 'pointer-events-none absolute inset-0 opacity-0',
       )}
     >
       {photos.map(({ image, alt, position }, i) => {
         const { src } = image
+        // A second 2×2 print fills the three spare cells on a nine-photo sheet.
+        const secondFeature = photos.length === 9 && i === 6
+        const featured = i === 2 || secondFeature
         return (
           <button
             key={src}
@@ -87,33 +80,55 @@ function AlbumSheet({ photos, active, requested, onReady, onOpen }: SheetProps) 
             aria-label={'Foto öffnen – ' + alt}
             aria-haspopup="dialog"
             className={cn(
-              'relative size-full min-h-0 min-w-0 cursor-zoom-in overflow-hidden rounded-md bg-grass focus-visible:outline-foreground sm:rounded-lg',
-              layout[i],
+              active && 'print',
+              'relative w-full p-[clamp(.24rem,.55vw,.5rem)] hover:z-10 focus-visible:z-10 focus-visible:outline-foreground motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:active:scale-[.98] motion-safe:pointer-fine:hover:scale-[1.04] motion-safe:pointer-fine:hover:rotate-0',
+              angles[i],
+              featured ? 'col-span-2 row-span-2' : 'aspect-square',
+              i === 2 && 'col-start-1 row-start-2 md:col-start-3 md:row-start-1',
+              secondFeature && 'col-start-2 row-start-4 md:col-start-1 md:row-start-2',
             )}
           >
-            {failed.has(src) ? (
-              <span className="grid size-full place-items-center bg-grass text-fern">
-                <Images aria-hidden="true" />
-              </span>
-            ) : (
-              <Image
-                data-photo={src}
-                fetchPriority={active || requested ? 'auto' : 'low'}
-                onLoad={() => finish(src)}
-                onError={() => {
-                  setFailed(previous => new Set(previous).add(src))
-                  finish(src)
-                }}
-                src={image}
-                placeholder="blur"
-                alt={alt}
-                fill
-                className={cn(
-                  'object-cover motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:pointer-fine:hover:scale-[1.03]',
-                  position,
-                )}
-                sizes="auto, (min-width:1120px) 317px, (min-width:640px) 29vw, 43vw"
+            <span className="relative block size-full bg-paper">
+              {failed.has(src) ? (
+                <span className="grid size-full place-items-center bg-grass text-fern">
+                  <Images aria-hidden="true" />
+                </span>
+              ) : (
+                <Image
+                  data-photo={src}
+                  fetchPriority={active || requested ? 'auto' : 'low'}
+                  onLoad={() => finish(src)}
+                  onError={() => {
+                    setFailed(previous => new Set(previous).add(src))
+                    finish(src)
+                  }}
+                  src={image}
+                  placeholder="blur"
+                  alt={alt}
+                  fill
+                  className={cn('object-cover', position)}
+                  sizes={
+                    featured
+                      ? 'auto, (min-width:1300px) 460px, (min-width:768px) 36vw, 60vw'
+                      : 'auto, (min-width:1300px) 216px, (min-width:768px) 18vw, 30vw'
+                  }
+                />
+              )}
+            </span>
+            {featured && (
+              <span
+                className="tape tape-check pointer-events-none -top-[4%] left-[34%] h-[8%] w-[32%] rotate-3"
+                aria-hidden="true"
               />
+            )}
+            {i === 7 && (
+              <span
+                className="tape pointer-events-none -top-[6%] -left-[8%] w-[44%] -rotate-[28deg]"
+                aria-hidden="true"
+              />
+            )}
+            {i === photos.length - 1 && (
+              <Daisy className="pointer-events-none absolute -right-[8%] -bottom-[8%] w-[29%] rotate-12" />
             )}
           </button>
         )
@@ -124,7 +139,6 @@ function AlbumSheet({ photos, active, requested, onReady, onOpen }: SheetProps) 
 
 export function GallerySection({ cover }: GalleryProps) {
   const { open, viewer, sheets } = usePhotoViewer(moments)
-  const [approaching, setApproaching] = useState(false)
   const pagination = useRef<HTMLDivElement>(null)
   const [near, setNear] = useState(false)
   const [{ page, target, ready }, setAlbum] = useState({
@@ -132,25 +146,6 @@ export function GallerySection({ cover }: GalleryProps) {
     target: 0,
     ready: new Set<number>(),
   })
-
-  // Native lazy loading may fetch every tile several screens before the album.
-  useEffect(() => {
-    const grid = sheets.current
-    if (!grid || !('IntersectionObserver' in window)) {
-      setApproaching(true)
-      return undefined
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        setApproaching(true)
-        observer.disconnect()
-      },
-      { rootMargin: '850px 0px' },
-    )
-    observer.observe(grid)
-    return () => observer.disconnect()
-  }, [sheets])
 
   useEffect(() => {
     const controls = pagination.current
@@ -192,11 +187,18 @@ export function GallerySection({ cover }: GalleryProps) {
           )}
         >
           <div>
+            <p className="eyebrow mb-4 justify-center">
+              <Images aria-hidden="true" className="size-5" /> Einblicke
+            </p>
             <h2
               className={cn('section-title text-balance', cover && 'md:text-[min(4.25vw,3.65rem)]')}
               id="gallery-title"
             >
-              Aus meinem <span className="text-fern">Fotoalbum</span>
+              Aus meinem{' '}
+              <span className="relative inline-block text-fern max-sm:mr-[.75em]">
+                Fotoalbum
+                <HeartSketch className="absolute -top-3 -right-[.73em] w-[.7em] rotate-12 text-berry" />
+              </span>
             </h2>
             <p className="copy mx-auto mt-4 max-w-[38rem] text-pretty">
               Solche kleinen Momente schicke ich dir gerne zwischendurch per WhatsApp. So siehst du,
@@ -209,10 +211,7 @@ export function GallerySection({ cover }: GalleryProps) {
         <div
           ref={sheets}
           {...pageSwipe}
-          className={cn(
-            'relative mx-auto mt-8 max-w-[62rem] touch-pan-y touch-pinch-zoom sm:mt-12',
-            !approaching && '[@media(scripting:enabled)]:[&_img]:hidden',
-          )}
+          className="relative mx-auto mt-10 max-w-6xl touch-pan-y touch-pinch-zoom md:mt-14"
         >
           {pages.map(({ photos, start }, number) => {
             const active = page === number

@@ -67,8 +67,16 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
     <section
       id="kontakt"
       aria-labelledby="contact-title"
-      className="bg-meadow py-14 text-paper lg:py-20"
+      className="relative bg-meadow py-12 text-paper lg:py-16"
     >
+      <svg
+        viewBox="0 0 1440 52"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-[calc(100%-1px)] h-7 w-full fill-meadow md:h-11"
+      >
+        <path d="M0 27Q162 61 385 24C691 -18 905 68 1163 22Q1302 3 1440 23V56H0Z" />
+      </svg>
       <div className="container">
         <div className="mx-auto grid max-w-6xl gap-y-8 lg:grid-cols-[1fr_1.04fr] lg:gap-x-[7%]">
           <div className="contents lg:sticky lg:top-28 lg:flex lg:flex-col lg:gap-6 lg:self-start">

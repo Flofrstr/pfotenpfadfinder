@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { AboutSection } from '@/components/about-section'
 import { ContactSection } from '@/components/contact-section'
-import { FAQSection } from '@/components/faq-section'
+import { QualificationsSection } from '@/components/qualifications-section'
 import { GallerySection } from '@/components/gallery-section'
 import { OfferSection } from '@/components/offer-section'
 import { ScrollProgress } from '@/components/scroll-progress'
@@ -33,11 +33,11 @@ export function HomeContent({ hero, albumCover }: HomeContentProps) {
       />
       <ScrollProgress />
       {hero}
-      <AboutSection />
       <OfferSection />
+      <AboutSection />
+      <QualificationsSection />
       <GallerySection cover={albumCover} />
       <TestimonialsSection />
-      <FAQSection onHomepage />
       <ContactSection />
     </main>
   )

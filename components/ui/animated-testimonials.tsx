@@ -19,19 +19,20 @@ export function AnimatedTestimonials({ testimonials }: { testimonials: Testimoni
   return (
     <div className="mx-auto max-w-5xl">
       <div className="grid items-start gap-8 md:grid-cols-[.8fr_1.2fr] md:gap-16">
-        <div className="relative mx-auto w-[84%] max-w-[23rem] self-center md:w-full">
-          <div className="relative aspect-square overflow-hidden rounded-xl">
+        <div className="print relative mx-auto w-[70%] max-w-[19rem] -rotate-[4deg] self-center p-3 pb-2 md:w-full">
+          <div className="relative aspect-square">
             <Image
               key={src.src}
               src={src}
               placeholder="blur"
               alt={alt}
               fill
-              sizes="auto, (min-width: 800px) 368px, 76vw"
+              sizes="auto, 300px"
               className="object-cover"
             />
           </div>
-          <p className="pt-3 text-center text-lg font-bold">{name}</p>
+          <span className="tape tape-check" aria-hidden="true" />
+          <p className="pt-2 text-center font-note text-3xl font-bold">{name}</p>
         </div>
         <div className="md:pt-5">
           <div
@@ -65,7 +66,9 @@ export function AnimatedTestimonials({ testimonials }: { testimonials: Testimoni
           </div>
           <figure aria-live="polite" aria-atomic="true">
             <blockquote className="leading-relaxed text-pretty lg:text-lg">„{quote}“</blockquote>
-            <figcaption className="mt-5 text-lg font-bold text-fern">{designation}</figcaption>
+            <figcaption className="mt-5 -rotate-2 font-note text-3xl font-bold text-fern">
+              {designation}
+            </figcaption>
           </figure>
         </div>
       </div>

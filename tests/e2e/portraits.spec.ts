@@ -1,14 +1,7 @@
 import { expect, test } from './fixtures'
 
 test('Echte Fotos ersetzen die dekorativen Hunde auf den öffentlichen Seiten', async ({ page }) => {
-  for (const path of [
-    '/',
-    '/hundebetreuung',
-    '/maulkorbberatung',
-    '/preise',
-    '/qualifikationen',
-    '/geschichte',
-  ]) {
+  for (const path of ['/', '/hundebetreuung', '/maulkorbberatung']) {
     await page.goto(path)
     await expect(
       page.locator(
@@ -37,22 +30,22 @@ test('Echte Bilder zeigen Betreuungsalltag und Maulkorb im Einsatz', async ({ pa
 test('Profilfotos lassen sich per Tastatur und Wischgeste vergleichen', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 })
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
-  await page.goto('/geschichte')
-  const trigger = page.getByRole('button', { name: /Foto vergrößern.*drei Hunden/ })
+  await page.goto('/#geschichte')
+  const trigger = page.getByRole('button', { name: /Foto vergrößern.*braunen Hund/ })
   await expect(page.getByRole('switch', { name: 'Dunkelmodus' })).toBeChecked()
   await trigger.press('Enter')
   const dialog = page.getByRole('dialog', { name: 'Fotoalbum' })
   const photo = dialog.getByRole('img')
-  await expect(photo).toHaveAttribute('alt', /drei Hunden/)
-  await page.keyboard.press('ArrowRight')
   await expect(photo).toHaveAttribute('alt', /braunen Hund/)
+  await page.keyboard.press('ArrowRight')
+  await expect(photo).toHaveAttribute('alt', /zwei Hunden/)
   await photo.dispatchEvent('touchstart', {
     touches: [{ identifier: 0, clientX: 32, clientY: 100 }],
   })
   await photo.dispatchEvent('touchend', {
     changedTouches: [{ identifier: 0, clientX: 180, clientY: 99 }],
   })
-  await expect(photo).toHaveAttribute('alt', /drei Hunden/)
+  await expect(photo).toHaveAttribute('alt', /braunen Hund/)
   await dialog.getByLabel('Fotoalbum schließen').click()
   await expect(trigger).toBeFocused()
   await trigger.press('Space')

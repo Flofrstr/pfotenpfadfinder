@@ -4,6 +4,7 @@ import { MuzzleFitGuide } from '@/components/muzzle-fit-guide'
 import { MuzzlePrices } from '@/components/muzzle-prices'
 import { ContactSection } from '@/components/contact-section'
 import { ArrowDown, ArrowLeft, ChevronDown } from 'lucide-react'
+import { MeadowEdge } from '@/components/meadow-edge'
 import { MuzzleVideo } from '@/components/muzzle-video'
 import { ServiceIntro } from '@/components/service-intro'
 import { ScrollProgress } from '@/components/scroll-progress'
@@ -90,13 +91,14 @@ export default function Maulkorbberatung() {
           </a>
         </div>
       </ServiceIntro>
+      <MeadowEdge />
       <MuzzlePrices />
       <MuzzleFitGuide />
       <section className="bg-background py-14 md:py-20" id="faq" aria-labelledby="questions-title">
         <div className="container">
           <div className="mx-auto max-w-4xl border-t border-border pt-12">
             <h2 id="questions-title" className="section-title mb-9 text-center">
-              Häufige <span className="text-fern">Fragen</span>
+              Häufige <span className="pen-mark text-fern">Fragen</span>
             </h2>
             {questions.map(([question, answer]) => (
               <details

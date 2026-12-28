@@ -1,20 +1,12 @@
-interface NavigationItem {
-  id: string
-  label: string
-  href?: string
-}
-
-const offer = { id: 'angebot', label: 'Mein Angebot' }
+const offer = { id: 'angebot', label: 'Angebot' }
 const prices = { id: 'preise', label: 'Preise' }
 const faq = { id: 'faq', label: 'FAQ' }
 
-const home: NavigationItem[] = [
-  { id: 'about', label: 'Über mich' },
+const home = [
   offer,
+  { id: 'about', label: 'Über mich' },
   { id: 'einblicke', label: 'Einblicke' },
-  { id: 'maulkorbberatung', label: 'Maulkorbberatung', href: '/maulkorbberatung' },
-  { ...prices, href: '/preise' },
-  faq,
+  { id: 'stimmen', label: 'Kundenstimmen' },
 ]
 const care = [offer, { id: 'warum-ich', label: 'Betreuung' }, prices, faq]
 const muzzle = [
@@ -25,7 +17,7 @@ const muzzle = [
   faq,
 ]
 
-export function navigationFor(path: string): NavigationItem[] {
+export function navigationFor(path: string) {
   if (path === '/hundebetreuung') return care
   if (path === '/maulkorbberatung') return muzzle
   return home

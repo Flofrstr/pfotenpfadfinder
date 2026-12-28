@@ -152,7 +152,7 @@ function ScoutHead() {
   )
 }
 
-function ScoutLogoDrawing() {
+export function ScoutLogoDrawing() {
   return (
     <g>
       <ScoutHead />

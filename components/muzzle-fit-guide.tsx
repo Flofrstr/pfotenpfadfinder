@@ -33,8 +33,11 @@ export function MuzzleFitGuide() {
       >
         <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-x-[7%]">
           <div>
-            <h2 className="section-title" id="measure-heading">
-              Messanleitung
+            <h2
+              className="section-title max-md:text-[min(9.2vw,2.4rem)] md:text-[min(4.4vw,4.2rem)]"
+              id="measure-heading"
+            >
+              <span className="pen-mark">Messanleitung</span>
             </h2>
             <p className="copy mt-4">
               Mit diesen vier Maßen kann ich passende Modelle für die Anprobe aussuchen. Du brauchst
@@ -61,15 +64,18 @@ export function MuzzleFitGuide() {
               </a>
             </div>
           </div>
-          <div className="relative mx-auto aspect-[1.14] w-full max-w-[29rem] overflow-hidden rounded-xl md:aspect-[4/5]">
-            <Image
-              src={nasenpolster}
-              alt="Ein brauner Hund trägt einen Drahtmaulkorb mit orangefarbenem Nasenpolster."
-              placeholder="blur"
-              sizes="auto, (min-width: 1100px) 464px, (min-width: 768px) 40vw, 88vw"
-              fill
-              className="object-cover object-[50%_64%]"
-            />
+          <div className="print relative mx-auto aspect-[1.14] w-[94%] max-w-[27rem] rotate-2 p-2.5 md:aspect-[4/5]">
+            <div className="relative size-full">
+              <Image
+                src={nasenpolster}
+                alt="Ein brauner Hund trägt einen Drahtmaulkorb mit orangefarbenem Nasenpolster."
+                placeholder="blur"
+                sizes="auto, (min-width: 1100px) 464px, (min-width: 768px) 40vw, 88vw"
+                fill
+                className="object-cover object-[50%_64%]"
+              />
+            </div>
+            <span className="tape tape-check" aria-hidden="true" />
           </div>
         </div>
       </section>
@@ -85,10 +91,10 @@ export function MuzzleFitGuide() {
           <ol className="mt-8 grid gap-6 md:grid-cols-3 md:gap-9">
             {fitPoints.map(({ label, description }, i) => (
               <li key={label} className="border-t border-border pt-5">
-                <h3 className="flex items-center gap-3 text-lg leading-tight font-bold">
+                <h3 className="flex items-center gap-3 font-gluten text-[1.4rem] leading-tight font-bold sm:text-2xl">
                   <span
                     aria-hidden="true"
-                    className="grid size-8 shrink-0 place-items-center rounded-full bg-grass text-base text-fern"
+                    className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-honey pt-1 font-gluten text-xl leading-none font-extrabold text-ink"
                   >
                     {i + 1}
                   </span>

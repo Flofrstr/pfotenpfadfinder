@@ -48,13 +48,23 @@ export function AvailabilityDialog() {
       >
         <X aria-hidden="true" className="size-5" />
       </Button>
-      <Image
-        src={aussie}
-        alt="Hund mit blauen Augen vor rosa Blüten"
-        sizes="104px"
-        placeholder="blur"
-        className="mx-auto mt-6 size-24 rounded-full object-cover sm:size-26 short-landscape:hidden"
-      />
+      <div className="relative bg-grass pt-5 short-landscape:hidden">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 448 36"
+          preserveAspectRatio="none"
+          className="absolute inset-x-0 bottom-0 h-9 w-full fill-card"
+        >
+          <path d="M0 9Q75 29 207 12T448 11V36H0Z" />
+        </svg>
+        <Image
+          src={aussie}
+          alt="Hund mit blauen Augen vor rosa Blüten"
+          sizes="104px"
+          placeholder="blur"
+          className="relative mx-auto size-24 -rotate-3 rounded-full border-4 border-paper object-cover shadow-sm sm:size-26"
+        />
+      </div>
       <div className="px-5 pt-4 pb-6 sm:px-9 sm:pb-8 short-landscape:py-4">
         <p id="availability-service" className="eyebrow justify-center">
           Hundebetreuung

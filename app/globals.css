@@ -188,7 +188,7 @@
     @apply inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-blush decoration-2 underline-offset-6 transition-colors hover:text-accent;
   }
   .section-title {
-    @apply text-[clamp(2rem,3.8vw,3.5rem)] leading-[1.12] font-[680] tracking-[-.02em] text-balance;
+    @apply text-[clamp(2.4rem,4.6vw,4.4rem)] leading-[.99] font-extrabold tracking-[-.031em] text-balance;
   }
   .eyebrow {
     @apply flex items-center gap-2.5 text-[.7rem] font-bold tracking-[.14em] text-accent uppercase sm:text-xs;
@@ -272,93 +272,127 @@ body:has(.preview-switch) {
   scroll-margin-top: var(--preview-height, 0px);
 }
 
-.panorama-hero {
-  grid-template-columns: minmax(0, 1fr);
-  background: var(--grass);
+.panorama-heart {
+  color: var(--berry);
 }
-.panorama-photo {
-  background: var(--grass);
-  mask-image: linear-gradient(to bottom, transparent, black 1.4%, black 97%, transparent);
+.panorama-hero {
+  z-index: 1;
+  grid-template-columns: minmax(0, 1fr);
 }
 .panorama-copy {
   align-items: center;
   text-align: center;
-  padding: 1.5rem 1rem 2rem;
+  padding: clamp(1.5rem, 5svh, 3.5rem) 1rem clamp(1rem, 3svh, 2rem);
 }
 .panorama-copy h1 {
   margin-top: 0.4em;
-  font-size: min(8vw, 3rem);
-  font-weight: 680;
-  line-height: 1.04;
-}
-.panorama-heart {
-  color: var(--fern);
+  font-size: min(8.65vw, 3rem);
+  line-height: 1.1;
 }
 .panorama-copy p:first-child {
-  font-size: clamp(0.78rem, 3.2vw, 1rem);
+  font-size: clamp(0.65rem, 3.2vw, 1.05rem);
 }
 .panorama-copy p.font-note {
-  margin-top: 0.8rem;
-  font: 500 clamp(0.9rem, 3.4vw, 1.2rem)/1.5 var(--font-sans);
+  margin-top: 0.6em;
+  font-size: min(6.6vw, 2rem);
+  color: var(--accent);
 }
 .panorama-links {
   justify-content: center;
-  margin-top: 1.45rem;
+  align-items: stretch;
+  margin-top: 1.55rem;
 }
 @media (width < 30rem) {
   .panorama-links {
     width: min(100%, 19rem);
     flex-direction: column;
-    align-items: stretch;
   }
 }
-@media (width >= 53.25rem) and (aspect-ratio >= 1) {
-  .panorama-photo,
-  .panorama-copy {
+/* Only the desktop navigation overlays the panorama. Keep the entire photo clear on mobile. */
+@media (width >= 64rem) and (aspect-ratio >= 1) {
+  body:has(.panorama-hero) .site-header {
+    margin-bottom: calc(-1 * var(--header-height));
+  }
+  body:has(.panorama-hero) .site-header[data-scrolled='false'] {
+    background-color: transparent;
+    color: var(--paper);
+    text-shadow: 0 1px 5px var(--letter-shadow);
+    & .header-contact {
+      text-shadow: none;
+    }
+    @media (hover: hover) {
+      & :is(nav a, button[aria-controls]):hover {
+        background: transparent;
+        color: var(--sunshine);
+      }
+    }
+  }
+  .panorama-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--header-height) * 1.45);
+    background: linear-gradient(
+      to bottom,
+      var(--photo-shade),
+      color-mix(in srgb, var(--photo-shade) 68%, transparent) 43%,
+      transparent
+    );
+  }
+  .panorama-hero {
+    color: var(--paper);
+  }
+  .panorama-photo {
     grid-area: 1/1;
+    /* Keep the print edge outside the photo so the bottom row stays visible. */
+    box-shadow:
+      0 0.5rem 0 var(--card),
+      0 0.875rem 1rem -0.75rem var(--depth-shadow);
   }
   .panorama-photo::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(
-      ellipse 63% 58% at 13% 48%,
-      var(--photo-shade) 8%,
-      var(--letter-shadow) 47%,
-      transparent 88%
-    );
-  }
-  .panorama-copy {
-    align-items: flex-start;
-    justify-self: start;
-    justify-content: center;
-    align-self: start;
-    min-height: min(100%, calc(100svh - var(--header-height) - var(--preview-height, 0px)));
-    color: var(--paper);
-    text-shadow: 0 2px 6px var(--letter-shadow);
-    text-align: left;
-    padding: 2rem 0 2rem 5.5vw;
-  }
-  .panorama-copy p:first-child {
-    font-size: clamp(0.85rem, 1.22vw, 1.18rem);
-    line-height: 1.5;
-  }
-  .panorama-copy h1 {
-    font-size: clamp(2rem, min(4.35vw, 8svh), 5rem);
+    background: linear-gradient(90deg, rgb(0 0 0 / 44%), rgb(0 0 0 / 48%) 34%, transparent 62%);
   }
   .panorama-heart {
     color: var(--sunshine);
   }
+  .panorama-copy {
+    grid-area: 1/1;
+    align-self: start;
+    justify-content: center;
+    min-height: min(100%, calc(100svh - var(--preview-height, 0px)));
+    text-align: left;
+    align-items: start;
+    padding: calc(var(--header-height) + 1rem) 5.5vw 1.75rem;
+    text-shadow:
+      0 1px 3px var(--letter-shadow),
+      0 1px 14px var(--letter-shadow);
+  }
+  .panorama-copy h1 {
+    font-size: clamp(2rem, min(4.05vw, 7.8svh), 5rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    text-shadow:
+      0 2px 6px var(--letter-shadow),
+      0 4px 26px var(--letter-shadow);
+  }
+  .panorama-copy p:first-child {
+    font-size: clamp(0.8rem, 1.2vw, 1.12rem);
+  }
   .panorama-copy p.font-note {
-    font-size: clamp(0.95rem, 1.32vw, 1.35rem);
+    font-size: clamp(1.5rem, 2.25vw, 2.7rem);
+    color: var(--paper);
   }
   .panorama-links {
     justify-content: start;
-    text-shadow: none;
+    margin-top: clamp(1rem, 3.5svh, 3rem);
   }
   .panorama-links a {
     font-size: clamp(0.8rem, 1.1vw, 0.94rem);
     padding-inline: clamp(0.75rem, 1.4vw, 1.25rem);
+    text-shadow: none;
   }
   .panorama-links a:last-child {
     border-color: transparent;
@@ -368,6 +402,14 @@ body:has(.preview-switch) {
   @media (hover: hover) {
     .panorama-links a:last-child:hover {
       background-color: var(--ivory);
+    }
+  }
+  @media (width < 65rem) {
+    .panorama-copy {
+      padding: var(--header-height) 3.25vw 1rem;
+    }
+    .panorama-copy h1 {
+      font-size: clamp(1.65rem, 3.54vw, 1.95rem);
     }
   }
 }
@@ -458,6 +500,11 @@ body:has(.preview-switch) {
   72% {
     opacity: 1;
   }
+}
+
+.dark .meadow-flowers {
+  filter: drop-shadow(1px 0 var(--ivory)) drop-shadow(-1px 0 var(--ivory))
+    drop-shadow(0 1px var(--ivory)) drop-shadow(0 -1px var(--ivory));
 }
 
 @layer components {

@@ -7,6 +7,7 @@ import { FeaturesHighlightSection } from '@/components/features-highlight-sectio
 import { ScrollProgress } from '@/components/scroll-progress'
 import { ServiceIntro } from '@/components/service-intro'
 import { ServicesSection } from '@/components/services-section'
+import { Daisy } from '@/components/trail-art'
 import { Button } from '@/components/ui/button'
 import { pageRobots } from '@/lib/deploy-preview'
 import { SITE_DATA } from '@/lib/site-data'
@@ -50,8 +51,11 @@ export default function Hundebetreuung() {
         artworkClassName="max-w-[31rem]"
         artwork={
           <figure className="mx-auto mt-3 w-[95%] md:mt-0">
-            <CarePhotos />
-            <figcaption className="mx-auto mt-5 max-w-[38ch] text-center text-sm leading-relaxed font-medium text-foreground/80">
+            <div className="relative">
+              <CarePhotos />
+              <Daisy className="pointer-events-none absolute -right-[4%] -bottom-[4%] z-10 w-[12%] rotate-6" />
+            </div>
+            <figcaption className="mx-auto mt-5 max-w-[33ch] text-center font-note text-2xl leading-tight font-bold text-fern">
               Zusammen dösen, die Natur erkunden oder einfach mal toben.
             </figcaption>
           </figure>

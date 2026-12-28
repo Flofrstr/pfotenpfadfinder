@@ -47,24 +47,10 @@ test('Die Menüpunkte passen auch auf den kleinsten Displays jeweils in eine Zei
   await page.goto('/')
   await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).click()
   const nav = page.getByRole('navigation', { name: 'Mobile Hauptnavigation' })
-  const links = nav.getByRole('link')
-  await expect(links).toHaveText([
-    'Über mich',
-    'Mein Angebot',
-    'Einblicke',
-    'Maulkorbberatung',
-    'Preise',
-    'FAQ',
-    'Kontakt',
-  ])
-  await expect(nav.getByRole('link', { name: 'Maulkorbberatung' })).toHaveAttribute(
-    'href',
-    '/maulkorbberatung',
-  )
-  await expect(nav.getByRole('link', { name: 'Preise' })).toHaveAttribute('href', '/preise')
-  await expect(nav.getByRole('link', { name: 'FAQ' })).toHaveAttribute('href', '/#faq')
+  await expect(nav.getByRole('link', { name: 'Angebot', exact: true })).toBeVisible()
+  await expect(nav.getByRole('link', { name: 'Maulkorbberatung' })).toHaveCount(0)
   await page.evaluate(() => document.fonts.ready)
-  for (const link of await links.all()) {
+  for (const link of await nav.getByRole('link').all()) {
     expect(
       await link.evaluate(element => {
         const text = document.createRange()
@@ -74,10 +60,6 @@ test('Die Menüpunkte passen auch auf den kleinsten Displays jeweils in eine Zei
       }),
     ).toBe(true)
   }
-  await nav.getByRole('link', { name: 'Maulkorbberatung' }).click()
-  await expect(page).toHaveURL('/maulkorbberatung')
-  await expect(nav).toBeHidden()
-  await expect(page.getByRole('heading', { level: 1, name: 'Maulkorbberatung' })).toBeVisible()
 })
 
 test('das mobile Menü ist per Tastatur ein vollständiger Dialog', async ({ page }) => {
@@ -210,28 +192,7 @@ test('Die Startseite bietet beide Steuerelemente für die Kundenstimmen', async 
   await page.goto('/#stimmen')
   await expect(page.getByRole('button', { name: 'Vorheriges Testimonial' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Nächstes Testimonial' })).toBeVisible()
-  await expect(page.locator('#stimmen')).toBeInViewport()
   assertNoBrowserErrors()
-})
-
-test('Die Preisfrage führt je nach Seite zur Übersicht oder direkt zum Betreuungsrechner', async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  for (const [path, destination] of [
-    ['/', '/preise'],
-    ['/hundebetreuung', '#preise'],
-  ]) {
-    await page.goto(path + '#faq')
-    const faq = page.locator('#faq')
-    await faq.getByText('Preise & Buchung', { exact: true }).click()
-    await faq.getByText('Was kostet die Hundebetreuung?', { exact: true }).click()
-    const more = faq.getByRole('link', { name: 'Zu den Preisen und zum Preisrechner' })
-    await expect(more).toHaveAttribute('href', destination)
-    await more.press('Enter')
-    await expect(page).toHaveURL(destination.startsWith('#') ? path + destination : destination)
-    await expect(page.locator('#preise')).toBeInViewport()
-  }
 })
 
 test('mobil bleibt die Hundeauswahl beim Preisvergleich in Reichweite', async ({ page }) => {

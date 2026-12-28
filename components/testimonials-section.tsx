@@ -70,9 +70,17 @@ export function TestimonialsSection() {
 
   return (
     <section id="stimmen" aria-labelledby="testimonials-title" className="overflow-clip bg-grass">
-      <div className="container py-14 md:py-20">
+      <svg
+        viewBox="0 0 1440 68"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="-mt-px h-8 w-full rotate-180 fill-background md:h-14"
+      >
+        <path d="M0 36Q280-20 603 29C880 69 1190 5 1440 38V74H0Z" />
+      </svg>
+      <div className="container pt-10 pb-16 md:pt-14 md:pb-20">
         <h2 id="testimonials-title" className="section-title text-center">
-          Das sagen meine <span className="text-fern">Kunden</span>
+          Das sagen meine <span className="pen-mark">Kunden</span>
         </h2>
         <p className="copy mt-5 mb-12 text-center">
           Erfahre, was Hundebesitzer über meinen Service denken

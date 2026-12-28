@@ -47,6 +47,13 @@ const policies = [
 const nextConfig = {
   poweredByHeader: false,
   devIndicators: false,
+  async redirects() {
+    return [
+      { source: '/preise', destination: '/#angebot', permanent: false },
+      { source: '/geschichte', destination: '/#geschichte', permanent: false },
+      { source: '/qualifikationen', destination: '/#qualifikationen', permanent: false },
+    ]
+  },
   async headers() {
     return [
       {
