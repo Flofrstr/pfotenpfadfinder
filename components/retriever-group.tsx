@@ -1,6 +1,6 @@
 import { DogPortrait } from '@/components/dog-portrait'
 import { Eye, Nose } from '@/components/dog-features'
-import { MeadowEdge } from '@/components/picnic'
+import { MeadowEdge } from '@/components/meadow-edge'
 
 function CreamMuzzle() {
   return (
@@ -652,7 +652,7 @@ export function RetrieverGroup() {
           </DogPortrait>
         </g>
       </svg>
-      <MeadowEdge className="pointer-events-none absolute inset-x-0 -bottom-1 h-[clamp(2rem,7vw,5.25rem)] [&_.picnic-flowers]:right-[4%] max-lg:[&_.picnic-flowers]:hidden" />
+      <MeadowEdge className="pointer-events-none absolute inset-x-0 -bottom-1 h-[clamp(2rem,7vw,5.25rem)] [&_.meadow-flowers]:right-[4%] max-lg:[&_.meadow-flowers]:hidden" />
     </div>
   )
 }

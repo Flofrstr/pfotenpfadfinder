@@ -72,6 +72,16 @@ for (const { id, name } of variants.filter(variant => variant.id !== '0')) {
   })
 }
 
+test('Auf das Panorama folgt direkt das Angebot ohne Picknicklandschaft', async ({ page }) => {
+  for (const path of ['/', '/entwurf/2']) {
+    await page.goto(path)
+    await expect(page.locator('#landschaft, .picnic, [data-landscape]')).toHaveCount(0)
+    const offer = page.locator('#hero.panorama-hero + #angebot')
+    await expect(offer.getByRole('heading', { name: 'Angebot', exact: true })).toBeVisible()
+    await expect(offer.getByRole('link')).toHaveCount(2)
+  }
+})
+
 test('das Panorama füllt die komplette Breite und behält die Originalproportionen', async ({
   page,
 }) => {
@@ -132,6 +142,8 @@ test('das Panorama füllt die komplette Breite und behält die Originalproportio
     expect(right.width).toBeCloseTo(width / 2, 1)
     // A wide, uncut photograph can extend below the fold. The hero must include its last row.
     const hero = await page.locator('#hero').evaluate(el => el.getBoundingClientRect().bottom)
+    const offer = await page.locator('#angebot').evaluate(el => el.getBoundingClientRect().top)
+    expect(Math.abs(offer - hero), 'Übergang zum Angebot bei ' + width + 'px').toBeLessThan(3)
     expect(right.bottom).toBeLessThanOrEqual(hero + 0.1)
     expect(left.bottom).toBeCloseTo(right.bottom, 1)
   }

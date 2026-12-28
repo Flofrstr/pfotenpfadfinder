@@ -751,7 +751,7 @@ test('Hundemotive bleiben ohne Körnungsfilter und entsprechen den SVG-Dateien',
   await page.clock.setFixedTime(new Date('2026-04-10T12:00:00+02:00'))
   await page.goto('/')
   await expect(page.locator('header .nav-brand svg')).toHaveCSS('filter', 'none')
-  await expect(page.locator('.picnic-dog')).toBeVisible()
+  await expect(page.locator('#angebot .dog-pack')).toBeVisible()
   await expect(page.locator('svg :is(feTurbulence, feDisplacementMap)')).toHaveCount(0)
 
   for (const [file, selector] of [
@@ -797,38 +797,35 @@ test('Hundemotive bleiben ohne Körnungsfilter und entsprechen den SVG-Dateien',
   await expect(page.locator('svg :is(feTurbulence, feDisplacementMap)')).toHaveCount(0)
 })
 
-test('Der Himmel folgt der Berliner Uhrzeit und die Wiese wechselt mit der Jahreszeit', async ({
+test('Die Motive der Maulkorbberatung folgen der Berliner Uhrzeit und der Jahreszeit', async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.clock.install({ time: new Date('2026-08-31T21:59:20Z') })
-  await page.goto('/')
-  const field = page.locator('.picnic')
-  await expect(page.locator('#landschaft fieldset')).toHaveCount(0)
-  await expect(field.locator('[data-landscape]')).toHaveAttribute('data-landscape', 'summer')
-  await expect(field.locator('[data-season=summer]')).toHaveCount(2)
-  await expect(field.locator('.sky-toggle')).toHaveAttribute('data-sky', 'night')
+  await page.goto('/maulkorbberatung')
+  const sky = page.locator('.sky-toggle')
+  await expect(page.locator('.meadow-flowers[data-season=summer]')).toHaveCount(2)
+  await expect(sky).toHaveAttribute('data-sky', 'night')
   await page.clock.fastForward(61_000)
-  await expect(field.locator('[data-landscape]')).toHaveAttribute('data-landscape', 'autumn')
-  await expect(field.locator('[data-season=autumn]')).toHaveCount(2)
+  await expect(page.locator('.meadow-flowers[data-season=autumn]')).toHaveCount(2)
   await page.clock.fastForward(12 * 60 * 60 * 1000)
-  await expect(field.locator('.sky-toggle')).toHaveAttribute('data-sky', 'day')
+  await expect(sky).toHaveAttribute('data-sky', 'day')
   await expect(page.locator('html')).toHaveClass(/dark/)
   await page.locator('header').getByRole('switch').click()
-  await expect(field.locator('.sky-toggle')).toHaveAttribute('data-sky', 'day')
+  await expect(sky).toHaveAttribute('data-sky', 'day')
 })
 
-test('Die Weihnachtsmütze verschwindet am 27. Dezember um Mitternacht, der Schnee bleibt', async ({
+test('Zum Jahreswechsel verschwindet der Baumschmuck und das Wintermotiv bleibt', async ({
   page,
 }) => {
-  await page.clock.install({ time: new Date('2026-12-26T23:59:30+01:00') })
-  await page.goto('/')
-  const field = page.locator('.picnic')
-  const hat = field.locator('[data-hat=christmas]')
-  await expect(hat).toBeVisible()
+  await page.clock.install({ time: new Date('2026-12-31T23:59:30+01:00') })
+  await page.goto('/maulkorbberatung')
+  const trees = page.locator('.meadow-flowers[data-season=winter]')
+  const stars = trees.locator('path.fill-sunshine')
+  await expect(stars).toHaveCount(2)
   await page.clock.fastForward(31_000)
-  await expect(hat).toHaveCount(0)
-  await expect(field.locator('[data-landscape=winter]')).toBeVisible()
+  await expect(stars).toHaveCount(0)
+  await expect(trees).toHaveCount(2)
 })
 
 test('Der Himmel wechselt an den Sonnenzeiten in Gevelsberg unabhängig vom Farbschema', async ({
@@ -836,8 +833,8 @@ test('Der Himmel wechselt an den Sonnenzeiten in Gevelsberg unabhängig vom Farb
 }) => {
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
   await page.clock.install({ time: new Date('2026-12-17T08:29:30+01:00') })
-  await page.goto('/')
-  const sky = page.locator('.picnic .sky-toggle')
+  await page.goto('/maulkorbberatung')
+  const sky = page.locator('.sky-toggle')
   await expect(sky).toHaveAttribute('data-sky', 'night')
   await page.clock.fastForward(31_000)
   await expect(sky).toHaveAttribute('data-sky', 'day')
@@ -852,23 +849,21 @@ test('Der Himmel wechselt an den Sonnenzeiten in Gevelsberg unabhängig vom Farb
   await expect(sky).toHaveAttribute('data-sky', 'night')
 })
 
-test('Sonne und Mond wechseln das Farbschema auf beiden Seiten auch per Tastatur', async ({
+test('Sonne und Mond auf der Beratungsseite wechseln das Farbschema auch per Tastatur', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' })
   await page.goto('/')
+  await expect(page.locator('.sky-toggle')).toHaveCount(0)
+  await page.locator('#angebot a[href="/maulkorbberatung"]').click()
+  await expect(page).toHaveURL('/maulkorbberatung')
   const sun = page.getByRole('button', { name: 'Dunkles Farbschema einschalten' })
   const moon = page.getByRole('button', { name: 'Helles Farbschema einschalten' })
   await expect(sun).toBeEnabled()
   await sun.press('Enter')
   await expect(moon).toBeFocused()
   await expect(page.locator('html')).toHaveClass(/\bdark\b/)
-  const dog = page.locator('.picnic-dog')
-  await dog.hover()
-  expect(await dog.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0)
-
-  await page.locator('#angebot a[href="/maulkorbberatung"]').click()
-  await expect(page).toHaveURL('/maulkorbberatung')
+  await expect(page.getByRole('banner').getByRole('switch')).toBeChecked()
   await moon.click()
   await expect(sun).toBeEnabled()
   await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
@@ -899,7 +894,7 @@ test('der Schalter im Header folgt dem System und lässt den Logo-Hund unveränd
   await expect(control).toBeChecked()
   await expect(root).toHaveClass(/\bdark\b/)
   expect(await logoStyle()).toEqual(lightLogo)
-  await expect(page.getByRole('button', { name: 'Helles Farbschema einschalten' })).toBeEnabled()
+  await expect(page.getByRole('button', { name: 'Helles Farbschema einschalten' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Theme wechseln' }).click()
   await expect(page.getByRole('menuitemradio', { name: 'Dunkel' })).toBeChecked()
   await page.getByRole('menuitemradio', { name: 'System' }).click()

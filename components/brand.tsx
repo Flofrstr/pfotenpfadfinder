@@ -1,5 +1,4 @@
 import { HatPin } from '@/components/season-art'
-import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 interface ScoutProps {
@@ -86,11 +85,7 @@ export function ScoutBackpack() {
   )
 }
 
-interface ScoutDrawingProps {
-  hat?: ReactNode
-}
-
-interface ScoutHeadProps extends ScoutDrawingProps {
+interface ScoutHeadProps {
   onBody?: boolean
 }
 
@@ -120,7 +115,7 @@ function ScoutEye({ sunlit = false }: { sunlit?: boolean }) {
   )
 }
 
-export function ScoutHead({ hat, onBody = false }: ScoutHeadProps) {
+export function ScoutHead({ onBody = false }: ScoutHeadProps) {
   return (
     <g>
       <path
@@ -186,15 +181,17 @@ export function ScoutHead({ hat, onBody = false }: ScoutHeadProps) {
           <ScoutEye sunlit />
         </g>
       </g>
-      <g className="scout-hat">{hat ?? <ScoutHatDrawing />}</g>
+      <g className="scout-hat">
+        <ScoutHatDrawing />
+      </g>
     </g>
   )
 }
 
-export function ScoutLogoDrawing({ hat }: ScoutDrawingProps) {
+export function ScoutLogoDrawing() {
   return (
     <g>
-      <ScoutHead hat={hat} />
+      <ScoutHead />
       <g transform={leftPaw}>
         <RestingPaw />
       </g>

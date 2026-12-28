@@ -100,23 +100,26 @@ test('Mit Tastatur, Wischen und Schließen zurück zur gewählten Zeichnung', as
   await expect(modal).toBeHidden()
 })
 
-test('Der Logo-Hund reagiert auf Klicks und respektiert reduzierte Bewegung', async ({ page }) => {
-  await page.clock.setFixedTime(new Date('2026-12-19T13:00:00+01:00'))
+test('Der Pfadfinderhund reagiert auf Klicks und respektiert reduzierte Bewegung', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('/#landschaft')
-  const dog = page.locator('.picnic-dog .scout-trigger')
-  await expect(dog.locator('[data-hat="christmas"]')).toBeVisible()
-  await dog.hover()
-  await dog.click()
+  await page.goto('/#about')
+  const dog = page.locator('#about').getByRole('button', { name: 'Pfadfinderhund begrüßen' })
+  const hat = dog.locator('.scout-hat')
+  await hat.hover()
+  await hat.click()
   await expect(dog).toHaveAttribute('data-greeting', 'peek')
   const names = await dog.evaluate(el =>
     el
       .getAnimations({ subtree: true })
       .map(a => (a instanceof CSSAnimation ? a.animationName : '')),
   )
-  expect(names).toEqual(expect.arrayContaining(['greet-snow', 'scout-tip', 'tail-wag', 'resting']))
+  expect(names).toEqual(expect.arrayContaining(['scout-tip', 'scout-peek', 'tail-wag']))
   await expect(dog).not.toHaveAttribute('data-greeting')
   await page.emulateMedia({ reducedMotion: 'reduce' })
+  await hat.hover()
+  expect(await dog.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0)
   await dog.press('Enter')
   await expect(dog.locator('.scout-eyes')).toHaveCSS('opacity', '1')
   expect(await dog.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0)

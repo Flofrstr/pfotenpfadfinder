@@ -38,7 +38,6 @@ export function sceneTime(date: Date) {
   const part = (type: Intl.DateTimeFormatPartTypes) =>
     parts.find(piece => piece.type === type)?.value
   const month = Number(part('month'))
-  const day = Number(part('day'))
   const season =
     month === 12 || month < 3 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'
   return {
@@ -46,6 +45,5 @@ export function sceneTime(date: Date) {
     season,
     night: isNight(date),
     festive: month === 12,
-    christmasHat: month === 12 && day <= 26,
   } as const
 }

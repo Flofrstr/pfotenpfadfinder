@@ -47,7 +47,7 @@ export function OfferSection() {
         viewBox="0 0 1200 52"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="-mt-px h-6 w-full fill-grass md:h-12"
+        className="-mt-px h-6 w-full fill-grass md:h-12 [.panorama-hero+section_&]:hidden"
       >
         <path d="M0 -3H1200V20C1032 80 941 -11 713 20S347 1 173 32Q53 48 0 22Z" />
       </svg>

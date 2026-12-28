@@ -1,5 +1,4 @@
 import { ArrowDown, MapPin } from 'lucide-react'
-import { Picnic } from '@/components/picnic'
 import { PanoramaArt } from '@/components/panorama-art'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -97,16 +96,13 @@ export function HeroCopy({ composition }: { composition: Composition }) {
 
 export function PanoramaHero() {
   return (
-    <>
-      <section
-        id="hero"
-        aria-labelledby="hero-heading"
-        className="panorama-hero relative isolate grid items-center"
-      >
-        <PanoramaArt />
-        <HeroCopy composition="panorama" />
-      </section>
-      <Picnic />
-    </>
+    <section
+      id="hero"
+      aria-labelledby="hero-heading"
+      className="panorama-hero relative isolate grid items-center"
+    >
+      <PanoramaArt />
+      <HeroCopy composition="panorama" />
+    </section>
   )
 }

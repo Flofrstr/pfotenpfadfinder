@@ -10,7 +10,6 @@ const initial: Scene = {
   season: 'spring',
   night: false,
   festive: false,
-  christmasHat: false,
 }
 const SceneContext = createContext<Scene>(initial)
 
@@ -23,8 +22,7 @@ export function SceneClock({ children }: { children: ReactNode }) {
         old.today === next.today &&
         old.season === next.season &&
         old.night === next.night &&
-        old.festive === next.festive &&
-        old.christmasHat === next.christmasHat
+        old.festive === next.festive
           ? old
           : next,
       )

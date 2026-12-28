@@ -8,7 +8,7 @@ import { MuzzleDog } from '@/components/muzzle-dog'
 import { ServiceIntro } from '@/components/service-intro'
 import { ScrollProgress } from '@/components/scroll-progress'
 import { SkyToggle } from '@/components/sky-toggle'
-import { Daisies, MeadowEdge } from '@/components/picnic'
+import { Daisies, MeadowEdge } from '@/components/meadow-edge'
 import { DogDivider } from '@/components/trail-art'
 import { pageRobots } from '@/lib/deploy-preview'
 import { MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
@@ -85,7 +85,7 @@ export default function Maulkorbberatung() {
             </svg>
             <MuzzleDog className="absolute top-[10%] -left-[3%] w-[112%]" />
             <SkyToggle className="-top-[5%] right-0 w-[25%] rotate-6" />
-            <Daisies className="picnic-flowers absolute bottom-[13%] -left-[10%] w-[22%]" />
+            <Daisies className="meadow-flowers absolute bottom-[13%] -left-[10%] w-[22%]" />
           </>
         }
       >

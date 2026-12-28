@@ -36,18 +36,4 @@ describe('Illustrationen in Gevelsberg', () => {
   ] as const)('wählt Saison und Tageszeit für %s', (instant, season, night, festive) => {
     expect(sceneTime(new Date(instant))).toMatchObject({ season, night, festive })
   })
-
-  it.each([
-    ['2026-11-30T22:59:59Z', false],
-    ['2026-11-30T23:00:00Z', true],
-    ['2026-12-26T22:59:59Z', true],
-    ['2026-12-26T23:00:00Z', false],
-    ['2026-12-31T23:00:00Z', false],
-    ['2027-12-01T10:00:00Z', true],
-  ] as const)(
-    'zeigt die Weihnachtsmütze nur vom 1. bis 26. Dezember in Gevelsberg (%s)',
-    (instant, expected) => {
-      expect(sceneTime(new Date(instant)).christmasHat).toBe(expected)
-    },
-  )
 })
