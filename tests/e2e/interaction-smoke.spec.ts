@@ -144,7 +144,7 @@ test('Preisübersicht und Rechner sind verständlich bedienbar', async ({ page }
   await expect(holidaySwitch).not.toBeChecked()
   const careCard = prices.getByRole('region', { name: 'Hundebetreuung', exact: true })
   await expect(prices.getByRole('region', { name: 'Gassi gehen' })).toHaveCount(0)
-  const trialCard = prices.getByRole('region', { name: 'Kennenlernen', exact: true })
+  const trialCard = prices.getByRole('region', { name: 'Onboarding', exact: true })
   await expect(careCard.locator('data')).toHaveText(['35', '40'])
   const oneDog = prices.getByRole('button', { name: '1 Hund auswählen' })
   const twoDogs = prices.getByRole('button', { name: '2 Hunde auswählen' })
@@ -200,7 +200,7 @@ test('mobil bleibt die Hundeauswahl beim Preisvergleich in Reichweite', async ({
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/hundebetreuung')
   const prices = page.locator('section#preise')
-  for (const name of ['Hundebetreuung', 'Kennenlernen']) {
+  for (const name of ['Hundebetreuung', 'Onboarding']) {
     await expect(prices.getByRole('region', { name, exact: true })).toBeVisible()
   }
   await prices.getByRole('button', { name: '3 Hunde auswählen' }).click()
@@ -213,12 +213,12 @@ test('mobil bleibt die Hundeauswahl beim Preisvergleich in Reichweite', async ({
     '127,5',
     '150',
   ])
-  await expect(prices.getByRole('region', { name: 'Kennenlernen' }).locator('data')).toHaveText([
+  await expect(prices.getByRole('region', { name: 'Onboarding' }).locator('data')).toHaveText([
     '25',
     '65',
     '75',
   ])
-  const trial = prices.getByRole('region', { name: 'Kennenlernen', exact: true })
+  const trial = prices.getByRole('region', { name: 'Onboarding', exact: true })
   const one = prices.getByRole('button', { name: '1 Hund auswählen' })
   const three = prices.getByRole('button', { name: '3 Hunde auswählen' })
   for (const [width, height] of [

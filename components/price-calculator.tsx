@@ -147,7 +147,7 @@ export function PriceCalculatorContent({
     <div>
       <div className="grid items-start gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-8">
         <div className="min-w-0 space-y-5">
-          <CalculatorStep number={1} title="Wie viele Hunde?">
+          <CalculatorStep number={1} title="Anzahl der Hunde">
             <DogCount value={numberOfDogs} onChange={changeDogCount} className="mt-5 sm:gap-3" />
             <p className="mt-3 text-xs text-muted-foreground">
               Staffelpreise gelten für Hunde aus einem Haushalt.
@@ -168,7 +168,7 @@ export function PriceCalculatorContent({
               <span>
                 Einzelbetreuung gewünscht
                 <span className="mt-1 block text-xs text-muted-foreground">
-                  Wird zum Preis für 2 Hunde berechnet.
+                  Zum Preis für zwei Hunde
                 </span>
               </span>
             </label>
@@ -176,7 +176,7 @@ export function PriceCalculatorContent({
 
           <CalculatorStep
             number={2}
-            title="Zeitraum für die Preisberechnung"
+            title="Zeitraum"
             action={
               startDate && (
                 <button
@@ -202,8 +202,8 @@ export function PriceCalculatorContent({
                 </h4>
               </div>
               <p className="mt-3 text-base leading-relaxed">
-                Der Kalender dient nur zur Preisberechnung und ist nicht mit meinem
-                Belegungskalender verbunden. Auch belegte Tage sind auswählbar.
+                Der Kalender zeigt die Preise. Ob der Termin noch frei ist, prüfe ich auf Anfrage.
+                Auch belegte Tage sind auswählbar.
               </p>
               <a
                 href={vacationDates ? '#urlaubszeiten' : '#kontakt'}
@@ -312,14 +312,14 @@ export function PriceCalculatorContent({
               </span>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              Nur Tagesbetreuung? Wähle denselben Tag zweimal.
+              Wähle Ankunft und Abreise. Für einen einzelnen Tag wählst du dasselbe Datum zweimal.
             </p>
           </CalculatorStep>
 
-          <CalculatorStep number={3} title="Wann holst du deinen Hund ab?">
+          <CalculatorStep number={3} title="Abholung und Extras">
             {isDaycare ? (
               <p className="mt-4 text-sm leading-relaxed text-foreground/70">
-                Für die Tagesbetreuung gilt der Tagespreis für bis zu 12 Stunden.
+                Der Tagespreis gilt für bis zu 12 Stunden.
               </p>
             ) : (
               <div className="mt-5 grid grid-cols-2 gap-3">
@@ -327,7 +327,7 @@ export function PriceCalculatorContent({
                   active={departureTime === 'vor12'}
                   onClick={() => setDepartureTime('vor12')}
                   label="Vor 12 Uhr"
-                  sublabel="Kein Aufpreis"
+                  sublabel="Ohne Aufpreis"
                 />
                 <TimeButton
                   active={departureTime === 'ab12'}

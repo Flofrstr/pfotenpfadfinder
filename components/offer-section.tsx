@@ -1,5 +1,7 @@
+import { OfferPrices } from '@/components/offer-prices'
 import { PageSection } from '@/components/page-section'
 import { ResponsiveImage } from '@/components/responsive-image'
+import type { ReactNode } from 'react'
 import type { StaticImageData } from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
@@ -12,21 +14,20 @@ interface OfferProps {
   title: string
   href: string
   description: string
-  action: string
-  price: string
+  price: ReactNode
   photo: StaticImageData
   alt: string
   position?: string
 }
 
-function Offer({ title, href, description, action, price, photo, alt, position }: OfferProps) {
+function Offer({ title, href, description, price, photo, alt, position }: OfferProps) {
   const priceId = href.slice(1) + '-price'
   return (
     <article className="group min-w-0">
       <Link
         href={href}
         prefetch={false}
-        aria-label={action}
+        aria-label={'Zur Übersicht – ' + title}
         aria-describedby={priceId}
         className="flex h-full flex-col items-center rounded-sm text-center"
       >
@@ -45,14 +46,17 @@ function Offer({ title, href, description, action, price, photo, alt, position }
         <h3 className="mt-6 font-gluten text-[clamp(1.65rem,7.1vw,2.1rem)] leading-tight font-bold tracking-tight sm:text-[min(3.55vw,2.4rem)]">
           {title}
         </h3>
-        <p id={priceId} className="mt-2 text-sm font-bold text-fern sm:text-base">
+        <p
+          id={priceId}
+          className="mt-2 text-sm leading-relaxed font-bold text-balance text-fern sm:text-base sm:max-[70rem]:min-h-[3.25em]"
+        >
           {price}
         </p>
-        <p className="mt-3 max-w-[39ch] grow leading-relaxed font-medium text-balance text-foreground/85">
+        <p className="mt-3 max-w-[43ch] grow leading-relaxed font-medium text-pretty text-foreground/85">
           {description}
         </p>
         <span className="text-link mt-3 text-fern group-hover:text-accent">
-          {action}
+          Zur Übersicht
           <ArrowRight
             aria-hidden="true"
             className="size-5 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-out motion-safe:group-hover:translate-x-1"
@@ -78,23 +82,32 @@ export function OfferSection() {
         <Offer
           title="Hundebetreuung"
           href="/hundebetreuung"
-          price={`Tag ab ${PRICING.dayCare.firstDog} € · Nacht ab ${PRICING.overnight.firstDog} €`}
-          description="Ich betreue deinen Hund bei mir zu Hause, tagsüber oder auch über Nacht."
-          action="Betreuung & Preisrechner"
+          price={
+            <>
+              <span className="whitespace-nowrap">
+                Tagesbetreuung ab {PRICING.dayCare.firstDog} €
+              </span>
+              <span className="hidden min-[70rem]:inline"> · </span>{' '}
+              <span className="block whitespace-nowrap min-[70rem]:inline">
+                Urlaubsbetreuung ab {PRICING.overnight.firstDog} €
+              </span>
+            </>
+          }
+          description="Dein Hund verbringt den Tag bei mir oder bleibt während deines Urlaubs über Nacht. Ich passe Spaziergänge und Ruhepausen an seine Bedürfnisse an."
           photo={wiese}
           alt="Vier Hunde nebeneinander auf einer Wiese."
         />
         <Offer
           title="Maulkorbberatung"
           href="/maulkorbberatung"
-          price={`Beratung ab ${MUZZLE_PRICING.consultation} €`}
-          description="Wir probieren verschiedene Modelle an oder ich passe euren Maulkorb an."
-          action="Beratung & Preise"
+          price={`In Gevelsberg · ab ${MUZZLE_PRICING.consultation} €`}
+          description="Wir messen die Schnauze deines Hundes aus und probieren verschiedene Modelle an. Gemeinsam prüfen wir, ob der Korb gut sitzt und Platz zum Hecheln lässt."
           photo={maulkorb}
           alt="Ein schwarzer Hund mit Drahtmaulkorb neben einem hellbraunen Hund."
           position="object-[50%_17%]"
         />
       </div>
+      <OfferPrices />
     </PageSection>
   )
 }

@@ -27,7 +27,7 @@ export function ServiceIntro({
           className="my-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline md:my-4"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
-          Zurück zum Angebot
+          Zurück zu meinen Angeboten
         </Link>
         <div className="grid items-center gap-y-(--block-gap) pt-6 md:grid-cols-[1.2fr_1fr] md:gap-x-[7%] md:pt-10 lg:pt-14">
           <div className="self-end">

@@ -35,6 +35,12 @@ async function enqueue(folder, pattern, widths, quality) {
 await mkdir('public/bilder', { recursive: true })
 await mkdir('build', { recursive: true })
 await enqueue('album', /^(links|rechts)\.jpeg$/, panorama, 56)
+await enqueue(
+  'album',
+  /^panorama\.webp$/,
+  [360, 400, 480, 640, 750, 828, 960, 1080, 1200, 1440, 1600, 1920, 2048, 2560, 2880, 3276],
+  53,
+)
 await enqueue('pfoten', /\.webp$/, previews, 52)
 await enqueue('', /\.jpeg$/, previews, 52)
 await enqueue('album/portraits', /^blaue-augen\.webp$/, [112, 208, 320], 52)

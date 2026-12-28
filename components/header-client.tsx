@@ -101,19 +101,18 @@ export function HeaderClient({ children }: HeaderClientProps) {
   }, [pathname, router])
 
   useEffect(() => {
-    const sections = [...navigation.map(item => item.id), 'kontakt'].filter(
-      id => previewLink(pathname, '/#' + id) === pathname + '#' + id,
+    // The offers have two page links instead of an anchor. Include their section
+    // in the scroll order so the preceding link doesn't stay highlighted.
+    const sections = Array.from(document.querySelectorAll('main > section.page-section')).filter(
+      section => previewLink(pathname, '/#' + section.id) === pathname + '#' + section.id,
     )
     let frame = 0
     const update = () => {
       frame = 0
       setScrolled(window.scrollY > 0)
       const threshold = Math.max(100, window.innerHeight * 0.35)
-      const current = sections.findLast(id => {
-        const section = document.getElementById(id)
-        return section && section.getBoundingClientRect().top <= threshold
-      })
-      setActive(current ?? 'hero')
+      const current = sections.findLast(section => section.getBoundingClientRect().top <= threshold)
+      setActive(current?.id ?? 'hero')
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -128,7 +127,7 @@ export function HeaderClient({ children }: HeaderClientProps) {
       window.removeEventListener('resize', schedule)
       window.removeEventListener('hashchange', schedule)
     }
-  }, [pathname, navigation])
+  }, [pathname])
 
   return (
     <>

@@ -47,7 +47,7 @@ ${availability.headline}. ${availability.detail}
 ## Maulkorbberatung in Gevelsberg
 
 - Individuelle Beratung: ab ${formatEuro(MUZZLE_PRICING.consultation)}
-- Hochwertiger Maulkorb: ab ${formatEuro(MUZZLE_PRICING.muzzleFrom)}
+- Maulkorb: ab ${formatEuro(MUZZLE_PRICING.muzzleFrom)}
 ${MUZZLE_PRICING.adjustments.map(({ name, price }) => `- ${name}: ab ${formatEuro(price)}`).join('\n')}
 
 Für die Anfrage zur Maulkorbberatung sind Schnauzenlänge, Schnauzenbreite, Kopfbreite und Schnauzenumfang in Zentimetern sowie je ein Foto von vorne, von oben und von der Seite erforderlich.

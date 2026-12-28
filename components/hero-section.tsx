@@ -14,19 +14,7 @@ export function HeroSection() {
           id="hero-heading"
           className="section-title mx-auto max-w-[16em] text-balance max-sm:text-[clamp(1.9rem,8vw,3rem)]"
         >
-          Mit{' '}
-          <span className="relative inline-block text-berry">
-            Herz
-            <svg
-              viewBox="0 0 170 18"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              className="absolute -bottom-[.05em] left-0 h-[.21em] w-full fill-blush"
-            >
-              <path d="M1 12Q58-3 167 9Q173 14 164 14Q67 7 5 17Z" />
-            </svg>
-          </span>{' '}
-          und <span className="text-fern">Pfote</span> an der Seite deines Lieblings
+          Der familiäre <span className="pen-mark text-fern">Wohlfühlort</span> für deinen Hund
         </h1>
         <p className="mt-4 flex items-center justify-center gap-1.5 text-[.8rem] font-semibold text-balance sm:text-base md:mt-6 md:text-[min(1.3vw,1.1rem)]">
           <MapPin className="size-[1.32em] shrink-0 text-accent" aria-hidden="true" />
@@ -36,7 +24,7 @@ export function HeroSection() {
           <CollageFilm />
           <div className="flex items-center justify-center gap-6">
             <a href="#angebot" className="text-link">
-              Zum Angebot <ArrowDown className="size-4" aria-hidden="true" />
+              Mein Angebot <ArrowDown className="size-4" aria-hidden="true" />
             </a>
             <a
               href="#kontakt"

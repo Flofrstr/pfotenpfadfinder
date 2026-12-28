@@ -33,8 +33,8 @@ export function HomeContent({ hero, albumCover }: HomeContentProps) {
       />
       <ScrollProgress />
       {hero}
-      <OfferSection />
       <AboutSection />
+      <OfferSection />
       <QualificationsSection />
       <GallerySection cover={albumCover} />
       <TestimonialsSection />

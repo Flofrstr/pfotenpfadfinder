@@ -16,12 +16,57 @@ test('Bisherige Vorschau-Links führen zum Inhalt auf der Startseite', async ({ 
 })
 
 for (const width of [320, 1366]) {
+  test(
+    'Preisübersicht zeigt beide Listen und den Rechner im Angebot bei ' + width + 'px',
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto('/#angebot')
+      const prices = page.locator('#angebot #preisvergleich')
+      const summary = prices.locator('summary')
+      await expect(prices).toHaveJSProperty('open', false)
+      await summary.press('Enter')
+      const lists = prices.locator('dl')
+      await expect(lists).toHaveCount(2)
+      await expect(lists.first().locator('dd')).toHaveText([
+        'ab 35 €',
+        'ab 40 €',
+        '+10 €',
+        '25 €',
+        '45 €',
+        '50 €',
+      ])
+      await expect(lists.last().locator('dd')).toHaveText([
+        'ab 35 €',
+        'ab 35 €',
+        'ab 15 €',
+        'ab 20 €',
+        'ab 10 €',
+        'ab 20 €',
+      ])
+      const [care, muzzle] = await lists.evaluateAll(nodes =>
+        nodes.map(node => node.getBoundingClientRect()),
+      )
+      if (width < 768) expect(muzzle.top).toBeGreaterThan(care.bottom)
+      else expect(muzzle.left).toBeGreaterThan(care.right)
+      await expect(prices.getByRole('heading', { name: 'Gesamtpreis berechnen' })).toBeVisible()
+      const count = prices.getByRole('button', { name: '2 Hunde auswählen' })
+      await count.click()
+      await expect(count).toHaveAttribute('aria-pressed', 'true')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+      await summary.press('Enter')
+      await expect(prices).toHaveJSProperty('open', false)
+      await summary.press('Enter')
+      await expect(count).toHaveAttribute('aria-pressed', 'true')
+    },
+  )
+
   test('Die Betreuungspreise gelten auch im Rechner bei ' + width + 'px', async ({ page }) => {
     await page.setViewportSize({ width, height: 800 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.clock.setFixedTime(new Date('2026-10-02T10:00:00+02:00'))
     await page.goto('/#angebot')
-    await page.getByRole('link', { name: 'Betreuung & Preisrechner' }).click()
+    await page.getByRole('link', { name: 'Zur Übersicht – Hundebetreuung' }).click()
     await page.getByRole('link', { name: 'Preise & Preisrechner' }).click()
     await expect(page).toHaveURL('/hundebetreuung#preise')
     const care = page.locator('#preise')

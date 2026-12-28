@@ -7,7 +7,7 @@ test('Kalender hat einen Tabstopp und funktioniert per Tastatur über den Monats
   await page.clock.setFixedTime(new Date('2026-10-30T12:00:00Z'))
   await page.goto('/hundebetreuung#preise')
   await page.getByRole('button', { name: 'Gesamtpreis berechnen' }).press('Enter')
-  const calendar = page.getByRole('region', { name: 'Zeitraum für die Preisberechnung' })
+  const calendar = page.getByRole('region', { name: 'Zeitraum', exact: true })
   const day = (label: RegExp) => calendar.getByRole('button', { name: label })
   await calendar.getByRole('button', { name: 'Nächster Monat' }).press('Tab')
   await expect(day(/^30\. Oktober/)).toBeFocused()
@@ -40,13 +40,17 @@ for (const width of [390, 1280]) {
     await start.press('Enter')
     await expect(page.getByRole('heading', { name: 'Preisrechner', exact: true })).toBeFocused()
     const calculator = page.getByRole('region', { name: 'Preisrechner', exact: true })
-    const calendar = calculator.getByRole('region', { name: 'Zeitraum für die Preisberechnung' })
+    const calendar = calculator.getByRole('region', { name: 'Zeitraum', exact: true })
     const availabilityNotice = calendar.getByRole('heading', {
       name: 'Freie Termine nur auf Anfrage',
     })
     const total = calculator.getByRole('status', { name: 'Gesamtpreis', exact: true })
     await expect(availabilityNotice).toBeVisible()
-    await expect(calendar.getByText(/nicht mit meinem Belegungskalender verbunden/)).toBeVisible()
+    await expect(
+      calendar.getByText(
+        /Der Kalender zeigt die Preise. Ob der Termin noch frei ist, prüfe ich auf Anfrage/,
+      ),
+    ).toBeVisible()
     await expect(calendar.getByText(/Auch belegte Tage sind auswählbar/)).toBeVisible()
     await expect(calendar.getByRole('link', { name: 'Wunschtermin anfragen' })).toHaveAttribute(
       'href',

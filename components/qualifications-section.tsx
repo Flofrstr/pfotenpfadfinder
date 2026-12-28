@@ -75,6 +75,7 @@ const courses = [
     title: 'Dogwalking Details',
     format: 'Webinar',
     instructors: 'Theresa Möhn und Marielle Mertins',
+    provider: 'Let the Dogs Out & Mittehunde',
     date: '2026-02',
   },
   {
@@ -86,7 +87,9 @@ const courses = [
   },
   {
     title: 'How to Maulkorb',
+    format: 'Online-Workshop',
     instructors: 'Tina Werner',
+    provider: 'Dog around the Blog',
     date: '2026-08',
   },
   {
@@ -100,6 +103,7 @@ const courses = [
     title: 'Dogwalking Details',
     format: 'Praxisworkshop (12 Stunden)',
     instructors: 'Theresa Möhn und Marielle Mertins',
+    provider: 'Let the Dogs Out & Mittehunde',
     startDate: '2026-10',
     date: '2026-11',
   },
@@ -184,7 +188,7 @@ export function QualificationsSection() {
           <svg
             aria-hidden="true"
             viewBox="0 0 1254 1254"
-            className="pointer-events-none absolute -top-6 right-0 size-26 rotate-6 select-none sm:-top-8 sm:right-3 sm:size-32 md:-top-6 md:right-0 lg:-top-10 lg:right-3 lg:size-39"
+            className="pointer-events-none absolute -top-6 right-0 size-28 rotate-6 select-none sm:-top-10 sm:right-3 sm:size-36 md:-top-9 md:right-0 md:size-32 lg:-top-12 lg:right-2 lg:size-44"
           >
             <defs>
               <clipPath id="rucksack">
@@ -201,7 +205,7 @@ export function QualificationsSection() {
               clipPath="url(#rucksack)"
             />
           </svg>
-          <h3 className="pr-20 font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:pr-24 sm:text-3xl md:pr-20 lg:pr-28">
+          <h3 className="pr-24 font-gluten text-[clamp(1.35rem,5.75vw,1.65rem)] leading-tight font-bold text-balance text-fern sm:pr-28 sm:text-3xl md:pr-24 lg:pr-32">
             Seminare &amp; Workshops
           </h3>
           <ul className="mt-8 divide-y divide-foreground/15">
@@ -209,7 +213,7 @@ export function QualificationsSection() {
               <li key={`${date}-${title}`} className="py-5 first:pt-0 last:pb-0">
                 <h4 className="leading-snug font-bold text-pretty">{title}</h4>
                 <p className="mt-1 text-sm leading-relaxed text-pretty">
-                  {format ? `${format} mit` : 'Mit'} {instructors}
+                  {format} mit {instructors}
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">
                   {provider && `${provider} · `}

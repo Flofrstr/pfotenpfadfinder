@@ -56,20 +56,23 @@ for (const mobile of [false, true]) {
         page.locator('script[type="application/ld+json"]').filter({ hasText: 'FAQPage' }),
       ).toHaveCount(0)
       await expect(page.locator('header a[href="/maulkorbberatung"]')).toHaveCount(1)
-      await page.locator('#hero').getByRole('link', { name: 'Zum Angebot' }).click()
+      await page.locator('#hero').getByRole('link', { name: 'Mein Angebot' }).click()
       await expect(page).toHaveURL('/#angebot')
       await expect(title).toBeInViewport()
-      await expect(offer.getByRole('link')).toHaveCount(2)
-      await expect(offer.getByRole('link', { name: 'Betreuung & Preisrechner' })).toHaveAttribute(
-        'href',
-        '/hundebetreuung',
+      await expect(page.locator('header a[href="/#about"]')).not.toHaveAttribute(
+        'aria-current',
+        'location',
       )
+      await expect(offer.getByRole('link')).toHaveCount(2)
       await expect(
-        offer.getByRole('link', { name: 'Betreuung & Preisrechner' }),
-      ).toHaveAccessibleDescription(/Tag ab .*Nacht ab/)
+        offer.getByRole('link', { name: 'Zur Übersicht – Hundebetreuung' }),
+      ).toHaveAttribute('href', '/hundebetreuung')
       await expect(
-        offer.getByRole('link', { name: 'Beratung & Preise' }),
-      ).toHaveAccessibleDescription(/Beratung ab .*€/)
+        offer.getByRole('link', { name: 'Zur Übersicht – Hundebetreuung' }),
+      ).toHaveAccessibleDescription(/Tagesbetreuung ab\s35\s€(?: ·)? Urlaubsbetreuung ab\s40\s€/)
+      await expect(
+        offer.getByRole('link', { name: 'Zur Übersicht – Maulkorbberatung' }),
+      ).toHaveAccessibleDescription(/In Gevelsberg · ab\s35\s€/)
       await expect(offer.locator('img')).toHaveCount(2)
       for (const [path, name, subject] of [
         ['/hundebetreuung', 'Hundebetreuung', /Vier Hunde.*Wiese/],
@@ -96,7 +99,7 @@ for (const mobile of [false, true]) {
         await expect
           .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
           .toBe(page.viewportSize()?.width)
-        const back = page.getByRole('link', { name: 'Zurück zum Angebot', exact: true })
+        const back = page.getByRole('link', { name: 'Zurück zu meinen Angeboten', exact: true })
         await expect(back).toHaveAttribute('href', '/#angebot')
         await back.click()
         await expect(page).toHaveURL('/#angebot')
@@ -132,7 +135,7 @@ for (const mobile of [false, true]) {
             const navigation = page.locator(menu ? '#mobile-navigation-dialog' : 'header')
             const link =
               id === 'angebot'
-                ? page.getByRole('link', { name: 'Zum Angebot', exact: true })
+                ? page.getByRole('link', { name: 'Mein Angebot', exact: true })
                 : navigation.locator(`a[href="${path}#${id}"]`)
             if (mobile) await link.tap()
             else await link.click()

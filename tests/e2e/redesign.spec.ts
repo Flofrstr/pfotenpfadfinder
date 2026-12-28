@@ -340,7 +340,7 @@ test('Kontakt und Terminanfrage öffnen direkt das Beratungsformular', async ({ 
   await expect(advice).toBeInViewport()
 })
 
-test('das Panorama beginnt mobil unter dem Menü und nur am Desktop hinter der Navigation', async ({
+test('das Panorama beginnt unter der Menüzeile und blendet oben und unten sanft aus', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -359,17 +359,16 @@ test('das Panorama beginnt mobil unter dem Menü und nur am Desktop hinter der N
     [1280, 844],
   ]) {
     await page.setViewportSize({ width, height })
-    const desktop = width >= 1024 && width >= height
-    const start = desktop ? 0 : await header.evaluate(el => el.getBoundingClientRect().bottom)
-    if (desktop) {
-      await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
-      await expect(header).toHaveCSS('color', 'rgb(255, 252, 245)')
-    } else {
-      await expect(header).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
-      expect(await photo.evaluate(el => getComputedStyle(el, '::before').content)).toBe('none')
-      const bottom = await photo.evaluate(el => el.getBoundingClientRect().bottom)
-      expect((await page.locator('.panorama-copy').boundingBox())?.y).toBeGreaterThanOrEqual(bottom)
-    }
+    const start = await header.evaluate(el => el.getBoundingClientRect().bottom)
+    await expect(header).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    await expect(photo).toHaveCSS('mask-image', /linear-gradient/)
+    const bottom = await photo.evaluate(el => el.getBoundingClientRect().bottom)
+    const caption = await page.locator('#hero figcaption').boundingBox()
+    expect(caption!.y).toBeGreaterThanOrEqual(start)
+    expect(caption!.y + caption!.height).toBeLessThan(bottom)
+    const copy = await page.locator('.panorama-copy').boundingBox()
+    expect(copy!.y).toBeGreaterThanOrEqual(bottom - 1)
+    await expect(page.locator('#hero-heading')).toHaveCSS('text-align', 'center')
     const contactColor = await contact.evaluate(el => getComputedStyle(el).backgroundColor)
     expect(contactColor).not.toBe('rgba(0, 0, 0, 0)')
     await expect(contact).toHaveCSS('text-shadow', 'none')
@@ -571,7 +570,7 @@ test('die persönliche Geschichte bleibt erhalten und der frühere Gassi-Service
   await expect(about).toContainText('Der Weg zur Selbstständigkeit')
   await expect(about).toContainText('höchstens drei Hunde gleichzeitig')
   await expect(about).toContainText('gemeinsamen Gassirunde')
-  const story = about.locator('summary').filter({ hasText: 'Meine Geschichte' })
+  const story = about.locator('summary').filter({ hasText: 'Zu meiner Geschichte' })
   const career = about.getByText('Der Weg zur Selbstständigkeit', { exact: true })
   await expect(career).toBeHidden()
   await story.press('Enter')
@@ -620,8 +619,8 @@ test('Maulkorbberatung zeigt das aktuelle Angebot und die einzelnen Preise', asy
   await expect(
     service.getByRole('heading', { name: 'Maulkorbberatung', exact: true }),
   ).toBeVisible()
-  await expect(service).toContainText('Beratung ab 35 €')
-  await service.getByRole('link', { name: 'Beratung & Preise' }).click()
+  await expect(service).toContainText('In Gevelsberg · ab 35 €')
+  await service.getByRole('link', { name: 'Zur Übersicht – Maulkorbberatung' }).click()
   await expect(page).toHaveURL(/\/maulkorbberatung$/)
   // Next can briefly retain the previous head during client-side navigation.
   await expect
@@ -638,12 +637,12 @@ test('Maulkorbberatung zeigt das aktuelle Angebot und die einzelnen Preise', asy
   await expect(
     page.getByRole('banner').getByRole('link', { name: 'Preise', exact: true }),
   ).toHaveAttribute('href', '/maulkorbberatung#preise')
-  await page.getByRole('link', { name: 'Zur Preisliste', exact: true }).click()
+  await page.getByRole('link', { name: 'Preise ansehen', exact: true }).click()
   const prices = page.getByRole('region', { name: 'Preise', exact: true })
   await expect(prices).toBeInViewport()
   await expect(prices.locator('dt')).toHaveText([
     'Individuelle Beratung',
-    'Hochwertiger Maulkorb',
+    'Maulkorb',
     'Nasenpolster',
     'Nackenriemen',
     'Kehlriemen',

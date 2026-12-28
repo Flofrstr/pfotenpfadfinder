@@ -17,7 +17,7 @@ export function MuzzlePrices() {
             </dd>
           </div>
           <div className="flex items-baseline justify-between gap-4 border-b border-foreground/20 py-4">
-            <dt>Hochwertiger Maulkorb</dt>
+            <dt>Maulkorb</dt>
             <dd className="font-gluten text-2xl font-bold whitespace-nowrap text-fern sm:text-3xl">
               ab {muzzleFrom} €
             </dd>

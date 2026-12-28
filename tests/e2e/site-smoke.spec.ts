@@ -174,8 +174,8 @@ test.describe('agentenlesbares initiales HTML', () => {
     const ids = [...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(match => match[1])
     const sections = [
       'hero',
-      'angebot',
       'about',
+      'angebot',
       'qualifikationen',
       'einblicke',
       'stimmen',
@@ -185,12 +185,12 @@ test.describe('agentenlesbares initiales HTML', () => {
     expect(ids).not.toContain('preise')
     expect(ids).not.toContain('faq')
     expect(htmlToText(sectionFromInitialHtml(html, 'hero'))).toContain(
-      'Mit Herz und Pfote an der Seite deines Lieblings',
+      'Der familiäre Wohlfühlort für deinen Hund',
     )
     const offer = htmlToText(sectionFromInitialHtml(html, 'angebot'))
-    expect(offer).toContain(`Tag ab ${SITE_DATA.pricing.dayCare.firstDog} €`)
-    expect(offer).toContain(`Nacht ab ${SITE_DATA.pricing.overnight.firstDog} €`)
-    expect(offer).toContain(`Beratung ab ${MUZZLE_PRICING.consultation} €`)
+    expect(offer).toContain(`Tagesbetreuung ab ${SITE_DATA.pricing.dayCare.firstDog} €`)
+    expect(offer).toContain(`Urlaubsbetreuung ab ${SITE_DATA.pricing.overnight.firstDog} €`)
+    expect(offer).toContain(`In Gevelsberg · ab ${MUZZLE_PRICING.consultation} €`)
     expect(offer).not.toMatch(travelFee)
     const about = sectionFromInitialHtml(html, 'about')
     expect(htmlToText(about)).toContain('höchstens drei Hunde gleichzeitig')
@@ -225,14 +225,14 @@ test.describe('agentenlesbares initiales HTML', () => {
         /Frustrationstoleranz.*Webinar-Aufzeichnung mit Maren Grote.*Februar 2026/,
       ),
       expect.stringMatching(/Angsthunden.*Jörg Ziemer.*Februar 2026/),
-      'Dogwalking Details Webinar mit Theresa Möhn und Marielle Mertins Februar 2026',
+      'Dogwalking Details Webinar mit Theresa Möhn und Marielle Mertins Let the Dogs Out & Mittehunde · Februar 2026',
       expect.stringMatching(/Hundepension führen.*Marion Lindhof.*Juli 2026/),
-      'How to Maulkorb Mit Tina Werner August 2026',
+      'How to Maulkorb Online-Workshop mit Tina Werner Dog around the Blog · August 2026',
       expect.stringMatching(
         /Von Hund zu Hund.*Workshop und Webinar mit Theresa Möhn und Clara Wolf.*Oktober 2026/,
       ),
       expect.stringMatching(
-        /^Dogwalking Details Praxisworkshop \(12 Stunden\) mit Theresa Möhn und Marielle Mertins Oktober\s*\/\s*November 2026$/,
+        /^Dogwalking Details Praxisworkshop \(12 Stunden\) mit Theresa Möhn und Marielle Mertins Let the Dogs Out & Mittehunde · Oktober\s*\/\s*November 2026$/,
       ),
     ])
     const images = markup.match(/<image\b[^>]*>/gi) ?? []
@@ -398,8 +398,7 @@ test.describe('Crawler- und Agenten-Routen', () => {
     )
 
     expect(homepageImages).toEqual([
-      `${SITE_DATA.url}/album/links.jpeg`,
-      `${SITE_DATA.url}/album/rechts.jpeg`,
+      SITE_DATA.url + '/album/panorama.webp',
       `${SITE_DATA.url}/pfoten/wiese.webp`,
       `${SITE_DATA.url}/pfoten/maulkorb.webp`,
       `${SITE_DATA.url}/pfoten/schlappohren.webp`,

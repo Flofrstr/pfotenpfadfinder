@@ -130,7 +130,7 @@ export const FAQ_CATEGORIES = [
       {
         question: 'Was kostet die Hundebetreuung?',
         relatedLink: { href: '#preise', label: 'Zu den Preisen und zum Preisrechner' },
-        answer: `Meine Preise für einen Hund\n\n• Tagesbetreuung (bis 12 Stunden) – ${PRICING.dayCare.firstDog} € pro Tag\n• Urlaubsbetreuung mit Übernachtung – ${PRICING.overnight.firstDog} € pro Nacht\n• Kennenlernen mit Gassirunde (ca. 60 Minuten) – ${PRICING.meetAndGreet.firstDog} €\n• Probetag – ${PRICING.trialDay.firstDog} €\n• Probeübernachtung – ${PRICING.trialOvernight.firstDog} €\n\nFür jeden weiteren Hund aus demselben Haushalt zahlst du weniger.`,
+        answer: `Meine Preise für einen Hund\n\n• Tagesbetreuung (bis 12 Stunden) – ab ${PRICING.dayCare.firstDog} € pro Tag\n• Urlaubsbetreuung mit Übernachtung – ab ${PRICING.overnight.firstDog} € pro Nacht\n\nOnboarding\n\n• Kennenlernen mit Gassirunde (ca. 60 Minuten) – ${PRICING.meetAndGreet.firstDog} €\n• Probetag – ${PRICING.trialDay.firstDog} €\n• Probeübernachtung – ${PRICING.trialOvernight.firstDog} €\n\nFür jeden weiteren Hund aus demselben Haushalt zahlst du weniger.`,
       },
       {
         question: 'Wie läuft die Buchung für Neukunden ab?',

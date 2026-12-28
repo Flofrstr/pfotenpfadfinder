@@ -82,14 +82,13 @@ export default function Maulkorbberatung() {
         }
       >
         <p className="copy max-w-lg">
-          Wir probieren gemeinsam verschiedene Modelle an und schauen, welcher Maulkorb zu deinem
-          Hund passt. Du kannst bei mir einen neuen Korb kaufen oder euren bisherigen anpassen
-          lassen.
+          Gemeinsam finden wir einen Maulkorb, der zu deinem Hund passt. Wir probieren verschiedene
+          Modelle an oder schauen, wie sich euer bisheriger Korb anpassen lässt.
         </p>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Button asChild size="lg" variant="sunshine">
             <a href="#preise">
-              Zur Preisliste <ArrowDown className="size-4" aria-hidden="true" />
+              Preise ansehen <ArrowDown className="size-4" aria-hidden="true" />
             </a>
           </Button>
           <a href="#messanleitung" className="text-link">

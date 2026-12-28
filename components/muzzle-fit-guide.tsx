@@ -58,7 +58,8 @@ export function MuzzleFitGuide() {
                 href="/messanleitung/Pfotenpfadfinder-Messanleitung-Maulkorb.pdf"
                 download
               >
-                Messanleitung als PDF <Download className="size-4" aria-hidden="true" />
+                Messanleitung als PDF herunterladen{' '}
+                <Download className="size-4" aria-hidden="true" />
               </a>
             </div>
           </div>

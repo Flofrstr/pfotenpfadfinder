@@ -340,146 +340,83 @@ body:has(.preview-switch) {
   scroll-margin-top: var(--preview-height, 0px);
 }
 
-.panorama-heart {
-  color: var(--berry);
+.panorama-frame {
+  /* The tree line above the dogs leaves about 9vw for the caption. */
+  --fade: clamp(0.85rem, 2.5vw, 2.5rem);
+  --canopy: max(0px, calc(4rem - 9vw));
+  background: linear-gradient(var(--background), var(--grass) 65%);
 }
-.panorama-hero {
-  z-index: 1;
-  grid-template-columns: minmax(0, 1fr);
+.panorama-photo {
+  padding-top: var(--canopy);
+  background: var(--meadow);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--ink) var(--fade),
+    var(--ink) 90%,
+    color-mix(in srgb, var(--ink) 85%, transparent) 92%,
+    color-mix(in srgb, var(--ink) 15%, transparent) 98%,
+    transparent 100%
+  );
+}
+@media (width < 44rem) {
+  .panorama-photo img {
+    mask-image: linear-gradient(transparent, var(--ink) var(--canopy));
+  }
+}
+.panorama-frame figcaption {
+  height: calc(var(--canopy) + 9vw);
+  padding-top: calc(var(--fade) * 0.55);
+  font-size: clamp(0.85rem, 1.65vw, 1.65rem);
+  text-shadow:
+    0 1px 5px var(--letter-shadow),
+    0 2px 12px var(--photo-shade);
 }
 .panorama-copy {
   align-items: center;
   text-align: center;
-  padding: clamp(1.5rem, 5svh, 3.5rem) 1rem clamp(1rem, 3svh, 2rem);
+  padding: clamp(1.25rem, 2.2vw, 2.25rem) 1.25rem var(--section-space);
 }
 .panorama-copy h1 {
-  margin-top: 0.4em;
-  font-size: min(8.65vw, 3rem);
-  line-height: 1.1;
+  font-size: clamp(2.1rem, 5vw, 4.85rem);
+  line-height: 1.06;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
-.panorama-copy p:first-child {
-  font-size: clamp(0.65rem, 3.2vw, 1.05rem);
+.panorama-copy h1 span:last-child {
+  margin-top: 0.13em;
 }
 .panorama-copy p.font-note {
-  margin-top: 0.6em;
-  font-size: min(6.6vw, 2rem);
+  margin-top: 0.55em;
+  font-size: clamp(1.45rem, 3vw, 2.45rem);
   color: var(--accent);
 }
 .panorama-links {
   justify-content: center;
-  align-items: stretch;
-  margin-top: 1.55rem;
+  margin-top: clamp(1.5rem, 2.6vw, 2.25rem);
 }
-@media (width < 30rem) {
-  .panorama-links {
-    width: min(100%, 19rem);
-    flex-direction: column;
-  }
-}
-/* Only the desktop navigation overlays the panorama. Keep the entire photo clear on mobile. */
-@media (width >= 64rem) and (aspect-ratio >= 1) {
-  body:has(.panorama-hero) .site-header {
-    margin-bottom: calc(-1 * var(--header-height));
-  }
-  body:has(.panorama-hero) .site-header[data-scrolled='false'] {
-    background-color: transparent;
-    color: var(--paper);
-    text-shadow: 0 1px 5px var(--letter-shadow);
-    & .header-contact {
-      text-shadow: none;
-    }
-    @media (hover: hover) {
-      & :is(.section-link, button[aria-controls]):hover {
-        background: transparent;
-        color: var(--sunshine);
-      }
-    }
-  }
-  .panorama-photo::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: calc(var(--header-height) * 1.45);
-    background: linear-gradient(
-      to bottom,
-      var(--photo-shade),
-      color-mix(in srgb, var(--photo-shade) 68%, transparent) 43%,
-      transparent
-    );
-  }
-  .panorama-hero {
-    color: var(--paper);
-  }
-  .panorama-photo {
-    grid-area: 1/1;
-    /* Keep the print edge outside the photo so the bottom row stays visible. */
-    box-shadow:
-      0 0.5rem 0 var(--card),
-      0 0.875rem 1rem -0.75rem var(--depth-shadow);
-  }
-  .panorama-photo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgb(0 0 0 / 44%), rgb(0 0 0 / 48%) 34%, transparent 62%);
-  }
-  .panorama-heart {
-    color: var(--sunshine);
-  }
-  .panorama-copy {
-    grid-area: 1/1;
-    align-self: start;
-    justify-content: center;
-    min-height: min(100%, calc(100svh - var(--preview-height, 0px)));
-    text-align: left;
-    align-items: start;
-    padding: calc(var(--header-height) + 1rem) 5.5vw 1.75rem;
-    text-shadow:
-      0 1px 3px var(--letter-shadow),
-      0 1px 14px var(--letter-shadow);
-  }
+@media (width < 32rem) {
   .panorama-copy h1 {
-    font-size: clamp(2rem, min(4.05vw, 7.8svh), 5rem);
-    line-height: 1.06;
-    letter-spacing: -0.025em;
-    text-shadow:
-      0 2px 6px var(--letter-shadow),
-      0 4px 26px var(--letter-shadow);
+    font-size: clamp(1.7rem, 9.25vw, 2.75rem);
   }
-  .panorama-copy p:first-child {
-    font-size: clamp(0.8rem, 1.2vw, 1.12rem);
-  }
-  .panorama-copy p.font-note {
-    font-size: clamp(1.5rem, 2.25vw, 2.7rem);
-    color: var(--paper);
+  .panorama-copy h1 .pen-mark {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
   }
   .panorama-links {
-    justify-content: start;
-    margin-top: clamp(1rem, 3.5svh, 3rem);
+    flex-direction: column;
+    align-items: stretch;
+    width: min(100%, 19rem);
   }
-  .panorama-links a {
-    font-size: clamp(0.8rem, 1.1vw, 0.94rem);
-    padding-inline: clamp(0.75rem, 1.4vw, 1.25rem);
-    text-shadow: none;
-  }
-  .panorama-links a:last-child {
-    border-color: transparent;
-    background-color: var(--paper);
-    color: var(--ink);
-  }
-  @media (hover: hover) {
-    .panorama-links a:last-child:hover {
-      background-color: var(--ivory);
-    }
-  }
-  @media (width < 65rem) {
-    .panorama-copy {
-      padding: var(--header-height) 3.25vw 1rem;
-    }
-    .panorama-copy h1 {
-      font-size: clamp(1.65rem, 3.54vw, 1.95rem);
-    }
-  }
+}
+.panorama-hero + #about::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: max(6%, calc((100% - 72rem) / 2));
+  border-top: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
 }
 
 .tape-check {

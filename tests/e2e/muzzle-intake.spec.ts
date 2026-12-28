@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 const measurements = [
   ['Schnauzenlänge', 'schnauzenlaenge', '8,5', 'Nasenspitze'],
-  ['Schnauzenbreite', 'schnauzenbreite', '6', 'Seite zu Seite'],
+  ['Schnauzenbreite', 'schnauzenbreite', '6', 'von einer Seite der Schnauze zur anderen'],
   ['Kopfbreite', 'kopfbreite', '12', 'vor den Ohren'],
   ['Schnauzenumfang', 'schnauzenumfang', '22.5', 'Nicht zuziehen'],
 ]

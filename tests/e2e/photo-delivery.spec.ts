@@ -30,9 +30,9 @@ for (const mobile of [true, false]) {
         return urls
       }
       await page.goto('/')
-      const panorama = await verify('.panorama-photo img', 2)
+      const panorama = await verify('.panorama-photo img', 1)
       for (const url of panorama) {
-        expect(url).toContain(mobile ? '/400-' : '/750-')
+        expect(url).toContain(mobile ? '/828-' : '/1440-')
         expect(requests.filter(path => path === url)).toHaveLength(1)
       }
       await verify('#angebot img', 2)

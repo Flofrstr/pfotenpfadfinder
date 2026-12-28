@@ -103,7 +103,7 @@ Enable selected `shadcn/*` rules in the `rules` object of `.oxlintrc.json`. See 
 ## Checks before production
 
 - Google reviews are a manually verified snapshot in `lib/google-reviews.ts`, with short excerpts, individual source links and a visible verification date. Update the rating, count, excerpts and date together after checking the Google profile; there is no automatic sync or third-party widget.
-- Check both panorama halves in `public/album` on desktop and mobile.
+- Check the full-width panorama, both fades, caption and centered headline on desktop and mobile.
 
 - Verify in the Netlify dashboard whether Netlify Analytics is actually enabled. Its privacy text is intentionally unchanged until the operator confirms the dashboard state.
 - Use a Deploy Preview to check routes, images, headers, caching and form validation. Test Netlify form detection separately before the production launch.

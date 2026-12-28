@@ -8,7 +8,7 @@ import waldweg from '@/public/pfoten/michelle-waldweg.webp'
 import gassirunde from '@/public/pfoten/michelle-gassirunde.webp'
 
 const portraitSizes =
-  'auto, (min-width: 1280px) 360px, (min-width: 768px) 30vw, (min-width: 480px) 392px, 78vw'
+  'auto, (min-width: 1280px) 436px, (min-width: 768px) 36vw, (min-width: 540px) 436px, 78vw'
 
 export function AboutSection() {
   return (
@@ -22,22 +22,21 @@ export function AboutSection() {
         </>
       }
     >
-      <div className="grid items-start gap-y-10 md:grid-cols-[.8fr_1.2fr] md:gap-x-[7%]">
+      <div className="grid items-start gap-y-10 md:grid-cols-[.95fr_1.05fr] md:gap-x-[7%]">
         <div className="mx-auto w-full max-w-xl text-center md:col-start-2 md:row-start-1 md:text-left lg:pt-8">
           <p className="font-note text-[clamp(1.8rem,3vw,2.5rem)] leading-tight font-bold text-balance text-fern">
-            Ich bin Michelle, 25 Jahre alt und Gründerin von Pfotenpfadfinder.
+            Ich bin Michelle, 25 Jahre alt und Gründerin von Pfotenpfadfinder.
           </p>
           <p className="copy mt-4">
-            Bei mir zu Hause in Gevelsberg betreue ich höchstens drei Hunde gleichzeitig. Bevor dein
-            Hund zum ersten Mal bei mir bleibt, lernen wir uns bei einer gemeinsamen Gassirunde
-            kennen.
+            In Gevelsberg betreue ich höchstens drei Hunde gleichzeitig. Bevor dein Hund zum ersten
+            Mal bei mir bleibt, lernen wir uns bei einer gemeinsamen Gassirunde kennen.
           </p>
           <a href="#qualifikationen" className="text-link mt-4 text-fern">
             Zu meinen Qualifikationen <ArrowDown aria-hidden="true" className="size-4" />
           </a>
           <Story />
         </div>
-        <div className="relative row-start-1 mx-auto w-[86%] max-w-md md:sticky md:top-32 md:col-start-1 md:w-[94%]">
+        <div className="relative row-start-1 mx-auto w-[92%] max-w-[31rem] md:sticky md:top-32 md:col-start-1 md:w-full">
           <div className="print relative mx-auto w-[94%] -rotate-3 p-[3.6%]">
             <div className="relative block aspect-[.98] overflow-hidden">
               <ResponsiveImage
@@ -46,7 +45,6 @@ export function AboutSection() {
                 alt="Michelle sitzt mit drei Hunden auf einem Baumstamm im Wald."
                 fill
                 sizes={portraitSizes}
-                fetchPriority="low"
                 className="object-cover object-[center_55%]"
               />
             </div>
@@ -69,7 +67,7 @@ function Story() {
       className="group mt-5 scroll-mt-4 border-y border-foreground/25 text-left"
     >
       <summary className="flex list-none items-center justify-between gap-4 py-4 font-bold hover:text-accent sm:text-xl [&::-webkit-details-marker]:hidden">
-        Meine Geschichte
+        Zu meiner Geschichte
         <Plus
           aria-hidden="true"
           className="size-6 shrink-0 text-accent group-open:rotate-45 motion-safe:transition-transform"
@@ -127,9 +125,9 @@ function Story() {
               2025 bin ich in Teilzeit, um mehr Raum für mein Herzensprojekt zu schaffen. Im Februar
               2025 habe ich den Schritt in die Selbstständigkeit gewagt und Pfotenpfadfinder
               gegründet – mit dem Ziel, Hunde und ihre Menschen zuverlässig, liebevoll und
-              individuell zu unterstützen. Seitdem bilde ich mich regelmäßig weiter. Im Januar 2026
-              habe ich meine Ausbildung zur Hundepsychologin und Hundetrainerin begonnen, um mein
-              Wissen zu vertiefen und meine Arbeit noch professioneller gestalten zu können.
+              individuell zu unterstützen. Seit Januar 2026 bin ich zudem in Ausbildung zur
+              Hundepsychologin und Hundetrainerin, um mein Wissen zu vertiefen und meine Arbeit noch
+              professioneller gestalten zu können.
             </p>
           </div>
         </div>

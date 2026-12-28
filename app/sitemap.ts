@@ -2,8 +2,7 @@ import type { MetadataRoute } from 'next'
 import { SITE_DATA } from '@/lib/site-data'
 
 const HOME_IMAGE_PATHS = [
-  '/album/links.jpeg',
-  '/album/rechts.jpeg',
+  '/album/panorama.webp',
   '/pfoten/wiese.webp',
   '/pfoten/maulkorb.webp',
   '/pfoten/schlappohren.webp',

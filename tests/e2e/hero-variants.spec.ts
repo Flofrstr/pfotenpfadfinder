@@ -15,12 +15,12 @@ test('alle Einstiege sind aus der Vorschauleiste und über Direktlinks erreichba
     await expect(page.locator('head meta[name="robots"]')).toHaveCount(1)
     await expect(page.locator('head meta[name="robots"]')).toHaveAttribute('content', /noindex/)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Mit Herz und Pfote an der Seite deines Lieblings',
+      'Der familiäre Wohlfühlort für deinen Hund',
     )
     await expect(page.locator('#hero')).toContainText(
       'Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg',
     )
-    await expect(page.locator('#hero a[href="#angebot"]')).toHaveText('Zum Angebot')
+    await expect(page.locator('#hero a[href="#angebot"]')).toHaveText('Mein Angebot')
     await expect(page.locator('header nav a')).toHaveText([
       'Hundebetreuung',
       'Maulkorbberatung',
@@ -30,7 +30,7 @@ test('alle Einstiege sind aus der Vorschauleiste und über Direktlinks erreichba
       'Kundenstimmen',
     ])
     if (id === '2') {
-      await expect(page.locator('#hero .panorama-photo img')).toHaveCount(2)
+      await expect(page.locator('#hero .panorama-photo img')).toHaveCount(1)
       await expect(page.locator('video, [data-plane]')).toHaveCount(0)
     } else {
       await expect(page.locator('[data-plane="forest"]')).toHaveCount(1)
@@ -53,38 +53,50 @@ test('alle Einstiege sind aus der Vorschauleiste und über Direktlinks erreichba
 })
 
 for (const { id, name } of variants.filter(variant => variant.id !== '0')) {
-  test(name + ' zeigt Ort und Überschrift vor dem Scrollen', async ({ page }) => {
-    await page.goto('/entwurf/' + id)
-    await page.evaluate(() => document.fonts.ready)
-    for (const [width, height] of [
-      [320, 640],
-      [390, 844],
-      [768, 1024],
-      [1280, 720],
-      [1440, 900],
-    ]) {
-      await page.setViewportSize({ width, height })
-      await expect(page.locator('#hero-heading')).toBeInViewport({ ratio: 1 })
-      await expect(
-        page.getByText('Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg', {
-          exact: true,
-        }),
-      ).toBeInViewport({ ratio: 1 })
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
-    }
-    await page.setViewportSize({ width: 390, height: 844 })
-    await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).click()
-    await page.getByRole('dialog').getByRole('link', { name: 'Fotoalbum' }).click()
-    await expect(page).toHaveURL('/entwurf/' + id + '#einblicke')
-    await expect(page.locator('#gallery-title')).toBeInViewport()
-  })
+  test(
+    name + ' zeigt den Ort sofort und die Überschrift an der vorgesehenen Position',
+    async ({ page }) => {
+      await page.goto('/entwurf/' + id)
+      await page.evaluate(() => document.fonts.ready)
+      for (const [width, height] of [
+        [320, 640],
+        [390, 844],
+        [768, 1024],
+        [1280, 720],
+        [1440, 900],
+      ]) {
+        await page.setViewportSize({ width, height })
+        if (id === '2') {
+          const photo = page.locator('#hero .panorama-photo img')
+          const heading = page.locator('#hero-heading')
+          await expect(heading).toBeVisible()
+          expect(
+            await heading.evaluate(el => el.getBoundingClientRect().top),
+          ).toBeGreaterThanOrEqual(
+            (await photo.evaluate(el => el.getBoundingClientRect().bottom)) - 1,
+          )
+        } else await expect(page.locator('#hero-heading')).toBeInViewport({ ratio: 1 })
+        await expect(
+          page.getByText('Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg', {
+            exact: true,
+          }),
+        ).toBeInViewport({ ratio: 1 })
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+      }
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).click()
+      await page.getByRole('dialog').getByRole('link', { name: 'Fotoalbum' }).click()
+      await expect(page).toHaveURL('/entwurf/' + id + '#einblicke')
+      await expect(page.locator('#gallery-title')).toBeInViewport()
+    },
+  )
 }
 
-test('Auf das Panorama folgt direkt das Angebot ohne Picknicklandschaft', async ({ page }) => {
+test('Auf die Collage folgt erst Über mich und dann Meine Angebote', async ({ page }) => {
   for (const path of ['/', '/entwurf/2']) {
     await page.goto(path)
     await expect(page.locator('#landschaft, .picnic, [data-landscape]')).toHaveCount(0)
-    const offer = page.locator('#hero.panorama-hero + #angebot')
+    const offer = page.locator('#hero.panorama-hero + #about + #angebot')
     await expect(offer.getByRole('heading', { name: 'Meine Angebote', exact: true })).toBeVisible()
     await expect(offer.getByRole('link')).toHaveCount(2)
   }
@@ -96,17 +108,15 @@ test('das Panorama füllt die komplette Breite und behält die Originalproportio
   const requests: string[] = []
   page.on('request', request => {
     const url = new URL(request.url())
-    const avif = url.pathname.match(/^\/bilder\/\d+-(links|rechts)\.[a-f0-9]+\.avif$/)
-    const src = avif ? '/album/' + avif[1] + '.jpeg' : (url.searchParams.get('url') ?? url.pathname)
-    if (src === '/album/links.jpeg' || src === '/album/rechts.jpeg') requests.push(src)
+    const src = url.searchParams.get('url') ?? url.pathname
+    if (src.includes('panorama.')) requests.push(src)
   })
   await page.goto('/')
   const picture = page.locator('#hero .panorama-photo')
   const photos = picture.locator('img')
-  await expect(photos).toHaveCount(2)
-  expect(requests.toSorted()).toEqual(['/album/links.jpeg', '/album/rechts.jpeg'])
-  await expect(photos.first()).toHaveAttribute('src', /links\.jpeg/)
-  await expect(photos.last()).toHaveAttribute('src', /rechts\.jpeg/)
+  await expect(photos).toHaveCount(1)
+  expect(requests).toHaveLength(1)
+  await expect(photos.first()).toHaveAttribute('src', /panorama\./)
   for (const [width, height] of [
     [320, 568],
     [390, 844],
@@ -128,33 +138,20 @@ test('das Panorama füllt die komplette Breite und behält die Originalproportio
         ),
     )
     await expect(picture).toBeInViewport()
-    const [left, right] = await photos.evaluateAll(nodes =>
-      nodes.map(el => {
-        const rect = el.getBoundingClientRect()
-        return {
-          left: rect.left,
-          top: rect.top,
-          right: rect.right,
-          bottom: rect.bottom,
-          width: rect.width,
-          height: rect.height,
-        }
-      }),
-    )
-    expect(left.width / left.height).toBeCloseTo(1638 / 2048, 2)
-    expect(right.width / right.height).toBeCloseTo(1638 / 2048, 2)
-    expect(left.right).toBeCloseTo(right.left, 1)
-    expect(left.top).toBe(right.top)
-    expect(right.right).toBeCloseTo(width, 1)
-    expect(left.left).toBe(0)
-    expect(left.width).toBeCloseTo(width / 2, 1)
-    expect(right.width).toBeCloseTo(width / 2, 1)
-    // A wide, uncut photograph can extend below the fold. The hero must include its last row.
+    const suffix = page.locator('#hero-heading span').last()
+    expect(
+      await suffix.evaluate(
+        element => element.clientHeight / parseFloat(getComputedStyle(element).lineHeight),
+      ),
+    ).toBeLessThan(1.1)
+    const photo = await photos.boundingBox()
+    expect(photo!.width / photo!.height).toBeCloseTo(3276 / 2613, 2)
+    expect(photo!.x).toBe(0)
+    expect(photo!.width).toBeCloseTo(width, 1)
     const hero = await page.locator('#hero').evaluate(el => el.getBoundingClientRect().bottom)
-    const offer = await page.locator('#angebot').evaluate(el => el.getBoundingClientRect().top)
-    expect(Math.abs(offer - hero), 'Übergang zum Angebot bei ' + width + 'px').toBeLessThan(3)
-    expect(right.bottom).toBeLessThanOrEqual(hero + 0.1)
-    expect(left.bottom).toBeCloseTo(right.bottom, 1)
+    expect(photo!.y + photo!.height).toBeLessThan(hero)
+    const about = await page.locator('#about').evaluate(el => el.getBoundingClientRect().top)
+    expect(Math.abs(about - hero), 'Übergang zu Über mich bei ' + width + 'px').toBeLessThan(2)
   }
 })
 
@@ -168,14 +165,14 @@ test('die Startseite liefert das statische Panorama ohne JavaScript oder Videost
     await expect(
       page.locator('#hero button, #hero video, #hero dialog, #hero [data-plane]'),
     ).toHaveCount(0)
-    await expect(page.locator('#hero-heading')).toBeInViewport()
+    await expect(page.locator('#hero-heading')).toBeVisible()
     const picture = page.locator('#hero').getByRole('img', { name: /Michelle.*Collage/ })
     await expect(picture).toBeInViewport()
-    await expect(picture.locator('img')).toHaveCount(2)
+    await expect(picture).toHaveAttribute('alt', /Michelle.*Collage/)
     await expect(page.locator('#hero .panorama-edge')).toHaveCount(0)
-    for (const image of await picture.locator('img').all()) {
+    for (const image of await picture.all()) {
       await expect(image).toHaveAttribute('fetchpriority', 'high')
-      await expect(image).toHaveAttribute('sizes', '50vw')
+      await expect(image).toHaveAttribute('sizes', '100vw')
       await expect(image).toHaveJSProperty('complete', true)
       expect(await image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
     }

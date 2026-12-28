@@ -56,14 +56,14 @@ export default function Hundebetreuung() {
               <Daisy className="pointer-events-none absolute -right-[4%] -bottom-[4%] z-10 w-[12%] rotate-6" />
             </div>
             <figcaption className="mx-auto mt-5 max-w-[33ch] text-center font-note text-2xl leading-tight font-bold text-fern">
-              Zusammen dösen, die Natur erkunden oder einfach mal toben.
+              Zusammen dösen, entspannen, die Natur erkunden oder einfach mal zocken.
             </figcaption>
           </figure>
         }
       >
         <p className="copy max-w-lg">
-          Dein Hund ist bei mir zu Hause Teil der Familie, ob für einen Tag oder über Nacht. Bei
-          einer gemeinsamen Gassirunde lernen wir uns vorab in Ruhe kennen.
+          Dein Hund ist bei mir Teil des Familienalltags, ob für einen Tag oder während deines
+          Urlaubs. Hier findest du die Preise für die Betreuung und das Onboarding.
         </p>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Button asChild size="lg" variant="sunshine">

@@ -125,8 +125,12 @@ export function ServicesSection() {
                     Feiertagspreise (+{holidaySurcharge} %)
                   </button>
                 </div>
-                <span id="holiday-pricing-note" className="sr-only">
-                  {holidaySurcharge} % Zuschlag für Hundebetreuung an Feiertagen in NRW.
+                <span
+                  id="holiday-pricing-note"
+                  className="text-sm text-muted-foreground max-lg:sr-only lg:mb-5 lg:block"
+                >
+                  Für die Betreuung an Feiertagen in NRW
+                  <span className="sr-only"> gilt ein Zuschlag von {holidaySurcharge} %.</span>
                 </span>
                 <p className="hidden text-sm leading-relaxed text-muted-foreground lg:block">
                   {singleCareNote}
@@ -167,7 +171,7 @@ export function ServicesSection() {
                     <CardContent className="space-y-4 p-0 lg:space-y-5">
                       <PriceItem
                         title="Tagesbetreuung"
-                        subtitle="Max. 12 Stunden"
+                        subtitle="Bis zu 12 Stunden"
                         value={getTieredPrice(PRICING.dayCare, numberOfDogs) * holidayMultiplier}
                       />
                       <PriceItem
@@ -192,17 +196,17 @@ export function ServicesSection() {
                       {singleCareNote}
                     </p>
                   </ServiceCard>
-                  <ServiceCard id="trial-prices" title="Kennenlernen" icon={Heart}>
+                  <ServiceCard id="trial-prices" title="Onboarding" icon={Heart}>
                     <CardContent className="flex flex-col gap-4 p-0 lg:gap-5">
                       <PriceItem
                         title="Kennenlernen"
-                        subtitle="60 Min. inkl. Gassirunde"
+                        subtitle="60 Minuten mit Gassirunde"
                         value={getTieredPrice(PRICING.meetAndGreet, numberOfDogs)}
                         perUnit="einmalig"
                       />
                       <PriceItem
                         title="Probetag"
-                        subtitle="Max. 12 Stunden"
+                        subtitle="Bis zu 12 Stunden"
                         value={getTieredPrice(PRICING.trialDay, numberOfDogs)}
                         perUnit="einmalig"
                       />
@@ -213,6 +217,9 @@ export function ServicesSection() {
                         perUnit="einmalig"
                       />
                     </CardContent>
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                      Jeder Termin im Onboarding wird einmalig berechnet.
+                    </p>
                   </ServiceCard>
                 </Card>
               </div>
