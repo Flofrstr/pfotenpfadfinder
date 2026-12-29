@@ -81,6 +81,7 @@ export function FeaturesHighlightSection() {
       id="warum-ich"
       headingId="care-title"
       tone="sage"
+      trail="map"
       title={
         <>
           Was mir bei der <span>Betreuung</span> wichtig ist
@@ -90,7 +91,7 @@ export function FeaturesHighlightSection() {
       <div className="mx-auto grid max-w-4xl grid-cols-3 gap-3 sm:gap-7">
         {moments.map(({ photo, alt, position }) => (
           <div
-            className="print relative aspect-[.78] -rotate-2 p-1 last:rotate-2 even:rotate-1 sm:aspect-square sm:p-2"
+            className="print relative aspect-[.78] -rotate-2 rounded-sm p-1 last:rotate-2 even:rotate-1 sm:aspect-square sm:p-2"
             key={photo.src}
           >
             <div className="relative size-full">
@@ -100,7 +101,7 @@ export function FeaturesHighlightSection() {
                 fill
                 sizes="auto, (min-width: 1024px) 270px, 30vw"
                 placeholder="blur"
-                className={cn('object-cover', position)}
+                className={cn('rounded-xs object-cover', position)}
               />
             </div>
           </div>
@@ -112,7 +113,7 @@ export function FeaturesHighlightSection() {
           <article key={title} className="flex items-start gap-4">
             <span
               className={cn(
-                'grid size-12 shrink-0 place-items-center rounded-[39%_61%_55%_45%/58%_44%_56%_42%] text-ink',
+                'trail-marker size-11 sm:size-12',
                 [
                   '-rotate-[8deg] bg-petal',
                   'rotate-6 bg-honey',

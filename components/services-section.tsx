@@ -49,6 +49,7 @@ export function ServicesSection() {
     <PageSection
       id="preise"
       headingId="price-section-heading"
+      trail="map"
       headingRef={focusHeading}
       title={
         showCalculator ? (
@@ -156,7 +157,7 @@ export function ServicesSection() {
                 </div>
               </div>
               <div className="contents lg:block">
-                <div className="rounded-t-3xl bg-meadow px-4 py-3 text-paper sm:px-8 lg:mt-0 lg:py-4">
+                <div className="price-band relative rounded-t-2xl bg-meadow px-4 py-3 text-paper sm:px-8 lg:mt-0 lg:py-4">
                   <p aria-live="polite" aria-atomic="true" className="text-sm font-bold">
                     {numberOfDogs === 1
                       ? 'Preis für 1 Hund'
@@ -250,8 +251,10 @@ function ServiceCard({ id, title, icon: Icon, children }: ServiceCardProps) {
     >
       <CardHeader className="p-0 pb-3 lg:pb-4">
         <div className="flex items-center gap-3">
-          <span className="text-accent">
-            <Icon aria-hidden="true" className="size-5 text-accent" />
+          <span
+            className={cn('trail-marker size-9', id === 'care-prices' ? 'bg-sage' : 'bg-petal')}
+          >
+            <Icon aria-hidden="true" className="size-[1.1rem]" />
           </span>
           <h3 id={`${id}-heading`} className="subheading">
             {title}

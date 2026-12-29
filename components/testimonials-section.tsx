@@ -1,4 +1,5 @@
 import { PageSection } from '@/components/page-section'
+import { TrailBadge } from '@/components/trail-badge'
 import { AnimatedTestimonials } from '@/components/ui/animated-testimonials'
 import { GoogleReviews } from '@/components/google-reviews'
 
@@ -73,6 +74,7 @@ export function TestimonialsSection() {
     <PageSection
       id="stimmen"
       headingId="testimonials-title"
+      trail="map"
       tone="sage"
       title={
         <>
@@ -80,7 +82,10 @@ export function TestimonialsSection() {
         </>
       }
     >
-      <AnimatedTestimonials testimonials={testimonials} />
+      <AnimatedTestimonials
+        testimonials={testimonials}
+        badge={<TrailBadge type="heart" className="-top-5 -right-4 w-[26%] rotate-12" />}
+      />
       <GoogleReviews />
     </PageSection>
   )

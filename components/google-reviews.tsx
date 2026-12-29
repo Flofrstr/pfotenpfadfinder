@@ -55,7 +55,10 @@ export function GoogleReviews() {
 
       <div className="mt-8 grid gap-6 md:grid-cols-3">
         {GOOGLE_REVIEWS.excerpts.map(review => (
-          <figure key={review.url} className="flex flex-col rounded-3xl bg-card p-6 md:p-5 lg:p-7">
+          <figure
+            key={review.url}
+            className="paper-card flex flex-col rounded-xl bg-card p-6 md:p-5 lg:p-7"
+          >
             <ReviewStars />
             <blockquote cite={review.url} className="mt-4 flex-1 text-sm leading-relaxed">
               <p>„{review.quote}“</p>

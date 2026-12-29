@@ -46,6 +46,7 @@ export default function Hundebetreuung() {
       />
       <ScrollProgress />
       <ServiceIntro
+        badge="care"
         title="Hundebetreuung"
         artworkClassName="max-w-[31rem]"
         artwork={
@@ -64,13 +65,13 @@ export default function Hundebetreuung() {
           Dein Hund ist bei mir Teil des Familienalltags, ob für einen Tag oder während deines
           Urlaubs. Hier findest du die Preise für die Betreuung und das Onboarding.
         </p>
-        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Button asChild size="lg" variant="sunshine">
+        <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-3 lg:gap-x-6">
+          <Button asChild size="lg" className="max-lg:px-3">
             <a href="#preise">
               Preise &amp; Preisrechner <ArrowDown aria-hidden="true" />
             </a>
           </Button>
-          <a href="#kontakt" className="text-link">
+          <a href="#kontakt" className="text-link max-lg:text-sm">
             Anfragen
           </a>
         </div>

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { AboutSection } from '@/components/about-section'
 import { ContactSection } from '@/components/contact-section'
 import { QualificationsSection } from '@/components/qualifications-section'
+import { TrailBadge } from '@/components/trail-badge'
 import { GallerySection } from '@/components/gallery-section'
 import { OfferSection } from '@/components/offer-section'
 import { ScrollProgress } from '@/components/scroll-progress'
@@ -36,7 +37,15 @@ export function HomeContent({ hero, albumCover }: HomeContentProps) {
       <AboutSection />
       <OfferSection />
       <QualificationsSection />
-      <GallerySection cover={albumCover} />
+      <GallerySection
+        cover={albumCover}
+        badge={
+          <TrailBadge
+            type="camera"
+            className="top-0 left-0 z-10 w-[clamp(2.5rem,7vw,5rem)] -translate-x-[40%] -translate-y-[73%] -rotate-12"
+          />
+        }
+      />
       <TestimonialsSection />
       <ContactSection />
     </main>

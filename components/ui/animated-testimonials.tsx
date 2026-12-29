@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { ResponsiveImage } from '@/components/responsive-image'
 import type { StaticImageData } from 'next/image'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 
 interface Testimonial {
   quote: string
@@ -14,13 +14,18 @@ interface Testimonial {
   alt: string
 }
 
-export function AnimatedTestimonials({ testimonials }: { testimonials: Testimonial[] }) {
+interface AnimatedTestimonialsProps {
+  testimonials: Testimonial[]
+  badge: ReactNode
+}
+
+export function AnimatedTestimonials({ testimonials, badge }: AnimatedTestimonialsProps) {
   const [index, setIndex] = useState(0)
   const { name, designation, src, quote, alt } = testimonials[index]
   return (
     <div className="mx-auto max-w-5xl">
       <div className="grid items-start gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
-        <div className="print relative mx-auto w-[70%] max-w-[19rem] -rotate-[4deg] self-center p-3 pb-2 md:w-full">
+        <div className="print relative mx-auto w-[70%] max-w-[21rem] -rotate-3 self-center rounded-sm p-2 pb-2 sm:p-3 md:w-full">
           <div className="relative aspect-square">
             <ResponsiveImage
               key={src.src}
@@ -28,11 +33,11 @@ export function AnimatedTestimonials({ testimonials }: { testimonials: Testimoni
               placeholder="blur"
               alt={alt}
               fill
-              sizes="auto, 300px"
-              className="object-cover"
+              sizes="auto, (min-width: 1080px) 312px, (min-width: 768px) 32vw, (min-width: 540px) 312px, 60vw"
+              className="rounded-xs object-cover"
             />
           </div>
-          <span className="tape tape-check" aria-hidden="true" />
+          {badge}
           <p className="pt-2 text-center text-lg font-semibold">{name}</p>
         </div>
         <div className="md:pt-5">

@@ -1,3 +1,7 @@
+import { ResponsiveImage } from '@/components/responsive-image'
+import { TrailBadge } from '@/components/trail-badge'
+import fellnase from '@/public/pfoten/fellnase.webp'
+import neugier from '@/public/pfoten/neugier.webp'
 import { PageSection } from '@/components/page-section'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
@@ -25,12 +29,12 @@ interface FAQItemProps {
 
 function FAQItem({ title, children }: FAQItemProps) {
   return (
-    <details className="group/category border-b border-foreground/25">
-      <summary className="flex list-none items-center justify-between gap-5 py-6 text-[1.05rem] leading-snug font-bold hover:text-accent sm:text-xl [&::-webkit-details-marker]:hidden">
+    <details className="group/category border-b border-foreground/20">
+      <summary className="flex list-none items-center justify-between gap-4 py-4 text-base leading-snug font-bold group-open/category:text-fern hover:text-accent sm:py-5 sm:text-lg [&::-webkit-details-marker]:hidden">
         {title}
         <Plus
           aria-hidden="true"
-          className="size-6 shrink-0 text-accent group-open/category:rotate-45 motion-safe:transition-transform"
+          className="size-8 shrink-0 rounded-full bg-foreground/5 p-1.5 text-fern group-open/category:rotate-45 group-open/category:bg-sunshine group-open/category:text-ink motion-safe:transition-[rotate,background-color,color]"
         />
       </summary>
       {children}
@@ -47,6 +51,7 @@ export function FAQSection({ questions, children }: FAQSectionProps) {
   return (
     <PageSection
       id="faq"
+      trail="left"
       headingId="faq-title"
       tone={questions ? 'paper' : 'sage'}
       title={
@@ -55,35 +60,57 @@ export function FAQSection({ questions, children }: FAQSectionProps) {
         </>
       }
     >
-      <div className="mx-auto max-w-4xl border-t border-foreground/25">
-        {questions
-          ? questions.map(([question, answer]) => (
-              <FAQItem key={question} title={question}>
-                <p className="max-w-[72ch] pb-6 leading-relaxed text-pretty">{answer}</p>
-              </FAQItem>
-            ))
-          : FAQ_CATEGORIES.map(category => (
-              <FAQItem key={category.id} title={category.title}>
-                <div className="mb-5 divide-y border-t">
-                  {category.items.map(item => (
-                    <details key={item.question} className="group/question">
-                      <summary className="flex list-none items-center justify-between gap-3 py-4 font-semibold text-fern hover:underline [&::-webkit-details-marker]:hidden">
-                        {item.question}
-                        <ChevronDown
-                          aria-hidden="true"
-                          className="size-5 shrink-0 group-open/question:rotate-180 motion-safe:transition-transform"
-                        />
-                      </summary>
-                      <p className="pb-6 leading-relaxed whitespace-pre-line">
-                        {item.answer}
-                        {'relatedLink' in item && <RelatedLink {...item.relatedLink} />}
-                      </p>
-                    </details>
-                  ))}
-                </div>
-              </FAQItem>
-            ))}
-        {children}
+      <div className="mx-auto grid max-w-2xl items-start gap-y-9 md:max-w-[68rem] md:grid-cols-[.72fr_1.28fr] md:gap-x-[8%]">
+        <div className="print relative mx-auto w-[54%] max-w-[15rem] -rotate-3 rounded-sm p-[clamp(.3rem,.65vw,.6rem)] md:sticky md:top-32 md:w-full md:max-w-[22rem]">
+          <div className="relative aspect-[1.25] sm:aspect-square md:aspect-[.94]">
+            <ResponsiveImage
+              src={questions ? neugier : fellnase}
+              alt={
+                questions
+                  ? 'Ein Rauhaardackel schaut vor rosa Blüten nach oben.'
+                  : 'Ein heller Hund legt auf dem Sofa den Kopf schief.'
+              }
+              sizes="auto, (min-width: 1152px) 342px, (min-width: 768px) 31vw, (min-width: 500px) 230px, 48vw"
+              placeholder="blur"
+              fill
+              className="rounded-xs object-cover object-[50%_64%]"
+            />
+          </div>
+          <TrailBadge
+            type="question"
+            className="-top-4 -right-4 w-[clamp(3.2rem,24%,5.5rem)] rotate-12"
+          />
+        </div>
+        <div className="min-w-0 border-t border-foreground/20">
+          {questions
+            ? questions.map(([question, answer]) => (
+                <FAQItem key={question} title={question}>
+                  <p className="max-w-[72ch] pb-6 leading-relaxed text-pretty">{answer}</p>
+                </FAQItem>
+              ))
+            : FAQ_CATEGORIES.map(category => (
+                <FAQItem key={category.id} title={category.title}>
+                  <div className="mb-5 divide-y border-t">
+                    {category.items.map(item => (
+                      <details key={item.question} className="group/question">
+                        <summary className="flex list-none items-center justify-between gap-3 py-4 font-semibold text-fern hover:underline [&::-webkit-details-marker]:hidden">
+                          {item.question}
+                          <ChevronDown
+                            aria-hidden="true"
+                            className="size-5 shrink-0 group-open/question:rotate-180 motion-safe:transition-transform"
+                          />
+                        </summary>
+                        <p className="pb-6 leading-relaxed whitespace-pre-line">
+                          {item.answer}
+                          {'relatedLink' in item && <RelatedLink {...item.relatedLink} />}
+                        </p>
+                      </details>
+                    ))}
+                  </div>
+                </FAQItem>
+              ))}
+          {children}
+        </div>
       </div>
     </PageSection>
   )

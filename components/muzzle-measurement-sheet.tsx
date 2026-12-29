@@ -22,7 +22,11 @@ export function MuzzleMeasurementSheet() {
   }
 
   return (
-    <figure className="mx-auto w-full max-w-[28rem] md:col-start-2 md:row-start-1">
+    <figure className="relative mx-auto w-full max-w-[28rem] md:col-start-2 md:row-start-1">
+      <span
+        aria-hidden="true"
+        className="tape tape-check pointer-events-none -top-3 left-[33%] h-6 w-[34%] -rotate-2 sm:-top-4 sm:h-8"
+      />
       <button
         type="button"
         aria-label="Messanleitung vergrößern"

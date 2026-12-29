@@ -141,6 +141,7 @@ export function QualificationsSection() {
     <PageSection
       id="qualifikationen"
       headingId="qualifications-title"
+      trail="right"
       tone="sage"
       title={
         <>
@@ -148,8 +149,8 @@ export function QualificationsSection() {
         </>
       }
     >
-      <div className="paper-card relative grid rounded-3xl border border-foreground/10 bg-card md:grid-cols-2">
-        <div className="flex flex-col px-5 pt-7 sm:px-9 sm:pt-10 md:border-r md:border-dashed md:border-foreground/25 md:px-6 md:pb-10 lg:px-12">
+      <div className="paper-card field-notes relative grid rounded-xl border border-foreground/10 bg-card md:grid-cols-2">
+        <div className="flex flex-col px-5 pt-7 sm:px-9 sm:pt-10 md:border-r md:border-foreground/15 md:px-6 md:pb-10 lg:px-12">
           <h3 className="subheading text-balance text-fern">Erlaubnis &amp; Weiteres</h3>
           <ul className="mt-8 flex grow flex-col justify-between gap-8">
             {qualifications.map(
@@ -160,7 +161,7 @@ export function QualificationsSection() {
                 >
                   <span
                     className={cn(
-                      'grid size-9 shrink-0 place-items-center rounded-full text-ink sm:size-11 lg:row-span-3 lg:self-start',
+                      'trail-marker size-10 sm:size-11 lg:row-span-3 lg:self-start',
                       color,
                     )}
                   >
@@ -186,7 +187,7 @@ export function QualificationsSection() {
           <svg
             aria-hidden="true"
             viewBox="0 0 1254 1254"
-            className="pointer-events-none absolute -top-6 right-0 size-28 rotate-6 select-none sm:-top-10 sm:right-3 sm:size-36 md:-top-9 md:right-0 md:size-32 lg:-top-12 lg:right-2 lg:size-44"
+            className="pointer-events-none absolute -top-6 right-0 size-28 rotate-6 select-none sm:-top-10 sm:right-1 sm:size-36 md:-top-9 md:right-0 md:size-32 lg:-top-14 lg:-right-4 lg:size-44"
           >
             <defs>
               <clipPath id="rucksack">
@@ -206,7 +207,7 @@ export function QualificationsSection() {
           <h3 className="subheading pr-24 text-balance text-fern sm:pr-28 md:pr-24 lg:pr-32">
             Seminare &amp; Workshops
           </h3>
-          <ul className="mt-8 divide-y divide-foreground/15">
+          <ul className="mt-8 divide-y divide-foreground/15 lg:mt-10">
             {courses.map(({ title, format, instructors, provider, date, startDate }) => (
               <li key={`${date}-${title}`} className="py-5 first:pt-0 last:pb-0">
                 <h4 className="leading-snug font-bold text-pretty">{title}</h4>

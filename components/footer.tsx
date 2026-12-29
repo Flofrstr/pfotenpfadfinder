@@ -1,6 +1,7 @@
 'use client'
 
 import { useGreeting } from '@/components/scout-greeting'
+import { SectionWave } from '@/components/page-section'
 import { SiteLink } from '@/components/site-link'
 import { ArrowUp } from 'lucide-react'
 import type { ReactNode } from 'react'
@@ -18,7 +19,8 @@ export function Footer({ children, initialYear }: FooterProps) {
   const { today } = useScene()
   const currentYear = today.slice(0, 4) || initialYear
   return (
-    <footer className="border-t bg-background">
+    <footer className="relative border-t bg-background [--surface:var(--background)]">
+      <SectionWave />
       <div className="container flex flex-col items-center justify-between gap-8 py-12 text-sm xl:flex-row">
         <SiteLink href="/#hero" aria-label="Pfotenpfadfinder – Startseite" {...greeting}>
           {children}

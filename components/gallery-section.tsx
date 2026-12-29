@@ -35,6 +35,7 @@ const angles = [
 ]
 
 interface GalleryProps {
+  badge: ReactNode
   cover?: ReactNode
 }
 
@@ -82,7 +83,7 @@ function AlbumSheet({ photos, active, requested, onReady, onOpen }: SheetProps) 
             aria-haspopup="dialog"
             className={cn(
               active && 'print',
-              'relative w-full p-[clamp(.24rem,.55vw,.5rem)] hover:z-10 focus-visible:z-10 focus-visible:outline-foreground motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:active:scale-[.98] motion-safe:pointer-fine:hover:scale-[1.04] motion-safe:pointer-fine:hover:rotate-0',
+              'relative w-full rounded-sm p-[clamp(.24rem,.55vw,.5rem)] hover:z-10 focus-visible:z-10 focus-visible:outline-foreground motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:active:scale-[.98] motion-safe:pointer-fine:hover:scale-[1.04] motion-safe:pointer-fine:hover:rotate-0 [&_img]:rounded-xs',
               angles[i],
               featured ? 'col-span-2 row-span-2' : 'aspect-square',
               i === 2 && 'col-start-1 row-start-2 md:col-start-3 md:row-start-1',
@@ -138,7 +139,7 @@ function AlbumSheet({ photos, active, requested, onReady, onOpen }: SheetProps) 
   )
 }
 
-export function GallerySection({ cover }: GalleryProps) {
+export function GallerySection({ cover, badge }: GalleryProps) {
   const { open, viewer, sheets } = usePhotoViewer(moments)
   const pagination = useRef<HTMLDivElement>(null)
   const [near, setNear] = useState(false)
@@ -178,6 +179,7 @@ export function GallerySection({ cover }: GalleryProps) {
     <PageSection
       id="einblicke"
       headingId="gallery-title"
+      trail="left"
       title={
         <>
           Aus meinem <span>Fotoalbum</span>
@@ -187,6 +189,7 @@ export function GallerySection({ cover }: GalleryProps) {
     >
       {cover && <div className="relative mx-auto mb-(--heading-gap) w-[86%] max-w-xl">{cover}</div>}
       <div ref={sheets} {...pageSwipe} className="relative touch-pan-y touch-pinch-zoom">
+        {badge}
         {pages.map(({ photos, start }, number) => {
           const active = page === number
           const requested = target === number

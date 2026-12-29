@@ -1,4 +1,4 @@
-import { OfferBadge } from '@/components/offer-badge'
+import { TrailBadge } from '@/components/trail-badge'
 import { OfferPrices } from '@/components/offer-prices'
 import { PageSection } from '@/components/page-section'
 import { ResponsiveImage } from '@/components/responsive-image'
@@ -47,7 +47,10 @@ function Offer({ badge, title, href, description, price, photo, alt, position }:
               )}
             />
           </div>
-          <OfferBadge type={badge} />
+          <TrailBadge
+            type={badge}
+            className="-top-3 -right-2 w-[clamp(4rem,17%,5.5rem)] sm:-right-3 lg:-top-5"
+          />
         </div>
         <h3 className="subheading mt-6 sm:max-md:text-[3vw]">{title}</h3>
         <p

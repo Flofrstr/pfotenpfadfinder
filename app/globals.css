@@ -230,18 +230,123 @@
     @apply mx-auto max-w-[21em] text-[clamp(1.75rem,min(9vw,1.5rem+2.55vw),3.5rem)] leading-[1.1] font-[650] tracking-[-.02em] text-balance;
   }
   .trail-margins {
-    mask-image: linear-gradient(transparent, var(--ink) 7rem);
+    color: var(--fern);
+    --glow: var(--sunshine);
+    mask-image: linear-gradient(
+      transparent,
+      var(--ink) min(7rem, 20%),
+      var(--ink) 90%,
+      transparent
+    );
     background:
       radial-gradient(
         ellipse at 30% 43%,
-        color-mix(in srgb, var(--sunshine) 27%, transparent),
+        color-mix(in srgb, var(--glow) 27%, transparent),
         transparent 49%
       ),
       radial-gradient(
         ellipse at 102% 78%,
-        color-mix(in srgb, var(--fern) 10%, transparent),
+        color-mix(in srgb, currentColor 10%, transparent),
         transparent 46%
       );
+  }
+  .trail-margins[data-trail='right'] {
+    scale: -1 1;
+  }
+  .trail-margins[data-trail='map'] {
+    --glow: var(--petal);
+    scale: -1 -1;
+  }
+  #kontakt .trail-margins {
+    color: color-mix(in srgb, var(--grass) 68%, var(--meadow));
+    --glow: color-mix(in srgb, var(--sunshine) 28%, transparent);
+  }
+  .dark #kontakt .trail-margins {
+    color: color-mix(in srgb, var(--fern) 68%, var(--meadow));
+  }
+
+  /* Keep the tracks in the margins, away from text and form controls. */
+  @media (width >= 80rem) {
+    .trail-margins::before,
+    .trail-margins::after {
+      content: '';
+      position: absolute;
+      background: currentColor;
+    }
+    .trail-margins::before {
+      left: max(77%, calc(50% + 33rem));
+      width: 56rem;
+      height: 44rem;
+      top: -3.5rem;
+      opacity: 0.13;
+      mask: url(/konturen.svg) center/contain no-repeat;
+    }
+    .trail-margins:not([data-trail='map'])::after {
+      top: 50%;
+      right: calc(50% + 28.5rem);
+      width: clamp(24.5rem, 100% - 56rem, 54rem);
+      aspect-ratio: 760 / 470;
+      translate: 0 -50%;
+      mask: url(/pfotenspur.svg) center/contain no-repeat;
+    }
+    .service-intro .trail-margins::after,
+    #faq .trail-margins::after {
+      top: 42%;
+    }
+  }
+
+  .trail-marker {
+    @apply relative grid shrink-0 place-items-center rounded-full text-ink;
+  }
+  .trail-marker::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: inherit;
+    border: 1px dashed color-mix(in srgb, var(--ink) 48%, transparent);
+  }
+  .price-band::after,
+  .vacation-note::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0.4rem;
+    border: 1px dashed color-mix(in srgb, var(--paper) 42%, transparent);
+    border-radius: 0.55rem;
+  }
+  .price-band::after {
+    inset: auto 0.6rem 0.3rem;
+    border-width: 0 0 1px;
+  }
+  .trail-steps > li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset: 2.5rem auto -1.5rem 1.25rem;
+    border-left: 2px dashed color-mix(in srgb, var(--fern) 32%, transparent);
+  }
+  /* A row of binding loops separates the two pages of the qualifications. */
+  @media (width >= 48rem) {
+    .field-notes::after {
+      content: '';
+      position: absolute;
+      pointer-events: none;
+      top: 1.5rem;
+      bottom: 1.5rem;
+      left: 50%;
+      translate: -50% 0;
+      width: 1.6rem;
+      background:
+        radial-gradient(
+          ellipse 0.79rem 0.16rem at center,
+          var(--sand) 56%,
+          var(--taupe) 90%,
+          transparent
+        ),
+        radial-gradient(circle 0.23rem at 10% center, var(--ink) 80%, transparent),
+        radial-gradient(circle 0.23rem at 90% center, var(--ink) 80%, transparent);
+      background-size: 100% 3rem;
+      background-repeat: round;
+    }
   }
   .section-profile .section-heading {
     text-align: left;
@@ -250,6 +355,10 @@
   .subheading {
     @apply text-[clamp(1.2rem,4.7vw,1.5rem)] leading-tight font-bold tracking-tight;
   }
+  main:has(> #kontakt) ~ footer {
+    border-top: 0;
+  }
+  body:not(:has(main > #kontakt)) footer .section-wave,
   .panorama-hero + .page-section .section-wave {
     display: none;
   }

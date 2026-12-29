@@ -31,15 +31,22 @@ export function MuzzleFitGuide() {
       <PageSection
         id="messanleitung"
         headingId="measure-heading"
+        trail="right"
         title={<span>Messanleitung</span>}
         intro="Mit diesen vier Maßen kann ich passende Modelle für die Anprobe aussuchen. Du brauchst ein Lineal und ein weiches Maßband."
       >
         <div className="grid items-start gap-(--block-gap) md:grid-cols-[1.1fr_1fr] md:gap-x-[7%]">
           <MuzzleMeasurementSheet />
           <div>
-            <ol className="list-decimal space-y-6 pl-5 leading-relaxed text-pretty marker:font-bold marker:text-fern">
-              {measures.map(({ name, label, measurement }) => (
-                <li className="pl-1" key={name}>
+            <ol className="trail-steps space-y-6 leading-relaxed text-pretty">
+              {measures.map(({ name, label, measurement }, index) => (
+                <li className="relative pl-[3.4rem]" key={name}>
+                  <span
+                    aria-hidden="true"
+                    className="trail-marker absolute top-0 left-0 size-10 bg-petal font-bold"
+                  >
+                    {index + 1}
+                  </span>
                   <h3 className="mb-1 font-bold">{label}</h3>
                   {measurement}
                 </li>
@@ -68,6 +75,7 @@ export function MuzzleFitGuide() {
       <PageSection
         id="passform"
         headingId="fit-heading"
+        trail="map"
         tone="sage"
         title={
           <>
@@ -77,7 +85,7 @@ export function MuzzleFitGuide() {
         intro="Auch zwei Hunde derselben Rasse können unterschiedliche Körbe brauchen. Entscheidend sind die Länge und Breite der Schnauze und wie weit dein Hund sein Maul öffnet."
       >
         <div className="grid items-center gap-(--block-gap) md:grid-cols-[.9fr_1.1fr] md:gap-x-[7%]">
-          <div className="print relative mx-auto aspect-[1.14] w-[94%] max-w-[25rem] -rotate-2 p-2.5 md:aspect-[.95]">
+          <div className="print relative mx-auto aspect-[1.14] w-[94%] max-w-[25rem] -rotate-2 rounded-sm p-2.5 md:aspect-[.95]">
             <div className="relative size-full">
               <ResponsiveImage
                 src={nasenpolster}
@@ -85,7 +93,7 @@ export function MuzzleFitGuide() {
                 placeholder="blur"
                 sizes="auto, (min-width: 1100px) 380px, (min-width: 768px) 37vw, 82vw"
                 fill
-                className="object-cover object-[50%_64%]"
+                className="rounded-xs object-cover object-[50%_64%]"
               />
             </div>
             <span className="tape tape-check" aria-hidden="true" />
@@ -96,7 +104,7 @@ export function MuzzleFitGuide() {
                 <h3 className="subheading flex items-center gap-3">
                   <span
                     aria-hidden="true"
-                    className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-honey text-base leading-none font-bold text-ink"
+                    className="trail-marker size-10 bg-sunshine text-base font-bold"
                   >
                     {i + 1}
                   </span>

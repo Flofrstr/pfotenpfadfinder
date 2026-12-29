@@ -42,7 +42,7 @@ export function CarePhotos() {
   return (
     <PhotoCollage
       photos={photos}
-      className="aspect-[1.48]"
+      className="aspect-[1.48] [&_button]:rounded-sm [&_img]:rounded-xs"
       eager
       sizes="(min-width: 1280px) 228px, (min-width: 768px) 19vw, (min-width: 540px) 220px, 42vw"
     />

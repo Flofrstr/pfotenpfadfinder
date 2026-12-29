@@ -71,12 +71,13 @@ export default function Maulkorbberatung() {
     <main id="main-content" tabIndex={-1} className="overflow-clip">
       <ScrollProgress />
       <ServiceIntro
+        badge="muzzle"
         title="Maulkorbberatung"
-        artworkClassName="max-w-[min(81vw,42svh,22rem)] md:w-[85%] md:max-w-[22rem]"
+        artworkClassName="max-w-[min(75vw,39svh,22rem)] md:w-[85%] md:max-w-[22rem]"
         artwork={
           <>
             <MuzzleVideo />
-            <Daisies className="meadow-flowers pointer-events-none absolute -right-[6%] bottom-[10%] w-[16%]" />
+            <Daisies className="meadow-flowers pointer-events-none absolute -right-[10%] bottom-[14%] w-[14%]" />
           </>
         }
       >
@@ -84,13 +85,13 @@ export default function Maulkorbberatung() {
           Gemeinsam finden wir einen Maulkorb, der zu deinem Hund passt. Wir probieren verschiedene
           Modelle an oder schauen, wie sich euer bisheriger Korb anpassen lässt.
         </p>
-        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Button asChild size="lg" variant="sunshine">
+        <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-3 lg:gap-x-6">
+          <Button asChild size="lg" className="max-lg:px-3">
             <a href="#preise">
               Preise ansehen <ArrowDown className="size-4" aria-hidden="true" />
             </a>
           </Button>
-          <a href="#messanleitung" className="text-link">
+          <a href="#messanleitung" className="text-link max-lg:text-sm">
             Zur Messanleitung <ArrowDown className="size-4" aria-hidden="true" />
           </a>
         </div>

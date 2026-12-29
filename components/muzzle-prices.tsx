@@ -1,5 +1,5 @@
 import { PageSection } from '@/components/page-section'
-import { Mail, Phone } from 'lucide-react'
+import { Mail, Phone, MessagesSquare, Tag } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
 
@@ -7,19 +7,35 @@ export function MuzzlePrices() {
   const { consultation, muzzleFrom, adjustments } = MUZZLE_PRICING
   const { contact } = SITE_DATA
   return (
-    <PageSection id="preise" headingId="muzzle-prices" tone="sage" title={<span>Preise</span>}>
+    <PageSection
+      id="preise"
+      headingId="muzzle-prices"
+      tone="sage"
+      trail="map"
+      title={<span>Preise</span>}
+    >
       <div className="grid items-start gap-(--block-gap) md:grid-cols-2 md:gap-x-[7%]">
         <dl className="text-base font-semibold sm:text-lg">
-          <div className="flex items-baseline justify-between gap-4 border-b border-foreground/20 py-4">
-            <dt>Individuelle Beratung</dt>
+          <div className="flex items-center justify-between gap-4 border-b border-foreground/20 py-4">
+            <dt className="flex items-center gap-3">
+              <span className="trail-marker size-10 bg-sunshine max-[370px]:hidden">
+                <MessagesSquare aria-hidden="true" className="size-5" />
+              </span>
+              Individuelle Beratung
+            </dt>
             <dd className="subheading whitespace-nowrap text-fern">ab {consultation} €</dd>
           </div>
-          <div className="flex items-baseline justify-between gap-4 border-b border-foreground/20 py-4">
-            <dt>Maulkorb</dt>
+          <div className="flex items-center justify-between gap-4 border-b border-foreground/20 py-4">
+            <dt className="flex items-center gap-3">
+              <span className="trail-marker size-10 bg-petal max-[370px]:hidden">
+                <Tag aria-hidden="true" className="size-5" />
+              </span>
+              Maulkorb
+            </dt>
             <dd className="subheading whitespace-nowrap text-fern">ab {muzzleFrom} €</dd>
           </div>
         </dl>
-        <div className="paper-card relative mt-4 rounded-3xl bg-card px-6 pt-10 pb-7 sm:px-8 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0">
+        <div className="paper-card relative mt-4 rounded-xl bg-card px-6 pt-10 pb-7 sm:px-8 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0">
           <span
             aria-hidden="true"
             className="tape tape-check pointer-events-none -top-4 left-[33%] h-9 w-[34%] rotate-3"
@@ -35,7 +51,7 @@ export function MuzzlePrices() {
           </dl>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:col-start-1 md:row-start-2">
-          <Button asChild variant="sunshine" size="lg">
+          <Button asChild size="lg">
             <a href="#kontakt">
               <Mail aria-hidden="true" />
               Termin anfragen

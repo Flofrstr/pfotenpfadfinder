@@ -1,3 +1,4 @@
+import { TrailBadge } from '@/components/trail-badge'
 import { PageSection } from '@/components/page-section'
 import { CalendarOff, Mail, Phone } from 'lucide-react'
 
@@ -17,7 +18,7 @@ function VacationNotice() {
       <aside
         id="urlaubszeiten"
         aria-labelledby="vacation-title"
-        className="scroll-mt-6 rounded-3xl bg-ink/20 p-6 sm:p-8"
+        className="vacation-note relative scroll-mt-6 rounded-xl bg-ink/20 p-6 sm:p-8"
       >
         <h3
           id="vacation-title"
@@ -69,6 +70,7 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
       id="kontakt"
       headingId="contact-title"
       tone="meadow"
+      trail="right"
       title={
         <>
           Lass uns <span>quatschen</span>
@@ -76,12 +78,12 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
       }
       intro="Hast du Fragen oder möchtest du einen Termin vereinbaren? Ich freue mich auf deine Nachricht!"
     >
-      <div className="mx-auto grid max-w-2xl gap-y-(--block-gap) lg:max-w-6xl lg:grid-cols-[.85fr_1.15fr] lg:gap-x-[7%]">
+      <div className="mx-auto grid max-w-2xl gap-y-12 lg:max-w-6xl lg:grid-cols-[.85fr_1.15fr] lg:gap-x-[7%]">
         <div className="contents lg:sticky lg:top-28 lg:flex lg:flex-col lg:gap-10 lg:self-start">
           <VacationNotice />
           <div className="max-lg:order-last">
             <h3 className="subheading">Direkter Kontakt</h3>
-            <div className="mt-4 flex flex-col items-start text-sm font-semibold sm:text-base">
+            <div className="mt-4 flex flex-col items-start gap-1 text-sm font-semibold sm:text-base [&_svg]:text-sunshine">
               <a
                 href={'tel:' + contact.phone}
                 className="inline-flex min-h-11 items-center gap-3 hover:underline"
@@ -111,8 +113,12 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
             </div>
           </div>
         </div>
-        <Card className="paper-card relative min-w-0 self-start rounded-3xl border-0 text-foreground lg:col-start-2 lg:row-start-1">
-          <CardContent className="p-5 sm:p-9 sm:pt-7">
+        <Card className="paper-card relative min-w-0 self-start rounded-xl border-0 text-foreground lg:col-start-2 lg:row-start-1">
+          <TrailBadge
+            type="letter"
+            className="-top-7 -right-3 w-[clamp(3.5rem,15%,5.5rem)] sm:-top-9 sm:-right-6"
+          />
+          <CardContent className="p-5 pt-8 sm:p-9">
             <ContactForms initialForm={initialForm} availability={availability} />
           </CardContent>
         </Card>

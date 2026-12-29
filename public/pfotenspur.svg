@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" fill="none" stroke="black">
+<defs><g id="paw"><ellipse cx="0" cy="0" rx="4" ry="6" />
+      <ellipse cx="11" cy="-4" rx="4.3" ry="6.8" />
+      <ellipse cx="22" cy="-1" rx="4" ry="6" />
+      <ellipse cx="30" cy="7" rx="3.6" ry="5.6" />
+      <path d="M4 13Q14 2 21 13C28 23 25 29 18 27Q13 24 6 25C-4 26-4 19 4 13Z" />
+    </g></defs>
+        <path
+          d="M-20 312 C90 317 115 207 215 210 C318 212 316 311 258 300 C212 291 248 149 369 138 Q398 137 403 145"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-dasharray="9 13"
+          opacity=".39"
+        />
+        <path
+          d="M532 220 C582 245 604 181 664 193 S700 234 774 176"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-dasharray="9 13"
+          opacity=".39"
+        />
+        <g fill="black" stroke="none">
+          <g transform="translate(437 154) rotate(40) scale(.85)" opacity=".55">
+            <use href="#paw"/>
+          </g>
+          <g transform="translate(493 176) rotate(59) scale(.73)" opacity=".46">
+            <use href="#paw"/>
+          </g>
+        </g>
+</svg>
