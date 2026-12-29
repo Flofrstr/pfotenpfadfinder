@@ -49,7 +49,6 @@ export function ServicesSection() {
     <PageSection
       id="preise"
       headingId="price-section-heading"
-      trail="map"
       headingRef={focusHeading}
       title={
         showCalculator ? (
@@ -77,7 +76,7 @@ export function ServicesSection() {
               <ArrowLeft aria-hidden="true" className="size-4" />
               Zur Preisübersicht
             </button>
-            <div id="price-calculator-panel" role="region" aria-label="Preisrechner">
+            <div id="price-calculator-panel">
               <PriceCalculatorContent
                 numberOfDogs={numberOfDogs}
                 onNumberOfDogsChange={setNumberOfDogs}
@@ -157,7 +156,7 @@ export function ServicesSection() {
                 </div>
               </div>
               <div className="contents lg:block">
-                <div className="price-band relative rounded-t-2xl bg-meadow px-4 py-3 text-paper sm:px-8 lg:mt-0 lg:py-4">
+                <div className="rounded-t-2xl bg-meadow px-4 py-3 text-paper sm:px-8 lg:mt-0 lg:py-4">
                   <p aria-live="polite" aria-atomic="true" className="text-sm font-bold">
                     {numberOfDogs === 1
                       ? 'Preis für 1 Hund'

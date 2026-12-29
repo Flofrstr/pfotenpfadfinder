@@ -81,7 +81,6 @@ export function FeaturesHighlightSection() {
       id="warum-ich"
       headingId="care-title"
       tone="sage"
-      trail="map"
       title={
         <>
           Was mir bei der <span>Betreuung</span> wichtig ist

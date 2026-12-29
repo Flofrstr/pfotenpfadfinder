@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import { PawPrint } from 'lucide-react'
 import { DepthPortrait } from '@/components/depth-portrait'
 import { ScoutSticker } from '@/components/dog-collage'
 import { HeroCopy } from '@/components/panorama-hero'
@@ -105,14 +104,6 @@ export function ScrapbookHero() {
         >
           <path d="M0 19C217 -28 304 78 660 52S1163 -13 1440 35V91H0Z" />
         </svg>
-        <PawPrint
-          aria-hidden="true"
-          className="absolute right-[19%] bottom-[101%] size-9 rotate-[67deg] fill-taupe text-taupe dark:fill-sand dark:text-sand"
-        />
-        <PawPrint
-          aria-hidden="true"
-          className="absolute right-[15%] bottom-[19%] size-7 rotate-[85deg] fill-ivory text-ivory max-md:right-[10%]"
-        />
       </div>
     </section>
   )

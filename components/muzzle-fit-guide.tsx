@@ -31,14 +31,13 @@ export function MuzzleFitGuide() {
       <PageSection
         id="messanleitung"
         headingId="measure-heading"
-        trail="right"
         title={<span>Messanleitung</span>}
         intro="Mit diesen vier Maßen kann ich passende Modelle für die Anprobe aussuchen. Du brauchst ein Lineal und ein weiches Maßband."
       >
         <div className="grid items-start gap-(--block-gap) md:grid-cols-[1.1fr_1fr] md:gap-x-[7%]">
           <MuzzleMeasurementSheet />
           <div>
-            <ol className="trail-steps space-y-6 leading-relaxed text-pretty">
+            <ol className="space-y-6 leading-relaxed text-pretty">
               {measures.map(({ name, label, measurement }, index) => (
                 <li className="relative pl-[3.4rem]" key={name}>
                   <span
@@ -75,7 +74,6 @@ export function MuzzleFitGuide() {
       <PageSection
         id="passform"
         headingId="fit-heading"
-        trail="map"
         tone="sage"
         title={
           <>

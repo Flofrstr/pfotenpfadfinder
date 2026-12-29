@@ -724,38 +724,17 @@ test('Passform und Beratungsfragen sind auch auf dem Handy und per Tastatur erre
   }
 })
 
-test('die Pfotenspur folgt der Scrollposition und lässt den Inhalt bedienbar', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.setViewportSize({ width: 1280, height: 800 })
-  const trail = page.locator('.paw-trail')
-  const active = () =>
-    trail
-      .locator('span')
-      .evaluateAll(
-        nodes => nodes.filter(n => Number.parseFloat(getComputedStyle(n).opacity) > 0.15).length,
-      )
+test('Die öffentlichen Seiten laden keine dekorativen Wege oder Pfotenspuren', async ({ page }) => {
+  const assets: string[] = []
+  page.on('request', request => assets.push(new URL(request.url()).pathname))
+  await page.setViewportSize({ width: 1920, height: 1080 })
   for (const path of ['/', '/hundebetreuung', '/maulkorbberatung']) {
     await page.goto(path)
-    await expect(trail).toBeVisible()
-    await expect(trail).toHaveAttribute('aria-hidden', 'true')
-    await expect(trail).toHaveCSS('pointer-events', 'none')
-    await expect(trail.locator('span')).toHaveCount(20)
-    await page.evaluate(() => document.fonts.ready)
-    for (const [percent, steps] of [
-      [0, 1],
-      [52, 11],
-      [100, 20],
-      [22, 5],
-    ]) {
-      await page.evaluate(position => {
-        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight
-        window.scrollTo({ top: (height * position) / 100, behavior: 'instant' })
-      }, percent)
-      await expect.poll(active).toBe(steps)
-    }
+    await expect(page.locator('.paw-trail, .trail-margins, [data-trail]')).toHaveCount(0)
   }
-  await page.setViewportSize({ width: 390, height: 844 })
-  await expect(trail).toBeHidden()
+  expect(assets.filter(asset => /\/(?:scroll-paw|pfotenspur|konturen)\.svg/.test(asset))).toEqual(
+    [],
+  )
 })
 
 test('Die Wortmarke und der Rucksack bleiben als Gestaltungselemente erhalten', async ({

@@ -1,5 +1,5 @@
 import { PageSection } from '@/components/page-section'
-import { BookOpen, GraduationCap, HeartPulse, PawPrint, ShieldCheck } from 'lucide-react'
+import { BookOpen, GraduationCap, HeartPulse, Award, ShieldCheck } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 // Keep the originals private. The operating permit is separate from the theory exam.
@@ -19,7 +19,7 @@ const qualifications = [
     person: 'Tierärztin Yvonne Hehlke',
     provider: 'Im Auftrag der Tierärztekammer Westfalen-Lippe',
     date: '2025-01',
-    icon: PawPrint,
+    icon: Award,
     color: 'bg-sage rotate-6',
   },
   {
@@ -141,7 +141,6 @@ export function QualificationsSection() {
     <PageSection
       id="qualifikationen"
       headingId="qualifications-title"
-      trail="right"
       tone="sage"
       title={
         <>

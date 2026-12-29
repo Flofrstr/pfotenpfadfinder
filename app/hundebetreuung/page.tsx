@@ -4,7 +4,6 @@ import { CarePhotos } from '@/components/care-photos'
 import { ContactSection } from '@/components/contact-section'
 import { FAQSection } from '@/components/faq-section'
 import { FeaturesHighlightSection } from '@/components/features-highlight-section'
-import { ScrollProgress } from '@/components/scroll-progress'
 import { ServiceIntro } from '@/components/service-intro'
 import { ServicesSection } from '@/components/services-section'
 import { Daisy } from '@/components/trail-art'
@@ -44,7 +43,6 @@ export default function Hundebetreuung() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeStructuredData(FAQ_STRUCTURED_DATA) }}
       />
-      <ScrollProgress />
       <ServiceIntro
         badge="care"
         title="Hundebetreuung"
@@ -65,7 +63,7 @@ export default function Hundebetreuung() {
           Dein Hund ist bei mir Teil des Familienalltags, ob für einen Tag oder während deines
           Urlaubs. Hier findest du die Preise für die Betreuung und das Onboarding.
         </p>
-        <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-3 lg:gap-x-6">
+        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 min-[24rem]:mt-7 min-[24rem]:gap-y-3 lg:gap-x-6">
           <Button asChild size="lg" className="max-lg:px-3">
             <a href="#preise">
               Preise &amp; Preisrechner <ArrowDown aria-hidden="true" />

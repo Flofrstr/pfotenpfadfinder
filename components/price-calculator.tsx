@@ -163,7 +163,7 @@ export function PriceCalculatorContent({
                 disabled={numberOfDogs !== 1}
                 checked={singleCare}
                 onChange={event => setSingleCare(event.target.checked)}
-                className="mt-0.5 size-4 shrink-0 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="size-6 shrink-0 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               />
               <span>
                 Einzelbetreuung gewünscht
@@ -337,22 +337,17 @@ export function PriceCalculatorContent({
                 />
               </div>
             )}
-            <label
-              aria-label="Nie allein Pauschale"
-              className="mt-5 flex cursor-pointer items-start gap-3 border-t border-border pt-5"
-            >
+            <label className="mt-5 flex cursor-pointer items-start gap-3 border-t border-border pt-5">
               <input
                 type="checkbox"
                 checked={includeNieAllein}
                 onChange={event => setIncludeNieAllein(event.target.checked)}
-                className="mt-0.5 size-4 shrink-0 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="size-6 shrink-0 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               />
-              <span className="flex-1 text-sm">
-                <span className="flex items-center gap-2 font-medium">
-                  <Heart aria-hidden="true" className="size-4 text-accent" />
-                  Nie allein Pauschale
-                </span>
-                <span className="mt-1 block text-xs text-muted-foreground">
+              <span className="flex-1 text-sm font-medium">
+                <Heart aria-hidden="true" className="mr-2 inline-block size-4 text-accent" />
+                Nie allein Pauschale
+                <span className="mt-1 block text-xs font-normal text-muted-foreground">
                   Optional · +{currencyFormatter.format(PRICING.neverAlonePerBillingUnit)} pro
                   Tag/Nacht
                 </span>

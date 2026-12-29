@@ -5,7 +5,6 @@ import { QualificationsSection } from '@/components/qualifications-section'
 import { TrailBadge } from '@/components/trail-badge'
 import { GallerySection } from '@/components/gallery-section'
 import { OfferSection } from '@/components/offer-section'
-import { ScrollProgress } from '@/components/scroll-progress'
 import { TestimonialsSection } from '@/components/testimonials-section'
 import {
   LOCAL_BUSINESS_STRUCTURED_DATA,
@@ -32,7 +31,6 @@ export function HomeContent({ hero, albumCover }: HomeContentProps) {
           __html: serializeStructuredData(WEBSITE_STRUCTURED_DATA),
         }}
       />
-      <ScrollProgress />
       {hero}
       <AboutSection />
       <OfferSection />

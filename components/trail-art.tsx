@@ -48,15 +48,3 @@ export function SunRays() {
     </svg>
   )
 }
-
-export type Trail = 'left' | 'right' | 'map'
-
-export function TrailMargins({ side }: { side: Trail }) {
-  return (
-    <div
-      aria-hidden="true"
-      data-trail={side}
-      className="trail-margins pointer-events-none absolute inset-0 overflow-hidden"
-    />
-  )
-}

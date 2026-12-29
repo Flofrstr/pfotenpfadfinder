@@ -80,12 +80,16 @@ for (const mobile of [false, true]) {
       ] as const) {
         const link = offer.locator('a[href="' + path + '"]')
         await expect(link).toBeVisible()
-        const photo = link.getByRole('img', { name: subject })
+        const photo = offer.getByRole('img', { name: subject })
         await photo.scrollIntoViewIfNeeded()
         await photo.evaluate((img: HTMLImageElement) => img.decode())
         await expect(photo).toBeVisible()
-        if (mobile) await photo.tap()
-        else await link.press('Enter')
+        if (mobile) {
+          // A stretched link keeps the image tappable without swallowing the heading or description.
+          const box = await photo.boundingBox()
+          if (!box) throw new Error('Das Angebotsfoto fehlt')
+          await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2)
+        } else await link.press('Enter')
         await expect(page).toHaveURL(path)
         await expect(page.getByRole('heading', { level: 1, name, exact: true })).toBeVisible()
         if (path === '/hundebetreuung') {
@@ -216,7 +220,17 @@ test('Desktop- und Mobilmenü folgen den Abschnitten und markieren das gleiche Z
         .locator('a:visible,button:visible')
         .evaluateAll(elements => elements.map(element => element.getBoundingClientRect()))
       const wide = width >= 1600
-      const linkGap = wide ? 40 : 16
+      const linkGap = wide ? 20 : 16
+      if (width >= 1400) {
+        const content = await page
+          .locator(path === '/' ? '.section-profile' : '.service-intro .container > div')
+          .boundingBox()
+        if (!content) throw new Error('Hauptinhalt fehlt')
+        const centered = await header.evaluate(el => el.getBoundingClientRect().width / 2)
+        const left = centered - content.width / 2
+        expect(positions[0].left).toBeCloseTo(left, 0)
+        expect(positions.at(-1)!.right).toBeCloseTo(left + content.width, 0)
+      }
       const controlGap = wide ? 16 : 12
       const center = positions[0].top + positions[0].height / 2
       for (let i = 1; i < positions.length; i++) {

@@ -8,7 +8,6 @@ import { FAQSection } from '@/components/faq-section'
 import { Daisies } from '@/components/meadow-edge'
 import { MuzzleVideo } from '@/components/muzzle-video'
 import { ServiceIntro } from '@/components/service-intro'
-import { ScrollProgress } from '@/components/scroll-progress'
 import { Button } from '@/components/ui/button'
 import { pageRobots } from '@/lib/deploy-preview'
 import { MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
@@ -69,7 +68,6 @@ const questions: [string, string][] = [
 export default function Maulkorbberatung() {
   return (
     <main id="main-content" tabIndex={-1} className="overflow-clip">
-      <ScrollProgress />
       <ServiceIntro
         badge="muzzle"
         title="Maulkorbberatung"
@@ -85,7 +83,7 @@ export default function Maulkorbberatung() {
           Gemeinsam finden wir einen Maulkorb, der zu deinem Hund passt. Wir probieren verschiedene
           Modelle an oder schauen, wie sich euer bisheriger Korb anpassen lässt.
         </p>
-        <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-3 lg:gap-x-6">
+        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 min-[24rem]:mt-7 min-[24rem]:gap-y-3 lg:gap-x-6">
           <Button asChild size="lg" className="max-lg:px-3">
             <a href="#preise">
               Preise ansehen <ArrowDown className="size-4" aria-hidden="true" />

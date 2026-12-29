@@ -1,17 +1,47 @@
 import { expect, test } from './fixtures'
 
-test('Echte Fotos ersetzen die dekorativen Hunde auf den öffentlichen Seiten', async ({ page }) => {
+test('Nur die Maulkorbberatung zeigt den Hund neben dem Seitentitel', async ({ page }) => {
   for (const path of ['/', '/hundebetreuung', '/maulkorbberatung']) {
     await page.goto(path)
     await expect(
-      page.locator(
-        'main :is([data-dog], .dog-pack, .portrait-trigger, .scout-logo, [data-puppy], img[src*="pfadfinder-maulkorb"])',
-      ),
+      page.locator('main :is([data-dog], .dog-pack, .portrait-trigger, .scout-logo, [data-puppy])'),
     ).toHaveCount(0)
+    const dog = page.locator('main img[src="/pfadfinder-maulkorb.svg"]')
+    await expect(dog).toHaveCount(path === '/maulkorbberatung' ? 1 : 0)
+    if (path === '/maulkorbberatung') {
+      const title = page.getByRole('heading', { level: 1, name: 'Maulkorbberatung', exact: true })
+      await dog.evaluate((img: HTMLImageElement) => img.decode())
+      for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+        await page.setViewportSize({ width, height: 820 })
+        await page.evaluate(() => document.fonts.ready)
+        const heading = await title.boundingBox()
+        const image = await dog.boundingBox()
+        if (!heading || !image) throw new Error('Titel oder Illustration fehlt')
+        expect(image.x).toBeGreaterThanOrEqual(heading.x + heading.width - 1)
+        expect(image.x + image.width).toBeLessThanOrEqual(width)
+        expect(Math.abs(image.y + image.height / 2 - heading.y - heading.height / 2)).toBeLessThan(
+          1,
+        )
+      }
+    }
     await expect(page.locator('header .nav-brand .scout-logo')).toBeVisible()
     await expect(page.locator('main')).not.toContainText(/Tipp auf (?:die Hunde|den Dackel)/)
   }
 })
+
+test('Auf dem Handy sind die Preise vor Fotos und Video erreichbar', async ({ page }) => {
+  for (const path of ['/hundebetreuung', '/maulkorbberatung']) {
+    await page.setViewportSize({ width: 320, height: 568 })
+    await page.goto(path)
+    await page.evaluate(() => document.fonts.ready)
+    const intro = page.locator('.service-intro')
+    await expect(intro.locator('a[href="#preise"]')).toBeInViewport({ ratio: 1 })
+    if (path === '/maulkorbberatung') {
+      await expect(intro.locator('a[href="#messanleitung"]')).toBeInViewport({ ratio: 1 })
+    }
+  }
+})
+
 test('Echte Bilder zeigen Betreuungsalltag und Maulkorb im Einsatz', async ({ page }) => {
   for (const [path, region, n] of [
     ['/hundebetreuung#warum-ich', '#warum-ich', 3],

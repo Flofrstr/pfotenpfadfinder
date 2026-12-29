@@ -114,7 +114,7 @@
     --accent: var(--taupe);
     --destructive: #a23832;
     --border: #dfd1c1;
-    --input: #baab9d;
+    --input: #8e8070;
   }
   .dark {
     --grass: #27392f;
@@ -131,7 +131,7 @@
     --meadow: #192b22;
     --muted-foreground: #d5c6b7;
     --border: #594f43;
-    --input: #7d7061;
+    --input: #998c7b;
     --destructive: #ffaba2;
   }
   * {
@@ -153,9 +153,6 @@
     }
     @media (width >= 40rem) {
       --header-height: 5.75rem;
-    }
-    @media (width >= 80rem) and (height >= 50rem) {
-      --header-height: 6.25rem;
     }
     @media (35rem <= width < 64rem) and (height <= 36rem) {
       --header-height: 4.25rem;
@@ -232,72 +229,20 @@
   .section-title {
     @apply mx-auto max-w-[21em] text-[clamp(1.75rem,min(9vw,1.5rem+2.55vw),3.5rem)] leading-[1.1] font-[650] tracking-[-.02em] text-balance;
   }
-  .trail-margins {
-    color: var(--fern);
-    --glow: var(--sunshine);
-    mask-image: linear-gradient(
-      transparent,
-      var(--ink) min(7rem, 20%),
-      var(--ink) 90%,
-      transparent
+  .service-intro {
+    background: radial-gradient(
+      ellipse at 70% 40%,
+      color-mix(in srgb, var(--sunshine) 17%, transparent),
+      transparent 54%
     );
-    background:
-      radial-gradient(
-        ellipse at 30% 43%,
-        color-mix(in srgb, var(--glow) 27%, transparent),
-        transparent 49%
-      ),
-      radial-gradient(
-        ellipse at 102% 78%,
-        color-mix(in srgb, currentColor 10%, transparent),
-        transparent 46%
-      );
   }
-  .trail-margins[data-trail='right'] {
-    scale: -1 1;
+  #about {
+    background-image: radial-gradient(
+      ellipse at 30% 43%,
+      color-mix(in srgb, var(--sunshine) 22%, transparent),
+      transparent 50%
+    );
   }
-  .trail-margins[data-trail='map'] {
-    --glow: var(--petal);
-    scale: -1 -1;
-  }
-  #kontakt .trail-margins {
-    color: color-mix(in srgb, var(--grass) 68%, var(--meadow));
-    --glow: color-mix(in srgb, var(--sunshine) 28%, transparent);
-  }
-  .dark #kontakt .trail-margins {
-    color: color-mix(in srgb, var(--fern) 68%, var(--meadow));
-  }
-
-  /* Keep the tracks in the margins, away from text and form controls. */
-  @media (width >= 80rem) {
-    .trail-margins::before,
-    .trail-margins::after {
-      content: '';
-      position: absolute;
-      background: currentColor;
-    }
-    .trail-margins::before {
-      left: max(77%, calc(50% + 33rem));
-      width: 56rem;
-      height: 44rem;
-      top: -3.5rem;
-      opacity: 0.13;
-      mask: url(/konturen.svg) center/contain no-repeat;
-    }
-    .trail-margins:not([data-trail='map'])::after {
-      top: 50%;
-      right: calc(50% + 28.5rem);
-      width: clamp(24.5rem, 100% - 56rem, 54rem);
-      aspect-ratio: 760 / 470;
-      translate: 0 -50%;
-      mask: url(/pfotenspur.svg) center/contain no-repeat;
-    }
-    .service-intro .trail-margins::after,
-    #faq .trail-margins::after {
-      top: 42%;
-    }
-  }
-
   .trail-marker {
     @apply relative grid shrink-0 place-items-center rounded-full text-ink;
   }
@@ -307,25 +252,6 @@
     inset: 3px;
     border-radius: inherit;
     border: 1px dashed color-mix(in srgb, var(--ink) 48%, transparent);
-  }
-  .price-band::after,
-  .vacation-note::before {
-    content: '';
-    pointer-events: none;
-    position: absolute;
-    inset: 0.4rem;
-    border: 1px dashed color-mix(in srgb, var(--paper) 42%, transparent);
-    border-radius: 0.55rem;
-  }
-  .price-band::after {
-    inset: auto 0.6rem 0.3rem;
-    border-width: 0 0 1px;
-  }
-  .trail-steps > li:not(:last-child)::before {
-    content: '';
-    position: absolute;
-    inset: 2.5rem auto -1.5rem 1.25rem;
-    border-left: 2px dashed color-mix(in srgb, var(--fern) 32%, transparent);
   }
   /* A row of binding loops separates the two pages of the qualifications. */
   @media (width >= 48rem) {
@@ -660,7 +586,7 @@ body:has(.preview-switch) {
   --check: color-mix(in srgb, var(--petal) 58%, transparent);
   opacity: 0.94;
 }
-.portrait-sticker {
+.dark .portrait-sticker {
   filter: drop-shadow(2px 0 var(--paper)) drop-shadow(-2px 0 var(--paper))
     drop-shadow(0 2px var(--paper)) drop-shadow(0 -2px var(--paper))
     drop-shadow(0 6px 5px color-mix(in srgb, var(--ink) 16%, transparent));

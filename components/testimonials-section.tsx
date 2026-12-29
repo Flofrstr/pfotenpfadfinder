@@ -74,7 +74,6 @@ export function TestimonialsSection() {
     <PageSection
       id="stimmen"
       headingId="testimonials-title"
-      trail="map"
       tone="sage"
       title={
         <>

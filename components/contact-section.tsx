@@ -18,7 +18,7 @@ function VacationNotice() {
       <aside
         id="urlaubszeiten"
         aria-labelledby="vacation-title"
-        className="vacation-note relative scroll-mt-6 rounded-xl bg-ink/20 p-6 sm:p-8"
+        className="scroll-mt-6 rounded-xl bg-ink/20 p-6 sm:p-8"
       >
         <h3
           id="vacation-title"
@@ -70,7 +70,6 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
       id="kontakt"
       headingId="contact-title"
       tone="meadow"
-      trail="right"
       title={
         <>
           Lass uns <span>quatschen</span>

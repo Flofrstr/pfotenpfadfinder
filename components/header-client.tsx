@@ -136,18 +136,18 @@ export function HeaderClient({ children }: HeaderClientProps) {
         data-scrolled={scrolled}
         className="site-header @container sticky top-0 z-50 bg-background transition-[background-color,color,box-shadow] duration-200 ease-out data-[scrolled=true]:shadow-[0_1px_0_var(--border)]"
       >
-        <NavigationBar className="lg:max-w-[98rem] lg:gap-[clamp(1rem,10vw-7.5rem,2.5rem)]">
+        <NavigationBar>
           <SiteLink
             href="/#hero"
             aria-label="Pfotenpfadfinder – Startseite"
             {...greeting}
-            className="nav-brand inline-flex shrink-0 min-[72rem]:max-xl:[&>span]:text-[1.7rem] lg:max-[72rem]:[&>span>span]:sr-only"
+            className="nav-brand inline-flex shrink-0 min-[72rem]:max-xl:[&>span]:text-[1.7rem] xl:[&>span]:text-[1.85rem] lg:max-[72rem]:[&>span>span]:sr-only"
           >
             {children}
           </SiteLink>
           <nav
             aria-label="Hauptnavigation"
-            className="hidden flex-1 items-center justify-evenly gap-4 text-sm font-semibold whitespace-nowrap lg:flex min-[85rem]:text-[.94rem]"
+            className="hidden flex-1 items-center justify-evenly gap-4 text-sm font-semibold whitespace-nowrap lg:flex"
           >
             <SectionLinks navigation={navigation} active={active} />
           </nav>
@@ -157,7 +157,7 @@ export function HeaderClient({ children }: HeaderClientProps) {
               asChild
               size="lg"
               variant="sunshine"
-              className="header-contact lg:max-xl:text-sm lg:max-[75rem]:size-12 lg:max-[75rem]:p-0 min-[75rem]:max-xl:px-3 @max-[390px]:size-11 @max-[390px]:p-0 @max-[320px]:hidden @min-[390px]:max-sm:px-3"
+              className="header-contact lg:max-xl:text-sm lg:max-[75rem]:size-12 lg:max-[75rem]:p-0 min-[75rem]:max-xl:px-3 xl:px-4 @max-[390px]:size-11 @max-[390px]:p-0 @max-[320px]:hidden @min-[390px]:max-sm:px-3"
             >
               <SiteLink
                 href="/#kontakt"
@@ -175,7 +175,7 @@ export function HeaderClient({ children }: HeaderClientProps) {
               onClick={event => setMenu(event.detail === 0 ? 'keyboard' : 'pointer')}
               aria-haspopup="dialog"
               aria-label={isMenuOpen ? 'Mobiles Menü schließen' : 'Mobiles Menü öffnen'}
-              aria-controls="mobile-navigation-dialog"
+              aria-controls={menu ? 'mobile-navigation-dialog' : undefined}
               aria-expanded={isMenuOpen}
             >
               {isMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}

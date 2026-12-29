@@ -51,7 +51,6 @@ export function AboutSection() {
           <SunRays />
         </span>
       }
-      trail="left"
       portrait={<WalkPhotos />}
     >
       <div className="copy space-y-4">

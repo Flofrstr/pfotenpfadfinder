@@ -67,14 +67,16 @@ test('das mobile Menü ist per Tastatur ein vollständiger Dialog', async ({ pag
   const assertNoBrowserErrors = monitorBrowserErrors(page)
   await page.goto('/', { waitUntil: 'load' })
 
-  const menuButton = page.locator('button[aria-controls="mobile-navigation-dialog"]')
+  const menuButton = page.locator('header button[aria-haspopup="dialog"]')
   await expect(menuButton).toHaveAccessibleName(/menü öffnen/i)
   await expect(menuButton).toHaveAttribute('aria-expanded', 'false')
-  await expect(menuButton).toHaveAttribute('aria-controls')
-  await menuButton.click()
+  await expect(menuButton).not.toHaveAttribute('aria-controls')
+  await menuButton.press('Enter')
 
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
+  await expect(dialog).toHaveId('mobile-navigation-dialog')
+  await expect(menuButton).toHaveAttribute('aria-controls', 'mobile-navigation-dialog')
   await expect(dialog).toHaveAttribute('aria-modal', 'true')
   await expect(dialog.getByRole('navigation', { name: 'Mobile Hauptnavigation' })).toBeVisible()
   await expect(menuButton).toHaveAttribute('aria-expanded', 'true')
@@ -86,6 +88,7 @@ test('das mobile Menü ist per Tastatur ein vollständiger Dialog', async ({ pag
 
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
+  await expect(menuButton).not.toHaveAttribute('aria-controls')
   await expect(menuButton).toHaveAttribute('aria-expanded', 'false')
   await expect(menuButton).toHaveAccessibleName(/menü öffnen/i)
   await expect(menuButton).toBeFocused()

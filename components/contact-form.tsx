@@ -192,7 +192,7 @@ function ContactForm({ name }: ContactFormProps) {
                 autoComplete={field.autoComplete}
                 required={field.required}
                 disabled={isSubmitting}
-                className="mt-0.5 size-5 shrink-0 cursor-pointer accent-fern focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-wait"
+                className="size-6 shrink-0 cursor-pointer accent-fern focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-wait"
               />
               <label
                 htmlFor={name + '-' + field.name}

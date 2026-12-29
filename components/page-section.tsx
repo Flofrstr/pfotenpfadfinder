@@ -1,6 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import type { ReactNode, Ref } from 'react'
-import { TrailMargins, type Trail } from '@/components/trail-art'
 
 const section = cva('page-section', {
   variants: {
@@ -19,7 +18,6 @@ interface PageSectionProps extends VariantProps<typeof section> {
   title: ReactNode
   intro?: string
   portrait?: ReactNode
-  trail?: Trail
   headingRef?: Ref<HTMLHeadingElement>
   children: ReactNode
 }
@@ -44,7 +42,6 @@ export function PageSection({
   title,
   intro,
   portrait,
-  trail,
   tone,
   headingRef,
   children,
@@ -72,7 +69,6 @@ export function PageSection({
   return (
     <section id={id} aria-labelledby={headingId} className={section({ tone })}>
       <SectionWave />
-      {trail && <TrailMargins side={trail} />}
       <div className="relative container">
         {portrait ? (
           <div className="section-profile group/profile mx-auto grid max-w-xl gap-y-9 md:max-w-[76rem] md:grid-cols-[1.07fr_1fr] md:gap-x-[6%]">

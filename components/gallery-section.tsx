@@ -179,7 +179,6 @@ export function GallerySection({ cover, badge }: GalleryProps) {
     <PageSection
       id="einblicke"
       headingId="gallery-title"
-      trail="left"
       title={
         <>
           Aus meinem <span>Fotoalbum</span>
