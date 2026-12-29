@@ -65,9 +65,9 @@ export function PageSection({
       </svg>
       <div className="container">
         {portrait ? (
-          <div className="section-profile mx-auto grid max-w-xl gap-y-9 md:max-w-[68rem] md:grid-cols-[.9fr_1.1fr] md:gap-x-[7%]">
+          <div className="section-profile group/profile mx-auto grid max-w-xl gap-y-9 md:max-w-[76rem] md:grid-cols-[1.07fr_1fr] md:gap-x-[6%]">
             {portrait}
-            <div className="min-w-0 self-center">{content}</div>
+            <div className="relative min-w-0 self-center">{content}</div>
           </div>
         ) : (
           content

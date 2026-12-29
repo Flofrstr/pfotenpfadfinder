@@ -229,6 +229,20 @@
   .section-title {
     @apply mx-auto max-w-[21em] text-[clamp(1.75rem,min(9vw,1.5rem+2.55vw),3.5rem)] leading-[1.1] font-[650] tracking-[-.02em] text-balance;
   }
+  .trail-margins {
+    mask-image: linear-gradient(transparent, var(--ink) 7rem);
+    background:
+      radial-gradient(
+        ellipse at 30% 43%,
+        color-mix(in srgb, var(--sunshine) 27%, transparent),
+        transparent 49%
+      ),
+      radial-gradient(
+        ellipse at 102% 78%,
+        color-mix(in srgb, var(--fern) 10%, transparent),
+        transparent 46%
+      );
+  }
   .section-profile .section-heading {
     text-align: left;
     margin-bottom: 1.25rem;

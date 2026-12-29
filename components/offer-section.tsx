@@ -1,3 +1,4 @@
+import { OfferBadge } from '@/components/offer-badge'
 import { OfferPrices } from '@/components/offer-prices'
 import { PageSection } from '@/components/page-section'
 import { ResponsiveImage } from '@/components/responsive-image'
@@ -11,6 +12,7 @@ import wiese from '@/public/pfoten/wiese.webp'
 import maulkorb from '@/public/pfoten/maulkorb.webp'
 
 interface OfferProps {
+  badge: 'care' | 'muzzle'
   title: string
   href: string
   description: string
@@ -20,7 +22,7 @@ interface OfferProps {
   position?: string
 }
 
-function Offer({ title, href, description, price, photo, alt, position }: OfferProps) {
+function Offer({ badge, title, href, description, price, photo, alt, position }: OfferProps) {
   const priceId = href.slice(1) + '-price'
   return (
     <article className="group min-w-0">
@@ -31,18 +33,21 @@ function Offer({ title, href, description, price, photo, alt, position }: OfferP
         aria-describedby={priceId}
         className="flex h-full flex-col items-start rounded-xl"
       >
-        <div className="relative aspect-[1.4] w-full overflow-hidden rounded-xl">
-          <ResponsiveImage
-            src={photo}
-            alt={alt}
-            fill
-            placeholder="blur"
-            sizes="auto, (min-width: 1152px) 512px, (min-width: 640px) 44vw, (min-width: 560px) 512px, 90vw"
-            className={cn(
-              'object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.025]',
-              position,
-            )}
-          />
+        <div className="print relative aspect-[1.4] w-full rounded-xl p-[1.2%]">
+          <div className="relative size-full overflow-hidden rounded-sm">
+            <ResponsiveImage
+              src={photo}
+              alt={alt}
+              fill
+              placeholder="blur"
+              sizes="auto, (min-width: 1152px) 512px, (min-width: 640px) 44vw, (min-width: 560px) 512px, 90vw"
+              className={cn(
+                'object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.025]',
+                position,
+              )}
+            />
+          </div>
+          <OfferBadge type={badge} />
         </div>
         <h3 className="subheading mt-6 sm:max-md:text-[3vw]">{title}</h3>
         <p
@@ -79,6 +84,7 @@ export function OfferSection() {
     >
       <div className="mx-auto grid max-w-lg gap-y-12 sm:max-w-[68rem] sm:grid-cols-2 sm:gap-x-[5%]">
         <Offer
+          badge="care"
           title="Hundebetreuung"
           href="/hundebetreuung"
           price={
@@ -97,6 +103,7 @@ export function OfferSection() {
           alt="Vier Hunde nebeneinander auf einer Wiese."
         />
         <Offer
+          badge="muzzle"
           title="Maulkorbberatung"
           href="/maulkorbberatung"
           price={

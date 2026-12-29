@@ -1,10 +1,43 @@
 import { PageSection } from '@/components/page-section'
-import { ResponsiveImage } from '@/components/responsive-image'
 import michelle from '@/public/ueber_mich_michelle-plus-hunde.jpeg'
-import { ArrowDown, Plus } from 'lucide-react'
+import { ArrowDown, ChevronDown } from 'lucide-react'
 import { PhotoCollage } from '@/components/photo-viewer'
+import { Button } from '@/components/ui/button'
 import waldweg from '@/public/pfoten/michelle-waldweg.webp'
 import gassirunde from '@/public/pfoten/michelle-gassirunde.webp'
+import { TrailMargins } from '@/components/trail-art'
+
+function WalkPhotos() {
+  return (
+    <div className="relative mx-auto w-full max-w-[36rem] md:sticky md:top-32 md:self-center md:group-has-[details[open]]/profile:self-start">
+      <PhotoCollage
+        className="aspect-[1.14]"
+        sizes="auto, (min-width: 1280px) 415px, (min-width: 768px) 32vw, (min-width: 625px) 400px, 62vw"
+        photos={[
+          {
+            image: michelle,
+            alt: 'Michelle sitzt mit drei Hunden auf einem Baumstamm im Wald.',
+            frame:
+              'left-[1.5%] top-[4%] h-[92%] w-[68%] -rotate-[2.5deg] rounded-sm [&_img]:rounded-xs',
+            position: 'object-[center_55%]',
+          },
+          {
+            image: waldweg,
+            alt: 'Michelle geht mit einem braunen Hund auf einem Waldweg spazieren.',
+            frame:
+              'right-[3%] top-[3%] h-[48%] w-[34%] rotate-[6deg] rounded-sm [&_img]:rounded-xs',
+          },
+          {
+            image: gassirunde,
+            alt: 'Michelle mit zwei Hunden auf einem sonnigen Waldweg.',
+            frame:
+              'right-[1%] bottom-[4%] h-[40%] w-[39%] rotate-[3deg] rounded-sm [&_img]:rounded-xs',
+          },
+        ]}
+      />
+    </div>
+  )
+}
 
 export function AboutSection() {
   return (
@@ -12,49 +45,57 @@ export function AboutSection() {
       id="about"
       headingId="about-title"
       tone="sage"
-      title="Über mich"
+      title={
+        <span className="relative inline-block">
+          Über mich
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 52 49"
+            className="absolute -top-[.31em] -right-[.81em] w-[.76em] fill-honey"
+          >
+            <path d="M4 28C1 28 3 19 6 6Q8 1 11 3T8 25Q7 29 4 28ZM17 33C14 31 22 22 35 12Q41 9 40 14L21 33Q18 35 17 33ZM25 45C23 41 36 38 47 37Q52 39 48 42Q28 48 25 45Z" />
+          </svg>
+        </span>
+      }
       portrait={
-        <div className="paper-card relative mx-auto aspect-square w-full max-w-[28.5rem] overflow-hidden rounded-xl border-[6px] border-paper md:sticky md:top-32 md:self-start">
-          <ResponsiveImage
-            src={michelle}
-            placeholder="blur"
-            alt="Michelle sitzt mit drei Hunden auf einem Baumstamm im Wald."
-            fill
-            sizes="auto, (min-width: 1152px) 444px, (min-width: 768px) 39vw, (min-width: 510px) 444px, 88vw"
-            className="object-cover object-[center_55%]"
-          />
-        </div>
+        <>
+          <TrailMargins />
+          <WalkPhotos />
+        </>
       }
     >
-      <div className="copy space-y-3">
-        <p>Ich bin Michelle, 25 Jahre alt und Gründerin von Pfotenpfadfinder.</p>
+      <div className="copy space-y-4">
+        <p className="text-[1.1em] leading-relaxed text-foreground">
+          <strong>Ich bin Michelle,</strong> 25 Jahre alt und Gründerin von Pfotenpfadfinder.
+        </p>
         <p>
           In Gevelsberg betreue ich höchstens drei Hunde gleichzeitig. Bevor dein Hund zum ersten
           Mal bei mir bleibt, lernen wir uns bei einer gemeinsamen Gassirunde kennen.
         </p>
       </div>
-      <a
-        href="#qualifikationen"
-        className="mt-5 flex min-h-12 items-center justify-between gap-3 border-t border-foreground/20 py-3 font-semibold text-fern hover:text-accent"
-      >
-        Zu meinen Qualifikationen <ArrowDown aria-hidden="true" className="size-5 shrink-0" />
-      </a>
-      <Story />
+      <div className="mt-7 flow-root">
+        <Button asChild size="lg" className="float-left mr-3 mb-2 sm:mr-6">
+          <a href="#qualifikationen">
+            Zu meinen Qualifikationen <ArrowDown aria-hidden="true" />
+          </a>
+        </Button>
+        <Story />
+      </div>
     </PageSection>
   )
 }
 
 function Story() {
   return (
-    <details id="geschichte" className="group scroll-mt-4 border-y border-foreground/20 text-left">
-      <summary className="flex min-h-12 list-none items-center justify-between gap-3 py-3 font-semibold text-fern hover:text-accent [&::-webkit-details-marker]:hidden">
+    <details id="geschichte" className="group scroll-mt-4 text-left">
+      <summary className="inline-flex min-h-11 list-none items-center gap-2 text-[.94rem] font-semibold text-fern hover:text-accent sm:min-h-12 [&::-webkit-details-marker]:hidden">
         Zu meiner Geschichte
-        <Plus
+        <ChevronDown
           aria-hidden="true"
-          className="size-5 shrink-0 group-open:rotate-45 motion-safe:transition-transform"
+          className="size-4 shrink-0 group-open:rotate-180 motion-safe:transition-transform"
         />
       </summary>
-      <div className="space-y-9 pt-3 pb-7">
+      <div className="clear-both space-y-9 pt-7">
         {/* Geschichte */}
         <div>
           <h3 className="subheading mb-3 text-fern">Meine Geschichte mit Hunden</h3>
@@ -77,22 +118,6 @@ function Story() {
           </div>
         </div>
 
-        <PhotoCollage
-          className="mx-auto aspect-[1.88] w-[96%]"
-          sizes="auto, (min-width: 1280px) 350px, (min-width: 768px) 32vw, 56vw"
-          photos={[
-            {
-              image: waldweg,
-              alt: 'Michelle geht mit einem braunen Hund auf einem Waldweg spazieren.',
-              frame: 'left-0 top-0 h-full w-[41%] -rotate-3',
-            },
-            {
-              image: gassirunde,
-              alt: 'Michelle mit zwei Hunden auf einem sonnigen Waldweg.',
-              frame: 'right-0 top-[7%] h-[87%] w-[62%] rotate-3',
-            },
-          ]}
-        />
         {/* Selbstständigkeit */}
         <div>
           <h3 className="subheading mb-3 text-fern">Der Weg zur Selbstständigkeit</h3>
