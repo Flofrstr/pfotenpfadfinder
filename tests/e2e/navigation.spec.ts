@@ -206,7 +206,7 @@ test('Desktop- und Mobilmenü folgen den Abschnitten und markieren das gleiche Z
       .evaluateAll(nodes => nodes.map(node => '#' + node.id))
     // Account for a desktop browser with a classic scrollbar.
     await page.addStyleTag({ content: '.site-header { width: calc(100% - 15px) }' })
-    for (const width of [1024, 1152, 1200, 1280, 1360, 1400, 1440]) {
+    for (const width of [1024, 1152, 1200, 1280, 1360, 1400, 1440, 1536, 1600, 1920, 2250]) {
       await page.setViewportSize({ width, height: 800 })
       expect(
         await header.evaluate(el => el.scrollWidth <= el.clientWidth),
@@ -215,11 +215,19 @@ test('Desktop- und Mobilmenü folgen den Abschnitten und markieren das gleiche Z
       const positions = await header
         .locator('a:visible,button:visible')
         .evaluateAll(elements => elements.map(element => element.getBoundingClientRect()))
+      const wide = width >= 1600
+      const linkGap = wide ? 40 : 16
+      const controlGap = wide ? 16 : 12
+      const center = positions[0].top + positions[0].height / 2
       for (let i = 1; i < positions.length; i++) {
+        expect(positions[i].top + positions[i].height / 2, path + ' at ' + width).toBeCloseTo(
+          center,
+          0,
+        )
         const gap = positions[i].left - positions[i - 1].right
-        // The two controls on the right form a group. Keep at least 1rem between all other targets.
+        // The theme switch and contact button stay closer than the navigation links.
         expect(gap, path + ' at ' + width + ' px, gap ' + i).toBeGreaterThanOrEqual(
-          i === positions.length - 1 ? 12 : 16,
+          i === positions.length - 1 ? controlGap : linkGap,
         )
       }
     }

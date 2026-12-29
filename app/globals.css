@@ -154,6 +154,9 @@
     @media (width >= 40rem) {
       --header-height: 5.75rem;
     }
+    @media (width >= 80rem) and (height >= 50rem) {
+      --header-height: 6.25rem;
+    }
     @media (35rem <= width < 64rem) and (height <= 36rem) {
       --header-height: 4.25rem;
     }

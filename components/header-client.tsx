@@ -136,7 +136,7 @@ export function HeaderClient({ children }: HeaderClientProps) {
         data-scrolled={scrolled}
         className="site-header @container sticky top-0 z-50 bg-background transition-[background-color,color,box-shadow] duration-200 ease-out data-[scrolled=true]:shadow-[0_1px_0_var(--border)]"
       >
-        <NavigationBar>
+        <NavigationBar className="lg:max-w-[98rem] lg:gap-[clamp(1rem,10vw-7.5rem,2.5rem)]">
           <SiteLink
             href="/#hero"
             aria-label="Pfotenpfadfinder – Startseite"
@@ -147,11 +147,11 @@ export function HeaderClient({ children }: HeaderClientProps) {
           </SiteLink>
           <nav
             aria-label="Hauptnavigation"
-            className="hidden items-center gap-[clamp(1rem,calc(4vw-2rem),1.5rem)] text-sm font-semibold whitespace-nowrap lg:flex min-[85rem]:text-[.94rem]"
+            className="hidden flex-1 items-center justify-evenly gap-4 text-sm font-semibold whitespace-nowrap lg:flex min-[85rem]:text-[.94rem]"
           >
             <SectionLinks navigation={navigation} active={active} />
           </nav>
-          <div className="flex shrink-0 items-center gap-1 @min-[365px]:gap-2 @min-[480px]:gap-3">
+          <div className="flex shrink-0 items-center gap-1 @min-[365px]:gap-2 @min-[480px]:gap-3 @min-[85rem]:gap-4">
             <HeaderThemeSwitch />
             <Button
               asChild
