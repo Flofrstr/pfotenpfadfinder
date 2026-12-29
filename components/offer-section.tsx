@@ -1,3 +1,4 @@
+import { CareAvailability } from '@/components/care-availability'
 import { TrailBadge } from '@/components/trail-badge'
 import { OfferPrices } from '@/components/offer-prices'
 import { PageSection } from '@/components/page-section'
@@ -25,48 +26,51 @@ interface OfferProps {
 function Offer({ badge, title, href, description, price, photo, alt, position }: OfferProps) {
   const priceId = href.slice(1) + '-price'
   return (
-    <article className="group relative flex min-w-0 flex-col items-start">
-      <div className="print relative aspect-[1.4] w-full rounded-xl p-[1.2%]">
-        <div className="relative size-full overflow-hidden rounded-sm">
-          <ResponsiveImage
-            src={photo}
-            alt={alt}
-            fill
-            placeholder="blur"
-            sizes="auto, (min-width: 1152px) 512px, (min-width: 640px) 44vw, (min-width: 560px) 512px, 90vw"
-            className={cn(
-              'object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.025]',
-              position,
-            )}
+    <article className="group relative grid min-w-0 sm:row-span-2 sm:grid-rows-subgrid">
+      <div className="flex min-w-0 flex-col items-start">
+        <div className="print relative aspect-[1.4] w-full rounded-xl p-[1.2%]">
+          <div className="relative size-full overflow-hidden rounded-sm">
+            <ResponsiveImage
+              src={photo}
+              alt={alt}
+              fill
+              placeholder="blur"
+              sizes="auto, (min-width: 1152px) 512px, (min-width: 640px) 44vw, (min-width: 560px) 512px, 90vw"
+              className={cn(
+                'object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.025]',
+                position,
+              )}
+            />
+          </div>
+          <TrailBadge
+            type={badge}
+            className="-top-3 -right-2 w-[clamp(4rem,17%,5.5rem)] sm:-right-3 lg:-top-5"
           />
         </div>
-        <TrailBadge
-          type={badge}
-          className="-top-3 -right-2 w-[clamp(4rem,17%,5.5rem)] sm:-right-3 lg:-top-5"
-        />
+        <h3 className="subheading mt-6 sm:max-md:text-[3vw]">{title}</h3>
+        <p
+          id={priceId}
+          className="mt-2 text-sm leading-relaxed font-medium text-fern sm:max-[70rem]:min-h-[3.25em]"
+        >
+          {price}
+        </p>
+        <p className="mt-3 grow leading-relaxed font-medium text-pretty text-foreground/85">
+          {description}
+        </p>
+        <Link
+          href={href}
+          prefetch={false}
+          aria-describedby={badge === 'care' ? priceId + ' care-availability' : priceId}
+          className="text-link mt-3 text-fern group-hover:text-accent after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4"
+        >
+          Zur Übersicht<span className="sr-only"> – {title}</span>
+          <ArrowRight
+            aria-hidden="true"
+            className="size-5 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-out motion-safe:group-hover:translate-x-1"
+          />
+        </Link>
       </div>
-      <h3 className="subheading mt-6 sm:max-md:text-[3vw]">{title}</h3>
-      <p
-        id={priceId}
-        className="mt-2 text-sm leading-relaxed font-medium text-fern sm:max-[70rem]:min-h-[3.25em]"
-      >
-        {price}
-      </p>
-      <p className="mt-3 grow leading-relaxed font-medium text-pretty text-foreground/85">
-        {description}
-      </p>
-      <Link
-        href={href}
-        prefetch={false}
-        aria-describedby={priceId}
-        className="text-link mt-3 text-fern group-hover:text-accent after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4"
-      >
-        Zur Übersicht<span className="sr-only"> – {title}</span>
-        <ArrowRight
-          aria-hidden="true"
-          className="size-5 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-out motion-safe:group-hover:translate-x-1"
-        />
-      </Link>
+      {badge === 'care' && <CareAvailability id="care-availability" className="mt-3" />}
     </article>
   )
 }
@@ -82,7 +86,7 @@ export function OfferSection() {
         </>
       }
     >
-      <div className="mx-auto grid max-w-lg gap-y-12 sm:max-w-[68rem] sm:grid-cols-2 sm:gap-x-[5%]">
+      <div className="mx-auto grid max-w-lg max-sm:gap-y-12 sm:max-w-[68rem] sm:grid-cols-2 sm:gap-x-[5%]">
         <Offer
           badge="care"
           title="Hundebetreuung"

@@ -43,7 +43,6 @@ await enqueue(
 )
 await enqueue('pfoten', /\.webp$/, previews, 52)
 await enqueue('', /\.jpeg$/, previews, 52)
-await enqueue('album/portraits', /^blaue-augen\.webp$/, [112, 208, 320], 52)
 await enqueue('messanleitung', /\.png$/, [128, 208, 288, 384, 540, 780], 64)
 await enqueue('messanleitung', /^messblatt\.jpeg$/, [320, 384, 448, 640, 750, 896, 1026], 65)
 

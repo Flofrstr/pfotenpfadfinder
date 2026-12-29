@@ -1,7 +1,7 @@
 'use client'
 
-import { CalendarDays, CheckCircle2, Info, Send, TriangleAlert } from 'lucide-react'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { CheckCircle2, Info, Send, TriangleAlert } from 'lucide-react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
 import { contactFields, formNames, type FormName } from '@/components/contact-form-fields'
 import { MuzzleMeasurements } from '@/components/muzzle-measurements'
@@ -10,7 +10,6 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { isDeployPreview } from '@/lib/deploy-preview'
-import type { SiteData } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 
 type SubmissionStatus = 'idle' | 'preview' | 'submitting' | 'success' | 'limited' | 'error'
@@ -283,10 +282,10 @@ function SubmissionFeedback({ status }: { status: SubmissionStatus }) {
 
 interface ContactFormsProps {
   initialForm: FormName
-  availability: SiteData['availability']
+  careNotice: ReactNode
 }
 
-export function ContactForms({ initialForm, availability }: ContactFormsProps) {
+export function ContactForms({ initialForm, careNotice }: ContactFormsProps) {
   const [activeForm, setActiveForm] = useState(initialForm)
 
   // Reveal the right form before the browser follows a service-specific anchor.
@@ -295,7 +294,7 @@ export function ContactForms({ initialForm, availability }: ContactFormsProps) {
       if (!(event.target instanceof Element)) return
       if (event.target.closest('a[href="#masse"]')) {
         setActiveForm('maulkorbberatung')
-      } else if (event.target.closest('#preise a[href="#kontakt"]')) {
+      } else if (event.target.closest(':is(.service-intro, #preise) a[href="#kontakt"]')) {
         setActiveForm(initialForm)
       }
     }
@@ -342,13 +341,7 @@ export function ContactForms({ initialForm, availability }: ContactFormsProps) {
       {formNames.map(name => (
         <div key={name} id={name + '-panel'} hidden={activeForm !== name}>
           {name === 'contact' ? (
-            <div className="mb-5 flex items-start gap-3 rounded-md bg-grass p-3 text-sm leading-relaxed text-pretty">
-              <CalendarDays aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-fern" />
-              <p>
-                <strong className="mb-1 block text-fern">{availability.headline}</strong>
-                {availability.detail}
-              </p>
-            </div>
+            careNotice
           ) : (
             <div className="mb-5 flex items-start gap-3 rounded-md bg-grass p-3 text-sm">
               <Info aria-hidden="true" className="size-5 shrink-0 text-fern" />

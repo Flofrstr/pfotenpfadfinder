@@ -1,66 +1,75 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Locator } from './fixtures'
+import { CARE_AVAILABILITY } from '../../lib/site-data'
 
-test('der Betreuungshinweis erscheint einmal pro Sitzung und lässt sich mit Escape schließen', async ({
+async function expectCareNotice(container: Locator) {
+  const notice = container.getByRole('note').filter({ hasText: CARE_AVAILABILITY.headline })
+  await expect(notice).toBeVisible()
+  await expect(notice).toContainText(CARE_AVAILABILITY.detail)
+  await expect(notice).not.toContainText(/Probetag|Probetermin/i)
+  expect(await notice.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+}
+
+test('Beim Erstbesuch bleibt die Startseite frei und nur das Betreuungsangebot zeigt den Hinweis', async ({
   page,
 }) => {
   await page.goto('/')
-  const notice = page.getByRole('dialog', { name: /Hundebetreuung.*vereinzelt freie Termine/ })
-  await expect(notice).toBeVisible()
-  await expect(notice).toHaveAccessibleDescription(
-    'Kurzfristige Anfragen und Notfallaufnahmen sind nicht möglich.',
-  )
-  await expect(notice).not.toContainText(/Probetag|Probetermin/i)
-  await expect(notice.getByRole('button', { name: 'Hinweis schließen' })).toBeFocused()
-  await page.keyboard.press('Tab')
-  await expect(notice.getByRole('button', { name: 'Alles klar' })).toBeFocused()
-  await page.keyboard.press('Escape')
-  await expect(notice).toBeHidden()
-  await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden')
-
-  await page.reload()
   await expect(page.getByRole('button', { name: 'Theme wechseln' })).toBeEnabled()
-  await expect(notice).toBeHidden()
-  await page.locator('header .header-contact').click()
-  await expect(page).toHaveURL('/#kontakt')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden')
+  await page.locator('#hero a[href="#angebot"]').click()
+
+  const offers = page.locator('#angebot')
+  const care = offers.getByRole('article').filter({ hasText: 'Hundebetreuung' })
+  const advice = offers.getByRole('article').filter({ hasText: 'Maulkorbberatung' })
+  await expectCareNotice(care)
+  await expect(care.getByRole('link')).toHaveAccessibleDescription(
+    /Nur noch vereinzelt freie Termine/,
+  )
+  await expect(advice.getByRole('note')).toHaveCount(0)
+  await page.evaluate(() => document.fonts.ready)
+  const links = await offers
+    .getByRole('link')
+    .evaluateAll(items => items.map(el => el.getBoundingClientRect().top))
+  expect(links[0]).toBeCloseTo(links[1], 0)
 })
 
-test('der Hinweis passt auch auf kleine dunkle Bildschirme mit reduzierter Bewegung', async ({
+test('Auch auf kleinen Bildschirmen steht die Verfügbarkeit direkt bei der Betreuung', async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 320, height: 568 })
-  await page.goto('/')
-  const notice = page.getByRole('dialog', { name: /Hundebetreuung/ })
-  await expect(notice).toBeVisible()
-  await expect(notice).toHaveCSS('animation-name', 'none')
-  await page.evaluate(() => document.fonts.ready)
-  for (const [width, height] of [
-    [320, 568],
-    [568, 320],
-  ]) {
-    await page.setViewportSize({ width, height })
-    await expect(notice).toBeInViewport({ ratio: 1 })
-    expect(await notice.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
-    await expect(notice.getByRole('button', { name: 'Hinweis schließen' })).toBeInViewport()
-  }
-  await notice.getByRole('button', { name: 'Alles klar' }).click()
-  await expect(notice).toBeHidden()
+  await page.goto('/#angebot')
+  await expectCareNotice(page.locator('#angebot'))
+  await page.goto('/hundebetreuung')
+  await expectCareNotice(page.locator('.service-intro'))
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  const request = page.getByRole('link', { name: 'Anfragen', exact: true })
+  await request.click()
+  await expect(page).toHaveURL('/hundebetreuung#kontakt')
+  // The vacation dates come before the form on small screens.
+  await expect(page.locator('#contact-title')).toBeInViewport()
+  const panel = page.locator('#contact-panel')
+  await panel.getByRole('note').scrollIntoViewIfNeeded()
+  await expect(panel.getByRole('note')).toBeInViewport({ ratio: 1 })
+  await page.locator('#kontakt').getByText('Maulkorbberatung', { exact: true }).click()
+  await expect(panel).toBeHidden()
+  await request.click()
+  await expectCareNotice(panel)
 })
 
-test('Direkteinstiege zu Kontakt und Maulkorbberatung bleiben ohne Popup', async ({ page }) => {
+test('Beim Wechsel zur Maulkorbberatung verschwindet der Betreuungshinweis', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#kontakt')
   const panel = page.locator('#contact-panel')
   await expect(panel).toBeInViewport()
-  await expect(panel).toContainText(
-    'Kurzfristige Anfragen und Notfallaufnahmen sind nicht möglich.',
-  )
+  await expectCareNotice(panel)
   await expect(page.locator('main')).not.toContainText(/keine Kapazitäten/i)
   await page.locator('#kontakt').getByText('Maulkorbberatung', { exact: true }).click()
   await expect(panel).toBeHidden()
-  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.locator('#kontakt').getByText(CARE_AVAILABILITY.headline)).toBeHidden()
   await page.goto('/maulkorbberatung')
   await page.locator('header .header-contact').click()
   await expect(page.getByRole('form', { name: 'Maulkorbberatung' })).toBeInViewport()
+  await expect(page.getByText(CARE_AVAILABILITY.headline)).toBeHidden()
   await expect(page.getByRole('dialog')).toHaveCount(0)
 })

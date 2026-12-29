@@ -1,3 +1,4 @@
+import { CareAvailability } from '@/components/care-availability'
 import { TrailBadge } from '@/components/trail-badge'
 import { PageSection } from '@/components/page-section'
 import { CalendarOff, Mail, Phone } from 'lucide-react'
@@ -64,7 +65,7 @@ interface ContactSectionProps {
 }
 
 export function ContactSection({ initialForm = 'contact' }: ContactSectionProps) {
-  const { contact, availability, social } = SITE_DATA
+  const { contact, social } = SITE_DATA
   return (
     <PageSection
       id="kontakt"
@@ -118,7 +119,10 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
             className="-top-7 -right-3 w-[clamp(3.5rem,15%,5.5rem)] sm:-top-9 sm:-right-6"
           />
           <CardContent className="p-5 pt-8 sm:p-9">
-            <ContactForms initialForm={initialForm} availability={availability} />
+            <ContactForms
+              initialForm={initialForm}
+              careNotice={<CareAvailability className="mb-5" />}
+            />
           </CardContent>
         </Card>
       </div>

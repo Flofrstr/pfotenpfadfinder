@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { AvailabilityDialog } from '@/components/availability-dialog'
 import { PanoramaHero } from '@/components/panorama-hero'
 import { HomeContent } from '@/components/home-content'
 import { pageRobots } from '@/lib/deploy-preview'
@@ -46,10 +45,5 @@ export const metadata: Metadata = {
 }
 
 export default function Home() {
-  return (
-    <>
-      <HomeContent hero={<PanoramaHero />} />
-      <AvailabilityDialog />
-    </>
-  )
+  return <HomeContent hero={<PanoramaHero />} />
 }

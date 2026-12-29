@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { ArrowDown } from 'lucide-react'
+import { CareAvailability } from '@/components/care-availability'
 import { CarePhotos } from '@/components/care-photos'
 import { ContactSection } from '@/components/contact-section'
 import { FAQSection } from '@/components/faq-section'
@@ -69,10 +70,15 @@ export default function Hundebetreuung() {
               Preise &amp; Preisrechner <ArrowDown aria-hidden="true" />
             </a>
           </Button>
-          <a href="#kontakt" className="text-link max-lg:text-sm">
+          <a
+            href="#kontakt"
+            className="text-link max-lg:text-sm"
+            aria-describedby="care-availability"
+          >
             Anfragen
           </a>
         </div>
+        <CareAvailability id="care-availability" className="mt-4 max-w-lg" />
       </ServiceIntro>
       <FeaturesHighlightSection />
       <ServicesSection />
