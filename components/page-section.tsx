@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import type { ReactNode, Ref } from 'react'
+import { cn } from '@/lib/utils'
 
 const section = cva('page-section', {
   variants: {
@@ -22,15 +23,27 @@ interface PageSectionProps extends VariantProps<typeof section> {
   children: ReactNode
 }
 
-export function SectionWave() {
+export function SectionWave({ panorama = false }: { panorama?: boolean }) {
   return (
     <svg
       viewBox="0 0 1440 54"
       preserveAspectRatio="none"
       aria-hidden="true"
-      className="section-wave pointer-events-none absolute inset-x-0 top-px h-[clamp(1.75rem,3.8vw,3.75rem)] w-full -translate-y-full fill-(--surface)"
+      className={cn(
+        'section-wave pointer-events-none absolute inset-x-0 w-full fill-(--surface)',
+        panorama
+          ? '-bottom-px z-1 aspect-[1440/54]'
+          : 'top-px h-[clamp(1.75rem,3.8vw,3.75rem)] -translate-y-full',
+      )}
     >
-      <path d="M0 26Q184 60 407 24C700 -16 914 67 1176 23Q1300 3 1440 24V56H0Z" />
+      {/* Keep the low points below the retriever and dachshunds in the front row. */}
+      <path
+        d={
+          panorama
+            ? 'M0 9C105 9 166 48 298 42S535 4 720 12S1010 55 1178 41S1348 11 1440 10V56H0Z'
+            : 'M0 26Q184 60 407 24C700 -16 914 67 1176 23Q1300 3 1440 24V56H0Z'
+        }
+      />
     </svg>
   )
 }

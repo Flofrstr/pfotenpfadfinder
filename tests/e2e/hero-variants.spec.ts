@@ -110,6 +110,7 @@ test('das Panorama füllt die komplette Breite und behält die Originalproportio
   await expect(photos.first()).toHaveAttribute('src', /panorama\./)
   for (const [width, height] of [
     [320, 568],
+    [360, 640],
     [390, 844],
     [768, 1024],
     [1024, 768],
@@ -140,8 +141,25 @@ test('das Panorama füllt die komplette Breite und behält die Originalproportio
     expect(photo!.x).toBe(0)
     expect(photo!.width).toBeCloseTo(width, 1)
     const hero = await page.locator('#hero').evaluate(el => el.getBoundingClientRect().bottom)
-    expect(photo!.y + photo!.height).toBeLessThanOrEqual(hero + 1)
-    if (height >= 640) await expect(page.locator('.panorama-links')).toBeInViewport({ ratio: 1 })
+    const frame = await picture.boundingBox()
+    expect(frame!.y + frame!.height).toBeLessThanOrEqual(hero + 1)
+    // Sample just below the lowest chins in the source image, including the two dachshunds.
+    const clear = await picture.locator('.section-wave path').evaluate((path: SVGPathElement) => {
+      const image = path.closest('.panorama-photo')!.querySelector('img')!.getBoundingClientRect()
+      const toPath = path.getScreenCTM()!.inverse()
+      return [
+        [0.18, 0.94],
+        [0.46, 0.9],
+        [0.64, 0.92],
+        [0.81, 0.94],
+        [0.94, 0.92],
+      ].every(([x, y]) => {
+        const chin = new DOMPoint(image.x + x * image.width, image.y + y * image.height)
+        return !path.isPointInFill(chin.matrixTransform(toPath))
+      })
+    })
+    expect(clear, 'Freie Schnauzen bei ' + width + 'px').toBe(true)
+    if (height >= 568) await expect(page.locator('.panorama-links')).toBeInViewport({ ratio: 1 })
     const about = await page.locator('#about').evaluate(el => el.getBoundingClientRect().top)
     expect(Math.abs(about - hero), 'Übergang zu Über mich bei ' + width + 'px').toBeLessThan(2)
   }
@@ -161,7 +179,7 @@ test('die Startseite liefert das statische Panorama ohne JavaScript oder Videost
     const picture = page.locator('#hero').getByRole('img', { name: /Michelle.*Collage/ })
     await expect(picture).toBeInViewport()
     await expect(picture).toHaveAttribute('alt', /Michelle.*Collage/)
-    await expect(page.locator('#hero .panorama-edge')).toHaveCount(0)
+    await expect(page.locator('.panorama-photo > .section-wave')).toBeVisible()
     for (const image of await picture.all()) {
       await expect(image).toHaveAttribute('fetchpriority', 'high')
       await expect(image).toHaveAttribute('sizes', '100vw')

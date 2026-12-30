@@ -1,3 +1,4 @@
+import { SectionWave } from '@/components/page-section'
 import { ResponsiveImage } from '@/components/responsive-image'
 import panorama from '@/public/album/panorama.webp'
 import left from '@/public/album/links.jpeg'
@@ -47,6 +48,7 @@ export function PanoramaArt() {
         sizes="100vw"
         className="block h-auto w-full"
       />
+      <SectionWave panorama />
     </div>
   )
 }

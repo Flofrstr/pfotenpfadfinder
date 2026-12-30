@@ -340,9 +340,7 @@ test('Kontakt und Terminanfrage öffnen direkt das Beratungsformular', async ({ 
   await expect(advice).toBeInViewport()
 })
 
-test('das Panorama beginnt unter der Menüzeile und blendet oben und unten sanft aus', async ({
-  page,
-}) => {
+test('das Panorama beginnt unter der Menüzeile und endet mit einer Welle', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   const header = page.getByRole('banner')
@@ -361,24 +359,29 @@ test('das Panorama beginnt unter der Menüzeile und blendet oben und unten sanft
     await page.setViewportSize({ width, height })
     const start = await header.evaluate(el => el.getBoundingClientRect().bottom)
     await expect(header).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
-    await expect(photo).toHaveCSS('mask-image', /linear-gradient/)
+    await expect(photo).toHaveCSS('mask-image', 'none')
+    await expect(photo.locator('.section-wave')).toBeVisible()
+    await expect(page.locator('#hero')).toHaveCSS('background-image', 'none')
     const bottom = await photo.evaluate(el => el.getBoundingClientRect().bottom)
     const lead = await page.locator('.panorama-copy .panorama-lead').boundingBox()
     expect(lead!.y).toBeGreaterThanOrEqual(start)
-    expect(lead!.y).toBeLessThan(bottom)
     const heading = page.locator('#hero-heading')
     const overlay = width >= 848 || (width >= 560 && height <= 576)
     await expect(heading).toHaveCSS('text-align', overlay ? 'left' : 'center')
     const actions = await page.locator('.panorama-links').boundingBox()
+    const profileWave = page.locator('#about > .section-wave')
     if (overlay) {
+      await expect(profileWave).toBeHidden()
+      expect(lead!.y).toBeLessThan(bottom)
       expect(await photo.evaluate(el => getComputedStyle(el, '::after').backgroundImage)).toContain(
         'radial-gradient',
       )
       expect(actions!.y + actions!.height).toBeLessThan(bottom)
       expect(actions!.x + actions!.width).toBeLessThan(width * 0.55)
     } else {
-      expect(lead!.y).toBeGreaterThan(start + (bottom - start) * 0.8)
-      expect(actions!.y).toBeGreaterThan(bottom)
+      expect(lead!.y).toBeGreaterThan(bottom)
+      await expect(profileWave).toBeVisible()
+      expect(actions!.y + actions!.height).toBeLessThan((await profileWave.boundingBox())!.y)
     }
     expect(await photo.evaluate(el => getComputedStyle(el, '::after').backgroundImage)).toContain(
       'linear-gradient',
