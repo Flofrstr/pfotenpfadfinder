@@ -745,6 +745,25 @@ test('Die öffentlichen Seiten laden keine dekorativen Wege oder Pfotenspuren', 
   )
 })
 
+test('Im Dezember bleiben die normalen Blumen am Hut, im Album und bei den Angeboten', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date('2030-12-24T12:00:00+01:00'))
+  for (const [path, area] of [
+    ['/', '#einblicke'],
+    ['/hundebetreuung', '.service-intro'],
+    ['/maulkorbberatung', '.service-intro .meadow-flowers'],
+  ] as const) {
+    await page.goto(path)
+    // Wait for the client clock, since the initial server render uses the default flowers.
+    await expect(page.locator('footer')).toContainText('© 2030')
+    await expect(page.locator('header .scout-hat circle.fill-honey')).toBeVisible()
+    await expect(page.locator('footer .scout-hat circle.fill-honey')).toBeVisible()
+    await expect(page.locator(area).locator('circle.fill-honey').first()).toBeVisible()
+    await expect(page.locator('[data-season="winter"]')).toHaveCount(0)
+  }
+})
+
 test('Die Wortmarke und der Rucksack bleiben als Gestaltungselemente erhalten', async ({
   page,
   request,

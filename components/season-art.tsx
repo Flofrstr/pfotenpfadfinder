@@ -4,36 +4,6 @@ import type { ReactNode } from 'react'
 import { useScene } from '@/components/scene-clock'
 import { cn } from '@/lib/utils'
 
-function Fir({ festive }: { festive: boolean }) {
-  return (
-    <>
-      <path d="M45 73L44 92Q50 94 55 92L54 72" className="fill-taupe" />
-      <path
-        d="M49 10Q38 28 28 35L38 36Q32 47 20 53L32 55Q26 67 12 75Q42 85 85 75Q72 64 68 54L81 53Q65 43 62 35L72 34Q56 24 49 10Z"
-        className="fill-pine"
-      />
-      <path
-        d="M30 34Q41 26 49 10Q55 24 69 34Q62 39 56 34Q48 42 43 34Q38 38 30 34ZM21 53Q35 55 43 49Q57 56 71 48L80 53Q74 59 64 55Q55 63 48 56Q38 63 33 56L25 56ZM13 75Q23 70 27 64Q34 74 47 67Q60 76 74 65L85 75Q47 85 13 75Z"
-        className="fill-paper"
-        strokeWidth="2"
-      />
-      {festive && (
-        <>
-          <path
-            d="M49 2L53 10L63 11L56 17L57 26L49 22L41 26L42 17L36 11L45 10Z"
-            className="fill-sunshine"
-            strokeWidth="2"
-          />
-          <circle cx="40" cy="46" r="4.25" className="fill-petal" />
-          <circle cx="61" cy="65" r="4" className="fill-sunshine" />
-          <circle cx="32" cy="65" r="3.3" className="fill-poppy" />
-        </>
-      )}
-      <path d="M19 93Q33 84 47 90Q60 83 79 92" className="fill-paper" strokeWidth="2.4" />
-    </>
-  )
-}
-
 function Pumpkin() {
   return (
     <>
@@ -90,8 +60,8 @@ interface SeasonArtProps {
 }
 
 export function SeasonArt({ className, children, landscape = false }: SeasonArtProps) {
-  const { season, festive } = useScene()
-  if (season === 'spring') return children
+  const { season } = useScene()
+  if (season === 'spring' || season === 'winter') return children
   return (
     <svg
       aria-hidden="true"
@@ -104,18 +74,6 @@ export function SeasonArt({ className, children, landscape = false }: SeasonArtP
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      {season === 'winter' && (
-        <>
-          {landscape && (
-            <g transform="translate(62 23) scale(.71)" strokeWidth="3.8">
-              <Fir festive={false} />
-            </g>
-          )}
-          <g transform={landscape ? 'translate(5 0)' : undefined}>
-            <Fir festive={festive} />
-          </g>
-        </>
-      )}
       {season === 'autumn' && (
         <>
           <Pumpkin />
@@ -150,14 +108,6 @@ export function SeasonArt({ className, children, landscape = false }: SeasonArtP
 
 export function HatPin({ children }: { children: ReactNode }) {
   const { season } = useScene()
-  if (season === 'winter')
-    return (
-      <path
-        className="fill-sunshine"
-        strokeWidth="1.85"
-        d="M0-10L3-4L10-3L5 2L6 9L0 6L-7 9L-5 2L-10-3L-3-4Z"
-      />
-    )
   if (season === 'autumn')
     return (
       <g transform="translate(-10 -10) scale(.21)" strokeWidth="8">

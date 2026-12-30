@@ -44,6 +44,5 @@ export function sceneTime(date: Date) {
     today: [part('year'), part('month'), part('day')].join('-'),
     season,
     night: isNight(date),
-    festive: month === 12,
   } as const
 }
