@@ -1,5 +1,30 @@
 import { expect, test } from './fixtures'
 
+test('Angebot, Video und Maulkorbpreis zeigen denselben Aufnäher vom Rucksack', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const backpack = await page.locator('#qualifikationen image').getAttribute('href')
+  expect(backpack).toBe('/illustrationen/rucksack.webp')
+  const patch = `svg:has(> image[href="${backpack}"])`
+  const offer = page.locator('#angebot article').filter({ hasText: 'Maulkorbberatung' })
+  const badge = offer.locator(patch)
+  await expect(badge).toBeVisible()
+  const crop = await badge.getAttribute('viewBox')
+  expect(crop).not.toEqual(
+    await page.locator('#qualifikationen svg:has(> image)').getAttribute('viewBox'),
+  )
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/maulkorbberatung')
+  for (const section of ['.service-intro', '#preise']) {
+    const copy = page.locator(section).locator(patch)
+    await expect(copy).toBeVisible()
+    await expect(copy).toHaveAttribute('viewBox', crop!)
+    await expect(copy).toHaveAttribute('aria-hidden', 'true')
+  }
+})
+
 test('Nur die Maulkorbberatung zeigt den Hund neben dem Seitentitel', async ({ page }) => {
   for (const path of ['/', '/hundebetreuung', '/maulkorbberatung']) {
     await page.goto(path)

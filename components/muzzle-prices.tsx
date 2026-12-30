@@ -1,5 +1,6 @@
 import { PageSection } from '@/components/page-section'
-import { Mail, Phone, MessagesSquare, Tag } from 'lucide-react'
+import { TrailBadge } from '@/components/trail-badge'
+import { Mail, Phone, MessagesSquare } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
 
@@ -21,9 +22,10 @@ export function MuzzlePrices() {
           </div>
           <div className="flex items-center justify-between gap-4 border-b border-foreground/20 py-4">
             <dt className="flex items-center gap-3">
-              <span className="trail-marker size-10 bg-petal max-[370px]:hidden">
-                <Tag aria-hidden="true" className="size-5" />
-              </span>
+              <TrailBadge
+                type="muzzle"
+                className="static size-10 shrink-0 border-0 drop-shadow-none max-[370px]:hidden"
+              />
               Maulkorb
             </dt>
             <dd className="subheading whitespace-nowrap text-fern">ab {muzzleFrom} €</dd>
