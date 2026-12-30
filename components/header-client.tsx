@@ -145,7 +145,7 @@ export function HeaderClient({ children }: HeaderClientProps) {
           </SiteLink>
           <nav
             aria-label="Hauptnavigation"
-            className="hidden flex-1 text-[.9375rem] font-semibold lg:block xl:text-base"
+            className="hidden flex-1 text-[.9375rem] font-semibold xl:text-base @min-[63rem]:block"
           >
             <SectionLinks active={active} />
           </nav>
@@ -155,19 +155,19 @@ export function HeaderClient({ children }: HeaderClientProps) {
               asChild
               size="lg"
               variant="sunshine"
-              className="header-contact lg:max-xl:px-3 lg:max-xl:text-sm xl:px-4 @max-[390px]:size-11 @max-[390px]:p-0 @max-[320px]:hidden @min-[390px]:max-sm:px-3"
+              className="header-contact lg:max-xl:px-3 lg:max-xl:text-sm xl:px-4 @max-[24.375rem]:size-11 @max-[24.375rem]:p-0 @min-[24.375rem]:max-sm:px-3"
             >
               <SiteLink
                 href="/#kontakt"
                 aria-current={active === 'kontakt' ? 'location' : undefined}
               >
-                <Mail className="size-[1.2em] @min-[390px]:max-sm:hidden" aria-hidden="true" />
-                <span className="pen-mark @max-[390px]:sr-only">Kontakt</span>
+                <Mail className="size-[1.2em] @min-[24.375rem]:max-sm:hidden" aria-hidden="true" />
+                <span className="pen-mark @max-[24.375rem]:sr-only">Kontakt</span>
               </SiteLink>
             </Button>
             <button
               type="button"
-              className="-mr-2 grid size-11 shrink-0 place-items-center rounded-sm hover:bg-secondary lg:hidden"
+              className="-mr-2 grid size-11 shrink-0 place-items-center rounded-sm hover:bg-secondary @min-[63rem]:hidden"
               onClick={event => setMenu(event.detail === 0 ? 'keyboard' : 'pointer')}
               aria-haspopup="dialog"
               aria-label={isMenuOpen ? 'Mobiles Menü schließen' : 'Mobiles Menü öffnen'}
@@ -179,6 +179,21 @@ export function HeaderClient({ children }: HeaderClientProps) {
           </div>
         </NavigationBar>
       </header>
+      <noscript>
+        <nav
+          aria-label="Seitenauswahl"
+          className="flex flex-wrap justify-center gap-x-4 bg-background px-3 text-sm font-semibold lg:hidden"
+        >
+          {navigation.map(page => (
+            <a key={page.path} className="py-3 underline" href={page.path}>
+              {page.label}
+            </a>
+          ))}
+          <a className="py-3 underline" href="mailto:pfotenpfadfinder@gmail.com">
+            E-Mail
+          </a>
+        </nav>
+      </noscript>
       {menu && (
         <MobileMenuDrawer
           active={active}

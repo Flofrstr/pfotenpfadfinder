@@ -2,8 +2,9 @@
 
 import { Camera, Plus, X } from 'lucide-react'
 import Image from 'next/image'
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 
+import { useContactDraft } from '@/components/contact-drafts'
 import { contactFields, type ContactFormField } from '@/components/contact-form-fields'
 import { CONTACT_PHONE } from '@/lib/site-data'
 
@@ -16,7 +17,20 @@ interface PhotoFieldProps {
 
 function PhotoField({ field }: PhotoFieldProps) {
   const ref = useRef<HTMLInputElement>(null)
-  const [preview, setPreview] = useState('')
+  const { photos, setPhoto } = useContactDraft('maulkorbberatung')
+  const saved = photos[field.name]
+  const preview = saved?.thumbnail
+  const attach = useCallback(
+    (input: HTMLInputElement | null) => {
+      ref.current = input
+      if (input && saved && !input.files?.length) {
+        const transfer = new DataTransfer()
+        transfer.items.add(saved.file)
+        input.files = transfer.files
+      }
+    },
+    [saved],
+  )
   const [error, setError] = useState('')
   const [pending, setPending] = useState(false)
   const [missing, setMissing] = useState(false)
@@ -29,7 +43,7 @@ function PhotoField({ field }: PhotoFieldProps) {
       ref.current.focus()
     }
     setError('')
-    setPreview('')
+    setPhoto(field.name)
     ref.current?.dispatchEvent(new Event('input', { bubbles: true }))
   }
 
@@ -37,7 +51,7 @@ function PhotoField({ field }: PhotoFieldProps) {
     const file = input.files?.[0]
     setMissing(false)
     setError('')
-    setPreview('')
+    setPhoto(field.name)
     if (!file) {
       input.setCustomValidity('')
       setPending(false)
@@ -61,7 +75,7 @@ function PhotoField({ field }: PhotoFieldProps) {
       const transfer = new DataTransfer()
       transfer.items.add(photo.file)
       input.files = transfer.files
-      setPreview(photo.thumbnail)
+      setPhoto(field.name, photo)
       input.setCustomValidity('')
     } catch {
       const message = tooBig
@@ -76,7 +90,7 @@ function PhotoField({ field }: PhotoFieldProps) {
   return (
     <div className="relative min-w-0">
       <input
-        ref={ref}
+        ref={attach}
         type="file"
         required={field.required}
         onInvalid={() => {
@@ -156,8 +170,11 @@ export function MuzzlePhotos({ disabled }: MuzzlePhotosProps) {
       <legend className="sr-only">Fotos deines Hundes (Pflichtfelder)</legend>
       <h3 className="subheading">Fotos deines Hundes</h3>
       <p className="mt-2 text-sm leading-relaxed">
-        Für die Beratung brauche ich alle drei Fotos. Zeig mir bei Tageslicht den ganzen Kopf deines
-        Hundes. Achte darauf, dass Nase und Ohren gut zu sehen sind.
+        Bitte lade alle drei Fotos bei Tageslicht hoch. Zeig den ganzen Kopf mit Nase und Ohren,
+        ohne Personen im Bild.
+      </p>
+      <p className="mt-2 text-sm text-muted-foreground">
+        JPG, PNG oder WebP bis 25 MB pro Foto. Bei HEIC bitte eine Kopie als JPEG exportieren.
       </p>
       <div className="my-4 grid gap-2 @min-[27rem]:grid-cols-3 @min-[27rem]:gap-3">
         {views.map(field => (
@@ -165,8 +182,7 @@ export function MuzzlePhotos({ disabled }: MuzzlePhotosProps) {
         ))}
       </div>
       <p className="text-xs leading-relaxed text-muted-foreground">
-        JPG, PNG oder WebP bis 25 MB pro Foto. Bitte ohne Personen im Bild. Bei Fragen zum Messen
-        erreichst du mich per{' '}
+        Bei Fragen zum Messen erreichst du mich per{' '}
         <a
           href={'https://wa.me/' + CONTACT_PHONE.slice(1)}
           target="_blank"

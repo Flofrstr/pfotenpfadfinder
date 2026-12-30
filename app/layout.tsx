@@ -2,6 +2,8 @@ import type React from 'react'
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import { ThemeProvider } from '@/components/theme-provider'
+import { FAQHistory } from '@/components/faq-history'
+import { ContactDrafts } from '@/components/contact-drafts'
 import { SceneClock } from '@/components/scene-clock'
 import './globals.css'
 import { Footer } from '@/components/footer'
@@ -70,7 +72,9 @@ export default function RootLayout({
         >
           <SceneClock>
             <Header />
-            {children}
+            <ContactDrafts>
+              <FAQHistory>{children}</FAQHistory>
+            </ContactDrafts>
             <Footer initialYear={buildYear}>
               <Wordmark />
             </Footer>

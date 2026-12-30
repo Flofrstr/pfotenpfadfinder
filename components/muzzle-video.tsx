@@ -2,12 +2,12 @@
 
 import { Maximize2, Pause, Play, X } from 'lucide-react'
 import { useRef, useState } from 'react'
+import { ResponsiveImage } from '@/components/responsive-image'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 const clip = {
   src: '/album/drahtmaulkorb.mp4',
-  poster: '/album/drahtmaulkorb.jpg',
   width: 864,
   height: 864,
   preload: 'none',
@@ -23,6 +23,7 @@ export function MuzzleVideo() {
   const preview = useRef<HTMLVideoElement>(null)
   const player = useRef<HTMLVideoElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
+  const [started, setStarted] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
 
@@ -52,6 +53,7 @@ export function MuzzleVideo() {
           muted
           ref={preview}
           className="aspect-square w-full rounded-xl object-cover"
+          onPlaying={() => setStarted(true)}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onError={() => setFailed(true)}
@@ -63,6 +65,19 @@ export function MuzzleVideo() {
             src="/album/drahtmaulkorb.vtt"
           />
         </video>
+        {!started && (
+          <div className="pointer-events-none absolute inset-2">
+            <ResponsiveImage
+              src="/album/drahtmaulkorb.jpg"
+              alt=""
+              fill
+              sizes="(max-width: 640px) 76vw, 416px"
+              loading="eager"
+              fetchPriority="high"
+              className="rounded-xl object-cover"
+            />
+          </div>
+        )}
         <button
           type="button"
           aria-label={playing ? 'Video pausieren' : 'Maulkorbvideo abspielen'}

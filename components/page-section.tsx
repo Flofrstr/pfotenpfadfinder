@@ -17,7 +17,7 @@ interface PageSectionProps extends VariantProps<typeof section> {
   id: string
   headingId: string
   title: ReactNode
-  intro?: string
+  intro?: ReactNode
   portrait?: ReactNode
   headingRef?: Ref<HTMLHeadingElement>
   children: ReactNode

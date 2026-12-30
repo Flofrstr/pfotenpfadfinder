@@ -41,6 +41,7 @@ await enqueue(
   [360, 400, 480, 640, 750, 828, 960, 1080, 1200, 1440, 1600, 1920, 2048, 2560, 2880, 3276],
   53,
 )
+await enqueue('album', /^drahtmaulkorb\.jpg$/, [320, 480, 640, 864], 52)
 await enqueue('pfoten', /\.webp$/, previews, 52)
 await enqueue('', /\.jpeg$/, previews, 52)
 await enqueue('messanleitung', /\.png$/, [128, 208, 288, 384, 540, 780], 64)

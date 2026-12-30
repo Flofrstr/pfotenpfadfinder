@@ -71,23 +71,33 @@ export default function Impressum() {
               </p>
             </div>
 
-            <h2>Haftungsausschluss</h2>
-
-            <h3 className="mb-3 text-xl font-bold text-foreground">Haftung für Inhalte</h3>
-            <p className="mb-6 text-foreground/90">
-              Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit,
-              Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen.
-              Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten
-              nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als
-              Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde
-              Informationen zu überwachen oder nach Umständen zu forschen, die auf eine
-              rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der
-              Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt.
-              Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer
-              konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden
-              Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.
+            <h2>Erlaubnis und Aufsichtsbehörde</h2>
+            <p className="mb-4 text-foreground/90">
+              Erlaubnis zum Betrieb einer Hundepension nach § 11 Abs. 1 Satz 1 Nr. 8 Buchstabe a
+              Tierschutzgesetz.
             </p>
+            <address className="mb-12 text-foreground/90 not-italic">
+              Ennepe-Ruhr-Kreis
+              <br />
+              Veterinär- und Lebensmittelüberwachungsamt
+              <br />
+              Hauptstraße 92
+              <br />
+              58332 Schwelm
+              <br />
+              <a
+                className="text-accent underline underline-offset-4"
+                href="https://www.en-kreis.de/"
+              >
+                www.en-kreis.de
+              </a>
+            </address>
 
+            <h2>Haftung für Inhalte und Links</h2>
+            <p className="mb-6 text-foreground/90">
+              Ich erstelle die Inhalte dieser Website mit Sorgfalt. Falls dir ein Fehler auffällt,
+              freue ich mich über eine Nachricht.
+            </p>
             <h3 className="mb-3 text-xl font-bold text-foreground">Haftung für Links</h3>
             <p className="mb-6 text-foreground/90">
               Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir

@@ -5,6 +5,7 @@ import { ResponsiveImage } from '@/components/responsive-image'
 import Image from 'next/image'
 import { useRef, useState } from 'react'
 
+import { useContactDraft } from '@/components/contact-drafts'
 import { contactFields, type ContactFormField } from '@/components/contact-form-fields'
 import { Button } from '@/components/ui/button'
 import limits from '@/lib/contact-limits.json'
@@ -79,13 +80,9 @@ interface MuzzleMeasurementsProps {
 export function MuzzleMeasurements({ disabled }: MuzzleMeasurementsProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [previews, setPreviews] = useState<Record<string, string>>({})
-  const [values, setValues] = useState<Record<string, string>>({})
+  const { values, setField: update } = useContactDraft('maulkorbberatung')
   const [step, setStep] = useState(0)
   const current = measures[step]
-
-  function update(name: string, value: string) {
-    setValues(previous => ({ ...previous, [name]: value }))
-  }
 
   const last = step === measures.length - 1
 
@@ -127,6 +124,13 @@ export function MuzzleMeasurements({ disabled }: MuzzleMeasurementsProps) {
       </p>
       <p className="mt-2 text-sm font-semibold text-fern">
         Tippe auf ein Bild, um Schritt für Schritt zu messen.
+      </p>
+      <p className="mt-1 text-sm">
+        Schon gemessen? Ergänze auch oben deine{' '}
+        <a className="font-semibold text-fern underline underline-offset-4" href="#anfrage">
+          Kontaktdaten und Nachricht
+        </a>
+        .
       </p>
 
       <div className="mt-4 grid gap-x-4 gap-y-5 @min-[23rem]:grid-cols-2">
@@ -170,7 +174,7 @@ export function MuzzleMeasurements({ disabled }: MuzzleMeasurementsProps) {
               >
                 <span
                   aria-hidden="true"
-                  className="grid size-5 shrink-0 place-items-center rounded-full bg-grass text-xs font-bold text-fern"
+                  className="grid size-6 shrink-0 place-items-center rounded-full bg-sunshine text-sm font-bold text-ink"
                 >
                   {index + 1}
                 </span>

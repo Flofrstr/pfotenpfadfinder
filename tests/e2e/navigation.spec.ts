@@ -101,14 +101,15 @@ for (const mobile of [false, true]) {
         'location',
       )
       await expect(offer.getByRole('link')).toHaveCount(2)
+      await expect(offer.getByRole('link', { name: 'Betreuung & Preise' })).toHaveAttribute(
+        'href',
+        '/hundebetreuung',
+      )
       await expect(
-        offer.getByRole('link', { name: 'Zur Übersicht – Hundebetreuung' }),
-      ).toHaveAttribute('href', '/hundebetreuung')
-      await expect(
-        offer.getByRole('link', { name: 'Zur Übersicht – Hundebetreuung' }),
+        offer.getByRole('link', { name: 'Betreuung & Preise' }),
       ).toHaveAccessibleDescription(/Tagesbetreuung ab\s35\s€(?: ·)? Urlaubsbetreuung ab\s40\s€/)
       await expect(
-        offer.getByRole('link', { name: 'Zur Übersicht – Maulkorbberatung' }),
+        offer.getByRole('link', { name: 'Zur Maulkorbberatung' }),
       ).toHaveAccessibleDescription(/In Gevelsberg · ab\s35\s€/)
       await expect(offer.locator('img')).toHaveCount(2)
       for (const [path, name, subject] of [

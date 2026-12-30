@@ -55,11 +55,11 @@ export function AboutSection() {
     >
       <div className="copy space-y-4">
         <p className="text-[1.1em] leading-relaxed text-foreground">
-          <strong>Ich bin Michelle,</strong> 25 Jahre alt und Gründerin von Pfotenpfadfinder.
+          <strong>Ich bin Michelle,</strong> Gründerin von Pfotenpfadfinder.
         </p>
         <p>
-          In Gevelsberg betreue ich höchstens drei Hunde gleichzeitig. Bevor dein Hund zum ersten
-          Mal bei mir bleibt, lernen wir uns bei einer gemeinsamen Gassirunde kennen.
+          In Gevelsberg betreue ich bis zu drei Hunde gleichzeitig. Bevor dein Hund zum ersten Mal
+          bei mir bleibt, lernen wir uns bei einer gemeinsamen Gassirunde kennen.
         </p>
       </div>
       <div className="mt-7 flow-root">

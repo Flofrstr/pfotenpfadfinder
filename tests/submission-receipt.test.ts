@@ -51,7 +51,15 @@ describe('Automatische Eingangsbestätigung', () => {
     ['contact', 'Hundebetreuung'],
     ['maulkorbberatung', 'Maulkorbberatung'],
   ])('trennt für %s interne Daten und Kundenbestätigung', async (form, service) => {
-    await onSubmission(event(form, inbox, false, { datenschutz_agb: 'gelesen' }), { deploy })
+    await onSubmission(
+      event(
+        form,
+        inbox,
+        false,
+        form === 'contact' ? { datenschutz_agb: 'gelesen' } : { datenschutz: 'gelesen' },
+      ),
+      { deploy },
+    )
     expect(createTransport).toHaveBeenCalledWith(
       expect.objectContaining({
         service: 'Gmail',
@@ -73,7 +81,11 @@ describe('Automatische Eingangsbestätigung', () => {
     expect(internal.html).not.toContain('PRIVATE_PHOTO')
     for (const body of [internal.html, internal.text]) {
       expect(body).toContain('Im Formular angekreuzt')
-      expect(body).toContain('„Ich habe die Datenschutzerklärung und die AGB gelesen.“')
+      expect(body).toContain(
+        form === 'contact'
+          ? '„Ich habe die Datenschutzerklärung und die AGB gelesen.“'
+          : '„Ich habe die Datenschutzerklärung gelesen.“',
+      )
     }
     for (const outgoing of [mail, internal]) {
       expect(outgoing.cc).toBeUndefined()
@@ -100,7 +112,7 @@ describe('Automatische Eingangsbestätigung', () => {
 
   it.each([
     ['contact', {}],
-    ['maulkorbberatung', { datenschutz: 'gelesen' }],
+    ['maulkorbberatung', { datenschutz_agb: 'gelesen' }],
     ['contact', { datenschutz_agb: 'nein' }],
     ['maulkorbberatung', { datenschutz_agb: true }],
   ] as const)(

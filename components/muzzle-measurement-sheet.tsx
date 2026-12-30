@@ -1,5 +1,6 @@
 'use client'
 
+import { useScrollable } from '@/components/use-scrollable'
 import { ResponsiveImage } from '@/components/responsive-image'
 import Image from 'next/image'
 import { X, ZoomIn, ZoomOut } from 'lucide-react'
@@ -14,6 +15,7 @@ const description =
 export function MuzzleMeasurementSheet() {
   const dialog = useRef<HTMLDialogElement>(null)
   const viewport = useRef<HTMLDivElement>(null)
+  const scrollTabIndex = useScrollable(viewport)
   const [zoomed, setZoomed] = useState(false)
 
   function resetView() {
@@ -77,7 +79,13 @@ export function MuzzleMeasurementSheet() {
             </Button>
           </div>
         </div>
-        <div ref={viewport} className="max-h-[calc(94dvh-3.5rem)] overflow-auto overscroll-contain">
+        <div
+          ref={viewport}
+          role="region"
+          aria-label="Messblatt mit vier Schritten"
+          tabIndex={scrollTabIndex}
+          className="max-h-[calc(94dvh-3.5rem)] overflow-auto overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        >
           <Image
             src={sheet}
             alt={description}

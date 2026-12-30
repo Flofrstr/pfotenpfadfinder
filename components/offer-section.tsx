@@ -63,7 +63,7 @@ function Offer({ badge, title, href, description, price, photo, alt, position }:
           aria-describedby={badge === 'care' ? priceId + ' care-availability' : priceId}
           className="text-link mt-3 text-fern group-hover:text-accent after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4"
         >
-          Zur Übersicht<span className="sr-only"> – {title}</span>
+          {href === '/hundebetreuung' ? 'Betreuung & Preise' : 'Zur Maulkorbberatung'}
           <ArrowRight
             aria-hidden="true"
             className="size-5 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-out motion-safe:group-hover:translate-x-1"

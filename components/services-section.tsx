@@ -25,7 +25,8 @@ const PriceCalculatorContent = dynamic(loadPriceCalculator, {
 })
 
 export function ServicesSection() {
-  const [showCalculator, setShowCalculator] = useState(false)
+  const [view, setView] = useState<'overview' | 'calculator' | 'comparison'>('overview')
+  const showCalculator = view === 'calculator'
   const [numberOfDogs, setNumberOfDogs] = useState(1)
   const [showHolidayPricing, setShowHolidayPricing] = useState(false)
   const holidayMultiplier = showHolidayPricing ? PRICING.holidayMultiplier : 1
@@ -41,7 +42,7 @@ export function ServicesSection() {
 
   const changeView = (calculator: boolean) => {
     needsFocus.current = true
-    setShowCalculator(calculator)
+    setView(calculator ? 'calculator' : 'comparison')
   }
   const openCalculator = () => changeView(true)
 
@@ -66,8 +67,8 @@ export function ServicesSection() {
       }
     >
       <div className="mx-auto max-w-xl lg:max-w-6xl">
-        {showCalculator ? (
-          <>
+        {view !== 'overview' && (
+          <div hidden={!showCalculator}>
             <button
               type="button"
               onClick={() => changeView(false)}
@@ -82,8 +83,9 @@ export function ServicesSection() {
                 onNumberOfDogsChange={setNumberOfDogs}
               />
             </div>
-          </>
-        ) : (
+          </div>
+        )}
+        {!showCalculator && (
           <>
             {/* On phones the two columns form a single price sheet with sticky controls. */}
             <div className="flex flex-col lg:grid lg:grid-cols-[.8fr_1.2fr] lg:items-start lg:gap-[6%]">
@@ -218,7 +220,9 @@ export function ServicesSection() {
                       />
                     </CardContent>
                     <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                      Jeder Termin im Onboarding wird einmalig berechnet.
+                      Vor der ersten Tagesbetreuung lernen wir uns bei einer Gassirunde kennen und
+                      vereinbaren einen Probetag. Für die Urlaubsbetreuung kommt eine
+                      Probeübernachtung dazu. Jeder Termin wird einmalig berechnet.
                     </p>
                   </ServiceCard>
                 </Card>

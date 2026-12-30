@@ -1,3 +1,4 @@
+import { FAQDetails } from '@/components/faq-history'
 import { ResponsiveImage } from '@/components/responsive-image'
 import { TrailBadge } from '@/components/trail-badge'
 import fellnase from '@/public/pfoten/fellnase.webp'
@@ -29,7 +30,7 @@ interface FAQItemProps {
 
 function FAQItem({ title, children }: FAQItemProps) {
   return (
-    <details className="group/category border-b border-foreground/20">
+    <FAQDetails name={title} className="group/category border-b border-foreground/20">
       <summary className="flex list-none items-center justify-between gap-4 py-4 text-base leading-snug font-bold group-open/category:text-fern hover:text-accent sm:py-5 sm:text-lg [&::-webkit-details-marker]:hidden">
         {title}
         <Plus
@@ -38,7 +39,7 @@ function FAQItem({ title, children }: FAQItemProps) {
         />
       </summary>
       {children}
-    </details>
+    </FAQDetails>
   )
 }
 
@@ -91,7 +92,11 @@ export function FAQSection({ questions, children }: FAQSectionProps) {
                 <FAQItem key={category.id} title={category.title}>
                   <div className="mb-5 divide-y border-t">
                     {category.items.map(item => (
-                      <details key={item.question} className="group/question">
+                      <FAQDetails
+                        name={item.question}
+                        key={item.question}
+                        className="group/question"
+                      >
                         <summary className="flex list-none items-center justify-between gap-3 py-4 font-semibold text-fern hover:underline [&::-webkit-details-marker]:hidden">
                           {item.question}
                           <ChevronDown
@@ -103,7 +108,7 @@ export function FAQSection({ questions, children }: FAQSectionProps) {
                           {item.answer}
                           {'relatedLink' in item && <RelatedLink {...item.relatedLink} />}
                         </p>
-                      </details>
+                      </FAQDetails>
                     ))}
                   </div>
                 </FAQItem>

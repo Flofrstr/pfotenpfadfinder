@@ -113,7 +113,7 @@ export const FAQ_CATEGORIES = [
       {
         question: 'Ist mein Hund während der Betreuung versichert?',
         answer:
-          'Ja, ich verfüge über eine Hundebetreuer-Betriebshaftpflichtversicherung. Diese deckt Schäden ab, die während meiner Betreuung entstehen könnten. Zusätzlich benötigt dein Hund eine eigene Hundehaftpflichtversicherung – bitte prüfe dabei, ob deine Versicherung auch bei Betreuung durch Dritte greift, da nicht alle Policen dies automatisch abdecken. So ist im Schadensfall alles rund um dein Tier vollständig abgesichert.',
+          'Ich habe für die Hundebetreuung eine Betriebshaftpflichtversicherung. Für deinen Hund brauchst du eine eigene Hundehaftpflicht. Bitte kläre vorab mit deiner Versicherung, ob sie auch die Betreuung durch Dritte abdeckt.',
       },
       {
         question: 'Was passiert im Notfall?',

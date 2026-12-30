@@ -46,9 +46,9 @@ export function FeaturesHighlightSection() {
     },
     {
       icon: ShieldCheck,
-      title: 'Veterinäramt geprüft',
+      title: 'Erlaubnis zur Hundebetreuung',
       description:
-        'Zertifiziert nach §11 Abs.1 Nr. 3, 5, 8a Tierschutzgesetz und vollumfänglich versichert durch eine Betriebshaftpflichtversicherung.',
+        'Der Ennepe-Ruhr-Kreis hat mir den Betrieb einer Hundepension nach § 11 TierSchG erlaubt. Für die Betreuung habe ich eine Betriebshaftpflichtversicherung.',
     },
     {
       icon: Cross,
@@ -60,7 +60,7 @@ export function FeaturesHighlightSection() {
       icon: Settings,
       title: 'Individuelle Betreuung',
       description:
-        'Ich betreue höchstens drei Hunde gleichzeitig. Auf Wunsch hat dein Hund mich ganz für sich.',
+        'Ich betreue bis zu drei Hunde gleichzeitig. Auf Wunsch hat dein Hund mich ganz für sich.',
     },
     {
       icon: Handshake,

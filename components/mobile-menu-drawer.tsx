@@ -28,14 +28,15 @@ export default function MobileMenuDrawer({
   useLayoutEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return undefined
-    const desktop = window.matchMedia('(min-width: 64rem)')
-    const closeOnDesktop = () => {
-      if (desktop.matches) dialog.close()
-    }
+    const trigger = document.querySelector<HTMLElement>(
+      '.site-header button[aria-haspopup="dialog"]',
+    )
+    const resize = new ResizeObserver(() => {
+      if (trigger && !trigger.getClientRects().length) dialog.close()
+    })
     dialog.showModal()
-    closeOnDesktop()
-    desktop.addEventListener('change', closeOnDesktop)
-    return () => desktop.removeEventListener('change', closeOnDesktop)
+    if (trigger) resize.observe(trigger)
+    return () => resize.disconnect()
   }, [])
 
   return (
@@ -58,7 +59,12 @@ export default function MobileMenuDrawer({
           >
             <X className="h-6 w-6" aria-hidden="true" />
           </button>
-          <SiteLink href="/#hero" aria-label="Pfotenpfadfinder – Startseite" onClick={close}>
+          <SiteLink
+            className="nav-brand"
+            href="/#hero"
+            aria-label="Pfotenpfadfinder – Startseite"
+            onClick={close}
+          >
             {logo}
           </SiteLink>
         </NavigationBar>
@@ -86,7 +92,7 @@ export default function MobileMenuDrawer({
             </Button>
           </nav>
           <div className="mx-auto mt-auto w-full max-w-sm shrink-0 border-t pt-6 [@media(max-height:41rem)]:pt-2">
-            <div className="flex gap-2" role="group" aria-label="Farbschema auswählen">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Farbschema auswählen">
               <ThemeButton
                 label="Hell"
                 selected={theme === 'light'}

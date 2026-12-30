@@ -206,7 +206,7 @@ test.describe('agentenlesbares initiales HTML', () => {
     expect(offer).toContain(`In Gevelsberg · ab ${MUZZLE_PRICING.consultation} €`)
     expect(offer).not.toMatch(travelFee)
     const about = sectionFromInitialHtml(html, 'about')
-    expect(htmlToText(about)).toContain('höchstens drei Hunde gleichzeitig')
+    expect(htmlToText(about)).toContain('bis zu drei Hunde gleichzeitig')
     expect(about).toMatch(/<details\b[^>]*\bid="geschichte"/)
     expect(about).toContain('href="#qualifikationen"')
     expect(htmlToText(sectionFromInitialHtml(html, 'stimmen'))).toContain('Das sagen meine Kunden')
@@ -230,7 +230,7 @@ test.describe('agentenlesbares initiales HTML', () => {
       expect.stringMatching(/Landeshundegesetz NRW.*Yvonne Hehlke.*Januar 2025/),
       expect.stringMatching(/Theoretische Prüfung bestanden.*Susanne Ronneberg.*März 2025/),
       expect.stringMatching(
-        /Erlaubnis zum Betrieb einer Hundepension.*Ennepe-Ruhr-Kreis.*Erstmals erteilt im Mai 2025/,
+        /Erlaubnis zum Betrieb einer Hundepension.*Ennepe-Ruhr-Kreis.*Bescheid aus August 2025/,
       ),
       'Laufende Ausbildung zur Hundepsychologin und Hundetrainerin Seit Januar 2026',
       expect.stringMatching(/Mehrhundehaltung.*Sarah Kopmann.*September 2025/),
@@ -336,7 +336,7 @@ test('Über mich und die FAQ führen zur Übersicht der Qualifikationen', async 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#about')
   await expect(page.locator('#about')).toContainText(
-    'Ich bin Michelle, 25 Jahre alt und Gründerin von Pfotenpfadfinder.',
+    'Ich bin Michelle, Gründerin von Pfotenpfadfinder.',
   )
   const section = page.getByRole('region', { name: 'Meine Qualifikationen' })
   await page.getByRole('link', { name: 'Zu meinen Qualifikationen' }).click()
@@ -555,13 +555,12 @@ for (const [service, url] of [
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto(url)
     const form = page.getByRole('form', { name: service, exact: true })
-    await expect(form.getByRole('link', { name: 'AGB', exact: true })).toHaveAttribute(
-      'href',
-      '/agb',
-    )
+    const terms = form.getByRole('link', { name: 'AGB', exact: true })
+    if (service === 'Betreuung') await expect(terms).toHaveAttribute('href', '/agb')
+    else await expect(terms).toHaveCount(0)
     const name = form.getByRole('textbox', { name: 'Name', exact: true })
     await name.fill('Muster')
-    for (const path of ['/datenschutz', '/agb']) {
+    for (const path of service === 'Betreuung' ? ['/datenschutz', '/agb'] : ['/datenschutz']) {
       const popup = page.waitForEvent('popup')
       await form.locator('a[href="' + path + '"]').click()
       const info = await popup

@@ -40,6 +40,123 @@ export default function Datenschutz() {
       <main id="main-content" tabIndex={-1} className="legal-page container">
         <div className="legal-copy">
           <h1>Datenschutzerklärung</h1>
+          <details className="my-7 rounded-xl bg-grass p-4 sm:px-7">
+            <summary className="cursor-pointer py-2 font-semibold text-fern">Inhalt</summary>
+            <ol className="mt-2 grid list-decimal gap-x-8 pl-6 text-sm sm:grid-cols-2">
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-1"
+                >
+                  Begriffe
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-2"
+                >
+                  Verantwortliche
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-3"
+                >
+                  Cookies
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-4"
+                >
+                  Allgemeine Daten
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-5"
+                >
+                  Kontakt
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-6"
+                >
+                  Löschen und Sperren
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-7"
+                >
+                  Ihre Rechte
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-8"
+                >
+                  Hosting und Kontaktformular
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-9"
+                >
+                  Instagram und Farbauswahl
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-10"
+                >
+                  Rechtsgrundlagen
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-11"
+                >
+                  Berechtigte Interessen
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-12"
+                >
+                  Speicherdauer
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-13"
+                >
+                  Bereitstellung von Daten
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-14"
+                >
+                  Automatisierte Entscheidungen
+                </a>
+              </li>
+            </ol>
+          </details>
 
           <div className="prose prose-lg max-w-none">
             <p className="mb-6 text-foreground/90">
@@ -75,7 +192,9 @@ export default function Datenschutz() {
               auch auf alternativen Wegen, beispielsweise telefonisch, an uns zu übermitteln.
             </p>
 
-            <h2>1. Begriffsbestimmungen</h2>
+            <h2 id="abschnitt-1" className="scroll-mt-5">
+              1. Begriffsbestimmungen
+            </h2>
             <p className="mb-6 text-foreground/90">
               Die Datenschutzerklärung der Pfotenpfadfinder beruht auf den Begrifflichkeiten, die
               durch den Europäischen Richtlinien- und Verordnungsgeber beim Erlass der
@@ -224,7 +343,9 @@ export default function Datenschutz() {
               </div>
             </div>
 
-            <h2>2. Name und Anschrift des für die Verarbeitung Verantwortlichen</h2>
+            <h2 id="abschnitt-2" className="scroll-mt-5">
+              2. Name und Anschrift des für die Verarbeitung Verantwortlichen
+            </h2>
             <p className="mb-4 text-foreground/90">
               Verantwortlicher im Sinne der Datenschutz-Grundverordnung, sonstiger in den
               Mitgliedstaaten der Europäischen Union geltenden Datenschutzgesetze und anderer
@@ -248,7 +369,9 @@ export default function Datenschutz() {
               </p>
             </div>
 
-            <h2>3. Cookies</h2>
+            <h2 id="abschnitt-3" className="scroll-mt-5">
+              3. Cookies
+            </h2>
             <p className="mb-12 text-foreground/90">
               Die Internetseiten der Pfotenpfadfinder verwenden keine Cookies. Cookies sind
               Textdateien, welche über einen Internetbrowser auf einem Computersystem abgelegt und
@@ -259,7 +382,9 @@ export default function Datenschutz() {
               komplett cookie-frei möglich.
             </p>
 
-            <h2>4. Erfassung von allgemeinen Daten und Informationen</h2>
+            <h2 id="abschnitt-4" className="scroll-mt-5">
+              4. Erfassung von allgemeinen Daten und Informationen
+            </h2>
             <p className="mb-6 text-foreground/90">
               Die Internetseite der Pfotenpfadfinder erfasst mit jedem Aufruf der Internetseite
               durch eine betroffene Person oder ein automatisiertes System eine Reihe von
@@ -291,7 +416,9 @@ export default function Datenschutz() {
               durch eine betroffene Person angegebenen personenbezogenen Daten gespeichert.
             </p>
 
-            <h2>5. Kontaktmöglichkeit über die Internetseite</h2>
+            <h2 id="abschnitt-5" className="scroll-mt-5">
+              5. Kontaktmöglichkeit über die Internetseite
+            </h2>
             <p className="mb-12 text-foreground/90">
               Die Internetseite der Pfotenpfadfinder enthält aufgrund von gesetzlichen Vorschriften
               Angaben, die eine schnelle elektronische Kontaktaufnahme zu unserem Unternehmen sowie
@@ -306,7 +433,9 @@ export default function Datenschutz() {
               personenbezogenen Daten an Dritte.
             </p>
 
-            <h2>6. Routinemäßige Löschung und Sperrung von personenbezogenen Daten</h2>
+            <h2 id="abschnitt-6" className="scroll-mt-5">
+              6. Routinemäßige Löschung und Sperrung von personenbezogenen Daten
+            </h2>
             <p className="mb-6 text-foreground/90">
               Der für die Verarbeitung Verantwortliche verarbeitet und speichert personenbezogene
               Daten der betroffenen Person nur für den Zeitraum, der zur Erreichung des
@@ -323,7 +452,9 @@ export default function Datenschutz() {
               gesetzlichen Vorschriften gesperrt oder gelöscht.
             </p>
 
-            <h2>7. Rechte der betroffenen Person</h2>
+            <h2 id="abschnitt-7" className="scroll-mt-5">
+              7. Rechte der betroffenen Person
+            </h2>
 
             <div className="mb-12 space-y-8">
               <div>
@@ -662,7 +793,9 @@ export default function Datenschutz() {
               </div>
             </div>
 
-            <h2>8. Website-Hosting und Kontaktformular (Netlify)</h2>
+            <h2 id="abschnitt-8" className="scroll-mt-5">
+              8. Website-Hosting und Kontaktformular (Netlify)
+            </h2>
             <p className="mb-4 text-foreground/90">
               Unsere Website wird bei Netlify gehostet. Anbieter: Netlify, Inc., 44 Montgomery
               Street, Suite 300, San Francisco, CA 94104, USA.
@@ -716,8 +849,16 @@ export default function Datenschutz() {
               </a>
               .
             </p>
+            <p className="mb-12 text-foreground/90">
+              Während Sie innerhalb der Website navigieren, bleiben noch nicht gesendete
+              Formulareingaben und vorbereitete Fotos im Arbeitsspeicher des geöffneten Tabs. Die
+              Website legt dafür keinen dauerhaften Speicher an. Nach erfolgreichem Versand, einem
+              Neuladen oder Schließen des Tabs wird der betreffende Entwurf verworfen.
+            </p>
 
-            <h2>9. Externer Instagram-Link und lokale Theme-Auswahl</h2>
+            <h2 id="abschnitt-9" className="scroll-mt-5">
+              9. Externer Instagram-Link und lokale Theme-Auswahl
+            </h2>
             <p className="mb-6 text-foreground/90">
               Auf dieser Website ist keine Instagram-Komponente eingebettet. Es gibt lediglich einen
               externen Link zu unserem Instagram-Profil. Solange Sie diesen Link nicht aufrufen,
@@ -747,19 +888,15 @@ export default function Datenschutz() {
             </p>
 
             <p className="mb-6 text-foreground/90">
-              Für die Auswahl zwischen hellem, dunklem und dem vom Betriebssystem vorgegebenen
-              Farbschema speichert die Website ausschließlich die gewählte Theme-Einstellung im
-              lokalen Browserspeicher (Local Storage) Ihres Geräts. Dadurch bleibt Ihre Auswahl bei
-              einem späteren Besuch erhalten.
+              Beim ersten Aufruf folgt das Farbschema Ihrer Systemeinstellung. Ihre manuelle Auswahl
+              gilt beim Wechsel zwischen den Seiten dieses Auftritts. Beim Neuladen oder bei einem
+              neuen Besuch gilt wieder die Systemeinstellung. Wir speichern Ihre Auswahl nicht
+              dauerhaft und verwenden sie nicht zu Analysezwecken.
             </p>
 
-            <p className="mb-12 text-foreground/90">
-              Diese lokale Einstellung wird nicht an uns oder an Dritte übertragen und nicht zur
-              Analyse Ihres Nutzungsverhaltens verwendet. Sie können sie jederzeit über die
-              Website-Auswahl ändern oder über die Einstellungen Ihres Browsers löschen.
-            </p>
-
-            <h2>10. Rechtsgrundlage der Verarbeitung</h2>
+            <h2 id="abschnitt-10" className="scroll-mt-5">
+              10. Rechtsgrundlage der Verarbeitung
+            </h2>
             <p className="mb-12 text-foreground/90">
               Art. 6 I lit. a DS-GVO dient unserem Unternehmen als Rechtsgrundlage für
               Verarbeitungsvorgänge, bei denen wir eine Einwilligung für einen bestimmten
@@ -791,7 +928,7 @@ export default function Datenschutz() {
               Kunde des Verantwortlichen ist (Erwägungsgrund 47 Satz 2 DS-GVO).
             </p>
 
-            <h2>
+            <h2 id="abschnitt-11" className="scroll-mt-5">
               11. Berechtigte Interessen an der Verarbeitung, die von dem Verantwortlichen oder
               einem Dritten verfolgt werden
             </h2>
@@ -801,7 +938,9 @@ export default function Datenschutz() {
               Wohlergehens all unserer Mitarbeiter und unserer Anteilseigner.
             </p>
 
-            <h2>12. Dauer, für die die personenbezogenen Daten gespeichert werden</h2>
+            <h2 id="abschnitt-12" className="scroll-mt-5">
+              12. Dauer, für die die personenbezogenen Daten gespeichert werden
+            </h2>
             <p className="mb-12 text-foreground/90">
               Das Kriterium für die Dauer der Speicherung von personenbezogenen Daten ist die
               jeweilige gesetzliche Aufbewahrungsfrist. Nach Ablauf der Frist werden die
@@ -809,7 +948,7 @@ export default function Datenschutz() {
               Vertragserfüllung oder Vertragsanbahnung erforderlich sind.
             </p>
 
-            <h2>
+            <h2 id="abschnitt-13" className="scroll-mt-5">
               13. Gesetzliche oder vertragliche Vorschriften zur Bereitstellung der
               personenbezogenen Daten; Erforderlichkeit für den Vertragsabschluss; Verpflichtung der
               betroffenen Person, die personenbezogenen Daten bereitzustellen; mögliche Folgen der
@@ -833,7 +972,9 @@ export default function Datenschutz() {
               welche Folgen die Nichtbereitstellung der personenbezogenen Daten hätte.
             </p>
 
-            <h2>14. Bestehen einer automatisierten Entscheidungsfindung</h2>
+            <h2 id="abschnitt-14" className="scroll-mt-5">
+              14. Bestehen einer automatisierten Entscheidungsfindung
+            </h2>
             <p className="mb-12 text-foreground/90">
               Als verantwortungsbewusstes Unternehmen verzichten wir auf eine automatische
               Entscheidungsfindung oder ein Profiling.

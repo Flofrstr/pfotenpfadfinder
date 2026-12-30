@@ -42,7 +42,7 @@ export function MuzzleFitGuide() {
                 <li className="relative pl-[3.4rem]" key={name}>
                   <span
                     aria-hidden="true"
-                    className="trail-marker absolute top-0 left-0 size-10 bg-petal font-bold"
+                    className="trail-marker absolute top-0 left-0 size-10 bg-sunshine font-bold"
                   >
                     {index + 1}
                   </span>

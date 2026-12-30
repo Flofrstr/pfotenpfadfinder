@@ -19,7 +19,7 @@ function VacationNotice() {
       <aside
         id="urlaubszeiten"
         aria-labelledby="vacation-title"
-        className="scroll-mt-6 rounded-xl bg-ink/20 p-6 sm:p-8"
+        className="scroll-mt-6 rounded-xl bg-ink/20 p-3 sm:p-6 lg:p-8"
       >
         <h3
           id="vacation-title"
@@ -28,8 +28,8 @@ function VacationNotice() {
           <CalendarOff aria-hidden="true" className="size-5" />
           Meine Urlaubszeiten
         </h3>
-        <p className="mt-1 text-sm text-pretty">An diesen Tagen sind keine Termine möglich.</p>
-        <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm font-semibold marker:text-sunshine sm:text-base">
+        <p className="text-sm text-pretty">An diesen Tagen sind keine Termine möglich.</p>
+        <ul className="mt-1 list-disc pl-4 text-sm font-semibold marker:text-sunshine sm:text-base lg:mt-3 lg:space-y-1.5">
           {vacations.map(period => (
             <ShowThrough key={period.start} date={period.end}>
               <li className="pl-0.5 text-balance">{vacationLabel(period)}</li>
@@ -76,14 +76,43 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
           Lass uns <span>quatschen</span>
         </>
       }
-      intro="Hast du Fragen oder möchtest du einen Termin vereinbaren? Ich freue mich auf deine Nachricht!"
+      intro={
+        <>
+          <span className="hidden lg:inline">
+            Hast du Fragen oder möchtest du einen Termin vereinbaren? Ich freue mich auf deine
+            Nachricht!
+          </span>
+          <span className="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-semibold sm:text-base lg:hidden">
+            <a
+              className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"
+              href={'tel:' + contact.phone}
+            >
+              <Phone className="size-4" aria-hidden="true" />
+              Anrufen
+            </a>
+            <a
+              className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"
+              href={'mailto:' + contact.email}
+            >
+              <Mail className="size-4" aria-hidden="true" />
+              E-Mail
+            </a>
+            <a
+              className="inline-flex min-h-11 items-center gap-1 underline underline-offset-4"
+              href="#anfrage"
+            >
+              Formular <span aria-hidden="true">↓</span>
+            </a>
+          </span>
+        </>
+      }
     >
-      <div className="mx-auto grid max-w-2xl gap-y-12 lg:max-w-6xl lg:grid-cols-[.85fr_1.15fr] lg:gap-x-[7%]">
+      <div className="mx-auto grid max-w-2xl gap-y-6 lg:max-w-6xl lg:grid-cols-[.85fr_1.15fr] lg:gap-x-[7%]">
         <div className="contents lg:sticky lg:top-28 lg:flex lg:flex-col lg:gap-10 lg:self-start">
           <VacationNotice />
-          <div className="max-lg:order-last">
+          <div className="max-lg:order-last max-lg:text-center">
             <h3 className="subheading">Direkter Kontakt</h3>
-            <div className="mt-4 flex flex-col items-start gap-1 text-sm font-semibold sm:text-base [&_svg]:text-sunshine">
+            <div className="mt-4 flex flex-col items-start gap-1 text-sm font-semibold max-lg:items-center sm:text-base [&_svg]:text-sunshine">
               <a
                 href={'tel:' + contact.phone}
                 className="inline-flex min-h-11 items-center gap-3 hover:underline"
@@ -113,7 +142,10 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
             </div>
           </div>
         </div>
-        <Card className="paper-card relative min-w-0 self-start rounded-xl border-0 text-foreground lg:col-start-2 lg:row-start-1">
+        <Card
+          id="anfrage"
+          className="paper-card relative min-w-0 scroll-mt-7 self-start rounded-xl border-0 text-foreground lg:col-start-2 lg:row-start-1"
+        >
           <TrailBadge
             type="letter"
             className="-top-7 -right-3 w-[clamp(3.5rem,15%,5.5rem)] sm:-top-9 sm:-right-6"

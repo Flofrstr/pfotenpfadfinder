@@ -298,7 +298,10 @@ test('in der lokalen Vorschau verlässt keine Nachricht das Formular', async ({ 
     await photo.setInputFiles('public/messanleitung/kopfbreite.png')
   }
   await expect(muzzle.getByRole('button', { name: /Foto entfernen/ })).toHaveCount(3)
-  const muzzleConfirmation = muzzle.getByRole('checkbox', { name: acknowledgement, exact: true })
+  const muzzleConfirmation = muzzle.getByRole('checkbox', {
+    name: 'Ich habe die Datenschutzerklärung gelesen.',
+    exact: true,
+  })
   await expect(muzzleConfirmation).not.toBeChecked()
   await validate.click()
   await expect(muzzleConfirmation).toBeFocused()
@@ -307,7 +310,7 @@ test('in der lokalen Vorschau verlässt keine Nachricht das Formular', async ({ 
   const adviceData = await activePayload()
   expect(adviceData).toMatchObject({
     'form-name': 'maulkorbberatung',
-    datenschutz_agb: 'gelesen',
+    datenschutz: 'gelesen',
     anlass: 'Bahnfahrt',
     message: 'Erster Korb',
   })
@@ -580,12 +583,10 @@ test('die persönliche Geschichte bleibt erhalten und der frühere Gassi-Service
 }) => {
   await page.goto('/')
   const about = page.locator('#about')
-  await expect(about).toContainText(
-    'Ich bin Michelle, 25 Jahre alt und Gründerin von Pfotenpfadfinder.',
-  )
+  await expect(about).toContainText('Ich bin Michelle, Gründerin von Pfotenpfadfinder.')
   await expect(about).toContainText('Schon seit meiner Kindheit begleiten mich Hunde durchs Leben.')
   await expect(about).toContainText('Der Weg zur Selbstständigkeit')
-  await expect(about).toContainText('höchstens drei Hunde gleichzeitig')
+  await expect(about).toContainText('bis zu drei Hunde gleichzeitig')
   await expect(about).toContainText('gemeinsamen Gassirunde')
   const story = about.locator('summary').filter({ hasText: 'Zu meiner Geschichte' })
   const career = about.getByText('Der Weg zur Selbstständigkeit', { exact: true })
@@ -640,7 +641,7 @@ test('Maulkorbberatung zeigt das aktuelle Angebot und die einzelnen Preise', asy
     service.getByRole('heading', { name: 'Maulkorbberatung', exact: true }),
   ).toBeVisible()
   await expect(service).toContainText('In Gevelsberg · ab 35 €')
-  await service.getByRole('link', { name: 'Zur Übersicht – Maulkorbberatung' }).click()
+  await service.getByRole('link', { name: 'Zur Maulkorbberatung' }).click()
   await expect(page).toHaveURL(/\/maulkorbberatung$/)
   // Next can briefly retain the previous head during client-side navigation.
   await expect

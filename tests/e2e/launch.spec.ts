@@ -1,0 +1,126 @@
+import { expect, test } from './fixtures'
+
+test.use({ reducedMotion: 'reduce' })
+
+test('Berechnung öffnet die Betreuung und schützt einen eigenen Zeitraum', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-03T11:00:00Z'))
+  await page.goto('/#kontakt')
+  const period = page.locator('#contact-zeitraum')
+  await page.locator('#kontakt').getByText('Maulkorbberatung', { exact: true }).click()
+  const calculator = page.locator('#preisvergleich')
+  await calculator.locator('summary').click()
+  const button = (name: string) => calculator.getByRole('button', { name, exact: true })
+  await button('2 Hunde auswählen').click()
+  await button('12. Januar 2027').click()
+  await button('15. Januar 2027').click()
+  await button('Ab 12 Uhr + Tagesbetreuung').click()
+  await calculator.getByRole('checkbox', { name: /Nie allein/ }).check()
+  const request = calculator.getByRole('link', { name: 'Verfügbarkeit anfragen' })
+  await request.click()
+  await expect(page.getByRole('form', { name: 'Betreuung', exact: true })).toBeVisible()
+  await expect(period).toHaveValue(
+    /12.1.2027 bis 15.1.2027 · 2 Hunde · Abholung ab 12 Uhr · Nie allein/,
+  )
+  await period.fill('Im März nach Absprache')
+  await request.click()
+  await expect(period).toHaveValue('Im März nach Absprache')
+  await page.getByRole('button', { name: 'Auswahl übernehmen' }).click()
+  await expect(period).toHaveValue(/2 Hunde/)
+})
+
+test('Entwurf mit Maß und Foto bleibt beim Wechsel der Unterseite im Tab', async ({ page }) => {
+  await page.goto('/maulkorbberatung#kontakt')
+  const form = page.getByRole('form', { name: 'Maulkorbberatung' })
+  const length = form.getByRole('textbox', { name: 'Schnauzenlänge' })
+  const text = form.locator('textarea')
+  await length.fill('8,5')
+  await text.fill('Unversendete Testnachricht')
+  const files = form.locator('input[type=file]')
+  await files.first().setInputFiles('public/messanleitung/kopfbreite.png')
+  const clear = form.getByRole('button', { name: /Foto entfernen/ })
+  await expect(clear).toBeVisible()
+  await page.locator('header a[href="/hundebetreuung"]').first().click()
+  await expect(page).toHaveURL('/hundebetreuung')
+  await page.goBack()
+  await expect(text).toHaveValue('Unversendete Testnachricht')
+  await expect(length).toHaveValue('8,5')
+  await expect(clear).toBeVisible()
+  expect(await files.first().evaluate((field: HTMLInputElement) => field.files?.[0]?.type)).toBe(
+    'image/jpeg',
+  )
+  await clear.click()
+  await page.reload()
+  await expect(text).toHaveValue('')
+  await expect(clear).toHaveCount(0)
+})
+
+test('Preisvergleich erhält Berechnung und Tastaturzugang zur Liste', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-03T11:00:00Z'))
+  await page.goto('/hundebetreuung#preise')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await button('Gesamtpreis berechnen').click()
+  await button('5. Januar 2027').click()
+  await button('26. Januar 2027').click()
+  await button('Zur Preisübersicht').click()
+  await button('Gesamtpreis berechnen').click()
+  await expect(page.getByRole('status', { name: 'Gesamtpreis' })).toHaveText('840 €')
+  await expect(page.getByRole('region', { name: 'Kosten je Betreuungstag' })).toHaveAttribute(
+    'tabindex',
+    '0',
+  )
+  await button('12. Januar 2027').click()
+  await button('Nur diesen Tag betreuen').click()
+  await expect(page.getByRole('status', { name: 'Gesamtpreis' })).toHaveText('35 €')
+})
+
+test('Die geöffnete FAQ bleibt nach dem Abstecher zu den AGB erhalten', async ({ page }) => {
+  await page.goto('/hundebetreuung#faq')
+  await page.locator('#faq summary').filter({ hasText: 'Preise & Buchung' }).click()
+  await page.locator('#faq summary').filter({ hasText: 'Wie läuft die Buchung' }).click()
+  const terms = page.locator('#faq a[href*="paragraf-8"]')
+  await terms.click()
+  await expect(page).toHaveURL('/agb#paragraf-8')
+  await page.goBack()
+  await expect(terms).toBeVisible()
+})
+
+test('Navi bleibt auch bei vergrößerter Grundschrift und Textabständen erreichbar', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  for (const style of [
+    'html {font-size:125%}',
+    'html {font-size:150%}',
+    'header * {letter-spacing:.12em!important;word-spacing:.16em!important;line-height:1.5!important}',
+  ]) {
+    const tag = await page.addStyleTag({ content: style })
+    for (const width of [320, 375, 390, 412, 1024]) {
+      await page.setViewportSize({ width, height: 800 })
+      const header = page.getByRole('banner')
+      expect(
+        await header.evaluate(el => el.scrollWidth - el.clientWidth),
+        style + ' bei ' + width,
+      ).toBeLessThanOrEqual(1)
+      await expect(header.locator('.header-contact')).toBeInViewport({ ratio: 1 })
+      if (width < 1024)
+        await expect(header.getByRole('button', { name: 'Mobiles Menü öffnen' })).toBeInViewport({
+          ratio: 1,
+        })
+    }
+    await tag.evaluate(el => el.parentNode?.removeChild(el))
+  }
+})
+
+test('Messanleitung zeigt vier gelbe Schritte online und im Formular', async ({ page }) => {
+  await page.goto('/maulkorbberatung#messanleitung')
+  for (const selector of ['#messanleitung ol li .trail-marker', '#masse label span.bg-sunshine']) {
+    const markers = page.locator(selector)
+    await expect(markers).toHaveText(['1', '2', '3', '4'])
+    expect(
+      await markers.evaluateAll(items =>
+        items.every(item => item.classList.contains('bg-sunshine')),
+      ),
+    ).toBe(true)
+  }
+})

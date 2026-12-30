@@ -40,7 +40,7 @@ export function OfferCalculator({ children }: OfferCalculatorProps) {
       </summary>
       {children}
       <div className="mt-8 border-t border-foreground/15 py-8">
-        <h3 className="subheading text-center text-fern">Gesamtpreis berechnen</h3>
+        <h3 className="subheading text-center text-fern">Betreuung berechnen</h3>
         <p className="mx-auto mt-2 mb-7 max-w-[54ch] text-center leading-relaxed text-balance">
           Wähle den Zeitraum für die Betreuung. Feiertagszuschläge werden automatisch
           berücksichtigt.

@@ -180,7 +180,7 @@ test('die Startseite liefert das statische Panorama ohne JavaScript oder Videost
     await expect(page.locator('.panorama-photo > .section-wave')).toBeVisible()
     for (const image of await picture.all()) {
       await expect(image).toHaveAttribute('fetchpriority', 'high')
-      await expect(image).toHaveAttribute('sizes', '100vw')
+      await expect(image).toHaveAttribute('sizes', /min-resolution: 3dppx.*100vw$/)
       // The fullscreen placeholder must not rasterize a viewport-sized SVG blur.
       await expect(image).toHaveAttribute('style', /data:image\/(webp|jpeg|avif|png);base64,/)
       await expect(image).toHaveJSProperty('complete', true)

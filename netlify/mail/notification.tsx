@@ -58,11 +58,14 @@ export function notification({ form, email, data }: Entry) {
   const phone = singleLine(data.phone, 30)
   const number = dialNumber(phone)
   const message = plain(data.message, 5000)
-  const readingConfirmation =
-    data.datenschutz_agb === 'gelesen'
+  const muzzle = form === 'maulkorbberatung'
+  const readingConfirmation = muzzle
+    ? data.datenschutz === 'gelesen'
+      ? '„Ich habe die Datenschutzerklärung gelesen.“'
+      : undefined
+    : data.datenschutz_agb === 'gelesen'
       ? '„Ich habe die Datenschutzerklärung und die AGB gelesen.“'
       : undefined
-  const muzzle = form === 'maulkorbberatung'
   const topic = muzzle ? 'Anlass' : 'Wunschzeitraum'
   const value = singleLine(muzzle ? data.anlass : data.zeitraum, 150) || 'Nicht angegeben'
   const sizes = muzzle

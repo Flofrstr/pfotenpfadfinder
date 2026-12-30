@@ -516,7 +516,7 @@ body:has(.preview-switch) {
     align-items: flex-start;
     justify-content: center;
     min-height: calc(2 * var(--center));
-    padding: 1.5rem 0 1.5rem 5.5vw;
+    padding: 1.5rem 0 1.5rem max(5.5vw, (100vw - 130rem) / 2);
     text-align: left;
     text-shadow: 0 2px 6px var(--letter-shadow);
   }
@@ -699,4 +699,55 @@ body:has(.preview-switch) {
   box-shadow:
     0 3px 0 color-mix(in srgb, var(--ink) 8%, transparent),
     0 14px 40px -20px var(--depth-shadow);
+}
+
+/* Preserve direct contact and menu access when the user enlarges text. */
+@container (width < 20rem) {
+  .nav-brand > span > span {
+    display: none;
+  }
+  .nav-brand > span {
+    font-size: min(1.375rem, 11cqw);
+  }
+}
+@container (width < 15rem) {
+  .site-header span:has(> .header-theme),
+  #mobile-navigation-dialog [role='group'] svg {
+    display: none;
+  }
+  #mobile-navigation-dialog nav {
+    font-size: min(1rem, 6cqw);
+  }
+  #mobile-navigation-dialog [role='group'] button {
+    flex-basis: 100%;
+  }
+}
+@container (20rem <= width < 26rem) {
+  .site-header .nav-brand > span {
+    font-size: min(5.8cqw, 1.4rem);
+  }
+}
+@container (24.375rem <= width < 26rem) {
+  .site-header .nav-brand > span {
+    font-size: min(5.2cqw, 1.35rem);
+  }
+}
+@container (63rem <= width < 70rem) {
+  .site-header .nav-brand > span {
+    font-size: 1.4rem;
+  }
+}
+@media (forced-colors: active) {
+  #preise button[aria-pressed='true'],
+  #preisvergleich button[aria-pressed='true'],
+  #preise button[aria-checked='true'],
+  #kontakt input:checked + span {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+    text-decoration: underline;
+    font-weight: bold;
+  }
+  :is(#preise, #preisvergleich) button[aria-pressed='true']:focus-visible {
+    outline-offset: 1px;
+  }
 }

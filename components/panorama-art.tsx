@@ -45,7 +45,7 @@ export function PanoramaArt() {
         loading="eager"
         fetchPriority="high"
         placeholder={isPreview(panorama.blurDataURL) ? panorama.blurDataURL : 'empty'}
-        sizes="100vw"
+        sizes="(max-width: 600px) and (min-resolution: 3dppx) 67vw, 100vw"
         className="block h-auto w-full"
       />
       <SectionWave panorama />

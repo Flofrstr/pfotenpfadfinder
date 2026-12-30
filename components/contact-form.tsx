@@ -1,9 +1,11 @@
 'use client'
 
 import { CheckCircle2, Info, Send, TriangleAlert } from 'lucide-react'
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffectEvent, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
 import { contactFields, formNames, type FormName } from '@/components/contact-form-fields'
+import { useContactDraft } from '@/components/contact-drafts'
+import { CONTACT_PHONE } from '@/lib/site-data'
 import { MuzzleMeasurements } from '@/components/muzzle-measurements'
 import { MuzzlePhotos } from '@/components/muzzle-photos'
 import { Button } from '@/components/ui/button'
@@ -37,19 +39,10 @@ interface ContactFormProps {
 function useContactSubmission(isMuzzleForm: boolean) {
   const [status, setStatus] = useState<SubmissionStatus>('idle')
   const inFlight = useRef(false)
-  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  useEffect(
-    () => () => {
-      if (resetTimer.current) clearTimeout(resetTimer.current)
-    },
-    [],
-  )
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (inFlight.current) return
-    if (resetTimer.current) clearTimeout(resetTimer.current)
     if (isDeployPreview || ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
       setStatus('preview')
       return
@@ -65,7 +58,6 @@ function useContactSubmission(isMuzzleForm: boolean) {
       }
       setStatus('success')
       form.reset()
-      resetTimer.current = setTimeout(() => setStatus('idle'), 5000)
     } catch {
       setStatus('error')
     } finally {
@@ -77,6 +69,7 @@ function useContactSubmission(isMuzzleForm: boolean) {
 }
 
 function ContactForm({ name }: ContactFormProps) {
+  const draft = useContactDraft(name)
   const [resetCount, setResetCount] = useState(0)
   const fields = contactFields(name)
   const isMuzzleForm = name === 'maulkorbberatung'
@@ -91,7 +84,10 @@ function ContactForm({ name }: ContactFormProps) {
         action={isDeployPreview ? undefined : '/contact-form.html'}
         method={isDeployPreview ? 'dialog' : 'POST'}
         encType={isMuzzleForm && !isDeployPreview ? 'multipart/form-data' : undefined}
-        onReset={() => setResetCount(count => count + 1)}
+        onReset={() => {
+          draft.clear()
+          setResetCount(count => count + 1)
+        }}
         data-netlify={isDeployPreview ? undefined : 'true'}
         netlify-honeypot={isDeployPreview ? undefined : 'bot-field'}
         onSubmit={handleSubmit}
@@ -144,6 +140,8 @@ function ContactForm({ name }: ContactFormProps) {
                       ? 'Habt ihr schon einen Korb ausprobiert? Was sollte ich vor der Anprobe über deinen Hund wissen?'
                       : field.placeholder
                   }
+                  value={draft.values[field.name] ?? ''}
+                  onChange={event => draft.setField(field.name, event.target.value)}
                   autoComplete={field.autoComplete}
                   maxLength={field.maxLength}
                   required={field.required}
@@ -157,6 +155,8 @@ function ContactForm({ name }: ContactFormProps) {
                   name={field.name}
                   type={field.type}
                   placeholder={field.placeholder}
+                  value={draft.values[field.name] ?? ''}
+                  onChange={event => draft.setField(field.name, event.target.value)}
                   autoComplete={field.autoComplete}
                   maxLength={field.maxLength}
                   required={field.required}
@@ -164,10 +164,24 @@ function ContactForm({ name }: ContactFormProps) {
                 />
               )}
               {field.name === 'zeitraum' && (
-                <p id="zeitraum-hinweis" className="text-sm text-pretty text-muted-foreground">
-                  Hier kannst du deinen Wunschzeitraum angeben. Ob ein Platz frei ist, prüfe ich
-                  persönlich.
-                </p>
+                <>
+                  {draft.proposed && draft.proposed !== draft.values.zeitraum && (
+                    <div className="rounded-md bg-grass p-3 text-sm">
+                      <p>Aus dem Preisrechner · {draft.proposed}</p>
+                      <button
+                        className="min-h-11 font-semibold text-fern underline underline-offset-4"
+                        type="button"
+                        onClick={() => draft.suggest(draft.proposed ?? '', true)}
+                      >
+                        Auswahl übernehmen
+                      </button>
+                    </div>
+                  )}
+                  <p id="zeitraum-hinweis" className="text-sm text-pretty text-muted-foreground">
+                    Hier kannst du deinen Wunschzeitraum angeben. Ob ein Platz frei ist, prüfe ich
+                    persönlich.
+                  </p>
+                </>
               )}
             </div>
           ))}
@@ -201,10 +215,14 @@ function ContactForm({ name }: ContactFormProps) {
                 <a href="/datenschutz" target="_blank" rel="noopener noreferrer">
                   Datenschutzerklärung
                 </a>{' '}
-                und die{' '}
-                <a href="/agb" target="_blank" rel="noopener noreferrer">
-                  AGB
-                </a>{' '}
+                {!isMuzzleForm && (
+                  <>
+                    und die{' '}
+                    <a href="/agb" target="_blank" rel="noopener noreferrer">
+                      AGB
+                    </a>{' '}
+                  </>
+                )}
                 gelesen.
               </label>
             </div>
@@ -286,13 +304,19 @@ interface ContactFormsProps {
 }
 
 export function ContactForms({ initialForm, careNotice }: ContactFormsProps) {
+  const { suggest } = useContactDraft('contact')
   const [activeForm, setActiveForm] = useState(initialForm)
 
+  const applyPeriod = useEffectEvent(suggest)
   // Reveal the right form before the browser follows a service-specific anchor.
   useEffect(() => {
     const selectService = (event: MouseEvent) => {
       if (!(event.target instanceof Element)) return
-      if (event.target.closest('a[href="#masse"]')) {
+      const request = event.target.closest<HTMLAnchorElement>('a[data-care-request]')
+      if (request) {
+        setActiveForm('contact')
+        if (request.dataset.careRequest) applyPeriod(request.dataset.careRequest)
+      } else if (event.target.closest('a[href="#masse"]')) {
         setActiveForm('maulkorbberatung')
       } else if (event.target.closest(':is(.service-intro, #preise) a[href="#kontakt"]')) {
         setActiveForm(initialForm)
@@ -304,11 +328,11 @@ export function ContactForms({ initialForm, careNotice }: ContactFormsProps) {
 
   return (
     <>
-      <fieldset className="mb-6 flex min-w-0 justify-center gap-5 border-b border-border sm:gap-8">
+      <fieldset className="mb-4 flex min-w-0 flex-wrap justify-center gap-x-4 border-b border-border sm:gap-x-8">
         <legend className="sr-only">Worum geht es in deiner Anfrage?</legend>
         {formNames.map(name => (
           <label
-            className="relative flex min-h-11 cursor-pointer items-center text-[clamp(.75rem,3.55vw,1rem)] font-bold max-[365px]:text-[.7rem]"
+            className="relative flex min-h-11 cursor-pointer items-center text-sm font-bold sm:text-base"
             key={name}
           >
             <input
@@ -349,6 +373,14 @@ export function ContactForms({ initialForm, careNotice }: ContactFormsProps) {
                 <strong className="block">Für deine Anfrage</strong>Halte die vier Maße und drei
                 Fotos deines Hundes bereit. Zur Anprobe bring gern ein paar Lieblingsleckerlis und
                 euren bisherigen Maulkorb mit, falls ihr schon einen habt.
+                <a
+                  className="mt-1 block py-2 font-semibold underline underline-offset-4"
+                  href={'https://wa.me/' + CONTACT_PHONE.slice(1)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Nur eine kurze Frage? Schreib mir per WhatsApp.
+                </a>
               </p>
             </div>
           )}

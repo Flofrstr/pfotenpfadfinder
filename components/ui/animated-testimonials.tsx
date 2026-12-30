@@ -20,6 +20,7 @@ interface AnimatedTestimonialsProps {
 }
 
 export function AnimatedTestimonials({ testimonials, badge }: AnimatedTestimonialsProps) {
+  const [expanded, setExpanded] = useState(false)
   const [index, setIndex] = useState(0)
   const { name, designation, src, quote, alt } = testimonials[index]
   return (
@@ -52,7 +53,10 @@ export function AnimatedTestimonials({ testimonials, badge }: AnimatedTestimonia
               size="icon"
               className="text-lg"
               aria-label="Vorheriges Testimonial"
-              onClick={() => setIndex((index + testimonials.length - 1) % testimonials.length)}
+              onClick={() => {
+                setExpanded(false)
+                setIndex((index + testimonials.length - 1) % testimonials.length)
+              }}
             >
               <ArrowLeft aria-hidden="true" />
             </Button>
@@ -65,13 +69,36 @@ export function AnimatedTestimonials({ testimonials, badge }: AnimatedTestimonia
               size="icon"
               className="text-lg"
               aria-label="Nächstes Testimonial"
-              onClick={() => setIndex((index + 1) % testimonials.length)}
+              onClick={() => {
+                setExpanded(false)
+                setIndex((index + 1) % testimonials.length)
+              }}
             >
               <ArrowRight aria-hidden="true" />
             </Button>
           </div>
           <figure aria-live="polite" aria-atomic="true">
-            <blockquote className="leading-[1.8] text-pretty lg:text-lg">„{quote}“</blockquote>
+            <blockquote
+              id="review-quote"
+              className={
+                expanded || quote.length <= 420
+                  ? 'leading-[1.8] text-pretty lg:text-lg'
+                  : 'leading-[1.8] text-pretty max-md:line-clamp-8 lg:text-lg'
+              }
+            >
+              „{quote}“
+            </blockquote>
+            {quote.length > 420 && (
+              <button
+                className="min-h-11 font-semibold text-fern underline underline-offset-4 md:hidden"
+                type="button"
+                aria-expanded={expanded}
+                aria-controls="review-quote"
+                onClick={() => setExpanded(!expanded)}
+              >
+                {expanded ? 'Weniger anzeigen' : 'Weiterlesen'}
+              </button>
+            )}
             <figcaption className="mt-5 text-lg font-semibold text-fern">{designation}</figcaption>
           </figure>
         </div>

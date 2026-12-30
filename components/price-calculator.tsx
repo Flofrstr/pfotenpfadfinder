@@ -10,6 +10,7 @@ import {
   Heart,
   Info,
 } from 'lucide-react'
+import { useScrollable } from '@/components/use-scrollable'
 import { DogCount } from '@/components/dog-count'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -70,6 +71,8 @@ export function PriceCalculatorContent({
   numberOfDogs,
   onNumberOfDogsChange,
 }: PriceCalculatorContentProps) {
+  const costs = useRef<HTMLDivElement>(null)
+  const scrollTabIndex = useScrollable(costs)
   const [startDate, setStartDate] = useState<Date | null>(null)
   const [endDate, setEndDate] = useState<Date | null>(null)
   const [departureTime, setDepartureTime] = useState<DepartureTime>('vor12')
@@ -97,6 +100,29 @@ export function PriceCalculatorContent({
         .map(vacationLabel)
         .join(', ')
     : ''
+
+  const period =
+    startDate && endDate && !vacationDates
+      ? [
+          startDate.toLocaleDateString('de-DE'),
+          !isDaycare && 'bis ' + endDate.toLocaleDateString('de-DE'),
+        ]
+          .filter(Boolean)
+          .join(' ') +
+        ' · ' +
+        [
+          numberOfDogs === 1 ? '1 Hund' : numberOfDogs + ' Hunde',
+          isDaycare
+            ? 'Tagesbetreuung'
+            : departureTime === 'ab12'
+              ? 'Abholung ab 12 Uhr'
+              : 'Abholung vor 12 Uhr',
+          singleCare && numberOfDogs === 1 && 'Einzelbetreuung',
+          includeNieAllein && 'Nie allein',
+        ]
+          .filter(Boolean)
+          .join(' · ')
+      : ''
 
   const handleDayClick = useCallback(
     (date: Date) => {
@@ -206,6 +232,7 @@ export function PriceCalculatorContent({
                 Auch belegte Tage sind auswählbar.
               </p>
               <a
+                data-care-request={vacationDates ? undefined : period}
                 href={vacationDates ? '#urlaubszeiten' : '#kontakt'}
                 className="mt-2 inline-flex min-h-8 items-center gap-2 rounded-sm text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
               >
@@ -219,9 +246,21 @@ export function PriceCalculatorContent({
               className="mt-5 min-h-16 content-center rounded-xl bg-accent/10 px-4 py-3 text-sm font-medium"
             >
               {!startDate ? (
-                'Wähle zuerst den Anreisetag.'
+                <span>
+                  Wähle zuerst den Anreisetag. Für einen einzelnen Tag tippe zweimal auf dasselbe
+                  Datum.
+                </span>
               ) : !endDate ? (
-                `${calendarDate(startDate)} → Abreisetag wählen`
+                <>
+                  {calendarDate(startDate)} → Abreisetag wählen
+                  <button
+                    type="button"
+                    className="block min-h-11 font-semibold text-fern underline underline-offset-4"
+                    onClick={() => setEndDate(startDate)}
+                  >
+                    Nur diesen Tag betreuen
+                  </button>
+                </>
               ) : (
                 <>
                   {calendarDate(startDate)}
@@ -311,9 +350,6 @@ export function PriceCalculatorContent({
                 Mein Urlaub
               </span>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              Wähle Ankunft und Abreise. Für einen einzelnen Tag wählst du dasselbe Datum zweimal.
-            </p>
           </CalculatorStep>
 
           <CalculatorStep number={3} title="Abholung und Extras">
@@ -382,7 +418,13 @@ export function PriceCalculatorContent({
                 </p>
               </div>
             ) : (
-              <div className="max-h-[30rem] space-y-5 overflow-y-auto">
+              <div
+                role="region"
+                aria-label="Kosten je Betreuungstag"
+                ref={costs}
+                tabIndex={scrollTabIndex}
+                className="max-h-[30rem] space-y-5 overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
                 {overnightItems.map(item => (
                   <LineItem
                     key={item.key}
@@ -431,8 +473,15 @@ export function PriceCalculatorContent({
                   <DogCount value={numberOfDogs} onChange={changeDogCount} comparison />
                 </fieldset>
               )}
+              {calculation && vacationDates && (
+                <p className="mb-3 font-semibold text-berry">
+                  Dein Zeitraum überschneidet sich mit meinem Urlaub.
+                </p>
+              )}
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="font-semibold">Gesamtpreis</p>
+                <p className="font-semibold">
+                  {vacationDates ? 'Preisbeispiel' : 'Preis für den Aufenthalt'}
+                </p>
                 <output
                   aria-live="polite"
                   aria-atomic="true"
@@ -450,12 +499,12 @@ export function PriceCalculatorContent({
                   ? 'Feiertagszuschläge sind enthalten.'
                   : 'Feiertagszuschläge werden automatisch berücksichtigt.'}
               </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Für neue Hunde kommen Kennenlernen und Probetermine hinzu.
+              </p>
               {calculation &&
                 (vacationDates ? (
                   <div className="mt-5 text-sm">
-                    <p className="font-semibold text-berry">
-                      Dein Zeitraum überschneidet sich mit meinem Urlaub.
-                    </p>
                     <p className="mt-1">{vacationDates}</p>
                     <a className="text-link mt-1" href="#calculator-step-2">
                       Anderen Zeitraum wählen
@@ -468,7 +517,9 @@ export function PriceCalculatorContent({
                       persönlich.
                     </p>
                     <Button asChild size="lg" variant="sunshine" className="mt-3 w-full">
-                      <a href="#kontakt">Verfügbarkeit anfragen</a>
+                      <a data-care-request={period} href="#kontakt">
+                        Verfügbarkeit anfragen
+                      </a>
                     </Button>
                   </>
                 ))}
