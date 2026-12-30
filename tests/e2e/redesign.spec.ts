@@ -625,8 +625,8 @@ test('die persönliche Geschichte bleibt erhalten und der frühere Gassi-Service
     page.getByRole('heading', { level: 1, name: 'Maulkorbberatung', exact: true }),
   ).toBeVisible()
   await expect(page.locator('main')).not.toContainText('In Planung')
-  await page.locator('summary').first().click()
-  await expect(page.locator('details[open] p')).toBeVisible()
+  await page.locator('#faq summary').first().click()
+  await expect(page.locator('#faq details[open] p')).toBeVisible()
 })
 
 test('Maulkorbberatung zeigt das aktuelle Angebot und die einzelnen Preise', async ({
@@ -654,9 +654,12 @@ test('Maulkorbberatung zeigt das aktuelle Angebot und die einzelnen Preise', asy
     'content',
     /plant|Planung/,
   )
+  const sections = page.getByRole('banner').getByLabel('Maulkorbberatung – Abschnitte')
+  await sections.click()
   await expect(
     page.getByRole('banner').getByRole('link', { name: 'Preise', exact: true }),
   ).toHaveAttribute('href', '/maulkorbberatung#preise')
+  await sections.press('Escape')
   await page.getByRole('link', { name: 'Preise ansehen', exact: true }).click()
   const prices = page.getByRole('region', { name: 'Preise', exact: true })
   await expect(prices).toBeInViewport()
@@ -701,6 +704,7 @@ test('Passform und Beratungsfragen sind auch auf dem Handy und per Tastatur erre
   await expect(page.getByRole('button', { name: 'Theme wechseln' })).toBeEnabled()
   const guide = page.getByRole('region', { name: 'Sitzt der Maulkorb richtig?' })
   await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).click()
+  await page.getByRole('dialog').getByLabel('Maulkorbberatung – Abschnitte').press('Enter')
   await page.getByRole('dialog').getByRole('link', { name: 'Passform', exact: true }).press('Enter')
   await expect(page).toHaveURL(/\/maulkorbberatung#passform$/)
   await expect(guide).toBeInViewport()
@@ -709,6 +713,7 @@ test('Passform und Beratungsfragen sind auch auf dem Handy und per Tastatur erre
   await expect(guide).toContainText('Hecheln')
   await expect(guide).toContainText('trinken')
   await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).click()
+  await page.getByRole('dialog').getByLabel('Maulkorbberatung – Abschnitte').click()
   await page.getByRole('dialog').getByRole('link', { name: 'Häufige Fragen', exact: true }).click()
   await expect(page).toHaveURL(/\/maulkorbberatung#faq$/)
   const faq = page.locator('#faq')

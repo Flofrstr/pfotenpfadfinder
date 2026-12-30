@@ -6,11 +6,9 @@ import { NavigationBar, SectionLinks } from '@/components/section-links'
 import { SiteLink } from '@/components/site-link'
 import { useTheme } from '@/components/theme-provider'
 import { Button } from '@/components/ui/button'
-import type { NavigationItem } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 
 interface MobileMenuDrawerProps {
-  navigation: readonly NavigationItem[]
   active: string
   keyboard: boolean
   onClose: () => void
@@ -21,7 +19,6 @@ export default function MobileMenuDrawer({
   keyboard,
   onClose,
   logo,
-  navigation,
   active,
 }: MobileMenuDrawerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -66,17 +63,17 @@ export default function MobileMenuDrawer({
           </SiteLink>
         </NavigationBar>
 
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-5 pt-6 pb-8 short-landscape:py-0 [@media(max-height:41rem)]:py-2">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-5 pt-[clamp(1.25rem,6svh,4rem)] pb-6 short-landscape:py-2 [@media(max-height:41rem)]:py-2">
           <nav
             aria-label="Mobile Hauptnavigation"
-            className="mx-auto my-auto grid w-full max-w-sm shrink-0 gap-y-[clamp(.75rem,2svh,1.5rem)] pb-8 text-center text-[clamp(1.2rem,5.6vw,1.5rem)] leading-tight font-semibold short-landscape:max-w-2xl short-landscape:grid-cols-2 short-landscape:gap-x-5 short-landscape:text-[min(3.2vw,1.25rem)] short-landscape:[&>.menu-contact]:h-10 short-landscape:[&>.section-link]:min-h-10 [@media(max-height:41rem)]:gap-y-1 [@media(max-height:41rem)]:pb-3"
+            className="mx-auto grid w-full max-w-sm shrink-0 gap-x-6 gap-y-7 pb-8 text-[clamp(1.05rem,5vw,1.3rem)] leading-tight font-semibold short-landscape:max-w-2xl short-landscape:grid-cols-2 short-landscape:gap-y-1 short-landscape:text-base [@media(max-height:41rem)]:gap-y-3 [@media(max-height:41rem)]:pb-3"
           >
-            <SectionLinks navigation={navigation} active={active} onNavigate={close} />
+            <SectionLinks active={active} onNavigate={close} />
             <Button
               asChild
               size="lg"
               variant="sunshine"
-              className="menu-contact mt-3 w-full max-w-[16rem] justify-self-center font-sans text-base tracking-normal short-landscape:mt-0 short-landscape:max-w-40 short-landscape:odd:col-span-2"
+              className="menu-contact w-full self-start justify-self-center font-sans text-base tracking-normal short-landscape:max-w-48"
             >
               <SiteLink
                 href="/#kontakt"
@@ -88,7 +85,7 @@ export default function MobileMenuDrawer({
               </SiteLink>
             </Button>
           </nav>
-          <div className="mx-auto w-full max-w-sm shrink-0 border-t pt-6 [@media(max-height:41rem)]:pt-2">
+          <div className="mx-auto mt-auto w-full max-w-sm shrink-0 border-t pt-6 [@media(max-height:41rem)]:pt-2">
             <div className="flex gap-2" role="group" aria-label="Farbschema auswählen">
               <ThemeButton
                 label="Hell"

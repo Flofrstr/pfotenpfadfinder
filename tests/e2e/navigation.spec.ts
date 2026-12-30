@@ -12,6 +12,8 @@ async function expectSectionAtTop(page: Page, id: string) {
     .toBeLessThan(2)
 }
 
+const labels = ['Startseite', 'Hundebetreuung', 'Maulkorbberatung']
+
 for (const mobile of [false, true]) {
   test.describe(mobile ? 'Mobilmenü' : 'Desktopmenü', () => {
     test.use({
@@ -32,7 +34,8 @@ for (const mobile of [false, true]) {
       const openMenu = page.getByRole('button', { name: 'Mobiles Menü öffnen' })
       if (mobile) await openMenu.tap()
       await expect(nav.getByText(/^(Alle )?Angebote$/)).toHaveCount(0)
-      await expect(nav.getByRole('button')).toHaveCount(0)
+      await expect(nav.locator('.section-link')).toHaveText(labels)
+      await expect(nav.locator('details[open]')).toHaveCount(0)
       await expect(care).toHaveAttribute('href', '/hundebetreuung')
       await expect(muzzle).toHaveAttribute('href', '/maulkorbberatung')
       if (mobile) await care.tap()
@@ -44,6 +47,40 @@ for (const mobile of [false, true]) {
       else await muzzle.click()
       await expect(page).toHaveURL('/maulkorbberatung')
       await expect(page.getByRole('dialog')).toBeHidden()
+    })
+
+    test('Die drei Seiten und ihre Abschnitte bleiben nach einem Seitenwechsel erreichbar', async ({
+      page,
+    }) => {
+      await page.goto('/hundebetreuung#preise')
+      const nav = page.getByRole('navigation', {
+        name: mobile ? 'Mobile Hauptnavigation' : 'Hauptnavigation',
+        exact: true,
+      })
+      for (const [label, href] of [
+        ['Maulkorbberatung', '/maulkorbberatung#messanleitung'],
+        ['Startseite', '/#einblicke'],
+        ['Hundebetreuung', '/hundebetreuung#faq'],
+        ['Maulkorbberatung', '/maulkorbberatung#faq'],
+        ['Startseite', '/#angebot'],
+      ] as const) {
+        if (mobile) await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).tap()
+        await expect(nav.locator('.section-link')).toHaveText(labels)
+        const sections = nav.getByLabel(label + ' – Abschnitte')
+        const link = nav.locator('a[href="' + href + '"]')
+        if (mobile) {
+          await sections.tap()
+          await link.tap()
+        } else {
+          await sections.press('Enter')
+          await link.press('Enter')
+        }
+        await expect(page).toHaveURL(href)
+        await expect(page.getByRole('dialog')).toBeHidden()
+        await expect(page.locator('header details[open]')).toHaveCount(0)
+        await expectSectionAtTop(page, href.split('#')[1])
+        await expect(page.locator('header nav [aria-current=page]')).toHaveText(label)
+      }
     })
 
     test('Das Angebot führt zu beiden Leistungen und zurück zur Auswahl', async ({ page }) => {
@@ -137,10 +174,19 @@ for (const mobile of [false, true]) {
             const menu = mobile && id !== 'hero' && id !== 'angebot'
             if (menu) await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).tap()
             const navigation = page.locator(menu ? '#mobile-navigation-dialog' : 'header')
+            if (id !== 'hero' && id !== 'angebot' && id !== 'kontakt') {
+              const toggle = navigation.locator(
+                'details:has(a[href="' + path + '#' + id + '"]) summary',
+              )
+              if (mobile) await toggle.tap()
+              else await toggle.click()
+            }
             const link =
               id === 'angebot'
                 ? page.getByRole('link', { name: 'Mein Angebot', exact: true })
-                : navigation.locator(`a[href="${path}#${id}"]`)
+                : id === 'hero'
+                  ? navigation.locator('.nav-brand')
+                  : navigation.locator(`a[href="${path}#${id}"]`)
             if (mobile) await link.tap()
             else await link.click()
             await expect(page).toHaveURL(path + '#' + id)
@@ -154,46 +200,14 @@ for (const mobile of [false, true]) {
   })
 }
 
-test('Desktop- und Mobilmenü folgen den Abschnitten und markieren das gleiche Ziel', async ({
+test('Desktop- und Mobilmenü zeigen dieselben Seiten und markieren den aktuellen Abschnitt', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  for (const [path, anchor, labels] of [
-    [
-      '/',
-      'qualifikationen',
-      [
-        'Hundebetreuung',
-        'Maulkorbberatung',
-        'Über mich',
-        'Qualifikationen',
-        'Fotoalbum',
-        'Kundenstimmen',
-      ],
-    ],
-    [
-      '/hundebetreuung',
-      'preise',
-      [
-        'Hundebetreuung',
-        'Maulkorbberatung',
-        'Was mir wichtig ist',
-        'Preise & Services',
-        'Häufige Fragen',
-      ],
-    ],
-    [
-      '/maulkorbberatung',
-      'passform',
-      [
-        'Hundebetreuung',
-        'Maulkorbberatung',
-        'Preise',
-        'Messanleitung',
-        'Passform',
-        'Häufige Fragen',
-      ],
-    ],
+  for (const [path, anchor, current] of [
+    ['/', 'qualifikationen', 'Startseite'],
+    ['/hundebetreuung', 'preise', 'Hundebetreuung'],
+    ['/maulkorbberatung', 'passform', 'Maulkorbberatung'],
   ] as const) {
     await page.setViewportSize({ width: 1024, height: 768 })
     await page.goto(path + '#' + anchor)
@@ -201,12 +215,13 @@ test('Desktop- und Mobilmenü folgen den Abschnitten und markieren das gleiche Z
     const header = page.getByRole('banner')
     const desktop = header.getByRole('navigation')
     await expect(desktop.locator('.section-link:visible')).toHaveText([...labels])
+    await expect(desktop.locator('[aria-current="page"]')).toHaveText(current)
     await expect(desktop.locator('[aria-current="location"]')).toHaveAttribute(
       'href',
       path + '#' + anchor,
     )
     const expected = await page
-      .locator('main > section.page-section:not(#angebot)')
+      .locator('main > section.page-section')
       .evaluateAll(nodes => nodes.map(node => '#' + node.id))
     // Account for a desktop browser with a classic scrollbar.
     await page.addStyleTag({ content: '.site-header { width: calc(100% - 15px) }' })
@@ -217,7 +232,7 @@ test('Desktop- und Mobilmenü folgen den Abschnitten und markieren das gleiche Z
         path + ' ' + width,
       ).toBe(true)
       const positions = await header
-        .locator('a:visible,button:visible')
+        .locator('.nav-brand, nav > ul > li, .header-theme, .header-contact')
         .evaluateAll(elements => elements.map(element => element.getBoundingClientRect()))
       const wide = width >= 1600
       const linkGap = wide ? 20 : 16
@@ -265,10 +280,12 @@ test('Desktop- und Mobilmenü folgen den Abschnitten und markieren das gleiche Z
       ...labels,
       'Kontakt',
     ])
+    await expect(menu.locator('[aria-current="page"]')).toHaveText(current)
+    await menu.getByLabel(current + ' – Abschnitte').click()
     const links = await menu
       .getByRole('link')
       .evaluateAll(elements => elements.map(element => element.getAttribute('href')))
-    expect(links.filter(href => href?.startsWith(path + '#'))).toEqual(
+    expect(links.filter(href => href?.startsWith(path + '#') && href !== '/#hero')).toEqual(
       expected.map(hash => path + hash),
     )
     await expect(menu.locator('[aria-current="location"]')).toHaveAttribute(
@@ -285,6 +302,41 @@ test('Desktop- und Mobilmenü folgen den Abschnitten und markieren das gleiche Z
     )
     await page.keyboard.press('Escape')
   }
+})
+
+test('Abschnitte lassen sich einzeln aufklappen, mit Escape und durch einen Klick außerhalb schließen', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/impressum')
+  const nav = page.locator('header nav')
+  await expect(nav.locator('.section-link')).toHaveText(labels)
+  const home = nav.getByLabel('Startseite – Abschnitte')
+  const care = nav.getByLabel('Hundebetreuung – Abschnitte')
+  await home.click()
+  await expect(nav.getByRole('link', { name: 'Fotoalbum' })).toBeVisible()
+  await care.click()
+  await expect(nav.locator('details[open]')).toHaveCount(1)
+  await expect(nav.getByRole('link', { name: 'Fotoalbum' })).toBeHidden()
+  await page.keyboard.press('Tab')
+  await expect(nav.getByRole('link', { name: 'Was mir wichtig ist' })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(care).toBeFocused()
+  await expect(nav.locator('details[open]')).toHaveCount(0)
+  await home.click()
+  await page.locator('h1').click()
+  await expect(nav.locator('details[open]')).toHaveCount(0)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).press('Enter')
+  const dialog = page.getByRole('dialog')
+  const toggle = dialog.getByLabel('Startseite – Abschnitte')
+  await toggle.press('Enter')
+  await expect(dialog.getByRole('link', { name: 'Fotoalbum' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(toggle).toBeFocused()
+  await expect(dialog.locator('details[open]')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
 })
 
 test('Der bisherige Direktlink zu den Preisen führt zur Preisübersicht der Betreuung', async ({

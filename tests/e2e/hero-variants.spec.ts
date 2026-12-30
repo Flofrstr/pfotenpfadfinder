@@ -21,13 +21,10 @@ test('alle Einstiege sind aus der Vorschauleiste und über Direktlinks erreichba
       'Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg',
     )
     await expect(page.locator('#hero a[href="#angebot"]')).toHaveText('Mein Angebot')
-    await expect(page.locator('header nav a')).toHaveText([
+    await expect(page.locator('header nav .section-link')).toHaveText([
+      'Startseite',
       'Hundebetreuung',
       'Maulkorbberatung',
-      'Über mich',
-      'Qualifikationen',
-      'Fotoalbum',
-      'Kundenstimmen',
     ])
     if (id === '2') {
       await expect(page.locator('#hero .panorama-photo img')).toHaveCount(1)
@@ -76,6 +73,7 @@ for (const { id, name } of variants.filter(variant => variant.id !== '0')) {
       }
       await page.setViewportSize({ width: 390, height: 844 })
       await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).click()
+      await page.getByRole('dialog').getByLabel('Startseite – Abschnitte').click()
       await page.getByRole('dialog').getByRole('link', { name: 'Fotoalbum' }).click()
       await expect(page).toHaveURL('/entwurf/' + id + '#einblicke')
       await expect(page.locator('#gallery-title')).toBeInViewport()

@@ -11,8 +11,8 @@ import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { HeaderThemeSwitch } from '@/components/mode-toggle'
 import { Button } from '@/components/ui/button'
-import { isDraft, previewLink } from '@/lib/hero-variants'
-import { navigationFor } from '@/lib/navigation'
+import { isDraft } from '@/lib/hero-variants'
+import { navigation } from '@/lib/navigation'
 
 const PreviewSwitch = dynamic(() =>
   import('@/components/preview-switch').then(module => module.PreviewSwitch),
@@ -80,7 +80,6 @@ export function HeaderClient({ children }: HeaderClientProps) {
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const router = useRouter()
-  const navigation = navigationFor(pathname)
   const greeting = useGreeting()
 
   // Old bookmarks carry a fragment, which is never sent to the server.
@@ -101,11 +100,10 @@ export function HeaderClient({ children }: HeaderClientProps) {
   }, [pathname, router])
 
   useEffect(() => {
-    // The offers have two page links instead of an anchor. Include their section
-    // in the scroll order so the preceding link doesn't stay highlighted.
-    const sections = Array.from(document.querySelectorAll('main > section.page-section')).filter(
-      section => previewLink(pathname, '/#' + section.id) === pathname + '#' + section.id,
-    )
+    const currentPage = isDraft(pathname) ? '/' : pathname
+    const sections = navigation.some(page => page.path === currentPage)
+      ? Array.from(document.querySelectorAll('main > section.page-section'))
+      : []
     let frame = 0
     const update = () => {
       frame = 0
@@ -141,15 +139,15 @@ export function HeaderClient({ children }: HeaderClientProps) {
             href="/#hero"
             aria-label="Pfotenpfadfinder – Startseite"
             {...greeting}
-            className="nav-brand inline-flex shrink-0 min-[72rem]:max-xl:[&>span]:text-[1.7rem] xl:[&>span]:text-[1.85rem] lg:max-[72rem]:[&>span>span]:sr-only"
+            className="nav-brand inline-flex shrink-0 lg:max-xl:[&>span]:text-[1.7rem] xl:[&>span]:text-[1.85rem]"
           >
             {children}
           </SiteLink>
           <nav
             aria-label="Hauptnavigation"
-            className="hidden flex-1 items-center justify-evenly gap-4 text-sm font-semibold whitespace-nowrap lg:flex"
+            className="hidden flex-1 text-[.9375rem] font-semibold lg:block xl:text-base"
           >
-            <SectionLinks navigation={navigation} active={active} />
+            <SectionLinks active={active} />
           </nav>
           <div className="flex shrink-0 items-center gap-1 @min-[365px]:gap-2 @min-[480px]:gap-3 @min-[85rem]:gap-4">
             <HeaderThemeSwitch />
@@ -157,16 +155,14 @@ export function HeaderClient({ children }: HeaderClientProps) {
               asChild
               size="lg"
               variant="sunshine"
-              className="header-contact lg:max-xl:text-sm lg:max-[75rem]:size-12 lg:max-[75rem]:p-0 min-[75rem]:max-xl:px-3 xl:px-4 @max-[390px]:size-11 @max-[390px]:p-0 @max-[320px]:hidden @min-[390px]:max-sm:px-3"
+              className="header-contact lg:max-xl:px-3 lg:max-xl:text-sm xl:px-4 @max-[390px]:size-11 @max-[390px]:p-0 @max-[320px]:hidden @min-[390px]:max-sm:px-3"
             >
               <SiteLink
                 href="/#kontakt"
                 aria-current={active === 'kontakt' ? 'location' : undefined}
               >
                 <Mail className="size-[1.2em] @min-[390px]:max-sm:hidden" aria-hidden="true" />
-                <span className="pen-mark lg:max-[75rem]:sr-only @max-[390px]:sr-only">
-                  Kontakt
-                </span>
+                <span className="pen-mark @max-[390px]:sr-only">Kontakt</span>
               </SiteLink>
             </Button>
             <button
@@ -185,7 +181,6 @@ export function HeaderClient({ children }: HeaderClientProps) {
       </header>
       {menu && (
         <MobileMenuDrawer
-          navigation={navigation}
           active={active}
           keyboard={menu === 'keyboard'}
           onClose={() => setMenu(null)}
