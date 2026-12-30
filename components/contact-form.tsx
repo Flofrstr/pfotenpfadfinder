@@ -132,6 +132,8 @@ function ContactForm({ name }: ContactFormProps) {
               </label>
               {field.type === 'textarea' ? (
                 <Textarea
+                  aria-describedby={field.name === 'zeitraum' ? 'zeitraum-hinweis' : undefined}
+                  rows={field.name === 'zeitraum' ? 4 : undefined}
                   disabled={isSubmitting}
                   id={name + '-' + field.name}
                   name={field.name}
@@ -145,13 +147,15 @@ function ContactForm({ name }: ContactFormProps) {
                   autoComplete={field.autoComplete}
                   maxLength={field.maxLength}
                   required={field.required}
-                  className="min-h-32 resize-y border-input focus:border-accent"
+                  className={cn(
+                    'resize-y border-input focus:border-accent',
+                    field.name === 'zeitraum' ? 'min-h-12 py-3' : 'min-h-32',
+                  )}
                 />
               ) : (
                 <Input
                   disabled={isSubmitting}
                   id={name + '-' + field.name}
-                  aria-describedby={field.name === 'zeitraum' ? 'zeitraum-hinweis' : undefined}
                   name={field.name}
                   type={field.type}
                   placeholder={field.placeholder}

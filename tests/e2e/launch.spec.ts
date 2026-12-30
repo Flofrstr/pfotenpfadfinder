@@ -4,6 +4,7 @@ test.use({ reducedMotion: 'reduce' })
 
 test('Berechnung öffnet die Betreuung und schützt einen eigenen Zeitraum', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2027-01-03T11:00:00Z'))
+  await page.setViewportSize({ width: 320, height: 640 })
   await page.goto('/#kontakt')
   const period = page.locator('#contact-zeitraum')
   await page.locator('#kontakt').getByText('Maulkorbberatung', { exact: true }).click()
@@ -21,6 +22,14 @@ test('Berechnung öffnet die Betreuung und schützt einen eigenen Zeitraum', asy
   await expect(period).toHaveValue(
     /12.1.2027 bis 15.1.2027 · 2 Hunde · Abholung ab 12 Uhr · Nie allein/,
   )
+  await expect(period).toHaveJSProperty('tagName', 'TEXTAREA')
+  expect(
+    await period.evaluate(
+      element =>
+        element.scrollWidth <= element.clientWidth &&
+        element.scrollHeight <= element.clientHeight + 1,
+    ),
+  ).toBe(true)
   await period.fill('Im März nach Absprache')
   await request.click()
   await expect(period).toHaveValue('Im März nach Absprache')

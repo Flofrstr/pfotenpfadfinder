@@ -32,7 +32,7 @@
     "name": "zeitraum",
     "label": "Betreuungszeitraum",
     "optionalLabel": "(optional)",
-    "type": "text",
+    "type": "textarea",
     "placeholder": "z. B. 12. bis 16. Mai",
     "autoComplete": "off",
     "maxLength": 150,
