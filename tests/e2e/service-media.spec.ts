@@ -27,6 +27,20 @@ test('Alle fünf Betreuungsfotos lassen sich einzeln und als Album ansehen', asy
   await expect(prints.last()).toBeFocused()
 })
 
+test('Videovorschaubild funktioniert auch ohne AVIF', async ({ page }) => {
+  await page.goto('/maulkorbberatung')
+  const fallback = page.locator('.service-intro figure picture img')
+  await fallback.evaluate(async (image: HTMLImageElement) => {
+    image.closest('picture')?.querySelector('source')?.remove()
+    await new Promise(resolve => requestAnimationFrame(resolve))
+    await image.decode()
+  })
+  await expect(fallback).toHaveAttribute('src', '/album/drahtmaulkorb.jpg')
+  expect(await fallback.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(
+    0,
+  )
+})
+
 test('Maulkorbvideo lädt erst beim Abspielen und pausiert beim Schließen', async ({ page }) => {
   const requests: string[] = []
   page.on('request', request => {

@@ -69,6 +69,7 @@ export function MuzzleVideo() {
           <div className="pointer-events-none absolute inset-2">
             <ResponsiveImage
               src="/album/drahtmaulkorb.jpg"
+              unoptimized
               alt=""
               fill
               sizes="(max-width: 640px) 76vw, 416px"
