@@ -1,21 +1,8 @@
+import { cabinDrawing, muzzlePatch } from '@/lib/badge-art'
 import { cn } from '@/lib/utils'
 
 function Cabin() {
-  return (
-    <>
-      <circle cx="67" cy="27" r="8" className="fill-sunshine" stroke="none" />
-      <path d="M15 66Q30 57 53 62T85 66A39 39 0 0 1 15 66Z" className="fill-sage" />
-      <path d="M65 45V31H72V51M35 50L55 33L76 50V70H35Z" className="fill-coat-wheat" />
-      <path d="M32 52L55 31L79 52L75 56L55 39L36 56Z" className="fill-coat-chestnut" />
-      <path d="M54 70V62A6 6 0 0 0 42 62V70" className="fill-scout-coat" />
-      <path d="M60 54H70V63H60Z" className="fill-sunshine" />
-      <path d="M65 54V63M29 70H77M30 59V69" fill="none" />
-      <path
-        d="M30 27L20 45L25 44L17 56L23 55L16 65Q30 62 43 65L36 54L41 55L34 44L39 45Z"
-        className="fill-pine"
-      />
-    </>
-  )
+  return cabinDrawing(name => `var(--${name})`)
 }
 
 function Camera() {
@@ -81,17 +68,17 @@ interface TrailBadgeProps {
 
 export function TrailBadge({ type, className }: TrailBadgeProps) {
   if (type === 'muzzle') {
-    // The original patch is centered at (247, 334) on the 384px backpack illustration.
+    const { x, y, radius, source } = muzzlePatch
     return (
       <svg
         aria-hidden="true"
-        viewBox="209.5 296.5 75 75"
+        viewBox={`${x - radius} ${y - radius} ${radius * 2} ${radius * 2}`}
         className={cn(
           'pointer-events-none absolute aspect-square rotate-6 overflow-hidden rounded-full border-[3px] border-paper drop-shadow-md',
           className,
         )}
       >
-        <image href="/illustrationen/rucksack.webp" width="384" height="384" />
+        <image href={source} width="384" height="384" />
       </svg>
     )
   }

@@ -1,94 +1,119 @@
 import { ImageResponse } from 'next/og'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { MUZZLE_PRICING } from '@/lib/site-data'
+import type { CSSProperties } from 'react'
+import sharp from 'sharp'
+import { cabinDrawing, muzzlePatch, sunRaysPath } from '@/lib/badge-art'
+import { MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
 import type { SocialCard } from '@/lib/social-metadata'
 
+// Keep these file paths literal so Next traces only the assets used by the cards.
 const designs = {
   home: {
-    heading: 'Dein Hund.\nIn guten Händen.',
-    description: 'Hundebetreuung und Maulkorbberatung',
-    size: 60,
-    tint: 'grass',
+    lines: ['Der familiäre', 'Wohlfühlort', 'für deinen Hund'],
+    caption: 'Hundebetreuung und Maulkorbberatung',
+    size: 69,
+    photo: join(process.cwd(), 'public/album/panorama.webp'),
   },
   care: {
-    heading: 'Hunde-\nbetreuung',
-    description: 'Für den Tag oder über Nacht',
-    size: 86,
-    tint: 'ivory',
+    lines: ['Hundebetreuung'],
+    caption: 'Für den Tag oder über Nacht',
+    size: 54,
+    photo: join(process.cwd(), 'public/pfoten/wiese.webp'),
   },
   muzzle: {
-    heading: 'Maulkorb-\nberatung',
-    description: `Individuelle Beratung ab ${MUZZLE_PRICING.consultation} €`,
-    size: 86,
-    tint: 'petal',
+    lines: ['Maulkorb', 'beratung'],
+    caption: `Individuelle Beratung ab ${MUZZLE_PRICING.consultation} €`,
+    size: 74,
+    photo: join(process.cwd(), 'public/pfoten/maulkorb.webp'),
   },
   imprint: {
-    heading: 'Impressum',
-    description: 'Die Menschen hinter Pfotenpfadfinder.',
-    size: 85,
-    tint: 'ivory',
+    lines: ['Impressum'],
+    caption: SITE_DATA.owner,
+    size: 88,
+    photo: join(process.cwd(), 'public/ueber_mich_michelle-plus-hunde.jpeg'),
   },
   terms: {
-    heading: 'AGB',
-    description: 'Allgemeine Geschäftsbedingungen für die Hundebetreuung',
-    size: 96,
-    tint: 'ivory',
+    lines: ['AGB'],
+    caption: 'Allgemeine Geschäftsbedingungen\nfür die Hundebetreuung',
+    size: 102,
+    photo: join(process.cwd(), 'public/pfoten/freunde.webp'),
   },
   privacy: {
-    heading: 'Datenschutz',
-    description: 'Deine Daten in guten Händen.',
-    size: 77,
-    tint: 'grass',
+    lines: ['Datenschutz'],
+    caption: 'Wie ich deine Daten verarbeite',
+    size: 75,
+    photo: join(process.cwd(), 'public/pfoten/doesen.webp'),
   },
-}
+} satisfies Record<SocialCard, { lines: string[]; caption: string; size: number; photo: string }>
 
 const svg = (data: Buffer) => 'data:image/svg+xml;base64,' + data.toString('base64')
 
-async function illustration(card: SocialCard, logo: string) {
-  switch (card) {
-    case 'home':
-    case 'care':
-      return {
-        src: svg(await readFile(join(process.cwd(), 'public/pfadfinder-rudel.svg'))),
-        width: 540,
-        height: 308,
-        top: 191,
-      }
-    case 'muzzle':
-      return {
-        src: svg(await readFile(join(process.cwd(), 'public/pfadfinder-maulkorb.svg'))),
-        width: 574,
-        height: 414,
-        top: 91,
-      }
-    case 'imprint':
-      return {
-        src:
-          'data:image/jpeg;base64,' +
-          (await readFile(join(process.cwd(), 'public/pfotenpfadfinder.jpg'))).toString('base64'),
-        width: 409,
-        height: 447,
-        top: 58,
-      }
+// Size the local photos once during static generation. ImageResponse needs JPEG or PNG.
+async function photo(
+  file: string,
+  width: number,
+  height: number,
+  position: 'centre' | 'north' = 'centre',
+) {
+  const data = await sharp(file)
+    .autoOrient()
+    .resize(width, height, { position })
+    .jpeg({ quality: 94 })
+    .toBuffer()
+  return 'data:image/jpeg;base64,' + data.toString('base64')
+}
+
+async function extras(card: SocialCard) {
+  if (card === 'care')
+    return { second: await photo(join(process.cwd(), 'public/pfoten/pause.webp'), 282, 181) }
+  if (card === 'muzzle') {
+    const { x, y } = muzzlePatch
+    const radius = Math.round(muzzlePatch.radius)
+    const [dog, badge] = await Promise.all([
+      readFile(join(process.cwd(), 'public/pfadfinder-maulkorb.svg')),
+      sharp(join(process.cwd(), 'public/illustrationen/rucksack.webp'))
+        .extract({ left: x - radius, top: y - radius, width: 2 * radius, height: 2 * radius })
+        .png()
+        .toBuffer(),
+    ])
+    return { dog: svg(dog), badge: 'data:image/png;base64,' + badge.toString('base64') }
   }
-  return { src: logo, width: 328, height: 281, top: 82 }
+  return {}
+}
+
+// ImageResponse embeds the assets in the PNG and cannot use next/image.
+function Picture({
+  src,
+  width,
+  height,
+  style,
+}: {
+  src: string
+  width: number
+  height: number
+  style?: CSSProperties
+}) {
+  // oxlint-disable-next-line nextjs/no-img-element
+  return <img alt="" src={src} width={width} height={height} style={style} />
 }
 
 export async function createSocialImage(card: SocialCard) {
-  const { heading, description, size, tint } = designs[card]
-  const showsPack = card === 'home' || card === 'care'
-  // ImageResponse needs a static font. Montserrat SemiBold is the 600 instance of montserrat.woff2.
-  const [mark, headingFont, bodyFont, css] = await Promise.all([
+  const design = designs[card]
+  const home = card === 'home'
+  const care = card === 'care'
+  const width = home ? 948 : care ? 514 : 466
+  const height = home ? 756 : care ? 386 : 458
+  const [mark, headingFont, bodyFont, css, image, extra] = await Promise.all([
     readFile(join(process.cwd(), 'public/pfadfinder.svg')),
     readFile(join(process.cwd(), 'public/fonts/Gluten-Bold.ttf')),
     readFile(join(process.cwd(), 'public/fonts/Montserrat-SemiBold.ttf')),
     readFile(join(process.cwd(), 'app/globals.css'), 'utf8'),
+    photo(design.photo, width, height, card === 'muzzle' ? 'north' : 'centre'),
+    extras(card),
   ])
-  const logo = svg(mark)
-  const art = await illustration(card, logo)
-  // ImageResponse has no stylesheet context: resolve the site's light-theme tokens.
-  const lightTheme = css.match(/:root\s*\{([^}]+)\}/)?.[1] ?? ''
+  // ImageResponse has no stylesheet context. Use the same light theme as the website.
+  const lightTheme = css.split(/\.dark\s*\{/)[0]
   const color = (name: string) => {
     const value = lightTheme.match(new RegExp(`--${name}:\\s*([^;]+);`))?.[1]
     if (!value) throw new Error(`Missing social image color token: ${name}`)
@@ -97,9 +122,15 @@ export async function createSocialImage(card: SocialCard) {
   const ink = color('ink')
   const fern = color('fern')
   const paper = color('paper')
-  const petal = color('petal')
-  const honey = color('honey')
-  return new ImageResponse(
+  const shade = color('forest-shadow')
+  const display = { fontFamily: 'Gluten', fontWeight: 700 } as const
+  const print = {
+    position: 'absolute',
+    border: '9px solid ' + paper,
+    borderRadius: 19,
+    boxShadow: '0 10px 24px ' + ink + '30',
+  } as const
+  const response = new ImageResponse(
     <div
       style={{
         display: 'flex',
@@ -107,99 +138,146 @@ export async function createSocialImage(card: SocialCard) {
         height: '100%',
         position: 'relative',
         overflow: 'hidden',
-        background: color('background'),
-        color: ink,
+        background: home ? shade : color('background'),
+        color: home ? paper : ink,
         fontFamily: 'Montserrat',
         fontWeight: 600,
       }}
     >
-      <svg
-        width="1200"
-        height="630"
-        viewBox="0 0 1200 630"
-        fill="none"
-        style={{ position: 'absolute', top: 0, left: 0 }}
-      >
-        <path
-          d="M892-21C854 82 722 32 702 181C693 250 641 258 658 361C673 452 725 529 879 563H1220V-21Z"
-          fill={color(tint)}
-        />
-        <path
-          d="M0 508C188 463 345 546 571 491C791 437 963 394 1200 457V630H0Z"
-          fill={color('grass')}
-        />
-        <path
-          d="M0 560C248 576 318 506 561 531C741 550 942 573 1200 500V630H0Z"
-          fill={color('sage')}
-          opacity=".42"
-        />
-        <g stroke={ink} strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round">
-          <g transform="translate(579 55) rotate(-10 56 56)">
-            <path fill={honey} d="M92 57C92 105 19 102 21 55C23 8 95 11 92 57Z" />
-            <path d="M57 5l1 9M78 11l-5 8M94 24l-7 6M105 44l-9 2M108 66l-10-2M99 84l-8-6M80 99l-5-8M57 105l1-9M34 99l4-9M16 85l7-7M6 65l9-2M6 44l10 2M16 26l7 6M35 10l5 8" />
-            <path d="M37 53q5 8 11 0m18 0q5 8 11 0M51 64q6 6 13-1" />
-            <path stroke={paper} d="M32 43q3-9 15-12" />
-          </g>
-          <g transform="translate(491 451) rotate(-7)">
-            <path d="M54 88Q53 51 35 31M67 89Q68 67 85 51M19 85l-9-9m16 7-5-12m77 13 7-10m1 11 12-5" />
+      {home ? (
+        <div
+          style={{
+            display: 'flex',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: 1200,
+            height: 630,
+          }}
+        >
+          <Picture
+            src={image}
+            width={width}
+            height={height}
+            style={{ position: 'absolute', right: 0, top: -87 }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              left: 0,
+              top: 0,
+              width: 1200,
+              height: 630,
+              backgroundImage: `linear-gradient(90deg, ${shade} 21%, ${shade}e6 34%, ${shade}af 49%, ${shade}00 65%)`,
+            }}
+          />
+        </div>
+      ) : (
+        <div
+          style={{
+            display: 'flex',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: 1200,
+            height: 630,
+          }}
+        >
+          <svg
+            width="1200"
+            height="630"
+            viewBox="0 0 1200 630"
+            style={{ position: 'absolute', left: 0, top: 0 }}
+          >
             <path
-              fill={color('sage')}
-              d="M52 78Q32 78 30 55Q50 62 52 78ZM51 66Q48 42 65 39Q65 55 51 66ZM70 83Q76 67 92 71Q85 85 70 83Z"
+              d="M0 500C210 539 350 464 611 494C843 523 980 546 1200 480V630H0Z"
+              fill={color('grass')}
             />
-            <path
-              fill={paper}
-              d="M22 18C17 3 35 0 37 16C44 2 58 16 45 24C65 24 59 44 43 34C49 51 31 54 30 37C22 53 7 39 22 31C4 33 4 14 22 18ZM78 39C77 26 90 26 90 38C100 28 108 41 96 45C109 49 103 61 91 54C91 68 78 65 79 53C65 62 62 46 75 46Q61 34 78 39Z"
+          </svg>
+          <Picture
+            src={image}
+            width={width + 18}
+            height={height + 18}
+            style={{
+              ...print,
+              right: care ? 61 : 75,
+              top: care ? 74 : 75,
+              transform: care ? 'rotate(3deg)' : 'rotate(2.5deg)',
+            }}
+          />
+          {extra.second && (
+            <Picture
+              src={extra.second}
+              width={300}
+              height={199}
+              style={{ ...print, right: 100, top: 378, transform: 'rotate(-5deg)' }}
             />
-            <circle cx="33" cy="27" r="7" fill={honey} />
-            <circle cx="85" cy="46" r="5.6" fill={honey} />
-          </g>
-          {showsPack && (
-            <g>
-              <path
-                d="M1142 52C1095 135 994 90 1015 61C1033 33 1077 102 988 109Q934 113 901 137"
-                strokeDasharray="5 11"
-              />
-              <path
-                d="M876 137C835 162 831 103 862 121C859 89 909 105 884 133Q904 142 881 144Q871 157 876 137Z"
-                fill={petal}
-              />
-            </g>
           )}
-          {(card === 'privacy' || card === 'terms') && (
-            <g>
-              <path d="M713 311L1074 311L1074 485Q896 494 713 485Z" fill={paper} strokeWidth="7" />
-              <path
-                d="M716 314L892 425L1072 314M715 482L832 389M1072 482L954 389"
-                strokeWidth="6"
+          {care && (
+            <svg
+              width="106"
+              height="106"
+              viewBox="0 0 100 100"
+              style={{ position: 'absolute', right: 35, top: 44, transform: 'rotate(-6deg)' }}
+              fill="none"
+              stroke={ink}
+              strokeWidth="3"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+            >
+              <circle
+                cx="50"
+                cy="50"
+                r="48"
+                strokeWidth="3.5"
+                stroke={paper}
+                fill={color('color-pine')}
               />
-              <path
-                d="M893 445C871 427 833 405 855 383Q870 367 893 388Q921 363 936 386C950 407 910 432 893 445Z"
-                fill={petal}
-                strokeWidth="6"
+              <circle
+                cx="50"
+                cy="50"
+                r="42.5"
+                stroke={paper}
+                strokeWidth="1.6"
+                strokeDasharray="3.3 4.1"
               />
-              <path d="M699 252l-24-11m35-6-10-20M1074 238l13-21m1 36 27-9" strokeWidth="5" />
-            </g>
+              <circle cx="50" cy="50" r="38" strokeWidth="2" fill={color('color-coat-cream')} />
+              {cabinDrawing(color)}
+            </svg>
           )}
-        </g>
-      </svg>
+          {extra.badge && (
+            <Picture
+              src={extra.badge}
+              width={104}
+              height={104}
+              style={{
+                ...print,
+                right: 40,
+                top: 48,
+                borderRadius: 52,
+                border: '4px solid ' + paper,
+                transform: 'rotate(6deg)',
+              }}
+            />
+          )}
+        </div>
+      )}
       <div
         style={{
           display: 'flex',
           position: 'absolute',
-          left: 59,
+          left: 61,
           top: 47,
           alignItems: 'center',
           gap: 13,
         }}
       >
-        {/* oxlint-disable-next-line nextjs/no-img-element */}
-        <img alt="" src={logo} width={110} height={94} />
+        <Picture src={svg(mark)} width={110} height={94} />
         <div
           style={{
+            ...display,
             display: 'flex',
             flexDirection: 'column',
-            fontFamily: 'Gluten',
-            fontWeight: 700,
             fontSize: 43,
             lineHeight: 0.85,
             marginTop: 8,
@@ -215,81 +293,71 @@ export async function createSocialImage(card: SocialCard) {
           flexDirection: 'column',
           alignItems: 'flex-start',
           justifyContent: 'center',
-          top: 155,
+          top: home ? 158 : 144,
           left: 63,
-          width: 592,
-          height: 300,
+          height: home ? 338 : 329,
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            fontFamily: 'Gluten',
-            fontWeight: 700,
-            whiteSpace: 'pre',
-            fontSize: size,
-            letterSpacing: '-0.032em',
-            lineHeight: 1.04,
-          }}
-        >
-          {heading}
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <div
+            style={{
+              ...display,
+              display: 'flex',
+              flexDirection: 'column',
+              fontSize: design.size,
+              letterSpacing: '-.032em',
+              lineHeight: 1.04,
+            }}
+          >
+            {design.lines.map((line, i) => (
+              <span
+                key={line}
+                style={{
+                  whiteSpace: 'pre',
+                  color: i === 1 ? (home ? color('sunshine') : fern) : undefined,
+                }}
+              >
+                {line}
+              </span>
+            ))}
+          </div>
+          {care && (
+            <svg
+              width="40"
+              height="38"
+              viewBox="0 0 52 49"
+              fill={color('honey')}
+              style={{ position: 'absolute', right: -39, top: -17 }}
+            >
+              <path d={sunRaysPath} />
+            </svg>
+          )}
+          {extra.dog && <Picture src={extra.dog} width={186} height={134} />}
         </div>
-        <svg
-          width="230"
-          height="19"
-          viewBox="0 0 230 19"
-          fill="none"
-          stroke={card === 'muzzle' ? honey : petal}
-          strokeWidth="6"
-          strokeLinecap="round"
-        >
-          <path d="M4 13Q75 -1 226 8M44 16Q110 9 166 12" />
-        </svg>
         <div
           style={{
             display: 'flex',
-            marginTop: 21,
-            fontSize: card === 'home' ? 26 : 28,
-            letterSpacing: '-0.018em',
-            lineHeight: 1.28,
-            color: fern,
+            marginTop: 22,
+            whiteSpace: 'pre',
+            fontSize: home ? 26 : 29,
+            letterSpacing: '-.018em',
+            lineHeight: 1.32,
+            color: home ? paper : fern,
           }}
         >
-          {description}
+          {design.caption}
         </div>
       </div>
-      {/* oxlint-disable-next-line nextjs/no-img-element */}
-      <img
-        alt=""
-        src={art.src}
-        width={art.width}
-        height={art.height}
-        style={{
-          position: 'absolute',
-          left: (showsPack ? 904 : 894) - art.width / 2,
-          top: art.top,
-          ...(card === 'imprint'
-            ? {
-                objectFit: 'cover',
-                border: '10px solid ' + paper,
-                borderRadius: 32,
-                transform: 'rotate(4deg)',
-                boxShadow: '0 7px 16px ' + color('border'),
-              }
-            : {}),
-        }}
-      />
       <div
         style={{
-          display: 'flex',
           position: 'absolute',
+          display: 'flex',
           left: 63,
-          right: 64,
-          bottom: 40,
+          bottom: 45,
           alignItems: 'center',
           gap: 11,
-          color: fern,
-          fontSize: 24,
+          color: home ? paper : fern,
+          fontSize: 26,
         }}
       >
         <svg
@@ -297,7 +365,7 @@ export async function createSocialImage(card: SocialCard) {
           height="32"
           viewBox="0 0 28 32"
           fill="none"
-          stroke={fern}
+          stroke={home ? color('sunshine') : fern}
           strokeWidth="2.8"
           strokeLinejoin="round"
         >
@@ -305,17 +373,6 @@ export async function createSocialImage(card: SocialCard) {
           <circle cx="14" cy="13" r="4" />
         </svg>
         Gevelsberg &amp; Umgebung
-        <span
-          style={{
-            display: 'flex',
-            marginLeft: 'auto',
-            fontFamily: 'Gluten',
-            fontWeight: 700,
-            fontSize: 27,
-          }}
-        >
-          Wohlfühlen. Dazugehören.
-        </span>
       </div>
     </div>,
     {
@@ -327,4 +384,9 @@ export async function createSocialImage(card: SocialCard) {
       ],
     },
   )
+  // Keep the photo cards light enough for messaging previews.
+  const png = await sharp(await response.arrayBuffer())
+    .png({ palette: true, effort: 7, compressionLevel: 9, dither: 0.55 })
+    .toBuffer()
+  return new Response(new Uint8Array(png), { headers: response.headers })
 }

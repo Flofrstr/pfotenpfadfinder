@@ -1,3 +1,4 @@
+import { sunRaysPath } from '@/lib/badge-art'
 import { SeasonArt } from '@/components/season-art'
 import { cn } from '@/lib/utils'
 
@@ -44,7 +45,7 @@ export function SunRays() {
       viewBox="0 0 52 49"
       className="absolute -top-[.31em] -right-[.81em] w-[.76em] fill-honey"
     >
-      <path d="M4 28C1 28 3 19 6 6Q8 1 11 3T8 25Q7 29 4 28ZM17 33C14 31 22 22 35 12Q41 9 40 14L21 33Q18 35 17 33ZM25 45C23 41 36 38 47 37Q52 39 48 42Q28 48 25 45Z" />
+      <path d={sunRaysPath} />
     </svg>
   )
 }

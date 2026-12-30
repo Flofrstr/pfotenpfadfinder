@@ -1,3 +1,4 @@
+import sharp from 'sharp'
 import { expect, test, type Page } from './fixtures'
 
 import { FAQ_CATEGORIES, MUZZLE_PRICING, SITE_DATA } from '../../lib/site-data'
@@ -125,11 +126,23 @@ test.describe('kanonische Seiten', () => {
         'content',
         image.href,
       )
+      await expect(page.locator('head meta[name="twitter:image:alt"]')).toHaveAttribute(
+        'content',
+        (await openGraph.imageAlt.getAttribute('content')) ?? '',
+      )
       const png = await page.request.get(image.pathname + image.search)
       expect(png.status()).toBe(200)
       expect(png.headers()['content-type']).toContain('image/png')
       const body = await png.body()
       expect([body.readUInt32BE(16), body.readUInt32BE(20)]).toEqual([1200, 630])
+      // The title can render normally even when the photo has fallen outside the frame.
+      const photo = await sharp(body)
+        .extract({ left: 720, top: 150, width: 340, height: 265 })
+        .resize(32, 32)
+        .greyscale()
+        .raw()
+        .toBuffer()
+      expect(new Set(photo).size, 'Foto in der rechten Bildhälfte').toBeGreaterThan(50)
 
       await expect(page.locator('head meta[name="twitter:card"]')).toHaveAttribute(
         'content',
