@@ -153,7 +153,16 @@ test.describe('kanonische Seiten', () => {
         route.title,
       )
 
-      const footerContact = page.locator('footer').getByRole('link', { name: 'Kontakt' })
+      const footer = page.getByRole('contentinfo')
+      const credit = footer.getByRole('link', { name: /^perfux/ })
+      await expect(footer).toContainText('Website von perfux')
+      await expect(credit).toHaveAttribute(
+        'href',
+        'https://www.perfux.de/webseiten?utm_source=pfotenpfadfinder-hundebetreuung.de&utm_medium=footer_link&utm_campaign=footer_attribution',
+      )
+      await expect(credit).toHaveAttribute('target', '_blank')
+      await expect(credit).toHaveAttribute('rel', /noopener/)
+      const footerContact = footer.getByRole('link', { name: 'Kontakt' })
       await expect(footerContact).toHaveAttribute(
         'href',
         route.path === '/maulkorbberatung' || route.path === '/hundebetreuung'
