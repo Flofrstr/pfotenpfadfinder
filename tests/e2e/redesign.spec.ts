@@ -1,4 +1,5 @@
 import { expect, test, type Locator } from './fixtures'
+import { CARE_AVAILABILITY } from '../../lib/site-data'
 
 const sheetSizes = [12, 12, 12, 12, 9, 9]
 const sheetCount = sheetSizes.length
@@ -276,7 +277,7 @@ test('in der lokalen Vorschau verlässt keine Nachricht das Formular', async ({ 
   const muzzle = page.locator('#maulkorbberatung-panel')
   await expect(form).toBeHidden()
   await expect(page.getByRole('form', { name: 'Maulkorbberatung' })).toBeVisible()
-  await expect(muzzle).not.toContainText('Notfallaufnahmen')
+  await expect(muzzle).not.toContainText(CARE_AVAILABILITY.detail)
   await muzzle.getByLabel('Name', { exact: true }).fill('Muster')
   await muzzle.getByLabel('E-Mail', { exact: true }).fill('muster@example.org')
   await muzzle.getByLabel(/Wofür braucht ihr/).fill('Bahnfahrt')

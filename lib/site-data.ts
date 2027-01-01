@@ -102,9 +102,13 @@ const SERVICE_AREAS = [
 export const CARE_FIRST_MEETING =
   'Vor der ersten Betreuung lernen wir uns bei einer gemeinsamen Gassirunde kennen.'
 
+export const CARE_REPEAT_VISIT =
+  'Bei einer erneuten Betreuung entfallen das Kennenlernen, der Probetag und die Probeübernachtung.'
+
 export const CARE_AVAILABILITY = {
   headline: 'Nur noch vereinzelt freie Termine',
-  detail: 'Kurzfristige Anfragen und Notfallaufnahmen sind nicht möglich.',
+  detail:
+    'Für die erste Betreuung brauche ich Vorlauf. Wenn ich deinen Hund schon betreut habe, kannst du auch kurzfristig oder im Notfall nach einem freien Platz fragen.',
 }
 
 export const FAQ_CATEGORIES = [
@@ -146,7 +150,7 @@ export const FAQ_CATEGORIES = [
       },
       {
         question: 'Wie lange im Voraus sollte ich eine Betreuung buchen?',
-        answer: `Du kannst dich auch ohne festen Zeitraum melden. So können wir uns in Ruhe kennenlernen, bevor du zum ersten Mal Betreuung brauchst. Wenn du schon weißt, wann dein Hund zu mir kommen soll, frag bitte möglichst früh an. Es sind nur noch vereinzelt Termine frei. ${CARE_AVAILABILITY.detail}`,
+        answer: `Frag am besten früh an, denn es sind nur noch vereinzelt Termine frei. Du kannst dich auch ohne festen Zeitraum melden, damit wir uns in Ruhe kennenlernen können.\n\n${CARE_AVAILABILITY.detail} ${CARE_REPEAT_VISIT}`,
       },
     ],
   },

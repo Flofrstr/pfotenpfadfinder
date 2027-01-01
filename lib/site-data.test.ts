@@ -14,6 +14,15 @@ describe('Website-Fakten', () => {
     expect(text).not.toMatch(/kurzfristig buchen|jederzeit möglich/i)
   })
 
+  it('unterscheidet die erste Betreuung von kurzfristigen Anfragen für bereits betreute Hunde', () => {
+    const { detail } = SITE_DATA.availability
+    expect(detail).toMatch(/erste Betreuung.*Vorlauf/)
+    expect(detail).toMatch(/Hund schon betreut.*kurzfristig oder im Notfall.*freien Platz/)
+    expect(answers.find(answer => answer.includes(detail))).toMatch(
+      /entfallen.*Kennenlernen.*Probetag.*Probeübernachtung/,
+    )
+  })
+
   it('nennt für das Kennenlernen mit Gassirunde den Preis ohne Zahlungsvorbehalt', () => {
     const answer = answers.find(text => text.includes('persönliches Kennenlernen'))
     expect(answer).toContain('Gassirunde')

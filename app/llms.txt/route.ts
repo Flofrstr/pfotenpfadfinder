@@ -1,4 +1,4 @@
-import { MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
+import { CARE_REPEAT_VISIT, MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
 
 export const dynamic = 'force-static'
 
@@ -56,7 +56,7 @@ Für die Anfrage zur Maulkorbberatung sind Schnauzenlänge, Schnauzenbreite, Kop
 
 ${SITE_DATA.requirements.map(requirement => `- ${requirement}`).join('\n')}
 
-Für Übernachtungsbetreuung sind vorab ein Kennenlernen, ein Probetag und eine Probeübernachtung erforderlich. Termine werden nach Verfügbarkeit vereinbart.
+Vor der ersten Betreuung mit Übernachtung sind ein Kennenlernen, ein Probetag und eine Probeübernachtung erforderlich. ${CARE_REPEAT_VISIT} Termine werden nach Verfügbarkeit vereinbart.
 
 ## Direkte Links
 
