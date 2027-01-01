@@ -289,7 +289,9 @@ function ContactForm({ name, ready }: ContactFormProps) {
 
         {isDeployPreview && (
           <p className="text-sm font-semibold text-fern sm:col-span-2">
-            In dieser Vorschau bleiben deine Eingaben und Fotos auf deinem Gerät.
+            {isMuzzleForm
+              ? 'In dieser Vorschau bleiben deine Eingaben und Fotos auf deinem Gerät.'
+              : 'In dieser Vorschau wird deine Anfrage nicht versendet.'}
           </p>
         )}
         <Button
