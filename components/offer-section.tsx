@@ -8,9 +8,8 @@ import type { StaticImageData } from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { MUZZLE_PRICING, PRICING } from '@/lib/site-data'
-import { cn } from '@/lib/utils'
 import wiese from '@/public/pfoten/wiese.webp'
-import maulkorb from '@/public/pfoten/maulkorb.webp'
+import maulkorb from '@/public/pfoten/maulkorb-beratung.webp'
 
 interface OfferProps {
   badge: 'care' | 'muzzle'
@@ -20,10 +19,9 @@ interface OfferProps {
   price: ReactNode
   photo: StaticImageData
   alt: string
-  position?: string
 }
 
-function Offer({ badge, title, href, description, price, photo, alt, position }: OfferProps) {
+function Offer({ badge, title, href, description, price, photo, alt }: OfferProps) {
   const priceId = href.slice(1) + '-price'
   return (
     <article className="group relative grid min-w-0 sm:row-span-2 sm:grid-rows-subgrid">
@@ -36,10 +34,7 @@ function Offer({ badge, title, href, description, price, photo, alt, position }:
               fill
               placeholder="blur"
               sizes="auto, (min-width: 1152px) 512px, (min-width: 640px) 44vw, (min-width: 560px) 512px, 90vw"
-              className={cn(
-                'object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.025]',
-                position,
-              )}
+              className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.025]"
             />
           </div>
           <TrailBadge
@@ -115,10 +110,9 @@ export function OfferSection() {
               Individuelle Beratung <strong>ab {MUZZLE_PRICING.consultation} €</strong>
             </>
           }
-          description="Wir messen die Schnauze deines Hundes aus und probieren verschiedene Modelle an. Gemeinsam prüfen wir, ob der Korb gut sitzt und Platz zum Hecheln lässt."
+          description="Gemeinsam finden wir einen Maulkorb, der zu deinem Hund passt und angenehm sitzt. Anschließend gestalten wir ihn ganz nach eurem Geschmack. So entsteht ein Maulkorb, der nicht nur seinen Zweck erfüllt, sondern auch richtig schön aussieht!"
           photo={maulkorb}
-          alt="Ein schwarzer Hund mit Drahtmaulkorb neben einem hellbraunen Hund."
-          position="object-[50%_17%]"
+          alt="Drahtmaulkorb mit roten Riemen und dunkel gepolstertem Nasensteg."
         />
       </div>
       <OfferPrices />

@@ -4,7 +4,7 @@ import { SITE_DATA } from '@/lib/site-data'
 const HOME_IMAGE_PATHS = [
   '/album/panorama.webp',
   '/pfoten/wiese.webp',
-  '/pfoten/maulkorb.webp',
+  '/pfoten/maulkorb-beratung.webp',
   '/pfoten/schlappohren.webp',
   '/pfoten/wald.webp',
   '/pfoten/tag.webp',

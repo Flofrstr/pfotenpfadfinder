@@ -239,6 +239,7 @@ test.describe('agentenlesbares initiales HTML', () => {
     expect(offer).toContain(`Tagesbetreuung ab ${SITE_DATA.pricing.dayCare.firstDog} €`)
     expect(offer).toContain(`Urlaubsbetreuung ab ${SITE_DATA.pricing.overnight.firstDog} €`)
     expect(offer).toContain(`Individuelle Beratung ab ${MUZZLE_PRICING.consultation} €`)
+    expect(offer).toContain('Anschließend gestalten wir ihn ganz nach eurem Geschmack.')
     expect(offer).not.toMatch(travelFee)
     const about = sectionFromInitialHtml(html, 'about')
     expect(htmlToText(about)).toContain('bis zu drei Hunde gleichzeitig')
@@ -452,7 +453,7 @@ test.describe('Crawler- und Agenten-Routen', () => {
     expect(homepageImages).toEqual([
       SITE_DATA.url + '/album/panorama.webp',
       `${SITE_DATA.url}/pfoten/wiese.webp`,
-      `${SITE_DATA.url}/pfoten/maulkorb.webp`,
+      `${SITE_DATA.url}/pfoten/maulkorb-beratung.webp`,
       `${SITE_DATA.url}/pfoten/schlappohren.webp`,
       `${SITE_DATA.url}/pfoten/wald.webp`,
       `${SITE_DATA.url}/pfoten/tag.webp`,
