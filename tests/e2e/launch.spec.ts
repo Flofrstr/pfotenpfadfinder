@@ -166,16 +166,18 @@ test('Navi bleibt auch bei vergrößerter Grundschrift und Textabständen erreic
     'html {font-size:125%}',
     'html {font-size:150%}',
     'html {font-size:200%}',
-    'header * {letter-spacing:.12em!important;word-spacing:.16em!important;line-height:1.5!important}',
+    'header *, footer * {letter-spacing:.12em!important;word-spacing:.16em!important;line-height:1.5!important}',
   ]) {
     const tag = await page.addStyleTag({ content: style })
     for (const width of [320, 375, 390, 412, 416, 640, 768, 780, 832, 992, 1008, 1024]) {
       await page.setViewportSize({ width, height: 800 })
       const header = page.getByRole('banner')
-      expect(
-        await header.evaluate(el => el.scrollWidth - el.clientWidth),
-        style + ' bei ' + width,
-      ).toBeLessThanOrEqual(1)
+      for (const area of [header, page.getByRole('contentinfo')]) {
+        expect(
+          await area.evaluate(el => el.scrollWidth - el.clientWidth),
+          area.toString() + ' ' + style + ' bei ' + width,
+        ).toBeLessThanOrEqual(1)
+      }
       await expect(header.locator('.header-contact')).toBeInViewport({ ratio: 1 })
       if (width < 1024)
         await expect(header.getByRole('button', { name: 'Mobiles Menü öffnen' })).toBeInViewport({

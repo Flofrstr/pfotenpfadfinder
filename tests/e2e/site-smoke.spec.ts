@@ -154,6 +154,16 @@ test.describe('kanonische Seiten', () => {
       )
 
       const footer = page.getByRole('contentinfo')
+      const offers = footer.getByRole('navigation', { name: 'Angebote und Kontakt' })
+      for (const [label, path] of [
+        ['Hundebetreuung', '/hundebetreuung'],
+        ['Maulkorbberatung', '/maulkorbberatung'],
+      ]) {
+        const link = offers.getByRole('link', { name: label, exact: true })
+        await expect(link).toBeVisible()
+        await expect(link).toHaveAttribute('href', route.path === path ? '#main-content' : path)
+        if (route.path === path) await expect(link).toHaveAttribute('aria-current', 'page')
+      }
       const credit = footer.getByRole('link', { name: /^perfux/ })
       await expect(footer).toContainText('Website von perfux')
       await expect(credit).toHaveAttribute(
