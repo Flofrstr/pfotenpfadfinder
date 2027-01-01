@@ -35,7 +35,7 @@ export function MuzzleFitGuide() {
         title={<span>Messanleitung</span>}
         intro="Mit diesen vier Maßen kann ich passende Modelle für die Anprobe aussuchen. Du brauchst ein Lineal und ein weiches Maßband."
       >
-        <div className="grid items-start gap-(--block-gap) md:grid-cols-[1.1fr_1fr] md:gap-x-[7%]">
+        <div className="grid items-start gap-(--block-gap) @2xl/section:grid-cols-[1.1fr_1fr] @2xl/section:gap-x-[7%]">
           <MuzzleMeasurementSheet />
           <div>
             <ol className="space-y-6 leading-relaxed text-pretty">
@@ -83,14 +83,14 @@ export function MuzzleFitGuide() {
         }
         intro="Auch zwei Hunde derselben Rasse können unterschiedliche Körbe brauchen. Entscheidend sind die Länge und Breite der Schnauze und wie weit dein Hund sein Maul öffnet."
       >
-        <div className="grid items-center gap-(--block-gap) md:grid-cols-[.9fr_1.1fr] md:gap-x-[7%]">
-          <div className="print relative mx-auto aspect-[1.14] w-[94%] max-w-[25rem] -rotate-2 rounded-sm p-2.5 md:aspect-[.95]">
+        <div className="grid items-center gap-(--block-gap) @2xl/section:grid-cols-[.9fr_1.1fr] @2xl/section:gap-x-[7%]">
+          <div className="print relative mx-auto aspect-[1.14] w-[94%] max-w-[25rem] -rotate-2 rounded-sm p-2.5 lg:max-w-[31rem] @2xl/section:aspect-[.95]">
             <div className="relative size-full">
               <ResponsiveImage
                 src={nasenpolster}
                 alt="Ein brauner Hund trägt einen Drahtmaulkorb mit orangefarbenem Nasenpolster."
                 placeholder="blur"
-                sizes="auto, (min-width: 1100px) 380px, (min-width: 768px) 37vw, 82vw"
+                sizes="auto, (min-width: 1600px) 476px, (min-width: 768px) 35vw, 82vw"
                 fill
                 className="rounded-xs object-cover object-[50%_64%]"
               />

@@ -9,7 +9,7 @@ import { prefetchPhoto } from '@/lib/photo-loading'
 import { cn } from '@/lib/utils'
 
 interface PhotoCollageProps {
-  photos: readonly (AlbumPhoto & { frame: string })[]
+  photos: readonly (AlbumPhoto & { frame: string; sizes?: string })[]
   className: string
   sizes: string
   eager?: boolean
@@ -20,7 +20,7 @@ export function PhotoCollage({ photos, className, sizes, eager }: PhotoCollagePr
   return (
     <>
       <div ref={sheets} className={cn('relative', className)}>
-        {photos.map(({ image, alt, frame, position }, i) => (
+        {photos.map(({ image, alt, frame, position, sizes: photoSizes }, i) => (
           <button
             type="button"
             key={image.src}
@@ -40,7 +40,7 @@ export function PhotoCollage({ photos, className, sizes, eager }: PhotoCollagePr
                 fill
                 loading={eager ? 'eager' : 'lazy'}
                 placeholder="blur"
-                sizes={sizes}
+                sizes={photoSizes ?? sizes}
                 className={cn('object-cover', position)}
               />
             </span>

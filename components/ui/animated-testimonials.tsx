@@ -24,9 +24,9 @@ export function AnimatedTestimonials({ testimonials, badge }: AnimatedTestimonia
   const [index, setIndex] = useState(0)
   const { name, designation, src, quote, alt } = testimonials[index]
   return (
-    <div className="mx-auto max-w-5xl">
-      <div className="grid items-start gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
-        <div className="print relative mx-auto w-[70%] max-w-[21rem] -rotate-3 self-center rounded-sm p-2 pb-2 sm:p-3 md:w-full">
+    <div className="mx-auto max-w-(--pair-width)">
+      <div className="grid items-start gap-10 @2xl/section:grid-cols-[.8fr_1.2fr] @2xl/section:gap-16">
+        <div className="print relative mx-auto w-[70%] max-w-[21rem] -rotate-3 self-center rounded-sm p-2 pb-2 sm:p-3 @2xl/section:w-full @2xl/section:max-w-[28rem]">
           <div className="relative aspect-square">
             <ResponsiveImage
               key={src.src}
@@ -34,18 +34,18 @@ export function AnimatedTestimonials({ testimonials, badge }: AnimatedTestimonia
               placeholder="blur"
               alt={alt}
               fill
-              sizes="auto, (min-width: 1080px) 312px, (min-width: 768px) 32vw, (min-width: 540px) 312px, 60vw"
+              sizes="auto, (min-width: 1440px) 424px, (min-width: 768px) 32vw, (min-width: 540px) 312px, 60vw"
               className="rounded-xs object-cover"
             />
           </div>
           {badge}
           <p className="pt-2 text-center text-lg font-semibold">{name}</p>
         </div>
-        <div className="md:pt-5">
+        <div className="@2xl/section:pt-5">
           <div
             role="group"
             aria-label="Kundenstimmen"
-            className="mb-6 flex items-center justify-center gap-4 md:justify-start"
+            className="mb-6 flex items-center justify-center gap-4 @2xl/section:justify-start"
           >
             <Button
               type="button"
@@ -83,14 +83,14 @@ export function AnimatedTestimonials({ testimonials, badge }: AnimatedTestimonia
               className={
                 expanded || quote.length <= 420
                   ? 'leading-[1.8] text-pretty lg:text-lg'
-                  : 'leading-[1.8] text-pretty max-md:line-clamp-8 lg:text-lg'
+                  : 'leading-[1.8] text-pretty lg:text-lg @max-2xl/section:line-clamp-8'
               }
             >
               „{quote}“
             </blockquote>
             {quote.length > 420 && (
               <button
-                className="min-h-11 font-semibold text-fern underline underline-offset-4 md:hidden"
+                className="min-h-11 font-semibold text-fern underline underline-offset-4 @2xl/section:hidden"
                 type="button"
                 aria-expanded={expanded}
                 aria-controls="review-quote"

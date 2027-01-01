@@ -108,12 +108,12 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
         </>
       }
     >
-      <div className="mx-auto grid max-w-2xl gap-y-6 lg:max-w-6xl lg:grid-cols-[.85fr_1.15fr] lg:gap-x-[7%]">
-        <div className="contents lg:sticky lg:top-28 lg:flex lg:flex-col lg:gap-10 lg:self-start">
+      <div className="mx-auto grid max-w-2xl gap-y-6 @4xl/section:max-w-6xl @4xl/section:grid-cols-[.85fr_1.15fr] @4xl/section:gap-x-[7%]">
+        <div className="contents @4xl/section:sticky @4xl/section:top-28 @4xl/section:flex @4xl/section:flex-col @4xl/section:gap-10 @4xl/section:self-start">
           <VacationNotice />
-          <div className="max-lg:order-last max-lg:text-center">
+          <div className="@max-4xl/section:order-last @max-4xl/section:text-center">
             <h3 className="subheading">Direkter Kontakt</h3>
-            <div className="mt-4 flex flex-col items-start gap-1 text-sm font-semibold max-lg:items-center sm:text-base [&_svg]:text-sunshine">
+            <div className="mt-4 flex flex-col items-start gap-1 text-sm font-semibold sm:text-base @max-4xl/section:items-center [&_svg]:text-sunshine">
               <a
                 href={'tel:' + contact.phone}
                 className="inline-flex min-h-11 items-center gap-3 hover:underline"
@@ -145,7 +145,7 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
         </div>
         <Card
           id="anfrage"
-          className="paper-card relative min-w-0 scroll-mt-7 self-start rounded-xl border-0 text-foreground lg:col-start-2 lg:row-start-1"
+          className="paper-card relative min-w-0 scroll-mt-7 self-start rounded-xl border-0 text-foreground @4xl/section:col-start-2 @4xl/section:row-start-1"
         >
           <TrailBadge
             type="letter"

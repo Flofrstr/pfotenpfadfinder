@@ -72,7 +72,7 @@ export function MuzzleVideo() {
               unoptimized
               alt=""
               fill
-              sizes="(max-width: 640px) 76vw, 416px"
+              sizes="(min-width: 1440px) 464px, (min-width: 768px) 32vw, (min-width: 480px) 336px, 75vw"
               loading="eager"
               fetchPriority="high"
               className="rounded-xl object-cover"

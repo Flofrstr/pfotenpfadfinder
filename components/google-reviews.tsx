@@ -28,7 +28,7 @@ export function GoogleReviews() {
       aria-labelledby="google-reviews-heading"
       className="relative mt-(--heading-gap) border-t border-foreground/20 pt-(--block-gap)"
     >
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-6 @min-[35.5rem]/section:flex-row @min-[35.5rem]/section:items-center @min-[35.5rem]/section:justify-between">
         <div className="space-y-3">
           <h3 id="google-reviews-heading" className="subheading">
             Liebe Worte auf Google
@@ -44,7 +44,12 @@ export function GoogleReviews() {
             </span>
           </div>
         </div>
-        <Button asChild variant="outline" size="lg" className="w-full shrink-0 sm:w-auto">
+        <Button
+          asChild
+          variant="outline"
+          size="lg"
+          className="w-full shrink-0 @min-[35.5rem]/section:w-auto"
+        >
           <a href={GOOGLE_REVIEWS.url} target="_blank" rel="noopener noreferrer">
             Alle Google-Rezensionen
             <ArrowUpRight aria-hidden="true" />
@@ -53,11 +58,11 @@ export function GoogleReviews() {
         </Button>
       </div>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-3">
+      <div className="mt-8 grid gap-6 @2xl/section:grid-cols-3">
         {GOOGLE_REVIEWS.excerpts.map(review => (
           <figure
             key={review.url}
-            className="paper-card flex flex-col rounded-xl bg-card p-6 md:p-5 lg:p-7"
+            className="paper-card flex flex-col rounded-xl bg-card p-6 @2xl/section:p-5 @4xl/section:p-7"
           >
             <ReviewStars />
             <blockquote cite={review.url} className="mt-4 flex-1 text-sm leading-relaxed">

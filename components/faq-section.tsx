@@ -61,9 +61,9 @@ export function FAQSection({ questions, children }: FAQSectionProps) {
         </>
       }
     >
-      <div className="mx-auto grid max-w-2xl items-start gap-y-9 md:max-w-[68rem] md:grid-cols-[.72fr_1.28fr] md:gap-x-[8%]">
-        <div className="print relative mx-auto w-[54%] max-w-[15rem] -rotate-3 rounded-sm p-[clamp(.3rem,.65vw,.6rem)] md:sticky md:top-32 md:w-full md:max-w-[22rem]">
-          <div className="relative aspect-[1.25] sm:aspect-square md:aspect-[.94]">
+      <div className="mx-auto grid max-w-2xl items-start gap-y-9 @2xl/section:max-w-(--pair-width) @2xl/section:grid-cols-[.76fr_1.24fr] @2xl/section:gap-x-[8%]">
+        <div className="print relative mx-auto w-[54%] max-w-[15rem] -rotate-3 rounded-sm p-[clamp(.3rem,.65vw,.6rem)] @2xl/section:sticky @2xl/section:top-32 @2xl/section:w-full @2xl/section:max-w-[26rem]">
+          <div className="relative aspect-[1.25] sm:aspect-square @2xl/section:aspect-[.94]">
             <ResponsiveImage
               src={questions ? neugier : fellnase}
               alt={
@@ -71,7 +71,7 @@ export function FAQSection({ questions, children }: FAQSectionProps) {
                   ? 'Ein kleiner schwarzer Hund mit braunem Bart schaut vor rosa Blüten nach oben.'
                   : 'Ein hellbrauner Hund mit zotteligem Fell legt den Kopf schief.'
               }
-              sizes="auto, (min-width: 1152px) 342px, (min-width: 768px) 31vw, (min-width: 500px) 230px, 48vw"
+              sizes="auto, (min-width: 1440px) 398px, (min-width: 768px) 30vw, (min-width: 500px) 230px, 48vw"
               placeholder="blur"
               fill
               className="rounded-xs object-cover object-[50%_64%]"

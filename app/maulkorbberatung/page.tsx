@@ -73,7 +73,7 @@ export default function Maulkorbberatung() {
       <ServiceIntro
         badge="muzzle"
         title="Maulkorbberatung"
-        artworkClassName="max-w-[min(75vw,39svh,22rem)] md:w-[85%] md:max-w-[22rem]"
+        artworkClassName="max-w-[min(75vw,39svh,22rem)] @2xl/intro:w-[85%] @2xl/intro:max-w-[clamp(22rem,55svh,30rem)]"
         artwork={
           <>
             <MuzzleVideo />

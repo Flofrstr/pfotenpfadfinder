@@ -25,7 +25,7 @@ interface OfferProps {
 function Offer({ badge, title, href, description, price, photo, alt }: OfferProps) {
   const priceId = href.slice(1) + '-price'
   return (
-    <article className="group relative grid min-w-0 sm:row-span-2 sm:grid-rows-subgrid">
+    <article className="group relative grid min-w-0 @min-[35.5rem]/section:row-span-2 @min-[35.5rem]/section:grid-rows-subgrid">
       <div className="flex min-w-0 flex-col items-start">
         <div className="print relative aspect-[1.4] w-full rounded-xl p-[1.2%]">
           <div className="relative size-full overflow-hidden rounded-sm">
@@ -34,7 +34,7 @@ function Offer({ badge, title, href, description, price, photo, alt }: OfferProp
               alt={alt}
               fill
               placeholder="blur"
-              sizes="auto, (min-width: 1152px) 512px, (min-width: 640px) 44vw, (min-width: 560px) 512px, 90vw"
+              sizes="auto, (min-width: 1600px) 580px, (min-width: 1152px) 512px, (min-width: 640px) 44vw, (min-width: 560px) 512px, 90vw"
               className={cn(
                 'object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.025]',
                 badge === 'muzzle' && 'object-[50%_90%]',
@@ -85,7 +85,7 @@ export function OfferSection() {
         </>
       }
     >
-      <div className="mx-auto grid max-w-lg max-sm:gap-y-12 sm:max-w-[68rem] sm:grid-cols-2 sm:gap-x-[5%]">
+      <div className="mx-auto grid max-w-lg @max-[35.5rem]/section:gap-y-12 @min-[35.5rem]/section:max-w-(--pair-width) @min-[35.5rem]/section:grid-cols-2 @min-[35.5rem]/section:gap-x-[5%]">
         <Offer
           badge="care"
           title="Hundebetreuung"

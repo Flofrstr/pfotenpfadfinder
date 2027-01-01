@@ -26,6 +26,7 @@ const photos = [
   },
   {
     image: freunde,
+    sizes: '(min-width: 1440px) 185px, (min-width: 768px) 12vw, (min-width: 540px) 132px, 24vw',
     alt: 'Ein weißer Hund mit lockigem Fell und ein Hund mit Stehohren schauen von der Wiese aus nach oben.',
     frame: 'left-[35%] bottom-0 z-10 h-[55%] w-[29%] -rotate-3',
     position: 'object-center',
@@ -44,7 +45,7 @@ export function CarePhotos() {
       photos={photos}
       className="aspect-[1.48] [&_button]:rounded-sm [&_img]:rounded-xs"
       eager
-      sizes="(min-width: 1280px) 228px, (min-width: 768px) 19vw, (min-width: 540px) 220px, 42vw"
+      sizes="(min-width: 1440px) 308px, (min-width: 1024px) 20vw, (min-width: 768px) 17vw, (min-width: 540px) 220px, 42vw"
     />
   )
 }

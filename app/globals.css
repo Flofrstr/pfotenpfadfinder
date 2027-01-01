@@ -143,6 +143,10 @@
   }
   html {
     @apply motion-safe:scroll-smooth;
+    /* Keep the header and the main photo columns aligned as wide screens gain space. */
+    --page-width: min(1400px, clamp(76rem, 46rem + 100vw / 3, 86rem));
+    --section-width: calc(var(--page-width) - 4rem);
+    --pair-width: calc(var(--page-width) - 8rem);
     --section-space: clamp(4.5rem, 8vw, 7.5rem);
     --heading-gap: clamp(2.75rem, 4.5vw, 4.25rem);
     --block-gap: clamp(2rem, 3.2vw, 3rem);
@@ -262,7 +266,7 @@
     border: 1px dashed color-mix(in srgb, var(--ink) 48%, transparent);
   }
   /* A row of binding loops separates the two pages of the qualifications. */
-  @media (width >= 48rem) {
+  @container section (width >= 42rem) {
     .field-notes::after {
       content: '';
       position: absolute;

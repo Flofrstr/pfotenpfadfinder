@@ -87,6 +87,73 @@ for (const colorScheme of ['light', 'dark'] as const) {
   })
 }
 
+test('Desktopfotos wachsen mit der Textspalte und bleiben auf großen Monitoren begrenzt', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const path of paths) {
+    await page.goto(path)
+    const sizes = []
+    for (const [width, height] of [
+      [1366, 768],
+      [1920, 1080],
+      [2560, 1440],
+    ]) {
+      await page.setViewportSize({ width, height })
+      await page.evaluate(() => document.fonts.ready)
+      const artwork = page.locator(
+        path === '/' ? '.section-profile > div:first-child' : '.service-intro figure',
+      )
+      const box = await artwork.boundingBox()
+      if (!box) throw new Error('Das Bild fehlt auf ' + path)
+      expect(box.height).toBeLessThan(height - 128)
+      expect(box.width).toBeGreaterThan(width === 1366 ? 400 : 450)
+      sizes.push(box.width)
+      if (path === '/hundebetreuung') {
+        const row = page.locator('#warum-ich .section-body > div').first()
+        const frame = row.locator('.print')
+        await expect(frame).toHaveCount(3)
+        const ratio = await row.evaluate(el => el.clientWidth / el.parentElement!.clientWidth)
+        expect(ratio).toBeGreaterThan(0.95)
+        expect(await frame.first().evaluate(el => el.clientWidth)).toBeGreaterThan(340)
+      }
+    }
+    expect(sizes[1]).toBeGreaterThan(sizes[0])
+    expect(sizes[2]).toBeCloseTo(sizes[1], 0)
+  }
+})
+
+test('Große Schrift lässt Platz für Fotos, Preise und Qualifikationen', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 960 })
+  for (const path of paths) {
+    await page.goto(path)
+    await page.addStyleTag({ content: 'html {font-size:200%}' })
+    await page.evaluate(() => document.fonts.ready)
+    const problems = await page.locator('main').evaluate(main => {
+      const range = document.createRange()
+      const errors = []
+      for (const el of main.querySelectorAll('dt,dd,h3,h4,li p,summary')) {
+        if (el.closest('[inert],dialog,.sr-only,[aria-hidden="true"]') || !el.clientWidth) continue
+        range.selectNodeContents(el)
+        if (
+          [...range.getClientRects()].some(
+            rect => rect.width > 2 && (rect.left < -1 || rect.right > innerWidth + 1),
+          )
+        ) {
+          errors.push(el.textContent?.slice(0, 40))
+        }
+      }
+      return errors
+    })
+    expect(problems, path).toEqual([])
+    if (path !== '/') {
+      const art = page.locator('.service-intro figure')
+      const title = page.locator('.service-intro h1')
+      expect((await art.boundingBox())!.y).toBeGreaterThan((await title.boundingBox())!.y)
+    }
+  }
+})
+
 test('Rechtstexte sind auch auf schmalen Handys lesbar und halten die Überschrift zusammen', async ({
   page,
 }) => {

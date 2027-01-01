@@ -79,16 +79,16 @@ export function PageSection({
           </p>
         )}
       </div>
-      <div className="section-body mx-auto max-w-6xl">{children}</div>
+      <div className="section-body mx-auto max-w-(--section-width)">{children}</div>
     </>
   )
   return (
     <section id={id} aria-labelledby={headingId} className={section({ tone })}>
       <SectionWave />
       {paws && <PawBackground layout={paws} />}
-      <div className="relative container">
+      <div className="@container/section relative container min-[90rem]:px-0">
         {portrait ? (
-          <div className="section-profile mx-auto grid max-w-xl gap-y-9 md:max-w-[76rem] md:grid-cols-[1.07fr_1fr] md:gap-x-[6%]">
+          <div className="section-profile mx-auto grid max-w-xl gap-y-9 @2xl/section:max-w-(--page-width) @2xl/section:grid-cols-[1.07fr_1fr] @2xl/section:gap-x-[6%] @4xl/section:grid-cols-[1.12fr_1fr] @4xl/section:gap-x-[5%]">
             {portrait}
             <div className="relative min-w-0 self-center">{content}</div>
           </div>

@@ -88,7 +88,7 @@ export function FeaturesHighlightSection() {
         </>
       }
     >
-      <div className="mx-auto grid max-w-4xl grid-cols-3 gap-3 sm:gap-7">
+      <div className="grid grid-cols-3 gap-3 sm:gap-7 lg:gap-8">
         {moments.map(({ photo, alt, position }) => (
           <div
             className="print relative aspect-[.78] -rotate-2 rounded-sm p-1 last:rotate-2 even:rotate-1 sm:aspect-square sm:p-2"
@@ -99,7 +99,7 @@ export function FeaturesHighlightSection() {
                 src={photo}
                 alt={alt}
                 fill
-                sizes="auto, (min-width: 1024px) 270px, 30vw"
+                sizes="auto, (min-width: 1856px) 400px, (min-width: 1280px) 350px, 28vw"
                 placeholder="blur"
                 className={cn('rounded-xs object-cover', position)}
               />
@@ -108,7 +108,7 @@ export function FeaturesHighlightSection() {
         ))}
       </div>
 
-      <div className="mt-(--heading-gap) grid gap-(--block-gap) md:grid-cols-2 lg:gap-x-16">
+      <div className="mt-(--heading-gap) grid gap-(--block-gap) lg:gap-x-16 @2xl/section:grid-cols-2">
         {features.map(({ icon: Icon, title, description }, i) => (
           <article key={title} className="flex items-start gap-4">
             <span

@@ -23,17 +23,22 @@ export function ServiceIntro({
 }: ServiceIntroProps) {
   return (
     <div className="service-intro relative pb-(--section-space)">
-      <div className="relative container">
-        <div className="mx-auto max-w-[76rem]">
+      <div className="@container/intro relative container min-[90rem]:px-0">
+        <div className="mx-auto max-w-(--page-width)">
           <Link
             prefetch={false}
             href="/#angebot"
-            className="my-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline md:my-4"
+            className="my-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline @2xl/intro:my-4"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             Zurück zu meinen Angeboten
           </Link>
-          <div className="grid items-center gap-y-4 pt-2 min-[24rem]:gap-y-6 min-[24rem]:pt-6 md:grid-cols-[1.2fr_1fr] md:gap-x-[7%] md:pt-10 lg:pt-14">
+          <div
+            className={cn(
+              'grid items-center gap-y-4 pt-2 min-[24rem]:gap-y-6 min-[24rem]:pt-6 @2xl/intro:grid-cols-[1.2fr_1fr] @2xl/intro:gap-x-[7%] @2xl/intro:pt-10 @4xl/intro:pt-[clamp(2rem,7svh,3.5rem)]',
+              badge === 'care' && '@4xl/intro:grid-cols-[.96fr_1.04fr] @4xl/intro:gap-x-[6%]',
+            )}
+          >
             <div className="@container min-w-0 self-end">
               {badge === 'muzzle' ? (
                 <div className="flex items-center justify-between">
@@ -65,7 +70,7 @@ export function ServiceIntro({
             <div className="self-start">{children}</div>
             <div
               className={cn(
-                'relative mx-auto w-full max-md:mt-5 md:col-start-2 md:row-span-2 md:row-start-1',
+                'relative mx-auto w-full @max-2xl/intro:mt-5 @2xl/intro:col-start-2 @2xl/intro:row-span-2 @2xl/intro:row-start-1',
                 artworkClassName,
               )}
             >

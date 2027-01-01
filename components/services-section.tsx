@@ -66,7 +66,7 @@ export function ServicesSection() {
           : 'Wie viele Hunde möchtest du mir anvertrauen?'
       }
     >
-      <div className="mx-auto max-w-xl lg:max-w-6xl">
+      <div className="mx-auto max-w-xl @4xl/section:max-w-6xl">
         {view !== 'overview' && (
           <div hidden={!showCalculator}>
             <button
@@ -88,17 +88,17 @@ export function ServicesSection() {
         {!showCalculator && (
           <>
             {/* On phones the two columns form a single price sheet with sticky controls. */}
-            <div className="flex flex-col lg:grid lg:grid-cols-[.8fr_1.2fr] lg:items-start lg:gap-[6%]">
-              <div className="contents lg:sticky lg:top-32 lg:block">
-                <div className="sticky top-(--header-height) z-20 bg-card px-4 pt-3 max-lg:order-1 max-lg:border-x max-lg:border-b sm:px-8 lg:static lg:bg-transparent lg:p-0 max-lg:short-landscape:flex max-lg:short-landscape:items-center max-lg:short-landscape:gap-4 max-lg:short-landscape:px-3 max-lg:short-landscape:py-2">
-                  <fieldset className="min-w-0 max-lg:short-landscape:flex-1">
-                    <legend className="mb-2 text-[.8rem] font-bold lg:mb-3 lg:text-sm max-lg:short-landscape:sr-only">
+            <div className="flex flex-col @4xl/section:grid @4xl/section:grid-cols-[.8fr_1.2fr] @4xl/section:items-start @4xl/section:gap-[6%]">
+              <div className="contents @4xl/section:sticky @4xl/section:top-32 @4xl/section:block">
+                <div className="sticky top-(--header-height) z-20 bg-card px-4 pt-3 sm:px-8 @max-4xl/section:order-1 @max-4xl/section:border-x @max-4xl/section:border-b @4xl/section:static @4xl/section:bg-transparent @4xl/section:p-0 @max-4xl/section:short-landscape:flex @max-4xl/section:short-landscape:items-center @max-4xl/section:short-landscape:gap-4 @max-4xl/section:short-landscape:px-3 @max-4xl/section:short-landscape:py-2">
+                  <fieldset className="min-w-0 @max-4xl/section:short-landscape:flex-1">
+                    <legend className="mb-2 text-[.8rem] font-bold @4xl/section:mb-3 @4xl/section:text-sm @max-4xl/section:short-landscape:sr-only">
                       Hunde aus einem Haushalt
                     </legend>
                     <DogCount
                       value={numberOfDogs}
                       onChange={setNumberOfDogs}
-                      className="lg:max-w-sm"
+                      className="@4xl/section:max-w-sm"
                     />
                   </fieldset>
                   <button
@@ -108,7 +108,7 @@ export function ServicesSection() {
                     aria-label="Feiertagspreise anzeigen"
                     aria-describedby="holiday-pricing-note"
                     onClick={() => setShowHolidayPricing(current => !current)}
-                    className="mt-1 flex min-h-11 items-center gap-3 text-sm font-semibold max-lg:w-full max-lg:flex-row-reverse max-lg:justify-between max-sm:text-[.8rem] lg:mt-3 max-lg:short-landscape:mt-0 max-lg:short-landscape:w-auto max-lg:short-landscape:gap-2 max-lg:short-landscape:text-xs"
+                    className="mt-1 flex min-h-11 items-center gap-3 text-sm font-semibold max-sm:text-[.8rem] @max-4xl/section:w-full @max-4xl/section:flex-row-reverse @max-4xl/section:justify-between @4xl/section:mt-3 @max-4xl/section:short-landscape:mt-0 @max-4xl/section:short-landscape:w-auto @max-4xl/section:short-landscape:gap-2 @max-4xl/section:short-landscape:text-xs"
                   >
                     <span
                       aria-hidden="true"
@@ -129,17 +129,19 @@ export function ServicesSection() {
                 </div>
                 <span
                   id="holiday-pricing-note"
-                  className="text-sm text-muted-foreground max-lg:sr-only lg:mb-5 lg:block"
+                  className="text-sm text-muted-foreground @max-4xl/section:sr-only @4xl/section:mb-5 @4xl/section:block"
                 >
                   Für die Betreuung an Feiertagen in NRW
                   <span className="sr-only"> gilt ein Zuschlag von {holidaySurcharge} %.</span>
                 </span>
-                <p className="hidden text-sm leading-relaxed text-muted-foreground lg:block">
+                <p className="hidden text-sm leading-relaxed text-muted-foreground @4xl/section:block">
                   {singleCareNote}
                 </p>
-                <div className="max-lg:order-3 max-lg:rounded-b-3xl max-lg:border max-lg:bg-secondary max-lg:px-4 max-lg:py-5 max-lg:text-center lg:mt-6 lg:border-t lg:border-foreground/20 lg:pt-6">
-                  <h3 className="font-bold text-balance max-lg:mb-3">Was kostet der Aufenthalt?</h3>
-                  <p className="mt-2 mb-4 hidden text-sm leading-relaxed text-muted-foreground lg:block">
+                <div className="@max-4xl/section:order-3 @max-4xl/section:rounded-b-3xl @max-4xl/section:border @max-4xl/section:bg-secondary @max-4xl/section:px-4 @max-4xl/section:py-5 @max-4xl/section:text-center @4xl/section:mt-6 @4xl/section:border-t @4xl/section:border-foreground/20 @4xl/section:pt-6">
+                  <h3 className="font-bold text-balance @max-4xl/section:mb-3">
+                    Was kostet der Aufenthalt?
+                  </h3>
+                  <p className="mt-2 mb-4 hidden text-sm leading-relaxed text-muted-foreground @4xl/section:block">
                     Der Rechner berücksichtigt Übernachtungen, Feiertage und die Abholzeit.
                   </p>
                   <Button
@@ -157,20 +159,20 @@ export function ServicesSection() {
                   </Button>
                 </div>
               </div>
-              <div className="contents lg:block">
-                <div className="rounded-t-2xl bg-meadow px-4 py-3 text-paper sm:px-8 lg:mt-0 lg:py-4">
+              <div className="contents @4xl/section:block">
+                <div className="rounded-t-2xl bg-meadow px-4 py-3 text-paper sm:px-8 @4xl/section:mt-0 @4xl/section:py-4">
                   <p aria-live="polite" aria-atomic="true" className="text-sm font-bold">
                     {numberOfDogs === 1
                       ? 'Preis für 1 Hund'
                       : 'Gesamtpreis für ' + numberOfDogs + ' Hunde'}
                     {showHolidayPricing && (
-                      <span className="max-lg:sr-only"> · inkl. Feiertagszuschlag</span>
+                      <span className="@max-4xl/section:sr-only"> · inkl. Feiertagszuschlag</span>
                     )}
                   </p>
                 </div>
-                <Card className="paper-card overflow-hidden rounded-none border-y-0 border-border max-lg:order-2 max-lg:shadow-none lg:rounded-b-3xl lg:border-b">
+                <Card className="paper-card overflow-hidden rounded-none border-y-0 border-border @max-4xl/section:order-2 @max-4xl/section:shadow-none @4xl/section:rounded-b-3xl @4xl/section:border-b">
                   <ServiceCard id="care-prices" title="Hundebetreuung" icon={Home}>
-                    <CardContent className="space-y-4 p-0 lg:space-y-5">
+                    <CardContent className="space-y-4 p-0 @4xl/section:space-y-5">
                       <PriceItem
                         title="Tagesbetreuung"
                         subtitle="Bis zu 12 Stunden"
@@ -194,12 +196,12 @@ export function ServicesSection() {
                         +{PRICING.neverAlonePerBillingUnit} €
                       </span>
                     </CardFooter>
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground lg:hidden">
+                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground @4xl/section:hidden">
                       {singleCareNote}
                     </p>
                   </ServiceCard>
                   <ServiceCard id="trial-prices" title="Onboarding" icon={Heart}>
-                    <CardContent className="flex flex-col gap-4 p-0 lg:gap-5">
+                    <CardContent className="flex flex-col gap-4 p-0 @4xl/section:gap-5">
                       <PriceItem
                         title="Kennenlernen"
                         subtitle="60 Minuten mit Gassirunde"
@@ -228,7 +230,7 @@ export function ServicesSection() {
                 </Card>
               </div>
             </div>
-            <p className="mt-5 text-xs text-muted-foreground max-lg:text-center lg:text-right">
+            <p className="mt-5 text-xs text-muted-foreground @max-4xl/section:text-center @4xl/section:text-right">
               Gemäß §19 UStG wird keine Umsatzsteuer berechnet.
             </p>
           </>

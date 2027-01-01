@@ -17,7 +17,7 @@ export function NavigationBar({ children, className }: NavigationBarProps) {
   return (
     <div
       className={cn(
-        'container flex h-(--header-height) shrink-0 items-center justify-between gap-2 lg:w-[calc(100%-3rem)] lg:max-w-[76rem] lg:gap-4 lg:px-0 @max-[24.375rem]:px-3 @min-[24.375rem]:max-sm:px-4',
+        'container flex h-(--header-height) shrink-0 items-center justify-between gap-2 lg:w-[calc(100%-3rem)] lg:max-w-(--page-width) lg:gap-4 lg:px-0 @max-[24.375rem]:px-3 @min-[24.375rem]:max-sm:px-4',
         className,
       )}
     >

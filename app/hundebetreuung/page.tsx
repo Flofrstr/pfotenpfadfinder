@@ -49,9 +49,9 @@ export default function Hundebetreuung() {
       <ServiceIntro
         badge="care"
         title="Hundebetreuung"
-        artworkClassName="max-w-[31rem]"
+        artworkClassName="max-w-[31rem] @4xl/intro:max-w-[clamp(32rem,76svh,42rem)]"
         artwork={
-          <figure className="mx-auto mt-3 w-[95%] md:mt-0">
+          <figure className="mx-auto mt-3 w-[95%] @2xl/intro:mt-0 @2xl/intro:w-full">
             <div className="relative">
               <CarePhotos />
               <Daisy className="pointer-events-none absolute -right-[4%] -bottom-[4%] z-10 w-[12%] rotate-6" />

@@ -29,7 +29,7 @@ export function OfferCalculator({ children }: OfferCalculatorProps) {
         if (event.currentTarget.open) setLoaded(true)
       }}
       id="preisvergleich"
-      className="group/prices mx-auto mt-(--block-gap) max-w-[68rem] border-y border-foreground/20"
+      className="group/prices mx-auto mt-(--block-gap) max-w-(--pair-width) border-y border-foreground/20"
     >
       <summary className="flex min-h-16 cursor-pointer list-none items-center justify-center gap-3 py-4 text-center font-semibold text-fern hover:underline [&::-webkit-details-marker]:hidden">
         Preise &amp; Preisrechner

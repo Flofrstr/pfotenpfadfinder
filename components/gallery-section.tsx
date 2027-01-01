@@ -111,8 +111,8 @@ function AlbumSheet({ photos, active, requested, onReady, onOpen }: SheetProps) 
                   className={cn('object-cover', position)}
                   sizes={
                     featured
-                      ? 'auto, (min-width:1300px) 460px, (min-width:768px) 36vw, 60vw'
-                      : 'auto, (min-width:1300px) 216px, (min-width:768px) 18vw, 30vw'
+                      ? 'auto, (min-width:1600px) 500px, (min-width:1300px) 460px, (min-width:768px) 36vw, 60vw'
+                      : 'auto, (min-width:1600px) 240px, (min-width:1300px) 216px, (min-width:768px) 18vw, 30vw'
                   }
                 />
               )}

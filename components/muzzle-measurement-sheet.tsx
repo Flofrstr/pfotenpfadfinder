@@ -23,7 +23,7 @@ export function MuzzleMeasurementSheet() {
   }
 
   return (
-    <figure className="relative mx-auto w-full max-w-[28rem] md:col-start-2 md:row-start-1">
+    <figure className="relative mx-auto w-full max-w-[28rem] lg:max-w-[clamp(28rem,48svh,32rem)] @2xl/section:col-start-2 @2xl/section:row-start-1">
       <span
         aria-hidden="true"
         className="tape tape-check pointer-events-none -top-3 left-[33%] h-6 w-[34%] -rotate-2 sm:-top-4 sm:h-8"
@@ -39,7 +39,7 @@ export function MuzzleMeasurementSheet() {
           src={sheet}
           alt={description}
           placeholder="blur"
-          sizes="(min-width: 1100px) 448px, (min-width: 768px) 40vw, (min-width: 520px) 448px, 89vw"
+          sizes="auto, (min-width: 1280px) 512px, (min-width: 768px) 40vw, (min-width: 520px) 448px, 89vw"
           className="paper-card w-full rounded-2xl border border-foreground/10"
         />
         <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-fern underline-offset-4 group-hover:underline">

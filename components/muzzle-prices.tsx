@@ -15,7 +15,7 @@ export function MuzzlePrices() {
       title={<span>Preise</span>}
       intro="Zur Beratung und Anprobe treffen wir uns in Gevelsberg."
     >
-      <div className="grid items-start gap-(--block-gap) md:grid-cols-2 md:gap-x-[7%]">
+      <div className="grid items-start gap-(--block-gap) @2xl/section:grid-cols-2 @2xl/section:gap-x-[7%]">
         <dl className="text-base font-semibold sm:text-lg">
           <div className="flex items-center justify-between gap-4 border-b border-foreground/20 py-4">
             <dt className="flex items-center gap-3">
@@ -40,7 +40,7 @@ export function MuzzlePrices() {
             <dd className="subheading whitespace-nowrap text-fern">ab {muzzleFrom} €</dd>
           </div>
         </dl>
-        <div className="paper-card relative mt-4 rounded-xl bg-card px-6 pt-10 pb-7 sm:px-8 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0">
+        <div className="paper-card relative mt-4 rounded-xl bg-card px-6 pt-10 pb-7 sm:px-8 @2xl/section:col-start-2 @2xl/section:row-span-2 @2xl/section:row-start-1 @2xl/section:mt-0">
           <span
             aria-hidden="true"
             className="tape tape-check pointer-events-none -top-4 left-[33%] h-9 w-[34%] rotate-3"
@@ -55,7 +55,7 @@ export function MuzzlePrices() {
             ))}
           </dl>
         </div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:col-start-1 md:row-start-2">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 @2xl/section:col-start-1 @2xl/section:row-start-2">
           <Button asChild size="lg">
             <a href="#kontakt">
               <Mail aria-hidden="true" />

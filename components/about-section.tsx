@@ -9,10 +9,10 @@ import { SunRays } from '@/components/trail-art'
 
 function WalkPhotos() {
   return (
-    <div className="relative mx-auto w-full max-w-[36rem] md:sticky md:top-32 md:self-start">
+    <div className="relative mx-auto w-full max-w-[36rem] @2xl/section:sticky @2xl/section:top-32 @2xl/section:max-w-[clamp(25rem,106svh_-_10rem,43rem)] @2xl/section:self-start">
       <PhotoCollage
-        className="aspect-[1.14]"
-        sizes="auto, (min-width: 1280px) 415px, (min-width: 768px) 32vw, (min-width: 625px) 400px, 62vw"
+        className="aspect-[1.14] @4xl/section:aspect-[1.06]"
+        sizes="auto, (min-width: 1440px) 460px, (min-width: 768px) 31vw, (min-width: 625px) 400px, 62vw"
         photos={[
           {
             image: michelle,
@@ -25,11 +25,14 @@ function WalkPhotos() {
             image: waldweg,
             alt: 'Michelle geht mit einem braunen Hund auf einem Waldweg spazieren.',
             frame:
-              'right-[3%] top-[3%] h-[48%] w-[34%] rotate-[6deg] rounded-sm [&_img]:rounded-xs',
+              'right-[3%] top-[3%] h-[48%] w-[34%] rotate-[6deg] rounded-sm lg:w-[36%] [&_img]:rounded-xs',
           },
           {
             image: gassirunde,
             alt: 'Michelle kniet zwischen zwei Hunden auf einem sonnigen Waldweg.',
+            // The landscape original needs extra width to fill this almost square frame.
+            sizes:
+              '(min-width: 1440px) 352px, (min-width: 768px) 23vw, (min-width: 640px) 288px, 42vw',
             frame:
               'right-[1%] bottom-[4%] h-[40%] w-[39%] rotate-[3deg] rounded-sm [&_img]:rounded-xs',
           },

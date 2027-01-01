@@ -84,7 +84,7 @@ export function TestimonialsSection() {
     >
       <AnimatedTestimonials
         testimonials={testimonials}
-        badge={<TrailBadge type="heart" className="-top-5 -right-4 w-[26%] rotate-12" />}
+        badge={<TrailBadge type="heart" className="-top-5 -right-4 w-[26%] max-w-24 rotate-12" />}
       />
       <GoogleReviews />
     </PageSection>

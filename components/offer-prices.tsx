@@ -26,7 +26,7 @@ export function OfferPrices() {
   const { consultation, muzzleFrom, adjustments } = MUZZLE_PRICING
   return (
     <OfferCalculator>
-      <div className="grid gap-(--block-gap) pt-4 pb-6 md:grid-cols-2 md:gap-x-[7%]">
+      <div className="grid gap-(--block-gap) pt-4 pb-6 @2xl/section:grid-cols-2 @2xl/section:gap-x-[7%]">
         <div>
           <PriceList
             title="Hundebetreuung"

@@ -157,8 +157,8 @@ export function QualificationsSection() {
         </>
       }
     >
-      <div className="paper-card field-notes relative grid rounded-xl border border-foreground/10 bg-card md:grid-cols-2">
-        <div className="flex flex-col px-5 pt-7 sm:px-9 sm:pt-10 md:border-r md:border-foreground/15 md:px-6 md:pb-10 lg:px-12">
+      <div className="paper-card field-notes relative grid rounded-xl border border-foreground/10 bg-card @2xl/section:grid-cols-2">
+        <div className="flex flex-col px-5 pt-7 sm:px-9 sm:pt-10 @2xl/section:border-r @2xl/section:border-foreground/15 @2xl/section:px-6 @2xl/section:pb-10 @4xl/section:px-12">
           <h3 className="subheading text-balance text-fern">Erlaubnis &amp; Weiteres</h3>
           <ul className="mt-8 flex grow flex-col justify-between gap-8">
             {qualifications.map(
@@ -169,7 +169,7 @@ export function QualificationsSection() {
                 >
                   <span
                     className={cn(
-                      'trail-marker size-10 sm:size-11 lg:row-span-3 lg:self-start',
+                      'trail-marker size-10 sm:size-11 @4xl/section:row-span-3 @4xl/section:self-start',
                       color,
                     )}
                   >
@@ -177,12 +177,12 @@ export function QualificationsSection() {
                   </span>
                   <h4 className="leading-snug font-bold text-pretty">{title}</h4>
                   {detail && (
-                    <p className="mt-1 text-sm leading-relaxed text-pretty max-lg:col-span-2 lg:col-start-2">
+                    <p className="mt-1 text-sm leading-relaxed text-pretty @max-4xl/section:col-span-2 @4xl/section:col-start-2">
                       {detail}
                       {person && <span className="block">{person}</span>}
                     </p>
                   )}
-                  <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground max-lg:col-span-2 lg:col-start-2">
+                  <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground @max-4xl/section:col-span-2 @4xl/section:col-start-2">
                     {provider && <span className="block">{provider}</span>}
                     <CourseDate date={date} prefix={datePrefix} />
                   </p>
@@ -191,12 +191,12 @@ export function QualificationsSection() {
             )}
           </ul>
         </div>
-        <div className="relative px-5 py-7 max-md:mt-10 max-md:border-t max-md:border-dashed max-md:border-foreground/25 sm:px-9 sm:py-10 md:px-6 lg:px-12">
+        <div className="relative px-5 py-7 sm:px-9 sm:py-10 @max-2xl/section:mt-10 @max-2xl/section:border-t @max-2xl/section:border-dashed @max-2xl/section:border-foreground/25 @2xl/section:px-6 @4xl/section:px-12">
           <Backpack />
-          <h3 className="subheading pr-24 text-balance text-fern sm:pr-28 md:pr-24 lg:pr-32">
+          <h3 className="subheading pr-24 text-balance text-fern sm:pr-28 @2xl/section:pr-24 @4xl/section:pr-32">
             Seminare &amp; Workshops
           </h3>
-          <ul className="mt-8 divide-y divide-foreground/15 lg:mt-10">
+          <ul className="mt-8 divide-y divide-foreground/15 @4xl/section:mt-10">
             {courses.map(({ title, format, instructors, provider, date, startDate }) => (
               <li key={`${date}-${title}`} className="py-5 first:pt-0 last:pb-0">
                 <h4 className="leading-snug font-bold text-pretty">{title}</h4>
