@@ -96,10 +96,8 @@ describe('Automatische Eingangsbestätigung', () => {
     expect(mail.subject).toContain(service)
     for (const body of [mail.text, mail.html]) {
       expect(body).toContain('Vielen Dank für deine Anfrage!')
-      expect(body).toContain('Deine Nachricht ist bei uns angekommen.')
-      expect(body).toContain('Wir melden uns so bald wie möglich bei dir.')
       expect(body).not.toMatch(
-        /PRIVATE_|Preisrechner|Anprobe|reserviert|Im Formular angekreuzt|AGB gelesen/,
+        /PRIVATE_|Preisrechner|reserviert|Im Formular angekreuzt|AGB gelesen/,
       )
     }
     expect(mail.attachments).toHaveLength(1)
@@ -141,7 +139,7 @@ describe('Automatische Eingangsbestätigung', () => {
         expect(body).toContain(
           'Vor der ersten Betreuung lernen wir uns bei einer gemeinsamen Gassirunde kennen.',
         )
-        expect(body).not.toMatch(/PRIVATE_|Im Formular angekreuzt|AGB gelesen/)
+        expect(body).not.toMatch(/PRIVATE_|Anprobe|Im Formular angekreuzt|AGB gelesen/)
       }
       for (const body of [internal.html, internal.text]) {
         expect(body).toContain('Betreuungszeitraum')
@@ -152,17 +150,33 @@ describe('Automatische Eingangsbestätigung', () => {
     },
   )
 
-  it.each([
-    ['maulkorbberatung', 'zeitraum'],
-    ['contact', 'PRIVATE_INPUT'],
-  ])('bleibt bei %s ohne passende Betreuungsauswahl neutral', async (form, anfrageart) => {
-    await onSubmission(event(form, inbox, false, { anfrageart }), { deploy })
-    const [confirmation] = sendMail.mock.calls[0]
-    for (const body of [confirmation.text, confirmation.html]) {
-      expect(body).toContain('Deine Nachricht ist bei uns angekommen.')
-      expect(body).not.toMatch(/PRIVATE_|Gassirunde|Zeitraum/)
-    }
-  })
+  it.each([undefined, 'zeitraum'])(
+    'erklärt die Anprobe unabhängig von der Betreuungsauswahl (%s)',
+    async anfrageart => {
+      await onSubmission(event('maulkorbberatung', inbox, false, { anfrageart }), { deploy })
+      const [confirmation] = sendMail.mock.calls[0]
+      for (const body of [confirmation.text, confirmation.html]) {
+        expect(body).toContain('Maße und Fotos deines Hundes')
+        expect(body).toContain('einen Termin für die Anprobe zu vereinbaren')
+        expect(body).toContain('Lieblingsleckerlis')
+        expect(body).toContain('Falls ihr schon einen Maulkorb habt, bring ihn mit.')
+        expect(body).not.toMatch(/PRIVATE_|Gassirunde|Zeitraum|Wir melden uns/)
+      }
+    },
+  )
+
+  it.each([undefined, 'PRIVATE_INPUT'])(
+    'bleibt bei unbekannter Betreuungsauswahl (%s) neutral',
+    async anfrageart => {
+      await onSubmission(event('contact', inbox, false, { anfrageart }), { deploy })
+      const [confirmation] = sendMail.mock.calls[0]
+      for (const body of [confirmation.text, confirmation.html]) {
+        expect(body).toContain('Deine Nachricht ist bei uns angekommen.')
+        expect(body).toContain('Wir melden uns so bald wie möglich bei dir.')
+        expect(body).not.toMatch(/PRIVATE_|Gassirunde|Zeitraum|Anprobe/)
+      }
+    },
+  )
 
   it.each([undefined, '', '  '])(
     'zeigt bei einer älteren Betreuungsanfrage ohne Zeitraum (%s) den offenen Termin an',
@@ -241,6 +255,7 @@ describe('Automatische Eingangsbestätigung', () => {
     ]) {
       expect(mail.text).toContain(value)
       expect(mail.html).toContain(value)
+      expect(confirmation.text).not.toContain(value)
       expect(confirmation.html).not.toContain(value)
     }
     expect(mail.html).toContain('href="tel:+49123000000"')

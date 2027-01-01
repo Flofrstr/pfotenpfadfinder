@@ -10,7 +10,12 @@ const greeting = 'Liebe Grüße aus Gevelsberg'
 
 // The selection only chooses fixed copy. Never echo any submitted content.
 function paragraphsFor(form: FormName, requestType: unknown) {
-  if (form === 'maulkorbberatung') return [defaultMessage]
+  if (form === 'maulkorbberatung') {
+    return [
+      'Ich schaue mir die Maße und Fotos deines Hundes in Ruhe an. Dann melde ich mich bei dir, um einen Termin für die Anprobe zu vereinbaren.',
+      'Pack gern ein paar Lieblingsleckerlis ein. Falls ihr schon einen Maulkorb habt, bring ihn mit. Wir schauen gemeinsam, wie er sitzt.',
+    ]
+  }
   if (requestType === 'zeitraum') {
     return [
       'Ich schaue nach, ob ich deinen Hund im gewünschten Zeitraum betreuen kann. Du hörst so bald wie möglich von mir.',
