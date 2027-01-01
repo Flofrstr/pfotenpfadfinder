@@ -352,7 +352,7 @@ test('Über mich und die FAQ führen zur Übersicht der Qualifikationen', async 
   await page.getByRole('link', { name: 'Zu meinen Qualifikationen' }).click()
   await expect(page).toHaveURL('/#qualifikationen')
   await expect(section.getByRole('heading', { level: 2 })).toBeInViewport()
-  await expect(section.getByRole('listitem')).toHaveCount(13)
+  await expect(section.getByRole('listitem')).toHaveCount(14)
   expect(await section.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
 
   await page.goto('/hundebetreuung#faq')
