@@ -15,6 +15,12 @@ function attributes(field) {
 }
 
 function control(field) {
+  if (field.type === 'radio') {
+    return field.options
+      .map(option => `      <input type="radio" ${attributes(field)} value="${option.value}" />`)
+      .join('\n')
+  }
+
   if (field.type === 'textarea') {
     return `      <textarea ${attributes(field)}></textarea>`
   }

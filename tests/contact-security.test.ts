@@ -11,6 +11,7 @@ const deploy = { context: 'production', published: true, id: 'local' }
 const common = {
   'form-name': 'contact',
   'bot-field': '',
+  anfrageart: 'kennenlernen',
   name: 'Beispiel',
   email: 'test@example.org',
   message: 'Hundebetreuung im Mai',
@@ -25,6 +26,7 @@ function advice() {
   const data = new FormData()
   for (const [key, value] of Object.entries(common)) data.set(key, value)
   data.set('form-name', 'maulkorbberatung')
+  data.delete('anfrageart')
   data.delete('datenschutz_agb')
   data.set('datenschutz', 'gelesen')
   for (const key of ['schnauzenlaenge', 'schnauzenbreite', 'kopfbreite', 'schnauzenumfang']) {
@@ -64,17 +66,36 @@ describe('Formularannahme am Netlify-Edge', () => {
     }
   })
 
-  it('übergibt die Betreuung als URL-Formular', async () => {
-    const req = request(care())
-    const response = await contact(req, {
-      deploy,
-      next: async forwarded => {
-        expect(forwarded.url).toBe(action)
-        expect(Object.fromEntries(await forwarded.formData())).toEqual(common)
-        return new Response(null, { status: 204 })
-      },
-    })
-    expect(response.status).toBe(204)
+  it.each([common, { ...common, anfrageart: 'zeitraum', zeitraum: '12. bis 16. Mai' }])(
+    'übergibt die Betreuung mit der Auswahl $anfrageart als URL-Formular',
+    async data => {
+      const req = request(new URLSearchParams(data))
+      const response = await contact(req, {
+        deploy,
+        next: async forwarded => {
+          expect(forwarded.url).toBe(action)
+          expect(Object.fromEntries(await forwarded.formData())).toEqual(data)
+          return new Response(null, { status: 204 })
+        },
+      })
+      expect(response.status).toBe(204)
+    },
+  )
+
+  it('verlangt eine eindeutige Auswahl und nur bei konkretem Bedarf einen Zeitraum', async () => {
+    expect.hasAssertions()
+    const data = care()
+    data.delete('anfrageart')
+    await denied(request(data), 422)
+    data.set('anfrageart', 'zeitraum')
+    await denied(request(data), 422)
+    data.set('zeitraum', '  ')
+    await denied(request(data), 422)
+    data.set('zeitraum', 'Mitte Mai')
+    data.append('anfrageart', 'kennenlernen')
+    await denied(request(data), 422)
+    data.set('anfrageart', 'kennenlernen')
+    await denied(request(data), 422)
   })
 
   it('übergibt vier Maße und drei JPEGs mit festen Dateinamen', async () => {
@@ -116,6 +137,7 @@ describe('Formularannahme am Netlify-Edge', () => {
     ['email', 'ohne-adresse'],
     ['phone', '0123\n456'],
     ['form-name', 'anderes'],
+    ['anfrageart', 'anderes'],
     ['bot-field', 'Test'],
     ['message', 'x'.repeat(5001)],
     ['extra', 'nicht vorgesehen'],

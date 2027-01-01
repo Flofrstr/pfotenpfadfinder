@@ -47,7 +47,9 @@ describe.each(formNames)('statisches Netlify-Formular %s', name => {
   const matching = forms.filter(form => readAttribute(form.split('>')[0], 'name') === name)
   const markup = matching[0] ?? ''
   const fields = getFields(markup)
-  const expected = contactFields(name)
+  const expected = contactFields(name).flatMap(field =>
+    (field.options ?? [field]).map(option => ({ ...field, value: option.value })),
+  )
 
   it('verwendet dieselben fachlichen Felder wie das sichtbare Formular', () => {
     expect(matching).toHaveLength(1)
@@ -56,11 +58,15 @@ describe.each(formNames)('statisches Netlify-Formular %s', name => {
       .filter(fieldName => fieldName !== 'form-name' && fieldName !== 'bot-field')
 
     expect(blueprintFieldNames).toEqual(expected.map(field => field.name))
-    expect(new Set(blueprintFieldNames).size).toBe(blueprintFieldNames.length)
+    expect(new Set(blueprintFieldNames).size).toBe(contactFields(name).length)
   })
 
   it.each(expected)('$name spiegelt Typ, Limits und Browser-Hinweise', field => {
-    const blueprintField = fields.find(candidate => candidate.name === field.name)
+    const blueprintField = fields.find(
+      candidate =>
+        candidate.name === field.name &&
+        (field.type !== 'radio' || readAttribute(candidate.source, 'value') === field.value),
+    )
 
     expect(blueprintField, `Feld ${field.name} fehlt in ${blueprintPath}`).toBeDefined()
     if (!blueprintField) throw new Error(`Feld ${field.name} fehlt in ${blueprintPath}`)

@@ -1,5 +1,27 @@
 [
   {
+    "form": "contact",
+    "name": "anfrageart",
+    "label": "Was passt zu dir?",
+    "type": "radio",
+    "options": [
+      { "value": "zeitraum", "label": "Ich habe einen konkreten Zeitraum" },
+      { "value": "kennenlernen", "label": "Ich möchte Michelle erst kennenlernen" }
+    ],
+    "autoComplete": "off",
+    "required": true
+  },
+  {
+    "form": "contact",
+    "name": "zeitraum",
+    "label": "Betreuungszeitraum",
+    "type": "textarea",
+    "placeholder": "z. B. 12. bis 16. Mai",
+    "autoComplete": "off",
+    "maxLength": 150,
+    "required": false
+  },
+  {
     "name": "name",
     "label": "Name",
     "type": "text",
@@ -25,17 +47,6 @@
     "placeholder": "z.B. 0157 12345678",
     "autoComplete": "tel",
     "maxLength": 30,
-    "required": false
-  },
-  {
-    "form": "contact",
-    "name": "zeitraum",
-    "label": "Betreuungszeitraum",
-    "optionalLabel": "(optional)",
-    "type": "textarea",
-    "placeholder": "z. B. 12. bis 16. Mai",
-    "autoComplete": "off",
-    "maxLength": 150,
     "required": false
   },
   {

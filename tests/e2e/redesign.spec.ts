@@ -252,6 +252,7 @@ test('in der lokalen Vorschau verlässt keine Nachricht das Formular', async ({ 
       .evaluate((element: HTMLFormElement) => Object.fromEntries(new FormData(element)))
   await form.getByLabel('Name', { exact: true }).fill('Muster')
   await form.getByLabel('E-Mail', { exact: true }).fill('muster@example.org')
+  await form.getByRole('radio', { name: /konkreten Zeitraum/ }).check()
   await expect(form.getByLabel(/Betreuungszeitraum/)).toHaveAccessibleDescription(
     /Ob ein Platz frei ist, prüfe ich persönlich/,
   )
@@ -315,6 +316,7 @@ test('in der lokalen Vorschau verlässt keine Nachricht das Formular', async ({ 
     message: 'Erster Korb',
   })
   expect(adviceData).not.toHaveProperty('zeitraum')
+  expect(adviceData).not.toHaveProperty('anfrageart')
   await muzzle.getByRole('button', { name: 'Nachricht senden' }).click()
   await expect(muzzle.getByRole('status')).toContainText('Lokale Vorschau')
   await page.getByText('Betreuung', { exact: true }).click()
@@ -323,6 +325,7 @@ test('in der lokalen Vorschau verlässt keine Nachricht das Formular', async ({ 
   expect(careData).toMatchObject({
     'form-name': 'contact',
     datenschutz_agb: 'gelesen',
+    anfrageart: 'zeitraum',
     zeitraum: 'Mitte Mai',
     message: 'Vorschau',
   })

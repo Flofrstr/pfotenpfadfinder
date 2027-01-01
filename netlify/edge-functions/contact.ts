@@ -54,6 +54,7 @@ async function validPhoto(file: File) {
 }
 
 function validText(field: (typeof fields)[number], value: string) {
+  if (field.type === 'radio') return field.options?.some(option => option.value === value) === true
   if (field.type === 'checkbox') return value === field.value
   if (value.length > (field.maxLength ?? 0) || (field.required && !value.trim())) return false
   if (value.includes('\0') || (field.type !== 'textarea' && /[\r\n]/.test(value))) return false
@@ -67,6 +68,13 @@ async function validatedBody(input: FormData, type: string) {
   if (name !== 'contact' && name !== 'maulkorbberatung') return null
   if ((name === 'contact' ? urlEncoded : multipart) !== type) return null
   if (input.get('bot-field') !== '') return null
+
+  if (name === 'contact') {
+    const period = input.get('zeitraum')
+    if (input.get('anfrageart') === 'zeitraum') {
+      if (typeof period !== 'string' || !period.trim()) return null
+    } else if (period !== null) return null
+  }
 
   const schema = fields.filter(f => !f.form || f.form === name)
   const allowed = new Set(['form-name', 'bot-field', ...schema.map(f => f.name)])

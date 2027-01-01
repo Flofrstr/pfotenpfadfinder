@@ -126,8 +126,21 @@ describe('Automatische Eingangsbestätigung', () => {
     },
   )
 
+  it('kennzeichnet ein Kennenlernen ohne frühere Zeitangaben in der internen Mail', async () => {
+    await onSubmission(event('contact', inbox, false, { anfrageart: 'kennenlernen' }), {
+      deploy,
+    })
+    const [[confirmation], [internal]] = sendMail.mock.calls
+    for (const body of [internal.html, internal.text]) {
+      expect(body).toContain('Erstes Kennenlernen')
+      expect(body).not.toContain('Betreuungszeitraum')
+      expect(body).not.toContain('PRIVATE_DATES')
+    }
+    expect(confirmation.html).not.toContain('PRIVATE_DATES')
+  })
+
   it.each([undefined, '', '  '])(
-    'zeigt bei einer Betreuungsanfrage ohne Zeitraum (%s) den offenen Termin an',
+    'zeigt bei einer älteren Betreuungsanfrage ohne Zeitraum (%s) den offenen Termin an',
     async zeitraum => {
       await onSubmission(event('contact', inbox, false, { zeitraum }), { deploy })
       const [[confirmation], [internal]] = sendMail.mock.calls
@@ -154,6 +167,7 @@ describe('Automatische Eingangsbestätigung', () => {
       event('contact', inbox, false, {
         name: 'Lisa\r\n& Max',
         message: '<b>Hallo</b> & "Grüße"',
+        anfrageart: 'zeitraum',
         zeitraum: 'Mo < Di',
         phone: '0800-TEST',
         to: 'andere@example.org',

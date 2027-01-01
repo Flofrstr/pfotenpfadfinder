@@ -3,7 +3,12 @@
 import { CheckCircle2, Info, Send, TriangleAlert } from 'lucide-react'
 import { useEffectEvent, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
-import { contactFields, formNames, type FormName } from '@/components/contact-form-fields'
+import {
+  contactFields,
+  formNames,
+  type ContactFormField,
+  type FormName,
+} from '@/components/contact-form-fields'
 import { useContactDraft } from '@/components/contact-drafts'
 import { CONTACT_PHONE } from '@/lib/site-data'
 import { MuzzleMeasurements } from '@/components/muzzle-measurements'
@@ -68,6 +73,35 @@ function useContactSubmission(isMuzzleForm: boolean) {
   return { status, handleSubmit, setStatus }
 }
 
+function CareChoice({ field, disabled }: { field: ContactFormField; disabled: boolean }) {
+  const draft = useContactDraft('contact')
+  return (
+    <fieldset disabled={disabled} className="min-w-0 sm:col-span-2">
+      <legend className="mb-2 text-sm font-semibold">{field.label}</legend>
+      <div className="grid gap-2">
+        {field.options?.map(option => (
+          <label
+            key={option.value}
+            className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-input bg-background px-3 py-2 text-sm font-medium hover:border-fern has-checked:border-fern has-checked:bg-grass has-checked:text-fern has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2"
+          >
+            <input
+              type="radio"
+              name={field.name}
+              value={option.value}
+              required={field.required}
+              autoComplete={field.autoComplete}
+              checked={draft.values[field.name] === option.value}
+              onChange={() => draft.setField(field.name, option.value)}
+              className="size-5 shrink-0 cursor-pointer accent-fern"
+            />
+            {option.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
 function ContactForm({ name }: ContactFormProps) {
   const draft = useContactDraft(name)
   const [resetCount, setResetCount] = useState(0)
@@ -116,79 +150,89 @@ function ContactForm({ name }: ContactFormProps) {
 
         {fields
           .filter(field => !field.measurement && field.type !== 'file' && field.type !== 'checkbox')
-          .map(field => (
-            <div
-              key={field.name}
-              className={cn(
-                'min-w-0 space-y-2',
-                field.name !== 'name' && field.name !== 'email' && 'sm:col-span-2',
-              )}
-            >
-              <label htmlFor={name + '-' + field.name} className="block text-sm font-semibold">
-                {field.label}{' '}
-                {'optionalLabel' in field && (
-                  <span className="font-normal text-muted-foreground">{field.optionalLabel}</span>
+          .map(field => {
+            if (field.type === 'radio')
+              return <CareChoice key={field.name} field={field} disabled={isSubmitting} />
+            if (field.name === 'zeitraum' && draft.values.anfrageart !== 'zeitraum') return null
+            return (
+              <div
+                key={field.name}
+                className={cn(
+                  'min-w-0 space-y-2',
+                  field.name !== 'name' && field.name !== 'email' && 'sm:col-span-2',
                 )}
-              </label>
-              {field.type === 'textarea' ? (
-                <Textarea
-                  aria-describedby={field.name === 'zeitraum' ? 'zeitraum-hinweis' : undefined}
-                  rows={field.name === 'zeitraum' ? 4 : undefined}
-                  disabled={isSubmitting}
-                  id={name + '-' + field.name}
-                  name={field.name}
-                  placeholder={
-                    name === 'maulkorbberatung'
-                      ? 'Habt ihr schon einen Korb ausprobiert? Was sollte ich vor der Anprobe über deinen Hund wissen?'
-                      : field.placeholder
-                  }
-                  value={draft.values[field.name] ?? ''}
-                  onChange={event => draft.setField(field.name, event.target.value)}
-                  autoComplete={field.autoComplete}
-                  maxLength={field.maxLength}
-                  required={field.required}
-                  className={cn(
-                    'resize-y border-input focus:border-accent',
-                    field.name === 'zeitraum' ? 'min-h-12 py-3' : 'min-h-32',
+              >
+                <label htmlFor={name + '-' + field.name} className="block text-sm font-semibold">
+                  {field.label}{' '}
+                  {'optionalLabel' in field && (
+                    <span className="font-normal text-muted-foreground">{field.optionalLabel}</span>
                   )}
-                />
-              ) : (
-                <Input
-                  disabled={isSubmitting}
-                  id={name + '-' + field.name}
-                  name={field.name}
-                  type={field.type}
-                  placeholder={field.placeholder}
-                  value={draft.values[field.name] ?? ''}
-                  onChange={event => draft.setField(field.name, event.target.value)}
-                  autoComplete={field.autoComplete}
-                  maxLength={field.maxLength}
-                  required={field.required}
-                  className="h-12 focus:border-accent"
-                />
-              )}
-              {field.name === 'zeitraum' && (
-                <>
-                  {draft.proposed && draft.proposed !== draft.values.zeitraum && (
-                    <div className="rounded-md bg-grass p-3 text-sm">
-                      <p>Aus dem Preisrechner · {draft.proposed}</p>
-                      <button
-                        className="min-h-11 font-semibold text-fern underline underline-offset-4"
-                        type="button"
-                        onClick={() => draft.suggest(draft.proposed ?? '', true)}
-                      >
-                        Auswahl übernehmen
-                      </button>
-                    </div>
-                  )}
-                  <p id="zeitraum-hinweis" className="text-sm text-pretty text-muted-foreground">
-                    Du möchtest mich erst einmal kennenlernen? Dann kannst du das Feld leer lassen.
-                    Ob ein Platz frei ist, prüfe ich persönlich.
-                  </p>
-                </>
-              )}
-            </div>
-          ))}
+                </label>
+                {field.type === 'textarea' ? (
+                  <Textarea
+                    aria-describedby={field.name === 'zeitraum' ? 'zeitraum-hinweis' : undefined}
+                    rows={field.name === 'zeitraum' ? 4 : undefined}
+                    disabled={isSubmitting}
+                    id={name + '-' + field.name}
+                    name={field.name}
+                    placeholder={
+                      name === 'maulkorbberatung'
+                        ? 'Habt ihr schon einen Korb ausprobiert? Was sollte ich vor der Anprobe über deinen Hund wissen?'
+                        : field.placeholder
+                    }
+                    value={draft.values[field.name] ?? ''}
+                    onChange={event => {
+                      const value = event.target.value
+                      draft.setField(
+                        field.name,
+                        field.name === 'zeitraum' ? value.trimStart() : value,
+                      )
+                    }}
+                    autoComplete={field.autoComplete}
+                    maxLength={field.maxLength}
+                    required={field.required || field.name === 'zeitraum'}
+                    className={cn(
+                      'resize-y border-input focus:border-accent',
+                      field.name === 'zeitraum' ? 'min-h-12 py-3' : 'min-h-32',
+                    )}
+                  />
+                ) : (
+                  <Input
+                    disabled={isSubmitting}
+                    id={name + '-' + field.name}
+                    name={field.name}
+                    type={field.type}
+                    placeholder={field.placeholder}
+                    value={draft.values[field.name] ?? ''}
+                    onChange={event => draft.setField(field.name, event.target.value)}
+                    autoComplete={field.autoComplete}
+                    maxLength={field.maxLength}
+                    required={field.required}
+                    className="h-12 focus:border-accent"
+                  />
+                )}
+                {field.name === 'zeitraum' && (
+                  <>
+                    {draft.proposed && draft.proposed !== draft.values.zeitraum && (
+                      <div className="rounded-md bg-grass p-3 text-sm">
+                        <p>Aus dem Preisrechner · {draft.proposed}</p>
+                        <button
+                          className="min-h-11 font-semibold text-fern underline underline-offset-4"
+                          type="button"
+                          onClick={() => draft.suggest(draft.proposed ?? '', true)}
+                        >
+                          Auswahl übernehmen
+                        </button>
+                      </div>
+                    )}
+                    <p id="zeitraum-hinweis" className="text-sm text-pretty text-muted-foreground">
+                      Ob ein Platz frei ist, prüfe ich persönlich.
+                    </p>
+                  </>
+                )}
+              </div>
+            )
+          })}
 
         {isMuzzleForm && (
           <>

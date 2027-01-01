@@ -268,6 +268,20 @@ test('beide Kontaktformulare halten den Netlify-Vertrag ein, ohne zu senden', as
 
     for (const field of contactFields(name)) {
       const control = form.locator(`[name="${field.name}"]`)
+      if (field.type === 'radio') {
+        await expect(control).toHaveCount(2)
+        for (const option of field.options ?? []) {
+          const radio = form.getByRole('radio', { name: option.label, exact: true })
+          await expect(radio).toHaveAttribute('value', option.value)
+          await expect(radio).toHaveAttribute('autocomplete', field.autoComplete)
+          await expect(radio).toHaveAttribute('required', '')
+        }
+        continue
+      }
+      if (field.name === 'zeitraum') {
+        await expect(control).toHaveCount(0)
+        await form.getByRole('radio', { name: /konkreten Zeitraum/ }).check()
+      }
       await expect(control).toHaveCount(1)
       await expect(control).toHaveAttribute('autocomplete', field.autoComplete)
       if (field.type === 'file' || field.type === 'checkbox') {
@@ -276,7 +290,8 @@ test('beide Kontaktformulare halten den Netlify-Vertrag ein, ohne zu senden', as
       } else {
         await expect(control).toHaveAttribute('maxlength', String(field.maxLength))
       }
-      if (field.required) await expect(control).toHaveAttribute('required', '')
+      if (field.required || field.name === 'zeitraum')
+        await expect(control).toHaveAttribute('required', '')
       else await expect(control).not.toHaveAttribute('required', '')
     }
 

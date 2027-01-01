@@ -66,10 +66,13 @@ export function notification({ form, email, data }: Entry) {
     : data.datenschutz_agb === 'gelesen'
       ? '„Ich habe die Datenschutzerklärung und die AGB gelesen.“'
       : undefined
-  const topic = muzzle ? 'Anlass' : 'Betreuungszeitraum'
+  const introduction = !muzzle && data.anfrageart === 'kennenlernen'
+  const topic = muzzle ? 'Anlass' : introduction ? 'Anliegen' : 'Betreuungszeitraum'
   const value = muzzle
     ? singleLine(data.anlass, 150) || 'Nicht angegeben'
-    : singleLine(data.zeitraum, 150) || 'Noch offen'
+    : introduction
+      ? 'Erstes Kennenlernen'
+      : singleLine(data.zeitraum, 150) || 'Noch offen'
   const sizes = muzzle
     ? measurements.map(field => {
         const raw = plain(data[field.name], 6)

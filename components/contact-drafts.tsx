@@ -52,14 +52,15 @@ export function useContactDraft(name: FormName) {
     suggest: (period: string, replace = false) => {
       update(name, draft => {
         const manual = draft.values.zeitraum
+        const values = { ...draft.values, anfrageart: 'zeitraum' }
         if (!replace && manual && manual !== draft.suggestion && manual !== period) {
-          return { ...draft, proposed: period }
+          return { ...draft, values, proposed: period }
         }
         return {
           ...draft,
           suggestion: period,
           proposed: undefined,
-          values: { ...draft.values, zeitraum: period },
+          values: { ...values, zeitraum: period },
         }
       })
     },

@@ -7,8 +7,24 @@ test('Eine erste Anfrage zur Betreuung braucht keinen Zeitraum', async ({ page }
   await page.goto('/hundebetreuung#kontakt')
   const form = page.getByRole('form', { name: 'Betreuung', exact: true })
   const period = form.getByLabel(/Betreuungszeitraum/)
-  await expect(period).toHaveJSProperty('required', false)
-  await expect(period).toHaveAccessibleDescription(/erst einmal kennenlernen/)
+  const dated = form.getByRole('radio', { name: /konkreten Zeitraum/ })
+  const introduction = form.getByRole('radio', { name: /Michelle erst kennenlernen/ })
+  await expect(dated).not.toBeChecked()
+  await expect(introduction).not.toBeChecked()
+  await expect(period).toHaveCount(0)
+  await dated.check()
+  await expect(period).toHaveJSProperty('required', true)
+  await period.fill('  ')
+  await expect(period).toHaveValue('')
+  await period.fill('Anfang August')
+  await dated.press('ArrowRight')
+  await expect(introduction).toBeChecked()
+  await expect(period).toHaveCount(0)
+  const payload = await form.evaluate((node: HTMLFormElement) =>
+    Object.fromEntries(new FormData(node)),
+  )
+  expect(payload).toHaveProperty('anfrageart', 'kennenlernen')
+  expect(payload).not.toHaveProperty('zeitraum')
   await form.getByLabel('Name', { exact: true }).fill('Muster')
   await form.getByLabel('E-Mail', { exact: true }).fill('muster@example.org')
   await form
@@ -17,7 +33,8 @@ test('Eine erste Anfrage zur Betreuung braucht keinen Zeitraum', async ({ page }
   await form.getByRole('checkbox').check()
   await form.getByRole('button', { name: 'Nachricht senden' }).click()
   await expect(page.getByRole('status').filter({ hasText: 'Lokale Vorschau' })).toBeVisible()
-  await expect(period).toHaveValue('')
+  await dated.check()
+  await expect(period).toHaveValue('Anfang August')
 })
 
 test('Berechnung öffnet die Betreuung und schützt einen eigenen Zeitraum', async ({ page }) => {
@@ -25,6 +42,7 @@ test('Berechnung öffnet die Betreuung und schützt einen eigenen Zeitraum', asy
   await page.setViewportSize({ width: 320, height: 640 })
   await page.goto('/#kontakt')
   const period = page.locator('#contact-zeitraum')
+  await page.getByRole('radio', { name: /Michelle erst kennenlernen/ }).check()
   await page.locator('#kontakt').getByText('Maulkorbberatung', { exact: true }).click()
   const calculator = page.locator('#preisvergleich')
   await calculator.locator('summary').click()
@@ -37,6 +55,7 @@ test('Berechnung öffnet die Betreuung und schützt einen eigenen Zeitraum', asy
   const request = calculator.getByRole('link', { name: 'Verfügbarkeit anfragen' })
   await request.click()
   await expect(page.getByRole('form', { name: 'Betreuung', exact: true })).toBeVisible()
+  await expect(page.getByRole('radio', { name: /konkreten Zeitraum/ })).toBeChecked()
   await expect(period).toHaveValue(
     /12.1.2027 bis 15.1.2027 · 2 Hunde · Abholung ab 12 Uhr · Nie allein/,
   )

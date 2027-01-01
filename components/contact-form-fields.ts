@@ -11,12 +11,13 @@ interface ContactFormFieldBase {
   autoComplete: string
   maxLength?: number
   value?: string
+  options?: readonly { value: string; label: string }[]
   required: boolean
   optionalLabel?: string
 }
 
 export type ContactFormField = ContactFormFieldBase & {
-  type: 'text' | 'email' | 'tel' | 'textarea' | 'file' | 'checkbox'
+  type: 'text' | 'email' | 'tel' | 'textarea' | 'file' | 'checkbox' | 'radio'
 }
 
 function isContactFormField(
@@ -28,7 +29,8 @@ function isContactFormField(
     field.type === 'tel' ||
     field.type === 'textarea' ||
     field.type === 'file' ||
-    field.type === 'checkbox'
+    field.type === 'checkbox' ||
+    (field.type === 'radio' && Boolean(field.options?.length))
   )
 }
 
