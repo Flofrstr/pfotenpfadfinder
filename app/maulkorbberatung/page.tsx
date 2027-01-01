@@ -7,6 +7,7 @@ import { ArrowDown, ArrowLeft } from 'lucide-react'
 import { FAQSection } from '@/components/faq-section'
 import { Daisies } from '@/components/meadow-edge'
 import { MuzzleVideo } from '@/components/muzzle-video'
+import { ScrollProgress } from '@/components/scroll-progress'
 import { ServiceIntro } from '@/components/service-intro'
 import { Button } from '@/components/ui/button'
 import { pageRobots } from '@/lib/deploy-preview'
@@ -68,6 +69,7 @@ const questions: [string, string][] = [
 export default function Maulkorbberatung() {
   return (
     <main id="main-content" tabIndex={-1} className="overflow-clip">
+      <ScrollProgress />
       <ServiceIntro
         badge="muzzle"
         title="Maulkorbberatung"

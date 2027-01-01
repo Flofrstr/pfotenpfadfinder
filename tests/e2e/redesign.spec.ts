@@ -743,17 +743,58 @@ test('Passform und Beratungsfragen sind auch auf dem Handy und per Tastatur erre
   }
 })
 
-test('Die öffentlichen Seiten laden keine dekorativen Wege oder Pfotenspuren', async ({ page }) => {
+test('Die Pfoten am rechten Rand zeigen den Scrollfortschritt in beide Richtungen', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 1280, height: 800 })
+  const trail = page.locator('.paw-trail')
+  const paws = trail.locator('span')
+  const active = () =>
+    paws.evaluateAll(nodes => nodes.filter(n => Number(getComputedStyle(n).opacity) > 0.15).length)
+
+  for (const path of ['/', '/hundebetreuung', '/maulkorbberatung']) {
+    await page.goto(path)
+    await expect(trail).toBeVisible()
+    await expect(trail).toHaveAttribute('aria-hidden', 'true')
+    await expect(trail).toHaveCSS('pointer-events', 'none')
+    await expect(trail).toHaveCSS('position', 'fixed')
+    await expect(paws).toHaveCount(20)
+    await expect(paws.first()).toHaveCSS('mask-image', /scroll-paw\.svg/)
+    await expect(paws.first()).toHaveCSS('transition-duration', '0s')
+    await page.evaluate(() => document.fonts.ready)
+    for (const [percent, steps] of [
+      [0, 1],
+      [52, 11],
+      [100, 20],
+      [22, 5],
+    ]) {
+      await page.evaluate(position => {
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight
+        window.scrollTo({ top: (height * position) / 100, behavior: 'instant' })
+      }, percent)
+      await expect.poll(active).toBe(steps)
+    }
+  }
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(trail).toBeHidden()
+  await page.setViewportSize({ width: 768, height: 1024 })
+  await expect(trail).toBeVisible()
+  await page.keyboard.press('End')
+  await expect.poll(active).toBe(20)
+})
+
+test('Die öffentlichen Seiten laden keine dekorativen Wege oder Pfotenspuren im Hintergrund', async ({
+  page,
+}) => {
   const assets: string[] = []
   page.on('request', request => assets.push(new URL(request.url()).pathname))
   await page.setViewportSize({ width: 1920, height: 1080 })
   for (const path of ['/', '/hundebetreuung', '/maulkorbberatung']) {
     await page.goto(path)
-    await expect(page.locator('.paw-trail, .trail-margins, [data-trail]')).toHaveCount(0)
+    await expect(page.locator('.trail-margins, [data-trail]')).toHaveCount(0)
   }
-  expect(assets.filter(asset => /\/(?:scroll-paw|pfotenspur|konturen)\.svg/.test(asset))).toEqual(
-    [],
-  )
+  expect(assets.filter(asset => /\/(?:pfotenspur|konturen)\.svg/.test(asset))).toEqual([])
 })
 
 test('Im Dezember bleiben die normalen Blumen am Hut, im Album und bei den Angeboten', async ({

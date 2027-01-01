@@ -5,6 +5,7 @@ import { CarePhotos } from '@/components/care-photos'
 import { ContactSection } from '@/components/contact-section'
 import { FAQSection } from '@/components/faq-section'
 import { FeaturesHighlightSection } from '@/components/features-highlight-section'
+import { ScrollProgress } from '@/components/scroll-progress'
 import { ServiceIntro } from '@/components/service-intro'
 import { ServicesSection } from '@/components/services-section'
 import { Daisy } from '@/components/trail-art'
@@ -44,6 +45,7 @@ export default function Hundebetreuung() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeStructuredData(FAQ_STRUCTURED_DATA) }}
       />
+      <ScrollProgress />
       <ServiceIntro
         badge="care"
         title="Hundebetreuung"
