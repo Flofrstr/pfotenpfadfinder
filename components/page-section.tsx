@@ -84,7 +84,7 @@ export function PageSection({
       <SectionWave />
       <div className="relative container">
         {portrait ? (
-          <div className="section-profile group/profile mx-auto grid max-w-xl gap-y-9 md:max-w-[76rem] md:grid-cols-[1.07fr_1fr] md:gap-x-[6%]">
+          <div className="section-profile mx-auto grid max-w-xl gap-y-9 md:max-w-[76rem] md:grid-cols-[1.07fr_1fr] md:gap-x-[6%]">
             {portrait}
             <div className="relative min-w-0 self-center">{content}</div>
           </div>

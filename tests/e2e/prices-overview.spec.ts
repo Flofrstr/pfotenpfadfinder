@@ -11,7 +11,9 @@ test('Bisherige Vorschau-Links führen zum Inhalt auf der Startseite', async ({ 
     await expect(page).toHaveURL('/?ref=preview#' + target)
     await expect(page.locator('#' + target)).toBeInViewport()
     if (target === 'geschichte')
-      await expect(page.locator('#geschichte')).toHaveJSProperty('open', true)
+      await expect(
+        page.getByRole('heading', { name: 'Meine Geschichte mit Hunden' }),
+      ).toBeInViewport()
   }
 })
 

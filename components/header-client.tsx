@@ -87,10 +87,6 @@ export function HeaderClient({ children }: HeaderClientProps) {
     if (pathname !== '/' && !isDraft(pathname)) return undefined
     const redirect = () => {
       const { hash, search } = window.location
-      if (hash === '#geschichte') {
-        const story = document.getElementById('geschichte')
-        if (story instanceof HTMLDetailsElement) story.open = true
-      }
       if (['#preise', '#warum-ich', '#faq'].includes(hash))
         router.replace('/hundebetreuung' + search + hash)
     }

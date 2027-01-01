@@ -216,7 +216,8 @@ test.describe('agentenlesbares initiales HTML', () => {
     expect(offer).not.toMatch(travelFee)
     const about = sectionFromInitialHtml(html, 'about')
     expect(htmlToText(about)).toContain('bis zu drei Hunde gleichzeitig')
-    expect(about).toMatch(/<details\b[^>]*\bid="geschichte"/)
+    expect(about).toContain('id="geschichte"')
+    expect(about).toContain('Schon seit meiner Kindheit begleiten mich Hunde durchs Leben.')
     expect(about).toContain('href="#qualifikationen"')
     expect(htmlToText(sectionFromInitialHtml(html, 'stimmen'))).toContain('Das sagen meine Kunden')
   })
@@ -324,21 +325,20 @@ test.describe('agentenlesbares initiales HTML', () => {
   })
 })
 
-test('ein Direktlink öffnet Michelles Geschichte innerhalb von Über mich', async ({ page }) => {
+test('ein Direktlink führt zum Anfang von Michelles sichtbarer Geschichte', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#geschichte')
-  const story = page.locator('#about details#geschichte')
-  await expect(story).toHaveJSProperty('open', true)
+  const story = page.locator('#about #geschichte')
   await expect(page).toHaveURL('/#geschichte')
-  await expect(story.locator('summary')).toBeInViewport()
+  await expect(story.getByRole('heading', { level: 3 }).first()).toBeInViewport()
   await expect(story.getByRole('heading', { level: 3 })).toHaveText([
     'Meine Geschichte mit Hunden',
     'Der Weg zur Selbstständigkeit',
     'Meine Vision',
   ])
-  await story.locator('summary').click()
-  await expect(story).toHaveJSProperty('open', false)
+  await expect(story.locator('p').last()).toBeVisible()
+  expect(await story.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
 })
 
 test('Über mich und die FAQ führen zur Übersicht der Qualifikationen', async ({ page }) => {
