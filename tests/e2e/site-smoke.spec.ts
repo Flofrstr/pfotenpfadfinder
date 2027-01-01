@@ -256,6 +256,7 @@ test.describe('agentenlesbares initiales HTML', () => {
       expect.stringMatching(
         /^Dogwalking Details Praxisworkshop \(12 Stunden\) mit Theresa Möhn und Marielle Mertins Let the Dogs Out & Mittehunde · Oktober\s*\/\s*November 2026$/,
       ),
+      'Hundekontakt planvoll zusammenstellen Online-Seminar mit Alexander Schillack Underdogs · November 2026',
     ])
     const images = markup.match(/<image\b[^>]*>/gi) ?? []
     expect(images).toHaveLength(1)

@@ -108,6 +108,13 @@ const courses = [
     startDate: '2026-10',
     date: '2026-11',
   },
+  {
+    title: 'Hundekontakt planvoll zusammenstellen',
+    format: 'Online-Seminar',
+    instructors: 'Alexander Schillack',
+    provider: 'Underdogs',
+    date: '2026-11',
+  },
 ]
 
 const month = new Intl.DateTimeFormat('de-DE', { month: 'long', timeZone: 'UTC' })
