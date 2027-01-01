@@ -1,27 +1,21 @@
 import type { Metadata } from 'next'
+import { pageRobots } from '@/lib/deploy-preview'
 import { SITE_DATA } from '@/lib/site-data'
+import { socialImage } from '@/lib/social-metadata'
 
 const title = 'Datenschutzerklärung | Pfotenpfadfinder'
 const description =
   'Datenschutzerklärung von Pfotenpfadfinder mit Informationen zur Verarbeitung personenbezogener Daten gemäß DSGVO.'
-const socialImage = {
-  url: '/datenschutz/opengraph-image?v=20260928',
-  width: 1200,
-  height: 630,
-  alt: 'Datenschutzerklärung – Pfotenpfadfinder',
-}
+const images = [socialImage('privacy')]
 
 export const metadata: Metadata = {
+  robots: pageRobots,
   title: {
     absolute: title,
   },
   description,
   alternates: {
     canonical: `${SITE_DATA.url}/datenschutz`,
-  },
-  robots: {
-    index: true,
-    follow: true,
   },
   openGraph: {
     type: 'website',
@@ -30,31 +24,142 @@ export const metadata: Metadata = {
     siteName: SITE_DATA.name,
     title,
     description,
-    images: [socialImage],
+    images,
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: [socialImage],
+    images,
   },
 }
 
 export default function Datenschutz() {
   return (
     <div className="min-h-screen bg-background">
-      <main
-        id="main-content"
-        tabIndex={-1}
-        className="container mx-auto max-w-4xl px-4 py-16 md:px-8"
-      >
-        <div>
-          <h1 className="mb-8 text-2xl font-bold wrap-break-word text-foreground sm:text-3xl md:text-4xl lg:text-5xl">
-            Datenschutzerklärung
-          </h1>
+      <main id="main-content" tabIndex={-1} className="legal-page container">
+        <div className="legal-copy">
+          <h1>Datenschutzerklärung</h1>
+          <details className="my-7 rounded-xl bg-grass p-4 sm:px-7">
+            <summary className="cursor-pointer py-2 font-semibold text-fern">Inhalt</summary>
+            <ol className="mt-2 grid list-decimal gap-x-8 pl-6 text-sm sm:grid-cols-2">
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-1"
+                >
+                  Begriffe
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-2"
+                >
+                  Verantwortliche
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-3"
+                >
+                  Cookies
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-4"
+                >
+                  Allgemeine Daten
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-5"
+                >
+                  Kontakt
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-6"
+                >
+                  Löschen und Sperren
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-7"
+                >
+                  Ihre Rechte
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-8"
+                >
+                  Hosting und Kontaktformular
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-9"
+                >
+                  Instagram und Farbauswahl
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-10"
+                >
+                  Rechtsgrundlagen
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-11"
+                >
+                  Berechtigte Interessen
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-12"
+                >
+                  Speicherdauer
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-13"
+                >
+                  Bereitstellung von Daten
+                </a>
+              </li>
+              <li>
+                <a
+                  className="inline-block py-1 text-fern underline underline-offset-4"
+                  href="#abschnitt-14"
+                >
+                  Automatisierte Entscheidungen
+                </a>
+              </li>
+            </ol>
+          </details>
 
           <div className="prose prose-lg max-w-none">
-            <p className="mb-6 leading-relaxed text-foreground/70">
+            <p className="mb-6 text-foreground/90">
               Wir freuen uns sehr über Ihr Interesse an unserem Unternehmen. Datenschutz hat einen
               besonders hohen Stellenwert für die Geschäftsleitung der Pfotenpfadfinder. Eine
               Nutzung der Internetseiten der Pfotenpfadfinder ist grundsätzlich ohne jede Angabe
@@ -66,7 +171,7 @@ export default function Datenschutz() {
               betroffenen Person ein.
             </p>
 
-            <p className="mb-6 leading-relaxed text-foreground/70">
+            <p className="mb-6 text-foreground/90">
               Die Verarbeitung personenbezogener Daten, beispielsweise des Namens, der Anschrift,
               E-Mail-Adresse oder Telefonnummer einer betroffenen Person, erfolgt stets im Einklang
               mit der Datenschutz-Grundverordnung und in Übereinstimmung mit den für die
@@ -77,7 +182,7 @@ export default function Datenschutz() {
               über die ihnen zustehenden Rechte aufgeklärt.
             </p>
 
-            <p className="mb-12 leading-relaxed text-foreground/70">
+            <p className="mb-12 text-foreground/90">
               Die Pfotenpfadfinder hat als für die Verarbeitung Verantwortlicher zahlreiche
               technische und organisatorische Maßnahmen umgesetzt, um einen möglichst lückenlosen
               Schutz der über diese Internetseite verarbeiteten personenbezogenen Daten
@@ -87,10 +192,10 @@ export default function Datenschutz() {
               auch auf alternativen Wegen, beispielsweise telefonisch, an uns zu übermitteln.
             </p>
 
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
+            <h2 id="abschnitt-1" className="scroll-mt-5">
               1. Begriffsbestimmungen
             </h2>
-            <p className="mb-6 leading-relaxed text-foreground/70">
+            <p className="mb-6 text-foreground/90">
               Die Datenschutzerklärung der Pfotenpfadfinder beruht auf den Begrifflichkeiten, die
               durch den Europäischen Richtlinien- und Verordnungsgeber beim Erlass der
               Datenschutz-Grundverordnung (DS-GVO) verwendet wurden. Unsere Datenschutzerklärung
@@ -99,7 +204,7 @@ export default function Datenschutz() {
               verwendeten Begrifflichkeiten erläutern.
             </p>
 
-            <p className="mb-6 leading-relaxed text-foreground/70">
+            <p className="mb-6 text-foreground/90">
               Wir verwenden in dieser Datenschutzerklärung unter anderem die folgenden Begriffe:
             </p>
 
@@ -108,7 +213,7 @@ export default function Datenschutz() {
                 <h3 className="mb-3 text-xl font-bold text-foreground">
                   a) personenbezogene Daten
                 </h3>
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Personenbezogene Daten sind alle Informationen, die sich auf eine identifizierte
                   oder identifizierbare natürliche Person (im Folgenden „betroffene Person“)
                   beziehen. Als identifizierbar wird eine natürliche Person angesehen, die direkt
@@ -122,7 +227,7 @@ export default function Datenschutz() {
 
               <div>
                 <h3 className="mb-3 text-xl font-bold text-foreground">b) betroffene Person</h3>
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Betroffene Person ist jede identifizierte oder identifizierbare natürliche Person,
                   deren personenbezogene Daten von dem für die Verarbeitung Verantwortlichen
                   verarbeitet werden.
@@ -131,7 +236,7 @@ export default function Datenschutz() {
 
               <div>
                 <h3 className="mb-3 text-xl font-bold text-foreground">c) Verarbeitung</h3>
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Verarbeitung ist jeder mit oder ohne Hilfe automatisierter Verfahren ausgeführte
                   Vorgang oder jede solche Vorgangsreihe im Zusammenhang mit personenbezogenen Daten
                   wie das Erheben, das Erfassen, die Organisation, das Ordnen, die Speicherung, die
@@ -146,7 +251,7 @@ export default function Datenschutz() {
                 <h3 className="mb-3 text-xl font-bold text-foreground">
                   d) Einschränkung der Verarbeitung
                 </h3>
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Einschränkung der Verarbeitung ist die Markierung gespeicherter personenbezogener
                   Daten mit dem Ziel, ihre künftige Verarbeitung einzuschränken.
                 </p>
@@ -154,7 +259,7 @@ export default function Datenschutz() {
 
               <div>
                 <h3 className="mb-3 text-xl font-bold text-foreground">e) Profiling</h3>
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Profiling ist jede Art der automatisierten Verarbeitung personenbezogener Daten,
                   die darin besteht, dass diese personenbezogenen Daten verwendet werden, um
                   bestimmte persönliche Aspekte, die sich auf eine natürliche Person beziehen, zu
@@ -167,7 +272,7 @@ export default function Datenschutz() {
 
               <div>
                 <h3 className="mb-3 text-xl font-bold text-foreground">f) Pseudonymisierung</h3>
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Pseudonymisierung ist die Verarbeitung personenbezogener Daten in einer Weise, auf
                   welche die personenbezogenen Daten ohne Hinzuziehung zusätzlicher Informationen
                   nicht mehr einer spezifischen betroffenen Person zugeordnet werden können, sofern
@@ -182,7 +287,7 @@ export default function Datenschutz() {
                 <h3 className="mb-3 text-xl font-bold text-foreground">
                   g) Verantwortlicher oder für die Verarbeitung Verantwortlicher
                 </h3>
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Verantwortlicher oder für die Verarbeitung Verantwortlicher ist die natürliche
                   oder juristische Person, Behörde, Einrichtung oder andere Stelle, die allein oder
                   gemeinsam mit anderen über die Zwecke und Mittel der Verarbeitung von
@@ -196,7 +301,7 @@ export default function Datenschutz() {
 
               <div>
                 <h3 className="mb-3 text-xl font-bold text-foreground">h) Auftragsverarbeiter</h3>
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Auftragsverarbeiter ist eine natürliche oder juristische Person, Behörde,
                   Einrichtung oder andere Stelle, die personenbezogene Daten im Auftrag des
                   Verantwortlichen verarbeitet.
@@ -205,7 +310,7 @@ export default function Datenschutz() {
 
               <div>
                 <h3 className="mb-3 text-xl font-bold text-foreground">i) Empfänger</h3>
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Empfänger ist eine natürliche oder juristische Person, Behörde, Einrichtung oder
                   andere Stelle, der personenbezogene Daten offengelegt werden, unabhängig davon, ob
                   es sich bei ihr um einen Dritten handelt oder nicht. Behörden, die im Rahmen eines
@@ -217,7 +322,7 @@ export default function Datenschutz() {
 
               <div>
                 <h3 className="mb-3 text-xl font-bold text-foreground">j) Dritter</h3>
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Dritter ist eine natürliche oder juristische Person, Behörde, Einrichtung oder
                   andere Stelle außer der betroffenen Person, dem Verantwortlichen, dem
                   Auftragsverarbeiter und den Personen, die unter der unmittelbaren Verantwortung
@@ -228,7 +333,7 @@ export default function Datenschutz() {
 
               <div>
                 <h3 className="mb-3 text-xl font-bold text-foreground">k) Einwilligung</h3>
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Einwilligung ist jede von der betroffenen Person freiwillig für den bestimmten
                   Fall in informierter Weise und unmissverständlich abgegebene Willensbekundung in
                   Form einer Erklärung oder einer sonstigen eindeutigen bestätigenden Handlung, mit
@@ -238,10 +343,10 @@ export default function Datenschutz() {
               </div>
             </div>
 
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
+            <h2 id="abschnitt-2" className="scroll-mt-5">
               2. Name und Anschrift des für die Verarbeitung Verantwortlichen
             </h2>
-            <p className="mb-4 leading-relaxed text-foreground/70">
+            <p className="mb-4 text-foreground/90">
               Verantwortlicher im Sinne der Datenschutz-Grundverordnung, sonstiger in den
               Mitgliedstaaten der Europäischen Union geltenden Datenschutzgesetze und anderer
               Bestimmungen mit datenschutzrechtlichem Charakter ist die:
@@ -249,25 +354,25 @@ export default function Datenschutz() {
 
             <div className="mb-12 rounded-lg bg-accent/5 p-6">
               <p className="mb-2 font-semibold text-foreground">Pfotenpfadfinder</p>
-              <p className="text-foreground/70">Michelle Wattenberg</p>
-              <p className="text-foreground/70">Geerstraße 34</p>
-              <p className="mb-3 text-foreground/70">58285 Gevelsberg</p>
-              <p className="text-foreground/70">Tel.: 0157 72199639</p>
-              <p className="text-foreground/70">
+              <p className="text-foreground/90">Michelle Wattenberg</p>
+              <p className="text-foreground/90">Geerstraße 34</p>
+              <p className="mb-3 text-foreground/90">58285 Gevelsberg</p>
+              <p className="text-foreground/90">Tel.: 0157 72199639</p>
+              <p className="text-foreground/90">
                 E-Mail:{' '}
                 <a
                   href="mailto:pfotenpfadfinder@gmail.com"
-                  className="text-foreground hover:underline"
+                  className="text-foreground underline underline-offset-4"
                 >
                   pfotenpfadfinder@gmail.com
                 </a>
               </p>
             </div>
 
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
+            <h2 id="abschnitt-3" className="scroll-mt-5">
               3. Cookies
             </h2>
-            <p className="mb-12 leading-relaxed text-foreground/70">
+            <p className="mb-12 text-foreground/90">
               Die Internetseiten der Pfotenpfadfinder verwenden keine Cookies. Cookies sind
               Textdateien, welche über einen Internetbrowser auf einem Computersystem abgelegt und
               gespeichert werden. Unsere Website funktioniert vollständig ohne den Einsatz von
@@ -277,10 +382,10 @@ export default function Datenschutz() {
               komplett cookie-frei möglich.
             </p>
 
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
+            <h2 id="abschnitt-4" className="scroll-mt-5">
               4. Erfassung von allgemeinen Daten und Informationen
             </h2>
-            <p className="mb-6 leading-relaxed text-foreground/70">
+            <p className="mb-6 text-foreground/90">
               Die Internetseite der Pfotenpfadfinder erfasst mit jedem Aufruf der Internetseite
               durch eine betroffene Person oder ein automatisiertes System eine Reihe von
               allgemeinen Daten und Informationen. Diese allgemeinen Daten und Informationen werden
@@ -295,7 +400,7 @@ export default function Datenschutz() {
               Angriffen auf unsere informationstechnologischen Systeme dienen.
             </p>
 
-            <p className="mb-12 leading-relaxed text-foreground/70">
+            <p className="mb-12 text-foreground/90">
               Bei der Nutzung dieser allgemeinen Daten und Informationen zieht die Pfotenpfadfinder
               keine Rückschlüsse auf die betroffene Person. Diese Informationen werden vielmehr
               benötigt, um (1) die Inhalte unserer Internetseite korrekt auszuliefern, (2) die
@@ -311,27 +416,23 @@ export default function Datenschutz() {
               durch eine betroffene Person angegebenen personenbezogenen Daten gespeichert.
             </p>
 
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
+            <h2 id="abschnitt-5" className="scroll-mt-5">
               5. Kontaktmöglichkeit über die Internetseite
             </h2>
-            <p className="mb-12 leading-relaxed text-foreground/70">
-              Die Internetseite der Pfotenpfadfinder enthält aufgrund von gesetzlichen Vorschriften
-              Angaben, die eine schnelle elektronische Kontaktaufnahme zu unserem Unternehmen sowie
-              eine unmittelbare Kommunikation mit uns ermöglichen, was ebenfalls eine allgemeine
-              Adresse der sogenannten elektronischen Post (E-Mail-Adresse) umfasst. Sofern eine
-              betroffene Person per E-Mail oder über ein Kontaktformular den Kontakt mit dem für die
-              Verarbeitung Verantwortlichen aufnimmt, werden die von der betroffenen Person
-              übermittelten personenbezogenen Daten automatisch gespeichert. Solche auf freiwilliger
-              Basis von einer betroffenen Person an den für die Verarbeitung Verantwortlichen
-              übermittelten personenbezogenen Daten werden für Zwecke der Bearbeitung oder der
-              Kontaktaufnahme zur betroffenen Person gespeichert. Es erfolgt keine Weitergabe dieser
-              personenbezogenen Daten an Dritte.
+            <p className="mb-12 text-foreground/90">
+              Wenn Sie uns per E-Mail oder über ein Kontaktformular schreiben, speichern wir Ihre
+              Angaben, um Ihre Anfrage zu bearbeiten und Ihnen zu antworten. Wie wir dabei Netlify
+              und Gmail einsetzen, erfahren Sie in{' '}
+              <a href="#abschnitt-8" className="text-accent underline underline-offset-4">
+                Abschnitt 8
+              </a>
+              .
             </p>
 
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
+            <h2 id="abschnitt-6" className="scroll-mt-5">
               6. Routinemäßige Löschung und Sperrung von personenbezogenen Daten
             </h2>
-            <p className="mb-6 leading-relaxed text-foreground/70">
+            <p className="mb-6 text-foreground/90">
               Der für die Verarbeitung Verantwortliche verarbeitet und speichert personenbezogene
               Daten der betroffenen Person nur für den Zeitraum, der zur Erreichung des
               Speicherungszwecks erforderlich ist oder sofern dies durch den Europäischen
@@ -340,21 +441,21 @@ export default function Datenschutz() {
               wurde.
             </p>
 
-            <p className="mb-12 leading-relaxed text-foreground/70">
+            <p className="mb-12 text-foreground/90">
               Entfällt der Speicherungszweck oder läuft eine vom Europäischen Richtlinien- und
               Verordnungsgeber oder einem anderen zuständigen Gesetzgeber vorgeschriebene
               Speicherfrist ab, werden die personenbezogenen Daten routinemäßig und entsprechend den
               gesetzlichen Vorschriften gesperrt oder gelöscht.
             </p>
 
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
+            <h2 id="abschnitt-7" className="scroll-mt-5">
               7. Rechte der betroffenen Person
             </h2>
 
             <div className="mb-12 space-y-8">
               <div>
                 <h3 className="mb-3 text-xl font-bold text-foreground">a) Recht auf Bestätigung</h3>
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Jede betroffene Person hat das vom Europäischen Richtlinien- und Verordnungsgeber
                   eingeräumte Recht, von dem für die Verarbeitung Verantwortlichen eine Bestätigung
                   darüber zu verlangen, ob sie betreffende personenbezogene Daten verarbeitet
@@ -366,7 +467,7 @@ export default function Datenschutz() {
 
               <div>
                 <h3 className="mb-3 text-xl font-bold text-foreground">b) Recht auf Auskunft</h3>
-                <p className="mb-4 leading-relaxed text-foreground/70">
+                <p className="mb-4 text-foreground/90">
                   Jede von der Verarbeitung personenbezogener Daten betroffene Person hat das vom
                   Europäischen Richtlinien- und Verordnungsgeber gewährte Recht, jederzeit von dem
                   für die Verarbeitung Verantwortlichen unentgeltliche Auskunft über die zu seiner
@@ -375,7 +476,7 @@ export default function Datenschutz() {
                   betroffenen Person Auskunft über folgende Informationen zugestanden:
                 </p>
 
-                <ul className="mb-4 list-disc space-y-2 pl-6 text-foreground/70">
+                <ul className="mb-4 list-disc space-y-2 pl-6 text-foreground/90">
                   <li>die Verarbeitungszwecke</li>
                   <li>die Kategorien personenbezogener Daten, die verarbeitet werden</li>
                   <li>
@@ -408,7 +509,7 @@ export default function Datenschutz() {
                   </li>
                 </ul>
 
-                <p className="mb-4 leading-relaxed text-foreground/70">
+                <p className="mb-4 text-foreground/90">
                   Ferner steht der betroffenen Person ein Auskunftsrecht darüber zu, ob
                   personenbezogene Daten an ein Drittland oder an eine internationale Organisation
                   übermittelt wurden. Sofern dies der Fall ist, so steht der betroffenen Person im
@@ -416,7 +517,7 @@ export default function Datenschutz() {
                   der Übermittlung zu erhalten.
                 </p>
 
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Möchte eine betroffene Person dieses Auskunftsrecht in Anspruch nehmen, kann sie
                   sich hierzu jederzeit an einen Mitarbeiter des für die Verarbeitung
                   Verantwortlichen wenden.
@@ -427,7 +528,7 @@ export default function Datenschutz() {
                 <h3 className="mb-3 text-xl font-bold text-foreground">
                   c) Recht auf Berichtigung
                 </h3>
-                <p className="mb-4 leading-relaxed text-foreground/70">
+                <p className="mb-4 text-foreground/90">
                   Jede von der Verarbeitung personenbezogener Daten betroffene Person hat das vom
                   Europäischen Richtlinien- und Verordnungsgeber gewährte Recht, die unverzügliche
                   Berichtigung sie betreffender unrichtiger personenbezogener Daten zu verlangen.
@@ -436,7 +537,7 @@ export default function Datenschutz() {
                   Daten — auch mittels einer ergänzenden Erklärung — zu verlangen.
                 </p>
 
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Möchte eine betroffene Person dieses Berichtigungsrecht in Anspruch nehmen, kann
                   sie sich hierzu jederzeit an einen Mitarbeiter des für die Verarbeitung
                   Verantwortlichen wenden.
@@ -447,7 +548,7 @@ export default function Datenschutz() {
                 <h3 className="mb-3 text-xl font-bold text-foreground">
                   d) Recht auf Löschung (Recht auf Vergessen werden)
                 </h3>
-                <p className="mb-4 leading-relaxed text-foreground/70">
+                <p className="mb-4 text-foreground/90">
                   Jede von der Verarbeitung personenbezogener Daten betroffene Person hat das vom
                   Europäischen Richtlinien- und Verordnungsgeber gewährte Recht, von dem
                   Verantwortlichen zu verlangen, dass die sie betreffenden personenbezogenen Daten
@@ -455,7 +556,7 @@ export default function Datenschutz() {
                   soweit die Verarbeitung nicht erforderlich ist:
                 </p>
 
-                <ul className="mb-4 list-disc space-y-2 pl-6 text-foreground/70">
+                <ul className="mb-4 list-disc space-y-2 pl-6 text-foreground/90">
                   <li>
                     Die personenbezogenen Daten wurden für solche Zwecke erhoben oder auf sonstige
                     Weise verarbeitet, für welche sie nicht mehr notwendig sind.
@@ -484,7 +585,7 @@ export default function Datenschutz() {
                   </li>
                 </ul>
 
-                <p className="mb-4 leading-relaxed text-foreground/70">
+                <p className="mb-4 text-foreground/90">
                   Sofern einer der oben genannten Gründe zutrifft und eine betroffene Person die
                   Löschung von personenbezogenen Daten, die bei der Pfotenpfadfinder gespeichert
                   sind, veranlassen möchte, kann sie sich hierzu jederzeit an einen Mitarbeiter des
@@ -492,7 +593,7 @@ export default function Datenschutz() {
                   wird veranlassen, dass dem Löschverlangen unverzüglich nachgekommen wird.
                 </p>
 
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Wurden die personenbezogenen Daten von der Pfotenpfadfinder öffentlich gemacht und
                   ist unser Unternehmen als Verantwortlicher gemäß Art. 17 Abs. 1 DS-GVO zur
                   Löschung der personenbezogenen Daten verpflichtet, so trifft die Pfotenpfadfinder
@@ -512,14 +613,14 @@ export default function Datenschutz() {
                 <h3 className="mb-3 text-xl font-bold text-foreground">
                   e) Recht auf Einschränkung der Verarbeitung
                 </h3>
-                <p className="mb-4 leading-relaxed text-foreground/70">
+                <p className="mb-4 text-foreground/90">
                   Jede von der Verarbeitung personenbezogener Daten betroffene Person hat das vom
                   Europäischen Richtlinien- und Verordnungsgeber gewährte Recht, von dem
                   Verantwortlichen die Einschränkung der Verarbeitung zu verlangen, wenn eine der
                   folgenden Voraussetzungen gegeben ist:
                 </p>
 
-                <ul className="mb-4 list-disc space-y-2 pl-6 text-foreground/70">
+                <ul className="mb-4 list-disc space-y-2 pl-6 text-foreground/90">
                   <li>
                     Die Richtigkeit der personenbezogenen Daten wird von der betroffenen Person
                     bestritten, und zwar für eine Dauer, die es dem Verantwortlichen ermöglicht, die
@@ -542,7 +643,7 @@ export default function Datenschutz() {
                   </li>
                 </ul>
 
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Sofern eine der oben genannten Voraussetzungen gegeben ist und eine betroffene
                   Person die Einschränkung von personenbezogenen Daten, die bei der Pfotenpfadfinder
                   gespeichert sind, verlangen möchte, kann sie sich hierzu jederzeit an einen
@@ -555,7 +656,7 @@ export default function Datenschutz() {
                 <h3 className="mb-3 text-xl font-bold text-foreground">
                   f) Recht auf Datenübertragbarkeit
                 </h3>
-                <p className="mb-4 leading-relaxed text-foreground/70">
+                <p className="mb-4 text-foreground/90">
                   Jede von der Verarbeitung personenbezogener Daten betroffene Person hat das vom
                   Europäischen Richtlinien- und Verordnungsgeber gewährte Recht, die sie
                   betreffenden personenbezogenen Daten, welche durch die betroffene Person einem
@@ -571,7 +672,7 @@ export default function Datenschutz() {
                   welche dem Verantwortlichen übertragen wurde.
                 </p>
 
-                <p className="mb-4 leading-relaxed text-foreground/70">
+                <p className="mb-4 text-foreground/90">
                   Ferner hat die betroffene Person bei der Ausübung ihres Rechts auf
                   Datenübertragbarkeit gemäß Art. 20 Abs. 1 DS-GVO das Recht, zu erwirken, dass die
                   personenbezogenen Daten direkt von einem Verantwortlichen an einen anderen
@@ -579,7 +680,7 @@ export default function Datenschutz() {
                   hiervon nicht die Rechte und Freiheiten anderer Personen beeinträchtigt werden.
                 </p>
 
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Zur Geltendmachung des Rechts auf Datenübertragbarkeit kann sich die betroffene
                   Person jederzeit an einen Mitarbeiter der Pfotenpfadfinder wenden.
                 </p>
@@ -587,7 +688,7 @@ export default function Datenschutz() {
 
               <div>
                 <h3 className="mb-3 text-xl font-bold text-foreground">g) Recht auf Widerspruch</h3>
-                <p className="mb-4 leading-relaxed text-foreground/70">
+                <p className="mb-4 text-foreground/90">
                   Jede von der Verarbeitung personenbezogener Daten betroffene Person hat das vom
                   Europäischen Richtlinien- und Verordnungsgeber gewährte Recht, aus Gründen, die
                   sich aus ihrer besonderen Situation ergeben, jederzeit gegen die Verarbeitung sie
@@ -596,7 +697,7 @@ export default function Datenschutz() {
                   Bestimmungen gestütztes Profiling.
                 </p>
 
-                <p className="mb-4 leading-relaxed text-foreground/70">
+                <p className="mb-4 text-foreground/90">
                   Die Pfotenpfadfinder verarbeitet die personenbezogenen Daten im Falle des
                   Widerspruchs nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe
                   für die Verarbeitung nachweisen, die den Interessen, Rechten und Freiheiten der
@@ -604,7 +705,7 @@ export default function Datenschutz() {
                   Ausübung oder Verteidigung von Rechtsansprüchen.
                 </p>
 
-                <p className="mb-4 leading-relaxed text-foreground/70">
+                <p className="mb-4 text-foreground/90">
                   Verarbeitet die Pfotenpfadfinder personenbezogene Daten, um Direktwerbung zu
                   betreiben, so hat die betroffene Person das Recht, jederzeit Widerspruch gegen die
                   Verarbeitung der personenbezogenen Daten zum Zwecke derartiger Werbung einzulegen.
@@ -615,7 +716,7 @@ export default function Datenschutz() {
                   verarbeiten.
                 </p>
 
-                <p className="mb-4 leading-relaxed text-foreground/70">
+                <p className="mb-4 text-foreground/90">
                   Zudem hat die betroffene Person das Recht, aus Gründen, die sich aus ihrer
                   besonderen Situation ergeben, gegen die sie betreffende Verarbeitung
                   personenbezogener Daten, die bei der Pfotenpfadfinder zu wissenschaftlichen oder
@@ -624,7 +725,7 @@ export default function Datenschutz() {
                   zur Erfüllung einer im öffentlichen Interesse liegenden Aufgabe erforderlich.
                 </p>
 
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Zur Ausübung des Rechts auf Widerspruch kann sich die betroffene Person direkt an
                   jeden Mitarbeiter der Pfotenpfadfinder oder einen anderen Mitarbeiter wenden. Der
                   betroffenen Person steht es ferner frei, im Zusammenhang mit der Nutzung von
@@ -638,7 +739,7 @@ export default function Datenschutz() {
                 <h3 className="mb-3 text-xl font-bold text-foreground">
                   h) Automatisierte Entscheidungen im Einzelfall einschließlich Profiling
                 </h3>
-                <p className="mb-4 leading-relaxed text-foreground/70">
+                <p className="mb-4 text-foreground/90">
                   Jede von der Verarbeitung personenbezogener Daten betroffene Person hat das vom
                   Europäischen Richtlinien- und Verordnungsgeber gewährte Recht, nicht einer
                   ausschließlich auf einer automatisierten Verarbeitung — einschließlich Profiling —
@@ -653,7 +754,7 @@ export default function Datenschutz() {
                   betroffenen Person erfolgt.
                 </p>
 
-                <p className="mb-4 leading-relaxed text-foreground/70">
+                <p className="mb-4 text-foreground/90">
                   Ist die Entscheidung (1) für den Abschluss oder die Erfüllung eines Vertrags
                   zwischen der betroffenen Person und dem Verantwortlichen erforderlich oder (2)
                   erfolgt sie mit ausdrücklicher Einwilligung der betroffenen Person, trifft die
@@ -663,7 +764,7 @@ export default function Datenschutz() {
                   Darlegung des eigenen Standpunkts und auf Anfechtung der Entscheidung gehört.
                 </p>
 
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Möchte die betroffene Person Rechte mit Bezug auf automatisierte Entscheidungen
                   geltend machen, kann sie sich hierzu jederzeit an einen Mitarbeiter des für die
                   Verarbeitung Verantwortlichen wenden.
@@ -674,13 +775,13 @@ export default function Datenschutz() {
                 <h3 className="mb-3 text-xl font-bold text-foreground">
                   i) Recht auf Widerruf einer datenschutzrechtlichen Einwilligung
                 </h3>
-                <p className="mb-4 leading-relaxed text-foreground/70">
+                <p className="mb-4 text-foreground/90">
                   Jede von der Verarbeitung personenbezogener Daten betroffene Person hat das vom
                   Europäischen Richtlinien- und Verordnungsgeber gewährte Recht, eine Einwilligung
                   zur Verarbeitung personenbezogener Daten jederzeit zu widerrufen.
                 </p>
 
-                <p className="leading-relaxed text-foreground/70">
+                <p className="text-foreground/90">
                   Möchte die betroffene Person ihr Recht auf Widerruf einer Einwilligung geltend
                   machen, kann sie sich hierzu jederzeit an einen Mitarbeiter des für die
                   Verarbeitung Verantwortlichen wenden.
@@ -688,15 +789,15 @@ export default function Datenschutz() {
               </div>
             </div>
 
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
+            <h2 id="abschnitt-8" className="scroll-mt-5">
               8. Website-Hosting und Kontaktformular (Netlify)
             </h2>
-            <p className="mb-4 leading-relaxed text-foreground/70">
+            <p className="mb-4 text-foreground/90">
               Unsere Website wird bei Netlify gehostet. Anbieter: Netlify, Inc., 44 Montgomery
               Street, Suite 300, San Francisco, CA 94104, USA.
             </p>
 
-            <p className="mb-4 leading-relaxed text-foreground/70">
+            <p className="mb-4 text-foreground/90">
               Netlify verarbeitet im Rahmen des Hostings u.a. IP-Adressen, Meta- und
               Kommunikationsdaten sowie Websitezugriffe in den Server-Logfiles. Die Daten werden auf
               Servern in den USA gespeichert. Diese Datenverarbeitung erfolgt serverseitig und ohne
@@ -704,46 +805,65 @@ export default function Datenschutz() {
               Interesse an sicherer und zuverlässiger Bereitstellung unserer Website).
             </p>
 
-            <p className="mb-4 leading-relaxed text-foreground/70">
-              Für statistische Auswertungen nutzen wir Netlify Analytics, welches ausschließlich
-              serverseitig arbeitet und keine Cookies oder clientseitiges Tracking verwendet. Die
-              Analyse erfolgt anonym auf Basis der Server-Logfiles.
+            <p className="mb-4 text-foreground/90">
+              Netlify Web Analytics wertet die Serverprotokolle aus, ohne dafür Cookies zu setzen
+              oder Tracking-Skripte im Browser zu laden. Um einzelne Besucher zu zählen,
+              unterscheidet Netlify die IP-Adressen im jeweiligen Zeitraum. Wir sehen
+              zusammengefasste Statistiken, etwa zu den am häufigsten aufgerufenen Seiten.
             </p>
 
             <h3 className="mb-3 text-xl font-bold text-foreground">
               Kontaktformular über Netlify Forms
             </h3>
-            <p className="mb-4 leading-relaxed text-foreground/70">
-              Für unser Kontaktformular nutzen wir Netlify Forms. Bei Nutzung des Kontaktformulars
-              werden die von Ihnen eingegebenen Daten (Name, E-Mail-Adresse, Telefonnummer,
-              Nachricht) an Netlify übermittelt und dort gespeichert. Diese Daten werden
-              ausschließlich zur Bearbeitung Ihrer Anfrage verwendet und nicht an Dritte
-              weitergegeben.
+            <p className="mb-4 text-foreground/90">
+              Wenn Sie ein Formular absenden, speichert Netlify Forms Ihren Namen, Ihre
+              E-Mail-Adresse, Ihre Nachricht und die Bestätigung, welche Hinweise Sie gelesen haben.
+              Ihre Telefonnummer können Sie freiwillig angeben. Bei der Hundebetreuung erfassen wir
+              außerdem, ob der Zeitraum noch offen ist oder wann Sie eine Betreuung wünschen.
+            </p>
+            <p className="mb-4 text-foreground/90">
+              Für eine Anfrage über das Formular zur Maulkorbberatung sind vier Maße und drei Fotos
+              Ihres Hundes erforderlich. Auch diese Angaben werden beim Absenden an Netlify
+              übermittelt und dort gespeichert. Den Anlass der Beratung können Sie freiwillig
+              angeben. Bitte wählen Sie Fotos ohne erkennbare Personen aus.
+            </p>
+            <p className="mb-4 text-foreground/90">
+              Über Gmail von Google erhalten wir eine Benachrichtigung mit Ihren Formularangaben und
+              bei der Maulkorbberatung mit Links zu den hochgeladenen Fotos. Die automatische
+              Eingangsbestätigung an Ihre E-Mail-Adresse enthält die Art der Anfrage, aber weder
+              Ihren Nachrichtentext noch die Maße oder Fotos.
             </p>
 
-            <p className="mb-12 leading-relaxed text-foreground/70">
-              Weitere Informationen zum Datenschutz bei Netlify finden Sie unter:{' '}
+            <p className="mb-12 text-foreground/90">
+              Weitere Informationen zum Datenschutz bei Netlify finden Sie in der{' '}
               <a
                 href="https://www.netlify.com/privacy/"
-                className="text-accent hover:underline"
+                className="text-accent underline underline-offset-4"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                https://www.netlify.com/privacy/
+                Datenschutzerklärung von Netlify
               </a>
+              .
+            </p>
+            <p className="mb-12 text-foreground/90">
+              Während Sie innerhalb der Website navigieren, bleiben noch nicht gesendete
+              Formulareingaben und vorbereitete Fotos im Arbeitsspeicher des geöffneten Tabs. Die
+              Website legt dafür keinen dauerhaften Speicher an. Nach erfolgreichem Versand, einem
+              Neuladen oder Schließen des Tabs wird der betreffende Entwurf verworfen.
             </p>
 
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
+            <h2 id="abschnitt-9" className="scroll-mt-5">
               9. Externer Instagram-Link und lokale Theme-Auswahl
             </h2>
-            <p className="mb-6 leading-relaxed text-foreground/70">
+            <p className="mb-6 text-foreground/90">
               Auf dieser Website ist keine Instagram-Komponente eingebettet. Es gibt lediglich einen
               externen Link zu unserem Instagram-Profil. Solange Sie diesen Link nicht aufrufen,
               stellt unsere Website keine Verbindung zu Instagram her und übermittelt keine Daten an
               Instagram.
             </p>
 
-            <p className="mb-6 leading-relaxed text-foreground/70">
+            <p className="mb-6 text-foreground/90">
               Wenn Sie den Link anklicken, verlassen Sie unsere Website. Ihr Browser verbindet sich
               dann direkt mit Instagram; dabei kann Instagram insbesondere Ihre IP-Adresse und
               weitere Verbindungsdaten verarbeiten. Für diese Verarbeitung ist der Anbieter von
@@ -751,37 +871,30 @@ export default function Datenschutz() {
               Canal Harbour, Dublin 2, Irland.
             </p>
 
-            <p className="mb-6 leading-relaxed text-foreground/70">
-              Weitere Informationen zur Verarbeitung durch Instagram finden Sie in der
-              Datenschutzerklärung von Instagram unter{' '}
+            <p className="mb-6 text-foreground/90">
+              Weitere Informationen zur Verarbeitung durch Instagram finden Sie in der{' '}
               <a
                 href="https://privacycenter.instagram.com/policy/"
-                className="text-accent hover:underline"
+                className="text-accent underline underline-offset-4"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                https://privacycenter.instagram.com/policy/
+                Datenschutzerklärung von Instagram
               </a>
               .
             </p>
 
-            <p className="mb-6 leading-relaxed text-foreground/70">
-              Für die Auswahl zwischen hellem, dunklem und dem vom Betriebssystem vorgegebenen
-              Farbschema speichert die Website ausschließlich die gewählte Theme-Einstellung im
-              lokalen Browserspeicher (Local Storage) Ihres Geräts. Dadurch bleibt Ihre Auswahl bei
-              einem späteren Besuch erhalten.
+            <p className="mb-6 text-foreground/90">
+              Beim ersten Aufruf folgt das Farbschema Ihrer Systemeinstellung. Ihre manuelle Auswahl
+              gilt beim Wechsel zwischen den Seiten dieses Auftritts. Beim Neuladen oder bei einem
+              neuen Besuch gilt wieder die Systemeinstellung. Wir speichern Ihre Auswahl nicht
+              dauerhaft und verwenden sie nicht zu Analysezwecken.
             </p>
 
-            <p className="mb-12 leading-relaxed text-foreground/70">
-              Diese lokale Einstellung wird nicht an uns oder an Dritte übertragen und nicht zur
-              Analyse Ihres Nutzungsverhaltens verwendet. Sie können sie jederzeit über die
-              Website-Auswahl ändern oder über die Einstellungen Ihres Browsers löschen.
-            </p>
-
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
+            <h2 id="abschnitt-10" className="scroll-mt-5">
               10. Rechtsgrundlage der Verarbeitung
             </h2>
-            <p className="mb-12 leading-relaxed text-foreground/70">
+            <p className="mb-12 text-foreground/90">
               Art. 6 I lit. a DS-GVO dient unserem Unternehmen als Rechtsgrundlage für
               Verarbeitungsvorgänge, bei denen wir eine Einwilligung für einen bestimmten
               Verarbeitungszweck einholen. Ist die Verarbeitung personenbezogener Daten zur
@@ -812,33 +925,33 @@ export default function Datenschutz() {
               Kunde des Verantwortlichen ist (Erwägungsgrund 47 Satz 2 DS-GVO).
             </p>
 
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
+            <h2 id="abschnitt-11" className="scroll-mt-5">
               11. Berechtigte Interessen an der Verarbeitung, die von dem Verantwortlichen oder
               einem Dritten verfolgt werden
             </h2>
-            <p className="mb-12 leading-relaxed text-foreground/70">
+            <p className="mb-12 text-foreground/90">
               Basiert die Verarbeitung personenbezogener Daten auf Artikel 6 I lit. f DS-GVO ist
               unser berechtigtes Interesse die Durchführung unserer Geschäftstätigkeit zugunsten des
               Wohlergehens all unserer Mitarbeiter und unserer Anteilseigner.
             </p>
 
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
+            <h2 id="abschnitt-12" className="scroll-mt-5">
               12. Dauer, für die die personenbezogenen Daten gespeichert werden
             </h2>
-            <p className="mb-12 leading-relaxed text-foreground/70">
+            <p className="mb-12 text-foreground/90">
               Das Kriterium für die Dauer der Speicherung von personenbezogenen Daten ist die
               jeweilige gesetzliche Aufbewahrungsfrist. Nach Ablauf der Frist werden die
               entsprechenden Daten routinemäßig gelöscht, sofern sie nicht mehr zur
               Vertragserfüllung oder Vertragsanbahnung erforderlich sind.
             </p>
 
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
+            <h2 id="abschnitt-13" className="scroll-mt-5">
               13. Gesetzliche oder vertragliche Vorschriften zur Bereitstellung der
               personenbezogenen Daten; Erforderlichkeit für den Vertragsabschluss; Verpflichtung der
               betroffenen Person, die personenbezogenen Daten bereitzustellen; mögliche Folgen der
               Nichtbereitstellung
             </h2>
-            <p className="mb-12 leading-relaxed text-foreground/70">
+            <p className="mb-12 text-foreground/90">
               Wir klären Sie darüber auf, dass die Bereitstellung personenbezogener Daten zum Teil
               gesetzlich vorgeschrieben ist (z.B. Steuervorschriften) oder sich auch aus
               vertraglichen Regelungen (z.B. Angaben zum Vertragspartner) ergeben kann. Mitunter
@@ -856,10 +969,10 @@ export default function Datenschutz() {
               welche Folgen die Nichtbereitstellung der personenbezogenen Daten hätte.
             </p>
 
-            <h2 className="mt-12 mb-6 text-2xl font-bold text-foreground md:text-3xl">
+            <h2 id="abschnitt-14" className="scroll-mt-5">
               14. Bestehen einer automatisierten Entscheidungsfindung
             </h2>
-            <p className="mb-12 leading-relaxed text-foreground/70">
+            <p className="mb-12 text-foreground/90">
               Als verantwortungsbewusstes Unternehmen verzichten wir auf eine automatische
               Entscheidungsfindung oder ein Profiling.
             </p>

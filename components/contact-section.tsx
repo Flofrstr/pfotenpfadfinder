@@ -1,10 +1,45 @@
-import { Mail, Phone } from 'lucide-react'
-import Link from 'next/link'
+import { CareAvailability } from '@/components/care-availability'
+import { TrailBadge } from '@/components/trail-badge'
+import { PageSection } from '@/components/page-section'
+import { CalendarOff, Mail, Phone } from 'lucide-react'
 
-import { ContactForm } from '@/components/contact-form'
-import { PawBackground } from '@/components/paw-background'
+import { ContactForms } from '@/components/contact-form'
+import type { FormName } from '@/components/contact-form-fields'
+import { ShowThrough } from '@/components/scene-clock'
 import { Card, CardContent } from '@/components/ui/card'
 import { SITE_DATA } from '@/lib/site-data'
+import { vacationLabel, vacations } from '@/lib/vacations'
+
+function VacationNotice() {
+  const last = vacations.at(-1)
+  if (!last) return null
+
+  return (
+    <ShowThrough date={last.end}>
+      <aside
+        id="urlaubszeiten"
+        aria-labelledby="vacation-title"
+        className="scroll-mt-6 rounded-xl bg-ink/20 p-3 sm:p-6 lg:p-8"
+      >
+        <h3
+          id="vacation-title"
+          className="flex items-center gap-2.5 text-lg font-bold text-sunshine"
+        >
+          <CalendarOff aria-hidden="true" className="size-5" />
+          Meine Urlaubszeiten
+        </h3>
+        <p className="text-sm text-pretty">An diesen Tagen sind keine Termine möglich.</p>
+        <ul className="mt-1 list-disc pl-4 text-sm font-semibold marker:text-sunshine sm:text-base lg:mt-3 lg:space-y-1.5">
+          {vacations.map(period => (
+            <ShowThrough key={period.start} date={period.end}>
+              <li className="pl-0.5 text-balance">{vacationLabel(period)}</li>
+            </ShowThrough>
+          ))}
+        </ul>
+      </aside>
+    </ShowThrough>
+  )
+}
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -25,95 +60,114 @@ function InstagramIcon({ className }: { className?: string }) {
   )
 }
 
-export function ContactSection() {
+interface ContactSectionProps {
+  initialForm?: FormName
+}
+
+export function ContactSection({ initialForm = 'contact' }: ContactSectionProps) {
+  const { contact, social } = SITE_DATA
   return (
-    <section
+    <PageSection
       id="kontakt"
-      className="relative w-full overflow-hidden bg-accent/5 py-12 md:py-24 lg:py-32"
-    >
-      <PawBackground variant="e" />
-
-      <div className="container px-4 md:px-6">
-        <div className="mb-12 flex flex-col items-center justify-center space-y-4 text-center">
-          <div className="space-y-2">
-            <h2 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-              Lass uns quatschen
-            </h2>
-            <p className="max-w-[700px] text-foreground/70 md:text-lg">
-              Hast du Fragen oder möchtest du einen Termin vereinbaren? Ich freue mich auf deine
-              Nachricht!
-            </p>
-          </div>
-        </div>
-
-        <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1fr_320px]">
-          <Card className="border-accent/20 shadow-sm">
-            <CardContent className="p-6 md:p-8">
-              <ContactForm />
-            </CardContent>
-          </Card>
-
-          <div className="space-y-4">
-            <div className="mb-6">
-              <h3 className="mb-2 text-xl font-bold">Direkter Kontakt</h3>
-              <p className="text-sm text-foreground/70">Du kannst mich auch direkt erreichen</p>
-            </div>
-
-            <Link href={`tel:${SITE_DATA.contact.phone}`} className="group block">
-              <div className="flex items-start gap-4 rounded-lg border border-accent/20 p-4 transition-all hover:border-accent/40 hover:bg-accent/5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10">
-                  <Phone className="h-5 w-5 text-accent" aria-hidden="true" />
-                </div>
-                <div className="pt-1">
-                  <div className="mb-1 text-xs font-medium tracking-wider text-foreground/50 uppercase">
-                    Telefon
-                  </div>
-                  <div className="font-medium transition-colors group-hover:text-accent">
-                    {SITE_DATA.contact.phoneDisplay}
-                  </div>
-                </div>
-              </div>
-            </Link>
-
-            <Link href={`mailto:${SITE_DATA.contact.email}`} className="group block">
-              <div className="flex items-start gap-4 rounded-lg border border-accent/20 p-4 transition-all hover:border-accent/40 hover:bg-accent/5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10">
-                  <Mail className="h-5 w-5 text-accent" aria-hidden="true" />
-                </div>
-                <div className="min-w-0 pt-1">
-                  <div className="mb-1 text-xs font-medium tracking-wider text-foreground/50 uppercase">
-                    E-Mail
-                  </div>
-                  <div className="font-medium break-all transition-colors group-hover:text-accent">
-                    {SITE_DATA.contact.email}
-                  </div>
-                </div>
-              </div>
-            </Link>
-
-            <Link
-              href={SITE_DATA.social.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block"
+      paws="right"
+      headingId="contact-title"
+      tone="meadow"
+      title={
+        <>
+          Lass uns <span>quatschen</span>
+        </>
+      }
+      intro={
+        <>
+          <span className="hidden lg:inline">
+            Hast du Fragen oder möchtest du einen Termin vereinbaren? Ich freue mich auf deine
+            Nachricht!
+          </span>
+          <span className="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-semibold sm:text-base lg:hidden">
+            <a
+              className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"
+              href={'tel:' + contact.phone}
             >
-              <div className="flex items-start gap-4 rounded-lg border border-accent/20 p-4 transition-all hover:border-accent/40 hover:bg-accent/5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10">
-                  <InstagramIcon className="h-5 w-5 text-accent" />
-                </div>
-                <div className="pt-1">
-                  <div className="mb-1 text-xs font-medium tracking-wider text-foreground/50 uppercase">
-                    Instagram
-                  </div>
-                  <div className="font-medium transition-colors group-hover:text-accent">
-                    {SITE_DATA.social.instagramHandle}
-                  </div>
-                </div>
-              </div>
-            </Link>
+              <Phone className="size-4" aria-hidden="true" />
+              Anrufen
+            </a>
+            <a
+              className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"
+              href={'mailto:' + contact.email}
+            >
+              <Mail className="size-4" aria-hidden="true" />
+              E-Mail
+            </a>
+            <a
+              className="inline-flex min-h-11 items-center gap-1 underline underline-offset-4"
+              href="#anfrage"
+            >
+              Formular <span aria-hidden="true">↓</span>
+            </a>
+          </span>
+        </>
+      }
+    >
+      <div className="mx-auto grid max-w-2xl gap-y-6 @4xl/section:max-w-6xl @4xl/section:grid-cols-[.85fr_1.15fr] @4xl/section:gap-x-[7%]">
+        <div className="contents @4xl/section:sticky @4xl/section:top-28 @4xl/section:flex @4xl/section:flex-col @4xl/section:gap-10 @4xl/section:self-start">
+          <VacationNotice />
+          <div className="@max-4xl/section:order-last @max-4xl/section:text-center">
+            <h3 className="subheading">Direkter Kontakt</h3>
+            <div className="mt-4 flex flex-col items-start gap-1 text-sm font-semibold sm:text-base @max-4xl/section:items-center [&_svg]:text-sunshine">
+              <a
+                href={'tel:' + contact.phone}
+                className="inline-flex min-h-11 items-center gap-3 hover:underline"
+              >
+                <Phone aria-hidden="true" className="size-5" />
+                <span className="font-normal">Telefon</span>
+                {contact.phoneDisplay}
+              </a>
+              <a
+                href={'mailto:' + contact.email}
+                className="inline-flex min-h-11 max-w-full items-center gap-3 hover:underline"
+              >
+                <Mail aria-hidden="true" className="size-5 shrink-0" />
+                <span className="font-normal">E-Mail</span>
+                <span className="break-all">{contact.email}</span>
+              </a>
+              <a
+                href={social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-3 hover:underline"
+              >
+                <InstagramIcon className="size-5" />
+                <span className="font-normal">Instagram</span>
+                {social.instagramHandle}
+              </a>
+            </div>
           </div>
         </div>
+        <Card
+          id="anfrage"
+          className="paper-card relative min-w-0 scroll-mt-7 self-start rounded-xl border-0 text-foreground @4xl/section:col-start-2 @4xl/section:row-start-1"
+        >
+          <TrailBadge
+            type="letter"
+            className="-top-7 -right-3 w-[clamp(3.5rem,15%,5.5rem)] sm:-top-9 sm:-right-6"
+          />
+          <CardContent className="p-5 pt-8 sm:p-9">
+            <noscript>
+              <p className="mb-4 text-sm">
+                Für das Formular brauchst du JavaScript. Schreib mir gerne direkt an{' '}
+                <a className="break-all underline" href={'mailto:' + contact.email}>
+                  {contact.email}
+                </a>
+                .
+              </p>
+            </noscript>
+            <ContactForms
+              initialForm={initialForm}
+              careNotice={<CareAvailability className="mb-5" />}
+            />
+          </CardContent>
+        </Card>
       </div>
-    </section>
+    </PageSection>
   )
 }

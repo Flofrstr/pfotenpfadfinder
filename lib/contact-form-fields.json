@@ -1,5 +1,27 @@
 [
   {
+    "form": "contact",
+    "name": "anfrageart",
+    "label": "Wann brauchst du Betreuung?",
+    "type": "radio",
+    "options": [
+      { "value": "zeitraum", "label": "Ich habe einen konkreten Zeitraum" },
+      { "value": "offen", "label": "Der Zeitraum ist noch offen" }
+    ],
+    "autoComplete": "off",
+    "required": true
+  },
+  {
+    "form": "contact",
+    "name": "zeitraum",
+    "label": "Betreuungszeitraum",
+    "type": "textarea",
+    "placeholder": "z. B. 12. bis 16. Mai",
+    "autoComplete": "off",
+    "maxLength": 150,
+    "required": false
+  },
+  {
     "name": "name",
     "label": "Name",
     "type": "text",
@@ -28,12 +50,109 @@
     "required": false
   },
   {
+    "form": "maulkorbberatung",
+    "name": "anlass",
+    "label": "Wofür braucht ihr den Maulkorb?",
+    "optionalLabel": "(optional)",
+    "type": "text",
+    "placeholder": "z. B. für die Bahnfahrt",
+    "autoComplete": "off",
+    "maxLength": 150,
+    "required": false
+  },
+  {
     "name": "message",
     "label": "Nachricht",
     "type": "textarea",
     "placeholder": "Schreib mir deine Nachricht...",
     "autoComplete": "off",
     "maxLength": 5000,
+    "required": true
+  },
+  {
+    "form": "maulkorbberatung",
+    "name": "schnauzenlaenge",
+    "label": "Schnauzenlänge",
+    "type": "text",
+    "measurement": "Miss auf dem Nasenrücken von etwa 1 cm vor dem inneren Augenwinkel bis zur Nasenspitze.",
+    "placeholder": "z. B. 8,5",
+    "autoComplete": "off",
+    "maxLength": 6,
+    "required": true
+  },
+  {
+    "form": "maulkorbberatung",
+    "name": "schnauzenbreite",
+    "label": "Schnauzenbreite",
+    "type": "text",
+    "measurement": "Miss an derselben Stelle mit dem Lineal gerade von einer Seite der Schnauze zur anderen.",
+    "placeholder": "z. B. 6",
+    "autoComplete": "off",
+    "maxLength": 6,
+    "required": true
+  },
+  {
+    "form": "maulkorbberatung",
+    "name": "kopfbreite",
+    "label": "Kopfbreite",
+    "type": "text",
+    "measurement": "Halte das Lineal etwa 1 cm vor den Ohren waagerecht über die breiteste Stelle des Kopfes. Lass die Ohren aus.",
+    "placeholder": "z. B. 12",
+    "autoComplete": "off",
+    "maxLength": 6,
+    "required": true
+  },
+  {
+    "form": "maulkorbberatung",
+    "name": "schnauzenumfang",
+    "label": "Schnauzenumfang",
+    "type": "text",
+    "measurement": "Lege das Maßband etwa 1 cm vor dem inneren Augenwinkel locker um die geschlossene Schnauze. Nicht zuziehen.",
+    "placeholder": "z. B. 22,5",
+    "autoComplete": "off",
+    "maxLength": 6,
+    "required": true
+  },
+  {
+    "form": "maulkorbberatung",
+    "name": "foto_vorne",
+    "label": "Von vorne",
+    "type": "file",
+    "autoComplete": "off",
+    "required": true
+  },
+  {
+    "form": "maulkorbberatung",
+    "name": "foto_oben",
+    "label": "Von oben",
+    "type": "file",
+    "autoComplete": "off",
+    "required": true
+  },
+  {
+    "form": "maulkorbberatung",
+    "name": "foto_seite",
+    "label": "Von der Seite",
+    "type": "file",
+    "autoComplete": "off",
+    "required": true
+  },
+  {
+    "form": "contact",
+    "name": "datenschutz_agb",
+    "label": "Datenschutzerklärung und AGB",
+    "type": "checkbox",
+    "value": "gelesen",
+    "autoComplete": "off",
+    "required": true
+  },
+  {
+    "form": "maulkorbberatung",
+    "name": "datenschutz",
+    "label": "Datenschutzerklärung",
+    "type": "checkbox",
+    "value": "gelesen",
+    "autoComplete": "off",
     "required": true
   }
 ]

@@ -14,23 +14,23 @@ function ReviewStars() {
   )
 }
 
-export function GoogleReviews() {
-  const checkedAt = new Intl.DateTimeFormat('de-DE', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    timeZone: 'Europe/Berlin',
-  }).format(new Date(GOOGLE_REVIEWS.checkedAt))
+const checkedAt = new Intl.DateTimeFormat('de-DE', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  timeZone: 'Europe/Berlin',
+}).format(new Date(GOOGLE_REVIEWS.checkedAt))
 
+export function GoogleReviews() {
   return (
     <section
       id="google-rezensionen"
       aria-labelledby="google-reviews-heading"
-      className="relative mx-auto mt-12 max-w-6xl scroll-mt-36 rounded-3xl border border-border bg-background p-6 md:mt-16 md:p-10"
+      className="relative mt-(--heading-gap) border-t border-foreground/20 pt-(--block-gap)"
     >
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-6 @min-[35.5rem]/section:flex-row @min-[35.5rem]/section:items-center @min-[35.5rem]/section:justify-between">
         <div className="space-y-3">
-          <h3 id="google-reviews-heading" className="text-xl font-semibold md:text-2xl">
+          <h3 id="google-reviews-heading" className="subheading">
             Liebe Worte auf Google
           </h3>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -44,7 +44,12 @@ export function GoogleReviews() {
             </span>
           </div>
         </div>
-        <Button asChild variant="outline" className="w-full shrink-0 sm:w-auto">
+        <Button
+          asChild
+          variant="outline"
+          size="lg"
+          className="w-full shrink-0 @min-[35.5rem]/section:w-auto"
+        >
           <a href={GOOGLE_REVIEWS.url} target="_blank" rel="noopener noreferrer">
             Alle Google-Rezensionen
             <ArrowUpRight aria-hidden="true" />
@@ -53,9 +58,12 @@ export function GoogleReviews() {
         </Button>
       </div>
 
-      <div className="mt-7 grid gap-4 md:grid-cols-3">
+      <div className="mt-8 grid gap-6 @2xl/section:grid-cols-3">
         {GOOGLE_REVIEWS.excerpts.map(review => (
-          <figure key={review.url} className="flex flex-col rounded-2xl bg-secondary/60 p-5 md:p-6">
+          <figure
+            key={review.url}
+            className="paper-card flex flex-col rounded-xl bg-card p-6 @2xl/section:p-5 @4xl/section:p-7"
+          >
             <ReviewStars />
             <blockquote cite={review.url} className="mt-4 flex-1 text-sm leading-relaxed">
               <p>„{review.quote}“</p>
@@ -73,7 +81,7 @@ export function GoogleReviews() {
                   href={review.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-8 items-center gap-1 rounded-sm text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  className="inline-flex min-h-10 items-center gap-1 rounded-sm text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                 >
                   Rezension auf Google
                   <ArrowUpRight aria-hidden="true" className="size-3" />

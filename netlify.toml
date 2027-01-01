@@ -5,6 +5,23 @@ command = "npm run build"
 NODE_VERSION = "24"
 NPM_VERSION = "12.2.3"
 
+[context.deploy-preview.environment]
+NEXT_PUBLIC_DEPLOY_PREVIEW = "true"
+
+[context.branch-deploy.environment]
+NEXT_PUBLIC_DEPLOY_PREVIEW = "true"
+
+[functions."submission-created"]
+included_files = ["app/globals.css", "netlify/mail/pfotenpost.png"]
+external_node_modules = ["nodemailer"]
+
+# Only the production alias should redirect. Keep deploy previews independent.
+[[redirects]]
+from = "https://pfotenpfadfinder.netlify.app/*"
+to = "https://pfotenpfadfinder-hundebetreuung.de/:splat"
+status = 301
+force = true
+
 [[headers]]
 for = "/*"
 [headers.values]
@@ -18,6 +35,11 @@ X-Frame-Options = "DENY"
 for = "/contact-form.html"
 [headers.values]
 X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+for = "/bilder/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
 for = "/_next/static/*"

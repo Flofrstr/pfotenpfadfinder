@@ -1,6 +1,6 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './fixtures'
 
-import { CONTACT_FORM_FIELDS } from '../../components/contact-form-fields'
+import { contactFields, formNames } from '../../components/contact-form-fields'
 
 function monitorBrowserErrors(page: Page) {
   const errors: string[] = []
@@ -39,19 +39,44 @@ test('auf schmalen Displays hat der Menübutton Platz neben dem Schriftzug', asy
   expect(rightEdge).toBeLessThan(leftEdge)
 })
 
+test('Die Menüpunkte passen auch auf den kleinsten Displays jeweils in eine Zeile', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Mobiles Menü öffnen' }).click()
+  const nav = page.getByRole('navigation', { name: 'Mobile Hauptnavigation' })
+  await expect(nav.getByRole('link', { name: 'Hundebetreuung' })).toBeVisible()
+  await expect(nav.getByRole('link', { name: 'Maulkorbberatung' })).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  for (const link of await nav.locator('a:visible,button:visible').all()) {
+    expect(
+      await link.evaluate(element => {
+        const text = document.createRange()
+        text.selectNodeContents(element.querySelector('span')!)
+        const bounds = text.getBoundingClientRect()
+        return text.getClientRects().length === 1 && bounds.left >= 0 && bounds.right <= innerWidth
+      }),
+    ).toBe(true)
+  }
+})
+
 test('das mobile Menü ist per Tastatur ein vollständiger Dialog', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const assertNoBrowserErrors = monitorBrowserErrors(page)
   await page.goto('/', { waitUntil: 'load' })
 
-  const menuButton = page.locator('button[aria-controls="mobile-navigation-dialog"]')
+  const menuButton = page.locator('header button[aria-haspopup="dialog"]')
   await expect(menuButton).toHaveAccessibleName(/menü öffnen/i)
   await expect(menuButton).toHaveAttribute('aria-expanded', 'false')
-  await expect(menuButton).toHaveAttribute('aria-controls')
-  await menuButton.click()
+  await expect(menuButton).not.toHaveAttribute('aria-controls')
+  await menuButton.press('Enter')
 
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
+  await expect(dialog).toHaveId('mobile-navigation-dialog')
+  await expect(menuButton).toHaveAttribute('aria-controls', 'mobile-navigation-dialog')
   await expect(dialog).toHaveAttribute('aria-modal', 'true')
   await expect(dialog.getByRole('navigation', { name: 'Mobile Hauptnavigation' })).toBeVisible()
   await expect(menuButton).toHaveAttribute('aria-expanded', 'true')
@@ -63,6 +88,7 @@ test('das mobile Menü ist per Tastatur ein vollständiger Dialog', async ({ pag
 
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
+  await expect(menuButton).not.toHaveAttribute('aria-controls')
   await expect(menuButton).toHaveAttribute('aria-expanded', 'false')
   await expect(menuButton).toHaveAccessibleName(/menü öffnen/i)
   await expect(menuButton).toBeFocused()
@@ -80,42 +106,48 @@ test('das mobile Menü ist per Tastatur ein vollständiger Dialog', async ({ pag
   assertNoBrowserErrors()
 })
 
-test('das Design-Menü zeigt die Auswahl und speichert sie nach Tastaturbedienung', async ({
+test('das Design-Menü startet bei jedem Laden im Systemmodus und reagiert auf Änderungen', async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+  await page.addInitScript(() => localStorage.setItem('theme', 'light'))
   await page.goto('/')
   const toggle = page.getByRole('button', { name: 'Theme wechseln' })
   const light = page.getByRole('menuitemradio', { name: 'Hell' })
-  const dark = page.getByRole('menuitemradio', { name: 'Dunkel' })
+  const system = page.getByRole('menuitemradio', { name: 'System' })
+  const root = page.locator('html')
 
   await expect(toggle).toBeEnabled()
+  await expect(root).toHaveClass(/\bdark\b/)
+  await page.emulateMedia({ colorScheme: 'light' })
+  await expect(root).toHaveClass(/\blight\b/)
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await expect(root).toHaveClass(/\bdark\b/)
   await toggle.press('Enter')
-  await expect(light).toBeChecked()
+  await expect(system).toBeChecked()
   await expect(light).toBeFocused()
-  await page.keyboard.press('ArrowDown')
-  await expect(dark).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(toggle).toBeFocused()
-  await expect(page.locator('html')).toHaveClass(/\bdark\b/)
+  await expect(root).toHaveClass(/\blight\b/)
 
   await page.reload()
   await expect(toggle).toBeEnabled()
+  await expect(root).toHaveClass(/\bdark\b/)
   await toggle.press('Enter')
-  await expect(dark).toBeChecked()
+  await expect(system).toBeChecked()
 })
 
-test('Preisübersicht, Rechner und Carousel sind verständlich bedienbar', async ({ page }) => {
+test('Preisübersicht und Rechner sind verständlich bedienbar', async ({ page }) => {
   const assertNoBrowserErrors = monitorBrowserErrors(page)
-  await page.goto('/', { waitUntil: 'load' })
+  await page.goto('/hundebetreuung', { waitUntil: 'load' })
 
   const prices = page.locator('section#preise')
   await expect(prices.getByRole('tablist')).toHaveCount(0)
   const holidaySwitch = prices.getByRole('switch', { name: 'Feiertagspreise anzeigen' })
   await expect(holidaySwitch).not.toBeChecked()
   const careCard = prices.getByRole('region', { name: 'Hundebetreuung', exact: true })
-  const walkCard = prices.getByRole('region', { name: 'Gassi gehen', exact: true })
-  const trialCard = prices.getByRole('region', { name: 'Kennenlernen', exact: true })
+  await expect(prices.getByRole('region', { name: 'Gassi gehen' })).toHaveCount(0)
+  const trialCard = prices.getByRole('region', { name: 'Onboarding', exact: true })
   await expect(careCard.locator('data')).toHaveText(['35', '40'])
   const oneDog = prices.getByRole('button', { name: '1 Hund auswählen' })
   const twoDogs = prices.getByRole('button', { name: '2 Hunde auswählen' })
@@ -124,28 +156,27 @@ test('Preisübersicht, Rechner und Carousel sind verständlich bedienbar', async
   await holidaySwitch.press('Space')
   await expect(holidaySwitch).toBeChecked()
   await expect(careCard.locator('data')).toHaveText(['52,5', '60'])
-  await expect(walkCard.locator('data')).toHaveText(['22,5', '37,5'])
-  await expect(trialCard.locator('data')).toHaveText(['15', '20', '25'])
-  await expect(careCard.getByText('+5€', { exact: true })).toBeVisible()
-  await expect(prices.getByText('0,60 €', { exact: true })).toBeVisible()
+  await expect(trialCard.locator('data')).toHaveText(['25', '45', '50'])
+  await expect(trialCard).not.toContainText('Zahlungseingang')
+  await expect(trialCard.getByText('Probetag', { exact: true })).toBeVisible()
+  await expect(careCard.getByText('+10 €', { exact: true })).toBeVisible()
+  await expect(prices).not.toContainText(/Fahrtkosten|1,60\s*€/i)
   await twoDogs.focus()
   await twoDogs.press('Enter')
   await expect(twoDogs).toHaveAttribute('aria-pressed', 'true')
   await expect(oneDog).toHaveAttribute('aria-pressed', 'false')
   await expect(careCard.locator('data')).toHaveText(['90', '105'])
-  await expect(walkCard.locator('data')).toHaveText(['30', '45'])
-  await expect(trialCard.locator('data')).toHaveText(['15', '30', '40'])
+  await expect(trialCard.locator('data')).toHaveText(['25', '55', '65'])
   await holidaySwitch.press('Enter')
   await expect(holidaySwitch).not.toBeChecked()
   await expect(careCard.locator('data')).toHaveText(['60', '70'])
-  await expect(walkCard.locator('data')).toHaveText(['20', '30'])
-  await expect(trialCard.locator('data')).toHaveText(['15', '30', '40'])
+  await expect(trialCard.locator('data')).toHaveText(['25', '55', '65'])
 
   await prices.getByRole('button', { name: 'Gesamtpreis berechnen' }).click()
   await expect(prices.getByRole('heading', { name: 'Preisrechner', exact: true })).toBeFocused()
   await expect(twoDogs).toHaveAttribute('aria-pressed', 'true')
   await prices.getByRole('button', { name: '3 Hunde auswählen' }).click()
-  await prices.getByRole('link', { name: 'Zur Preisübersicht' }).click()
+  await prices.getByRole('button', { name: 'Zur Preisübersicht' }).click()
   await expect(
     prices.getByRole('heading', { name: 'Preise & Services', exact: true }),
   ).toBeFocused()
@@ -154,22 +185,25 @@ test('Preisübersicht, Rechner und Carousel sind verständlich bedienbar', async
     'true',
   )
   await expect(careCard.locator('data')).toHaveText(['85', '100'])
-  await expect(walkCard.locator('data')).toHaveText(['25', '35'])
-  await expect(trialCard.locator('data')).toHaveText(['15', '40', '50'])
+  await expect(trialCard.locator('data')).toHaveText(['25', '65', '75'])
 
+  assertNoBrowserErrors()
+})
+
+test('Die Startseite bietet beide Steuerelemente für die Kundenstimmen', async ({ page }) => {
+  const assertNoBrowserErrors = monitorBrowserErrors(page)
+  await page.goto('/#stimmen')
   await expect(page.getByRole('button', { name: 'Vorheriges Testimonial' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Nächstes Testimonial' })).toBeVisible()
   assertNoBrowserErrors()
 })
 
-test('auf Mobilgeräten sind alle Preiskarten sichtbar und die Hundeauswahl bedienbar', async ({
-  page,
-}) => {
+test('mobil bleibt die Hundeauswahl beim Preisvergleich in Reichweite', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+  await page.goto('/hundebetreuung')
   const prices = page.locator('section#preise')
-  for (const name of ['Hundebetreuung', 'Gassi gehen', 'Kennenlernen']) {
+  for (const name of ['Hundebetreuung', 'Onboarding']) {
     await expect(prices.getByRole('region', { name, exact: true })).toBeVisible()
   }
   await prices.getByRole('button', { name: '3 Hunde auswählen' }).click()
@@ -182,42 +216,88 @@ test('auf Mobilgeräten sind alle Preiskarten sichtbar und die Hundeauswahl bedi
     '127,5',
     '150',
   ])
-  await expect(prices.getByRole('region', { name: 'Gassi gehen' }).locator('data')).toHaveText([
-    '37,5',
-    '52,5',
+  await expect(prices.getByRole('region', { name: 'Onboarding' }).locator('data')).toHaveText([
+    '25',
+    '65',
+    '75',
   ])
+  const trial = prices.getByRole('region', { name: 'Onboarding', exact: true })
+  const one = prices.getByRole('button', { name: '1 Hund auswählen' })
+  const three = prices.getByRole('button', { name: '3 Hunde auswählen' })
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [844, 390],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await trial.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    const top = await trial.evaluate(el => el.getBoundingClientRect().top)
+    const headerBottom = await page
+      .getByRole('banner')
+      .evaluate(el => el.getBoundingClientRect().bottom)
+    for (const button of [one, three]) {
+      await expect(button).toBeInViewport({ ratio: 1 })
+      expect((await button.boundingBox())?.y).toBeGreaterThanOrEqual(headerBottom - 1)
+      await button.click()
+      await expect(button).toHaveAttribute('aria-pressed', 'true')
+      expect(await trial.evaluate(el => el.getBoundingClientRect().top)).toBeCloseTo(top, 0)
+    }
+  }
+  await page.locator('#faq').evaluate(el => el.scrollIntoView({ behavior: 'instant' }))
+  await expect(one).not.toBeInViewport()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
 
-test('das sichtbare Kontaktformular hält den Netlify-Vertrag ein, ohne zu senden', async ({
-  page,
-}) => {
+test('beide Kontaktformulare halten den Netlify-Vertrag ein, ohne zu senden', async ({ page }) => {
   const assertNoBrowserErrors = monitorBrowserErrors(page)
   await page.goto('/', { waitUntil: 'load' })
 
-  const form = page.locator('section#kontakt form[name="contact"]')
-  await expect(form).toHaveCount(1)
-  await expect(form).toHaveAttribute('action', '/contact-form.html')
-  await expect(form).toHaveAttribute('method', /post/i)
-  await expect(form).toHaveAttribute('data-netlify', 'true')
-  await expect(form).toHaveAttribute('netlify-honeypot', 'bot-field')
-  await expect(form.locator('input[name="form-name"][value="contact"]')).toHaveCount(1)
+  for (const name of formNames) {
+    const form = page.locator('section#kontakt form[name="' + name + '"]')
+    await expect(form).toHaveCount(1)
+    await expect(form).toHaveAttribute('action', '/contact-form.html')
+    await expect(form).toHaveAttribute('method', /post/i)
+    await expect(form).toHaveAttribute('data-netlify', 'true')
+    await expect(form).toHaveAttribute('netlify-honeypot', 'bot-field')
+    await expect(form.locator('input[name="form-name"][value="' + name + '"]')).toHaveCount(1)
 
-  const honeypot = form.locator('input[name="bot-field"]')
-  await expect(honeypot).toHaveAttribute('type', 'text')
-  await expect(honeypot).not.toHaveAttribute('type', 'hidden')
-  await expect(honeypot).toHaveAttribute('tabindex', '-1')
+    const honeypot = form.locator('input[name="bot-field"]')
+    await expect(honeypot).toHaveAttribute('type', 'text')
+    await expect(honeypot).not.toHaveAttribute('type', 'hidden')
+    await expect(honeypot).toHaveAttribute('tabindex', '-1')
 
-  for (const field of CONTACT_FORM_FIELDS) {
-    const control = form.locator(`[name="${field.name}"]`)
-    await expect(control).toHaveCount(1)
-    await expect(control).toHaveAttribute('autocomplete', field.autoComplete)
-    await expect(control).toHaveAttribute('maxlength', String(field.maxLength))
-    if (field.required) await expect(control).toHaveAttribute('required', '')
-    else await expect(control).not.toHaveAttribute('required', '')
+    for (const field of contactFields(name)) {
+      const control = form.locator(`[name="${field.name}"]`)
+      if (field.type === 'radio') {
+        await expect(control).toHaveCount(2)
+        for (const option of field.options ?? []) {
+          const radio = form.getByRole('radio', { name: option.label, exact: true })
+          await expect(radio).toHaveAttribute('value', option.value)
+          await expect(radio).toHaveAttribute('autocomplete', field.autoComplete)
+          await expect(radio).toHaveAttribute('required', '')
+        }
+        continue
+      }
+      if (field.name === 'zeitraum') {
+        await expect(control).toHaveCount(0)
+        await form.getByRole('radio', { name: /konkreten Zeitraum/ }).check()
+      }
+      await expect(control).toHaveCount(1)
+      await expect(control).toHaveAttribute('autocomplete', field.autoComplete)
+      if (field.type === 'file' || field.type === 'checkbox') {
+        await expect(control).toHaveAttribute('type', field.type)
+        expect(await control.getAttribute('maxlength')).toBeNull()
+      } else {
+        await expect(control).toHaveAttribute('maxlength', String(field.maxLength))
+      }
+      if (field.required || field.name === 'zeitraum')
+        await expect(control).toHaveAttribute('required', '')
+      else await expect(control).not.toHaveAttribute('required', '')
+    }
+
+    await expect(form.locator('[aria-live="polite"]')).toHaveCount(0)
   }
-
-  await expect(form.locator('[aria-live="polite"]')).toHaveCount(0)
-  await expect(page.locator('section#kontakt [aria-live="polite"]')).toHaveCount(1)
+  await expect(page.locator('#contact-panel [aria-live="polite"]')).toHaveCount(1)
+  await expect(page.locator('#maulkorbberatung-panel [aria-live="polite"]')).toHaveCount(1)
   assertNoBrowserErrors()
 })

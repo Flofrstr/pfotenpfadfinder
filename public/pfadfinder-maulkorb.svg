@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 864" fill="none" stroke="#3a2a21" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" role="img">
+<title>Pfotenpfadfinder – Hund mit Stehohren und Drahtmaulkorb im Profil</title>
+<defs>
+  <path id="profil" d="M288 289Q310 206 460 145L509 125L511 139Q558 130 584 139L552 147Q656 152 716 211Q764 225 763 280C764 309 791 317 862 329Q951 342 930 427Q920 474 895 494C875 553 789 524 731 560Q668 590 671 634C683 673 691 728 647 759L649 743Q602 792 519 785L537 799Q492 798 410 767L419 782Q369 775 311 738L321 754Q229 713 176 641L193 602L174 614Q205 558 214 529L185 546Q226 489 239 440L214 457C222 396 269 367 288 289Z"/>
+  <clipPath id="fell"><use href="#profil"/></clipPath>
+  <path id="rahmen" d="M648 478L742 665Q753 690 783 693L939 706Q960 708 977 693L994 676Q1005 664 1005 646L1012 337Q1012 320 996 319L767 303"/>
+  <path id="draht" d="M557 379Q631 398 698 397L728 406M549 411L648 478L706 399M698 397L767 303M625 393L648 478L1009 482M727 358L1011 369M815 414L1010 423M679 539L1007 543M715 612L1006 607M832 308C811 412 805 541 801 695M881 312Q868 428 871 700"/>
+</defs>
+
+<!-- Hinteres Ohr und Riemen -->
+<path d="M459 183Q510 111 564 56C600 22 615 49 615 86L614 174Z" stroke-width="13" fill="#835b46"/>
+<path d="M544 150Q570 98 596 77L589 157Z" fill="#3a2a21" stroke-width="6"/>
+<path d="M328 209Q262 251 263 282L303 294L359 238Z" fill="#b6b790"/>
+
+<!-- Fellzeichnung und weiße Blesse -->
+<use href="#profil" fill="#ddc0a7" stroke="none"/>
+<g clip-path="url(#fell)" stroke="none">
+  <path d="M432 176Q513 165 568 202Q629 179 691 207C598 255 570 313 625 379Q505 329 432 248Z" fill="#835b46"/>
+  <path d="M554 151C706 187 781 300 675 356L727 360C674 439 614 454 516 479L181 667L277 818L699 841L959 487L950 166L586 112Z" fill="#fffcf5"/>
+  <path d="M177 660Q232 571 261 492L259 527Q320 397 375 372C432 396 483 459 547 463Q489 515 458 523L459 502Q375 621 202 665Z" fill="#835b46"/>
+</g>
+<use href="#profil" stroke-width="13"/>
+<path d="M290 477Q284 508 260 535M303 503L288 537M440 404L461 391M454 423L488 400M519 461L550 437M538 474L555 458M644 426L659 416M586 744Q597 733 598 715M602 749L615 715M602 187L633 195M621 180L640 189" stroke-width="7"/>
+
+<!-- Auge, Fang und Nase -->
+<path d="M625 244Q650 214 691 232Q657 234 637 253Z" fill="#fffcf5" stroke="none"/>
+<path d="M634 245Q654 224 686 232" stroke-width="8"/>
+<path d="M628 282C653 246 697 240 713 274C706 301 663 309 628 282Z" fill="#fffcf5" stroke-width="8"/>
+<circle cx="676" cy="275" r="23" fill="#85503b" stroke-width="6"/>
+<circle cx="681" cy="274" r="18" fill="#271d20" stroke="none"/>
+<circle cx="673" cy="267" r="8" fill="#fffcf5" stroke="none"/>
+<path d="M628 282C653 246 697 240 713 274"/>
+<path d="M649 303Q663 313 677 309" stroke-width="6"/>
+<path d="M684 464Q702 455 722 466C768 491 849 523 898 484" stroke-width="11"/>
+<path d="M898 465Q906 443 891 410" stroke-width="8"/>
+<path d="M838 343C841 318 918 316 938 341C960 370 924 410 895 414C873 411 837 366 838 343Z" fill="#302d30" stroke-width="9"/>
+<path d="M935 376C931 360 906 362 911 389Q927 389 935 376Z" stroke="none" fill="#271d20"/>
+<path d="M857 344Q878 331 909 341" stroke-width="9" stroke="#887b75"/>
+<path d="M857 344L870 339" stroke-width="7" stroke="#fffcf5"/>
+
+<!-- Nasen- und Kinnpolster -->
+<path d="M724 361Q747 326 769 303L832 308L809 412Q807 426 792 425L740 420Q723 419 726 403Z" fill="#b6b790" stroke-width="8"/>
+<path d="M796 310L775 408" stroke="#fffcf5" stroke-width="5"/>
+<path d="M644 467Q609 465 615 495C625 572 670 607 707 592Q665 555 667 483Z" fill="#b6b790" stroke-width="9"/>
+<path d="M633 507L638 525M645 539L649 548" stroke-width="6"/>
+
+<!-- Offene Gitterfelder, dunkle Kontur und helle Drahtmitte -->
+<use href="#rahmen" stroke-width="16"/>
+<use href="#draht" stroke-width="12"/>
+<use href="#rahmen" stroke="#e6ddd1" stroke-width="7"/>
+<use href="#draht" stroke="#e6ddd1" stroke-width="5"/>
+<path d="M938 315L982 318M948 367L979 368M815 696L852 699M871 546V566M721 540H739" stroke-width="3.5" stroke="#fffcf5"/>
+<g fill="#e6ddd1" stroke-width="6">
+  <circle cx="648" cy="478" r="12"/>
+  <circle cx="754" cy="380" r="10"/>
+  <circle cx="796" cy="387" r="10"/>
+</g>
+
+<!-- Wangenriemen und Schnalle -->
+<path d="M414 279Q509 332 584 367Q597 390 566 422L499 388L505 378L395 327Z" stroke-width="11" fill="#b6b790"/>
+<path d="M497 389L520 337" stroke-width="9"/>
+<path d="M450 301L487 319L460 376L422 357ZM455 323L464 327L453 353L442 348Z" fill-rule="evenodd" fill="#e6ddd1" stroke-width="7"/>
+<path d="M451 338L483 353" stroke-width="7"/>
+<circle cx="550" cy="384" r="12" stroke-width="6" fill="#e6ddd1"/>
+
+<!-- Vorderes Stehohr -->
+<path d="M325 295C279 240 260 157 266 56C269 11 293 18 338 39Q407 68 482 165L493 148L509 199L525 194Q539 253 480 288" stroke-width="13" fill="#ddc0a7"/>
+<path d="M343 267Q287 189 295 69L349 113L338 86Q437 139 447 241L419 214L415 260L386 235L379 276Z" stroke-width="9" fill="#835b46"/>
+<path d="M344 269Q309 207 309 135L339 191L343 164L388 263L361 248L364 276Z" stroke-width="5" fill="#3a2a21"/>
+<path d="M291 297Q326 269 350 257L345 274Q375 257 417 274L405 285Q426 285 447 299Q399 359 317 344L336 335Q313 324 274 340Q283 315 302 303Z" fill="#ddc0a7" stroke-width="9"/>
+<path d="M307 58Q371 84 402 125M446 182L459 202M468 209L471 226M350 305L376 293M368 319L397 305" stroke-width="7"/>
+<path d="M319 113L338 147M380 149L406 192M370 168L387 195" stroke="#fffcf5" stroke-width="7"/>
+</svg>

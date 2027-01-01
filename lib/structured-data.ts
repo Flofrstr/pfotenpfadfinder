@@ -1,4 +1,4 @@
-import { FAQ_CATEGORIES, SITE_DATA } from '@/lib/site-data'
+import { FAQ_CATEGORIES, MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
 
 const organizationId = `${SITE_DATA.url}/#organization`
 const websiteId = `${SITE_DATA.url}/#website`
@@ -10,7 +10,7 @@ export const LOCAL_BUSINESS_STRUCTURED_DATA = {
   name: SITE_DATA.name,
   description: SITE_DATA.description,
   image: `${SITE_DATA.url}/pfotenpfadfinder.jpg`,
-  logo: `${SITE_DATA.url}/pfotenpfadfinder-vorschau.png`,
+  logo: `${SITE_DATA.url}/pfadfinder.svg`,
   url: SITE_DATA.url,
   telephone: SITE_DATA.contact.phone,
   email: SITE_DATA.contact.email,
@@ -33,10 +33,20 @@ export const LOCAL_BUSINESS_STRUCTURED_DATA = {
   })),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Hundebetreuung und Gassi-Service',
+    '@id': `${SITE_DATA.url}/#angebot`,
+    name: 'Hundebetreuung und Maulkorbberatung',
     itemListElement: SITE_DATA.services.map(service => ({
       '@type': 'Offer',
       url: service.url,
+      ...(service.id === 'maulkorbberatung'
+        ? {
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: MUZZLE_PRICING.consultation,
+              priceCurrency: SITE_DATA.pricing.currency,
+            },
+          }
+        : {}),
       itemOffered: {
         '@type': 'Service',
         name: service.name,
@@ -70,6 +80,7 @@ export const WEBSITE_STRUCTURED_DATA = {
 export const FAQ_STRUCTURED_DATA = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  '@id': `${SITE_DATA.url}/hundebetreuung#faq`,
   mainEntity: FAQ_CATEGORIES.flatMap(category =>
     category.items.map(item => ({
       '@type': 'Question',

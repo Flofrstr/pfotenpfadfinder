@@ -1,28 +1,33 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import Image from 'next/image'
+import portrait from '@/public/album/portraits/langhaar.webp'
+import { Button } from '@/components/ui/button'
 
-export const metadata: Metadata = {
-  title: {
-    absolute: '404: This page could not be found.',
-  },
-}
+export const metadata: Metadata = { title: 'Seite nicht gefunden' }
 
 export default function NotFound() {
   return (
-    <div
-      className="flex h-screen flex-col items-center justify-center text-center"
-      style={{
-        fontFamily:
-          'system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"',
-      }}
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="container flex min-h-[65svh] flex-col items-center justify-center gap-6 py-(--section-space) text-center"
     >
-      <div>
-        <h1 className="next-error-h1 m-0 mr-5 inline-block border-r border-black/30 px-0 py-0 pr-6 align-top text-2xl leading-[49px] font-medium dark:border-white/30">
-          404
-        </h1>
-        <div className="inline-block">
-          <h2 className="m-0 text-sm leading-[49px] font-normal">This page could not be found.</h2>
-        </div>
-      </div>
-    </div>
+      <Image
+        src={portrait}
+        alt="Ein schwarz-brauner Hund mit langen Ohren schaut nach oben."
+        sizes="160px"
+        className="size-40 rounded-full border-4 border-paper shadow-md"
+      />
+      <h1 className="section-title mt-3">
+        Vom Weg <span className="pen-mark text-fern">abgekommen?</span>
+      </h1>
+      <p className="copy">Diese Seite konnte ich leider nicht finden (Fehler 404).</p>
+      <Button asChild variant="sunshine" size="lg">
+        <Link prefetch={false} href="/">
+          Zur Startseite
+        </Link>
+      </Button>
+    </main>
   )
 }

@@ -1,18 +1,20 @@
-import { SITE_DATA } from '@/lib/site-data'
+import { CARE_REPEAT_VISIT, MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
 
 export const dynamic = 'force-static'
 
-function formatEuro(amount: number): string {
-  return new Intl.NumberFormat('de-DE', {
-    style: 'currency',
-    currency: SITE_DATA.pricing.currency,
-  }).format(amount)
+const euro = new Intl.NumberFormat('de-DE', {
+  style: 'currency',
+  currency: SITE_DATA.pricing.currency,
+})
+
+function formatEuro(amount: number) {
+  return euro.format(amount)
 }
 
 function createLlmsText(): string {
-  const { pricing } = SITE_DATA
+  const { pricing, availability } = SITE_DATA
 
-  return `# ${SITE_DATA.name} – Hundebetreuung
+  return `# ${SITE_DATA.name} – Hundebetreuung und Maulkorbberatung
 
 > ${SITE_DATA.description}
 
@@ -28,35 +30,52 @@ function createLlmsText(): string {
 
 ${SITE_DATA.serviceAreas.map(area => `- ${area}`).join('\n')}
 
-Die Anfahrt innerhalb des Servicegebiets kostet ${formatEuro(pricing.travelPerKilometer)} pro Kilometer.
+## Verfügbarkeit der Hundebetreuung
 
-## Leistungen und Preise
+${availability.headline}. ${availability.detail}
+
+## Hundebetreuung und Preise
 
 - Tagesbetreuung bis 12 Stunden: ${formatEuro(pricing.dayCare.firstDog)}, jeder weitere Hund ${formatEuro(pricing.dayCare.additionalDogs[0])}
 - Urlaubsbetreuung mit Übernachtung: ${formatEuro(pricing.overnight.firstDog)}, jeder weitere Hund ${formatEuro(pricing.overnight.additionalDogs[0])}
-- Gassi-Service, 30 Minuten: ab ${formatEuro(pricing.walk30.firstDog)}
-- Gassi-Service, 60 Minuten: ab ${formatEuro(pricing.walk60.firstDog)}
 - Kennenlernen mit Gassirunde: ${formatEuro(pricing.meetAndGreet.firstDog)}
 - Probetag: ab ${formatEuro(pricing.trialDay.firstDog)}
 - Probeübernachtung: ab ${formatEuro(pricing.trialOvernight.firstDog)}
 - An Feiertagen gilt der Faktor ${pricing.holidayMultiplier.toLocaleString('de-DE')}.
 - Die Nie-allein-Pauschale beträgt ${formatEuro(pricing.neverAlonePerBillingUnit)} je abrechenbarem Tag oder Nacht.
 
-## Voraussetzungen
+## Maulkorbberatung und Preise
+
+- Individuelle Beratung: ab ${formatEuro(MUZZLE_PRICING.consultation)}
+- Maulkorb: ab ${formatEuro(MUZZLE_PRICING.muzzleFrom)}
+${MUZZLE_PRICING.adjustments.map(({ name, price }) => `- ${name}: ab ${formatEuro(price)}`).join('\n')}
+
+Für die Anfrage zur Maulkorbberatung sind Schnauzenlänge, Schnauzenbreite, Kopfbreite und Schnauzenumfang in Zentimetern sowie je ein Foto von vorne, von oben und von der Seite erforderlich.
+
+## Voraussetzungen für die Hundebetreuung
 
 ${SITE_DATA.requirements.map(requirement => `- ${requirement}`).join('\n')}
 
-Für Übernachtungsbetreuung sind vorab ein Kennenlernen, ein Probetag und eine Probeübernachtung erforderlich. Termine werden nach Verfügbarkeit vereinbart.
+Vor der ersten Betreuung mit Übernachtung sind ein Kennenlernen, ein Probetag und eine Probeübernachtung erforderlich. ${CARE_REPEAT_VISIT} Termine werden nach Verfügbarkeit vereinbart.
 
 ## Direkte Links
 
 - [Homepage](${SITE_DATA.url}/)
+- [Angebot](${SITE_DATA.url}/#angebot)
 - [Über mich](${SITE_DATA.url}/#about)
-- [Leistungen und Preise](${SITE_DATA.url}/#preise)
-- [Häufige Fragen](${SITE_DATA.url}/#faq)
+- [Geschichte](${SITE_DATA.url}/#geschichte)
+- [Qualifikationen](${SITE_DATA.url}/#qualifikationen)
+- [Hundebetreuung](${SITE_DATA.url}/hundebetreuung)
+- [Preise und Preisrechner für die Hundebetreuung](${SITE_DATA.url}/hundebetreuung#preise)
+- [Häufige Fragen zur Hundebetreuung](${SITE_DATA.url}/hundebetreuung#faq)
+- [Maulkorbberatung](${SITE_DATA.url}/maulkorbberatung)
+- [Messanleitung](${SITE_DATA.url}/maulkorbberatung#messanleitung)
+- [Preise für die Maulkorbberatung](${SITE_DATA.url}/maulkorbberatung#preise)
+- [Häufige Fragen zur Maulkorbberatung](${SITE_DATA.url}/maulkorbberatung#faq)
 - [Kontakt](${SITE_DATA.url}/#kontakt)
 - [Impressum](${SITE_DATA.url}/impressum)
 - [Datenschutz](${SITE_DATA.url}/datenschutz)
+- [AGB für die Hundebetreuung](${SITE_DATA.url}/agb)
 `
 }
 

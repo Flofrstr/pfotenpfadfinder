@@ -6,7 +6,8 @@ function attributes(field) {
   return [
     `name="${field.name}"`,
     `autocomplete="${field.autoComplete}"`,
-    `maxlength="${field.maxLength}"`,
+    field.type === 'checkbox' && `value="${field.value}"`,
+    field.maxLength && `maxlength="${field.maxLength}"`,
     field.required ? 'required' : undefined,
   ]
     .filter(Boolean)
@@ -14,11 +15,37 @@ function attributes(field) {
 }
 
 function control(field) {
+  if (field.type === 'radio') {
+    return field.options
+      .map(option => `      <input type="radio" ${attributes(field)} value="${option.value}" />`)
+      .join('\n')
+  }
+
   if (field.type === 'textarea') {
     return `      <textarea ${attributes(field)}></textarea>`
   }
 
   return `      <input type="${field.type}" ${attributes(field)} />`
+}
+
+function form(name) {
+  const controls = fields.filter(field => !field.form || field.form === name)
+  const multipart = controls.some(field => field.type === 'file')
+  return `    <form
+      name="${name}"
+      action="/contact-form.html"
+      method="POST"${multipart ? '\n      enctype="multipart/form-data"' : ''}
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      hidden
+    >
+      <input type="hidden" name="form-name" value="${name}" />
+      <label style="position: absolute; width: 1px; height: 1px; overflow: hidden">
+        Dieses Feld nicht ausfüllen:
+        <input type="text" name="bot-field" tabindex="-1" autocomplete="off" />
+      </label>
+${controls.map(control).join('\n')}
+    </form>`
 }
 
 const blueprint = `<!doctype html>
@@ -29,21 +56,11 @@ const blueprint = `<!doctype html>
     <title>Kontaktformular – Pfotenpfadfinder</title>
   </head>
   <body>
-    <form
-      name="contact"
-      action="/contact-form.html"
-      method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
-      hidden
-    >
-      <input type="hidden" name="form-name" value="contact" />
-      <label style="position: absolute; width: 1px; height: 1px; overflow: hidden">
-        Dieses Feld nicht ausfüllen:
-        <input type="text" name="bot-field" tabindex="-1" autocomplete="off" />
-      </label>
-${fields.map(control).join('\n')}
-    </form>
+${
+  process.env.NEXT_PUBLIC_DEPLOY_PREVIEW === 'true'
+    ? '    <p>In der Vorschau ist der Formularversand deaktiviert.</p>'
+    : [form('contact'), form('maulkorbberatung')].join('\n')
+}
   </body>
 </html>
 `

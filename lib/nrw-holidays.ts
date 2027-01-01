@@ -64,28 +64,20 @@ export function getNrwHolidays(year: number): Set<string> {
   return new Set(getNrwHolidaysList(year).map(h => toDateKey(h.date)))
 }
 
-// Per-year cache
-const holidayCache = new Map<number, Set<string>>()
 const nameCache = new Map<number, Map<string, string>>()
 
-function ensureCache(year: number) {
-  if (!holidayCache.has(year)) {
-    const list = getNrwHolidaysList(year)
-    holidayCache.set(year, new Set(list.map(h => toDateKey(h.date))))
-    nameCache.set(year, new Map(list.map(h => [toDateKey(h.date), h.name])))
-  }
-}
-
-/** Checks whether a given Date is an NRW public holiday. */
 export function isNrwHoliday(date: Date): boolean {
-  const year = date.getFullYear()
-  ensureCache(year)
-  return holidayCache.get(year)!.has(toDateKey(date))
+  return getHolidayName(date) !== null
 }
 
-/** Returns the holiday name if the date is a holiday, otherwise null. */
 export function getHolidayName(date: Date): string | null {
   const year = date.getFullYear()
-  ensureCache(year)
-  return nameCache.get(year)!.get(toDateKey(date)) ?? null
+  let names = nameCache.get(year)
+  if (!names) {
+    names = new Map(
+      getNrwHolidaysList(year).map(holiday => [toDateKey(holiday.date), holiday.name]),
+    )
+    nameCache.set(year, names)
+  }
+  return names.get(toDateKey(date)) ?? null
 }

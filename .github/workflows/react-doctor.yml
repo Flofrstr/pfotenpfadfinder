@@ -1,0 +1,60 @@
+name: React Doctor
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: react-doctor-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  react-doctor:
+    name: React Doctor · full scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      REACT_DOCTOR_NO_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+      - name: Install locked dependencies without lifecycle scripts
+        run: |
+          npm install --global npm@12.2.3 --ignore-scripts
+          npm ci --strict-peer-deps --engine-strict --ignore-scripts --no-audit
+      - name: Check runtime and development dependencies
+        run: npm audit --audit-level=high
+      - name: Scan the entire project with the pinned CLI
+        if: ${{ !cancelled() }}
+        run: npm run doctor -- --json --json-out "$RUNNER_TEMP/doctor.json"
+      - name: Check coverage and report findings
+        if: ${{ !cancelled() }}
+        run: |
+          node --input-type=module <<'JS'
+          import { appendFileSync, readFileSync } from 'node:fs'
+          const report = JSON.parse(readFileSync(process.env.RUNNER_TEMP + '/doctor.json', 'utf8'))
+          const { errorCount, warningCount } = report.summary
+          const files = report.projects.reduce((sum, p) => sum + p.analyzedFileCount, 0)
+          const complete = report.projects.length > 0 && report.projects.every(p =>
+            p.complete && p.analyzedFileCount > 0 && !p.skippedChecks.length)
+          const summary = String(files) + ' analyzed files, ' + errorCount + ' errors, ' + warningCount + ' warnings'
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, '## React Doctor\n\n' + summary + '\n')
+          console.log(summary)
+          for (const d of report.diagnostics) {
+            console.log(JSON.stringify([d.filePath, d.line, d.rule, d.message]))
+          }
+          if (!complete || !report.reactDetected || report.error || errorCount ||
+              report.diagnostics.some(d => d.category === 'Security')) {
+            throw Error('Incomplete scan, security finding or React Doctor error')
+          }
+          JS
