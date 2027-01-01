@@ -61,9 +61,9 @@ export default function Hundebetreuung() {
         }
       >
         <p className="copy max-w-lg">
-          Dein Hund ist bei mir Teil des Familienalltags, ob für einen Tag oder während deines
-          Urlaubs. Wir können uns auch schon kennenlernen, wenn du noch nicht weißt, wann du
-          Betreuung brauchst.
+          Dein Hund wird Teil unseres Alltags und verbringt seine Zeit mit uns und maximal ein bis
+          zwei weiteren Gasthunden. Gemeinsam erleben wir Spaziergänge, kleine Abenteuer und
+          entspannte Stunden in familiärer Atmosphäre.
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 min-[24rem]:mt-7 min-[24rem]:gap-y-3 lg:gap-x-6">
           <Button asChild size="lg" className="max-lg:px-3">

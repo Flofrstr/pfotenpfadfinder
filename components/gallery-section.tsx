@@ -184,7 +184,7 @@ export function GallerySection({ cover, badge }: GalleryProps) {
           Aus meinem <span>Fotoalbum</span>
         </>
       }
-      intro="Solche kleinen Momente schicke ich dir gerne zwischendurch per WhatsApp. So siehst du, wie es deinem Hund bei uns geht."
+      intro="Solche kleinen Momente teile ich gerne per WhatsApp mit dir. So bist du auch aus der Ferne ein bisschen mit dabei."
     >
       {cover && <div className="relative mx-auto mb-(--heading-gap) w-[86%] max-w-xl">{cover}</div>}
       <div ref={sheets} {...pageSwipe} className="relative touch-pan-y touch-pinch-zoom">
