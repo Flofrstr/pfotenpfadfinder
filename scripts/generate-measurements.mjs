@@ -1,5 +1,5 @@
 // Run from the repository root with Node and Playwright's Chromium installed.
-// The A4 download and the zoomable sheet are rendered from the same layout.
+// Use npm run generate:measurements -- --preview-only to keep the existing PDF.
 import { readFile } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 
@@ -104,11 +104,17 @@ try {
       'The measurement sheet exceeds one page: ' +
         (await page.locator('footer').evaluate(e => e.getBoundingClientRect().bottom)),
     )
-  await page.pdf({
-    path: dir + '/Pfotenpfadfinder-Messanleitung-Maulkorb.pdf',
-    preferCSSPageSize: true,
-    printBackground: true,
-    tagged: true,
+  if (!process.argv.includes('--preview-only')) {
+    await page.pdf({
+      path: dir + '/Pfotenpfadfinder-Messanleitung-Maulkorb.pdf',
+      preferCSSPageSize: true,
+      printBackground: true,
+      tagged: true,
+    })
+  }
+  // The zoomable image has no clickable links. Give the drawings the freed space.
+  await page.addStyleTag({
+    content: '.top label,footer{display:none}section{height:328px}',
   })
   await page.screenshot({ path: dir + '/messblatt.jpeg', quality: 92 })
 } finally {
