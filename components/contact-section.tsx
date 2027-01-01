@@ -69,6 +69,7 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
   return (
     <PageSection
       id="kontakt"
+      paws="right"
       headingId="contact-title"
       tone="meadow"
       title={

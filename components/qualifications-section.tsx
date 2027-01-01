@@ -148,6 +148,7 @@ export function QualificationsSection() {
   return (
     <PageSection
       id="qualifikationen"
+      paws="right"
       headingId="qualifications-title"
       tone="sage"
       title={

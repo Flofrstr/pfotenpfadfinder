@@ -43,6 +43,7 @@ export function AboutSection() {
   return (
     <PageSection
       id="about"
+      paws="left"
       headingId="about-title"
       tone="sage"
       title={

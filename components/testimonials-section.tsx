@@ -73,6 +73,7 @@ export function TestimonialsSection() {
   return (
     <PageSection
       id="stimmen"
+      paws="left"
       headingId="testimonials-title"
       tone="sage"
       title={

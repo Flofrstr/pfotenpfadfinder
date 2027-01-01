@@ -52,6 +52,7 @@ export function FAQSection({ questions, children }: FAQSectionProps) {
   return (
     <PageSection
       id="faq"
+      paws="left"
       headingId="faq-title"
       tone={questions ? 'paper' : 'sage'}
       title={

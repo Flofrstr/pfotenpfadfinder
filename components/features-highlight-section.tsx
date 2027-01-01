@@ -79,6 +79,7 @@ export function FeaturesHighlightSection() {
   return (
     <PageSection
       id="warum-ich"
+      paws="right"
       headingId="care-title"
       tone="sage"
       title={

@@ -37,17 +37,19 @@ export function ScrollProgress() {
   }, [])
 
   return (
-    <div
-      aria-hidden="true"
-      className="paw-trail pointer-events-none fixed top-(--header-height) right-[clamp(.65rem,1.3vw,1.5rem)] bottom-0 z-30 hidden w-3.5 flex-col justify-between py-5 text-accent opacity-40 md:flex"
-    >
-      {Array.from({ length: pawCount }, (_, index) => (
-        <span
-          key={index}
-          className="h-[4%] max-h-5 w-full bg-current mask-[url(/scroll-paw.svg)] mask-contain mask-center mask-no-repeat odd:rotate-165 even:rotate-195 motion-safe:transition-opacity motion-safe:duration-300"
-          style={{ opacity: index < steps ? 0.4 + (index / pawCount) * 0.6 : 0.1 }}
-        />
-      ))}
+    <div className="@container">
+      <div
+        aria-hidden="true"
+        className="paw-trail pointer-events-none fixed top-(--header-height) right-2 bottom-0 z-30 hidden w-5 flex-col justify-between pt-5 pb-8 text-accent @min-[48rem]:flex @min-[64rem]:right-4 @min-[80rem]:right-5.5 short-landscape:py-2"
+      >
+        {Array.from({ length: pawCount }, (_, index) => (
+          <span
+            key={index}
+            className="paw-print h-5 w-full odd:rotate-165 even:rotate-195 motion-safe:transition-opacity motion-safe:duration-300"
+            style={{ opacity: index < steps ? 0.4 + (index / pawCount) * 0.6 : 0.1 }}
+          />
+        ))}
+      </div>
     </div>
   )
 }

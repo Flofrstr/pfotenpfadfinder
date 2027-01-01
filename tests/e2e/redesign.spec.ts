@@ -766,7 +766,10 @@ test('Die Pfoten am rechten Rand zeigen den Scrollfortschritt in beide Richtunge
     await expect(trail).toHaveAttribute('aria-hidden', 'true')
     await expect(trail).toHaveCSS('pointer-events', 'none')
     await expect(trail).toHaveCSS('position', 'fixed')
+    await expect(trail).toHaveCSS('opacity', '1')
     await expect(paws).toHaveCount(20)
+    await expect(paws.first()).toHaveCSS('width', '20px')
+    await expect(paws.first()).toHaveCSS('height', '20px')
     await expect(paws.first()).toHaveCSS('mask-image', /scroll-paw\.svg/)
     await expect(paws.first()).toHaveCSS('transition-duration', '0s')
     await page.evaluate(() => document.fonts.ready)
@@ -789,17 +792,61 @@ test('Die Pfoten am rechten Rand zeigen den Scrollfortschritt in beide Richtunge
   await expect(trail).toBeVisible()
   await page.keyboard.press('End')
   await expect.poll(active).toBe(20)
+  await page.addStyleTag({ content: 'html { font-size: 200% }' })
+  await expect(trail).toBeHidden()
 })
 
-test('Die öffentlichen Seiten laden keine dekorativen Wege oder Pfotenspuren im Hintergrund', async ({
+test('Dezente Einzelpfoten lassen Texte und Formulare frei und kommen ohne Wege aus', async ({
   page,
 }) => {
   const assets: string[] = []
   page.on('request', request => assets.push(new URL(request.url()).pathname))
-  await page.setViewportSize({ width: 1920, height: 1080 })
-  for (const path of ['/', '/hundebetreuung', '/maulkorbberatung']) {
+  for (const [path, ids] of [
+    ['/', ['about', 'qualifikationen', 'stimmen', 'kontakt']],
+    ['/hundebetreuung', ['warum-ich', 'faq', 'kontakt']],
+    ['/maulkorbberatung', ['messanleitung', 'faq', 'kontakt']],
+  ] as const) {
     await page.goto(path)
     await expect(page.locator('.trail-margins, [data-trail]')).toHaveCount(0)
+    const backgrounds = page.locator('.paw-background')
+    await expect(backgrounds).toHaveCount(ids.length)
+    expect(
+      await backgrounds.evaluateAll(layers => layers.map(layer => layer.closest('section')?.id)),
+    ).toEqual(ids)
+    for (const width of [390, 768, 1280, 1366, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 })
+      const layouts = await backgrounds.evaluateAll(layers =>
+        layers.map(layer => {
+          const content = Array.from(
+            layer.parentElement!.querySelectorAll(':scope > .container > *'),
+            el => el.getBoundingClientRect(),
+          )
+          const paws = Array.from(layer.children).filter(el => el.getClientRects().length)
+          const style = getComputedStyle(layer)
+          return {
+            decorative:
+              layer.getAttribute('aria-hidden') === 'true' && style.pointerEvents === 'none',
+            visible: paws.length > 0 && Number(style.opacity) > 0 && Number(style.opacity) < 0.1,
+            clear: paws.every(el => {
+              const rect = el.getBoundingClientRect()
+              return content.every(
+                box =>
+                  rect.bottom <= box.top ||
+                  rect.right <= box.left ||
+                  rect.top >= box.bottom ||
+                  rect.left >= box.right,
+              )
+            }),
+          }
+        }),
+      )
+      for (const layout of layouts)
+        expect(layout, path + ' bei ' + width).toEqual({
+          decorative: true,
+          visible: true,
+          clear: true,
+        })
+    }
   }
   expect(assets.filter(asset => /\/(?:pfotenspur|konturen)\.svg/.test(asset))).toEqual([])
 })

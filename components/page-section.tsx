@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import type { ReactNode, Ref } from 'react'
+import { PawBackground, type PawLayout } from '@/components/paw-background'
 import { cn } from '@/lib/utils'
 
 const section = cva('page-section', {
@@ -18,6 +19,7 @@ interface PageSectionProps extends VariantProps<typeof section> {
   headingId: string
   title: ReactNode
   intro?: ReactNode
+  paws?: PawLayout
   portrait?: ReactNode
   headingRef?: Ref<HTMLHeadingElement>
   children: ReactNode
@@ -54,6 +56,7 @@ export function PageSection({
   headingId,
   title,
   intro,
+  paws,
   portrait,
   tone,
   headingRef,
@@ -82,6 +85,7 @@ export function PageSection({
   return (
     <section id={id} aria-labelledby={headingId} className={section({ tone })}>
       <SectionWave />
+      {paws && <PawBackground layout={paws} />}
       <div className="relative container">
         {portrait ? (
           <div className="section-profile mx-auto grid max-w-xl gap-y-9 md:max-w-[76rem] md:grid-cols-[1.07fr_1fr] md:gap-x-[6%]">

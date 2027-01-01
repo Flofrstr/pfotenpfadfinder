@@ -221,6 +221,10 @@
   .text-link {
     @apply inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-blush decoration-2 underline-offset-6 transition-colors hover:text-accent;
   }
+  .paw-print {
+    background-color: currentColor;
+    mask: url(/scroll-paw.svg) center / contain no-repeat;
+  }
   .page-section {
     position: relative;
     padding-block: var(--section-space);
@@ -489,6 +493,11 @@ body:has(.preview-switch) {
   }
   .panorama-hero + #about {
     padding-top: var(--block-gap);
+  }
+  .panorama-hero + #about .paw-background .paw-print {
+    top: calc(var(--block-gap) / 2);
+    width: 1.25rem;
+    height: 1.25rem;
   }
 }
 @media (width >= 53rem), (width >= 35rem) and (height <= 36rem) {

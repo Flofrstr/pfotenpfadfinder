@@ -30,6 +30,7 @@ export function MuzzleFitGuide() {
     <>
       <PageSection
         id="messanleitung"
+        paws="right"
         headingId="measure-heading"
         title={<span>Messanleitung</span>}
         intro="Mit diesen vier Maßen kann ich passende Modelle für die Anprobe aussuchen. Du brauchst ein Lineal und ein weiches Maßband."
