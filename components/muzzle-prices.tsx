@@ -22,10 +22,13 @@ export function MuzzlePrices() {
           </div>
           <div className="flex items-center justify-between gap-4 border-b border-foreground/20 py-4">
             <dt className="flex items-center gap-3">
-              <TrailBadge
-                type="muzzle"
-                className="static size-10 shrink-0 border-0 drop-shadow-none max-[370px]:hidden"
-              />
+              <span className="trail-marker isolate size-10 bg-sage max-[370px]:hidden">
+                {/* Keep the backpack motif inside the price marker's own stitching. */}
+                <TrailBadge
+                  type="muzzle"
+                  className="static size-full border-0 mix-blend-multiply contrast-200 drop-shadow-none grayscale [clip-path:circle(36%)]"
+                />
+              </span>
               Maulkorb
             </dt>
             <dd className="subheading whitespace-nowrap text-fern">ab {muzzleFrom} €</dd>

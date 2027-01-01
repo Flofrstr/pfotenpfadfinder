@@ -667,6 +667,15 @@ test('Maulkorbberatung zeigt das aktuelle Angebot und die einzelnen Preise', asy
   await page.getByRole('link', { name: 'Preise ansehen', exact: true }).click()
   const prices = page.getByRole('region', { name: 'Preise', exact: true })
   await expect(prices).toBeInViewport()
+  const markers = prices.locator('dt .trail-marker')
+  await expect(markers).toHaveCount(2)
+  await expect(markers.last().locator('svg')).toHaveCSS('clip-path', 'circle(36%)')
+  for (const marker of await markers.all()) {
+    await expect(marker).toHaveCSS('border-top-width', '0px')
+    expect(await marker.evaluate(el => getComputedStyle(el, '::before').borderTopStyle)).toBe(
+      'dashed',
+    )
+  }
   await expect(prices.locator('dt')).toHaveText([
     'Individuelle Beratung',
     'Maulkorb',
