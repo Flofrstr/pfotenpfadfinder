@@ -2,6 +2,24 @@ import { expect, test } from './fixtures'
 
 test.use({ reducedMotion: 'reduce' })
 
+test('Eine erste Anfrage zur Betreuung braucht keinen Zeitraum', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 })
+  await page.goto('/hundebetreuung#kontakt')
+  const form = page.getByRole('form', { name: 'Betreuung', exact: true })
+  const period = form.getByLabel(/Betreuungszeitraum/)
+  await expect(period).toHaveJSProperty('required', false)
+  await expect(period).toHaveAccessibleDescription(/erst einmal kennenlernen/)
+  await form.getByLabel('Name', { exact: true }).fill('Muster')
+  await form.getByLabel('E-Mail', { exact: true }).fill('muster@example.org')
+  await form
+    .getByLabel('Nachricht', { exact: true })
+    .fill('Wir möchten dich für eine spätere Betreuung kennenlernen.')
+  await form.getByRole('checkbox').check()
+  await form.getByRole('button', { name: 'Nachricht senden' }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'Lokale Vorschau' })).toBeVisible()
+  await expect(period).toHaveValue('')
+})
+
 test('Berechnung öffnet die Betreuung und schützt einen eigenen Zeitraum', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2027-01-03T11:00:00Z'))
   await page.setViewportSize({ width: 320, height: 640 })

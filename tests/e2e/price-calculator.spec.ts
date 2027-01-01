@@ -52,7 +52,7 @@ for (const width of [390, 1280]) {
       ),
     ).toBeVisible()
     await expect(calendar.getByText(/Auch belegte Tage sind auswählbar/)).toBeVisible()
-    await expect(calendar.getByRole('link', { name: 'Wunschtermin anfragen' })).toHaveAttribute(
+    await expect(calendar.getByRole('link', { name: 'Betreuung anfragen' })).toHaveAttribute(
       'href',
       '#kontakt',
     )
@@ -65,6 +65,7 @@ for (const width of [390, 1280]) {
     await expect(total).toHaveText('– €')
     await calculator.getByRole('button', { name: '5. Oktober 2026', exact: true }).click()
     await expect(total).toHaveText('140 €')
+    await expect(calendar.getByRole('link', { name: 'Wunschtermin anfragen' })).toBeVisible()
     await expect(calculator.getByText(/Deine Auswahl reserviert keinen Platz/)).toBeVisible()
     const compare = calculator.getByRole('button', { name: 'Gesamtpreis für 2 Hunde' })
     if (width === 390) {

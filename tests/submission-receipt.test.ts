@@ -126,6 +126,20 @@ describe('Automatische Eingangsbestätigung', () => {
     },
   )
 
+  it.each([undefined, '', '  '])(
+    'zeigt bei einer Betreuungsanfrage ohne Zeitraum (%s) den offenen Termin an',
+    async zeitraum => {
+      await onSubmission(event('contact', inbox, false, { zeitraum }), { deploy })
+      const [[confirmation], [internal]] = sendMail.mock.calls
+      for (const body of [internal.html, internal.text]) {
+        expect(body).toContain('Betreuungszeitraum')
+        expect(body).toContain('Noch offen')
+        expect(body).not.toContain('Nicht angegeben')
+      }
+      expect(confirmation.html).not.toContain('Betreuungszeitraum')
+    },
+  )
+
   it('ignoriert Vorschau, unveröffentlichte Deploys, Spam und fremde Formulare', async () => {
     await onSubmission(event(), { deploy: { ...deploy, context: 'deploy-preview' } })
     await onSubmission(event(), { deploy: { ...deploy, published: false } })
@@ -153,6 +167,7 @@ describe('Automatische Eingangsbestätigung', () => {
     expect(mail.to).toEqual({ name: SITE_DATA.owner, address: SITE_DATA.contact.email })
     expect(mail.html).toContain('&lt;b&gt;Hallo&lt;/b&gt; &amp; &quot;Grüße&quot;')
     expect(mail.html).toContain('Mo &lt; Di')
+    expect(mail.html).not.toContain('Noch offen')
     expect(mail.html).not.toContain('tel:')
     expect(mail.text).toContain('<b>Hallo</b> & "Grüße"')
     expect(mail.html).not.toContain('andere@example.org')

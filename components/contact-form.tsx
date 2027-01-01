@@ -182,8 +182,8 @@ function ContactForm({ name }: ContactFormProps) {
                     </div>
                   )}
                   <p id="zeitraum-hinweis" className="text-sm text-pretty text-muted-foreground">
-                    Hier kannst du deinen Wunschzeitraum angeben. Ob ein Platz frei ist, prüfe ich
-                    persönlich.
+                    Du möchtest mich erst einmal kennenlernen? Dann kannst du das Feld leer lassen.
+                    Ob ein Platz frei ist, prüfe ich persönlich.
                   </p>
                 </>
               )}

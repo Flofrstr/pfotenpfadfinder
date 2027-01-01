@@ -62,7 +62,8 @@ export default function Hundebetreuung() {
       >
         <p className="copy max-w-lg">
           Dein Hund ist bei mir Teil des Familienalltags, ob für einen Tag oder während deines
-          Urlaubs. Hier findest du die Preise für die Betreuung und das Onboarding.
+          Urlaubs. Wir können uns auch schon kennenlernen, wenn du noch nicht weißt, wann du
+          Betreuung brauchst.
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 min-[24rem]:mt-7 min-[24rem]:gap-y-3 lg:gap-x-6">
           <Button asChild size="lg" className="max-lg:px-3">

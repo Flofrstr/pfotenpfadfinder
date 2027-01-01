@@ -143,7 +143,7 @@ export const FAQ_CATEGORIES = [
       },
       {
         question: 'Wie lange im Voraus sollte ich eine Betreuung buchen?',
-        answer: `Bitte melde dich so früh wie möglich mit deinem Wunschzeitraum. Für die Hundebetreuung sind nur noch vereinzelt Termine frei. ${CARE_AVAILABILITY.detail}`,
+        answer: `Du kannst dich auch ohne festen Zeitraum melden. So können wir uns in Ruhe kennenlernen, bevor du zum ersten Mal Betreuung brauchst. Wenn du schon weißt, wann dein Hund zu mir kommen soll, frag bitte möglichst früh an. Es sind nur noch vereinzelt Termine frei. ${CARE_AVAILABILITY.detail}`,
       },
     ],
   },

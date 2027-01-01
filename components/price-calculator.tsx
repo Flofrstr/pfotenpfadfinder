@@ -236,7 +236,11 @@ export function PriceCalculatorContent({
                 href={vacationDates ? '#urlaubszeiten' : '#kontakt'}
                 className="mt-2 inline-flex min-h-8 items-center gap-2 rounded-sm text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
               >
-                {vacationDates ? 'Meine Urlaubszeiten' : 'Wunschtermin anfragen'}
+                {vacationDates
+                  ? 'Meine Urlaubszeiten'
+                  : period
+                    ? 'Wunschtermin anfragen'
+                    : 'Betreuung anfragen'}
                 <ArrowRight aria-hidden="true" className="size-4" />
               </a>
             </div>
