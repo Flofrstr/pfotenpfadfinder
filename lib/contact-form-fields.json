@@ -2,11 +2,11 @@
   {
     "form": "contact",
     "name": "anfrageart",
-    "label": "Was passt zu dir?",
+    "label": "Wann brauchst du Betreuung?",
     "type": "radio",
     "options": [
       { "value": "zeitraum", "label": "Ich habe einen konkreten Zeitraum" },
-      { "value": "kennenlernen", "label": "Ich möchte Michelle erst kennenlernen" }
+      { "value": "offen", "label": "Der Zeitraum ist noch offen" }
     ],
     "autoComplete": "off",
     "required": true

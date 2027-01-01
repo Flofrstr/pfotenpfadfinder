@@ -99,6 +99,9 @@ const SERVICE_AREAS = [
   'Hasslinghausen',
 ] as const satisfies readonly ServiceArea[]
 
+export const CARE_FIRST_MEETING =
+  'Vor der ersten Betreuung lernen wir uns bei einer gemeinsamen Gassirunde kennen.'
+
 export const CARE_AVAILABILITY = {
   headline: 'Nur noch vereinzelt freie Termine',
   detail: 'Kurzfristige Anfragen und Notfallaufnahmen sind nicht möglich.',

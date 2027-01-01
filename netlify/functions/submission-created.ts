@@ -68,7 +68,7 @@ export default async function onSubmission(request: Request, { deploy }: Pick<Co
   // Send separately: private form details must never reach the receipt recipient.
   const sendReceipt = async () =>
     transport.sendMail({
-      ...receipt(form),
+      ...receipt(form, data.anfrageart),
       messageId: messageId('receipt'),
       to: { name: '', address: email },
     })

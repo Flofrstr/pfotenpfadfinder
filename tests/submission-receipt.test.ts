@@ -126,17 +126,42 @@ describe('Automatische Eingangsbestätigung', () => {
     },
   )
 
-  it('kennzeichnet ein Kennenlernen ohne frühere Zeitangaben in der internen Mail', async () => {
-    await onSubmission(event('contact', inbox, false, { anfrageart: 'kennenlernen' }), {
-      deploy,
-    })
-    const [[confirmation], [internal]] = sendMail.mock.calls
-    for (const body of [internal.html, internal.text]) {
-      expect(body).toContain('Erstes Kennenlernen')
-      expect(body).not.toContain('Betreuungszeitraum')
-      expect(body).not.toContain('PRIVATE_DATES')
+  it.each([
+    ['zeitraum', 'im gewünschten Zeitraum', 'ohne festen Zeitraum'],
+    ['offen', 'ohne festen Zeitraum', 'im gewünschten Zeitraum'],
+    ['kennenlernen', 'ohne festen Zeitraum', 'im gewünschten Zeitraum'],
+  ])(
+    'bestätigt die Betreuung (%s) mit dem passenden nächsten Schritt',
+    async (anfrageart, expected, other) => {
+      await onSubmission(event('contact', inbox, false, { anfrageart }), { deploy })
+      const [[confirmation], [internal]] = sendMail.mock.calls
+      for (const body of [confirmation.text, confirmation.html]) {
+        expect(body).toContain(expected)
+        expect(body).not.toContain(other)
+        expect(body).toContain(
+          'Vor der ersten Betreuung lernen wir uns bei einer gemeinsamen Gassirunde kennen.',
+        )
+        expect(body).not.toMatch(/PRIVATE_|Im Formular angekreuzt|AGB gelesen/)
+      }
+      for (const body of [internal.html, internal.text]) {
+        expect(body).toContain('Betreuungszeitraum')
+        expect(body).not.toContain('Erstes Kennenlernen')
+        expect(body).toContain(anfrageart === 'zeitraum' ? 'PRIVATE_DATES' : 'Noch offen')
+        expect(body).not.toContain(anfrageart === 'zeitraum' ? 'Noch offen' : 'PRIVATE_DATES')
+      }
+    },
+  )
+
+  it.each([
+    ['maulkorbberatung', 'zeitraum'],
+    ['contact', 'PRIVATE_INPUT'],
+  ])('bleibt bei %s ohne passende Betreuungsauswahl neutral', async (form, anfrageart) => {
+    await onSubmission(event(form, inbox, false, { anfrageart }), { deploy })
+    const [confirmation] = sendMail.mock.calls[0]
+    for (const body of [confirmation.text, confirmation.html]) {
+      expect(body).toContain('Deine Nachricht ist bei uns angekommen.')
+      expect(body).not.toMatch(/PRIVATE_|Gassirunde|Zeitraum/)
     }
-    expect(confirmation.html).not.toContain('PRIVATE_DATES')
   })
 
   it.each([undefined, '', '  '])(

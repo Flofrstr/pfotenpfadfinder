@@ -10,7 +10,7 @@ import {
   type FormName,
 } from '@/components/contact-form-fields'
 import { useContactDraft } from '@/components/contact-drafts'
-import { CONTACT_PHONE } from '@/lib/site-data'
+import { CARE_FIRST_MEETING, CONTACT_PHONE } from '@/lib/site-data'
 import { MuzzleMeasurements } from '@/components/muzzle-measurements'
 import { MuzzlePhotos } from '@/components/muzzle-photos'
 import { Button } from '@/components/ui/button'
@@ -76,7 +76,11 @@ function useContactSubmission(isMuzzleForm: boolean) {
 function CareChoice({ field, disabled }: { field: ContactFormField; disabled: boolean }) {
   const draft = useContactDraft('contact')
   return (
-    <fieldset disabled={disabled} className="min-w-0 sm:col-span-2">
+    <fieldset
+      disabled={disabled}
+      aria-describedby="kennenlernen-hinweis"
+      className="min-w-0 sm:col-span-2"
+    >
       <legend className="mb-2 text-sm font-semibold">{field.label}</legend>
       <div className="grid gap-2">
         {field.options?.map(option => (
@@ -98,6 +102,9 @@ function CareChoice({ field, disabled }: { field: ContactFormField; disabled: bo
           </label>
         ))}
       </div>
+      <p id="kennenlernen-hinweis" className="mt-2 text-sm text-pretty text-muted-foreground">
+        {CARE_FIRST_MEETING}
+      </p>
     </fieldset>
   )
 }

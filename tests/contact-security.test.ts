@@ -11,7 +11,7 @@ const deploy = { context: 'production', published: true, id: 'local' }
 const common = {
   'form-name': 'contact',
   'bot-field': '',
-  anfrageart: 'kennenlernen',
+  anfrageart: 'offen',
   name: 'Beispiel',
   email: 'test@example.org',
   message: 'Hundebetreuung im Mai',
@@ -92,9 +92,9 @@ describe('Formularannahme am Netlify-Edge', () => {
     data.set('zeitraum', '  ')
     await denied(request(data), 422)
     data.set('zeitraum', 'Mitte Mai')
-    data.append('anfrageart', 'kennenlernen')
+    data.append('anfrageart', 'offen')
     await denied(request(data), 422)
-    data.set('anfrageart', 'kennenlernen')
+    data.set('anfrageart', 'offen')
     await denied(request(data), 422)
   })
 
