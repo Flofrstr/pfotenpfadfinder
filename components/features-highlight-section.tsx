@@ -66,7 +66,7 @@ export function FeaturesHighlightSection() {
       icon: Handshake,
       title: 'Persönliches Kennenlernen',
       description:
-        'Vor der ersten Betreuung lernen wir uns in Ruhe kennen – damit du sicher sein kannst, dass die Chemie stimmt.',
+        'Vor der ersten Betreuung gehen wir gemeinsam in Gevelsberg spazieren. So lernen wir uns in Ruhe kennen und schauen, ob die Chemie stimmt.',
     },
     {
       icon: Bell,

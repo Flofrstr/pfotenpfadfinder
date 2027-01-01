@@ -112,7 +112,7 @@ export function OfferSection() {
           href="/maulkorbberatung"
           price={
             <>
-              In Gevelsberg · <strong>ab {MUZZLE_PRICING.consultation} €</strong>
+              Individuelle Beratung <strong>ab {MUZZLE_PRICING.consultation} €</strong>
             </>
           }
           description="Wir messen die Schnauze deines Hundes aus und probieren verschiedene Modelle an. Gemeinsam prüfen wir, ob der Korb gut sitzt und Platz zum Hecheln lässt."

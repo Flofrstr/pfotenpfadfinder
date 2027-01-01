@@ -9,17 +9,17 @@ const canonicalPages = [
   {
     path: '/',
     canonical: SITE_DATA.url,
-    title: 'Pfotenpfadfinder | Hundebetreuung und Maulkorbberatung in Gevelsberg',
+    title: 'Hundebetreuung und Maulkorbberatung in Gevelsberg | Pfotenpfadfinder',
   },
   {
     path: '/hundebetreuung',
     canonical: `${SITE_DATA.url}/hundebetreuung`,
-    title: 'Hundebetreuung | Pfotenpfadfinder',
+    title: 'Hundebetreuung in Gevelsberg | Pfotenpfadfinder',
   },
   {
     path: '/maulkorbberatung',
     canonical: `${SITE_DATA.url}/maulkorbberatung`,
-    title: 'Maulkorbberatung | Pfotenpfadfinder',
+    title: 'Maulkorbberatung in Gevelsberg | Pfotenpfadfinder',
   },
   {
     path: '/impressum',
@@ -89,6 +89,22 @@ function sectionFromInitialHtml(html: string, id: string): string {
   expect(section, `SSR-HTML enthält keine <section id="${id}">`).toBeDefined()
   return section ?? ''
 }
+
+test('der Ort steht im Seitentitel und einmal im sichtbaren Inhalt der Angebotsseiten', async ({
+  page,
+}) => {
+  for (const [path, section] of [
+    ['/', '#about'],
+    ['/hundebetreuung', '#warum-ich'],
+    ['/maulkorbberatung', '#preise'],
+  ]) {
+    await page.goto(path)
+    await expect(page).toHaveTitle(/in Gevelsberg/)
+    await expect(page.locator(section)).toContainText('Gevelsberg')
+    expect((await page.locator('main').innerText()).match(/\bGevelsberg\b/g)).toHaveLength(1)
+    await expect(page.locator('#hero, .service-intro')).not.toContainText('Gevelsberg')
+  }
+})
 
 test.describe('kanonische Seiten', () => {
   for (const route of canonicalPages) {
@@ -222,7 +238,7 @@ test.describe('agentenlesbares initiales HTML', () => {
     const offer = htmlToText(sectionFromInitialHtml(html, 'angebot'))
     expect(offer).toContain(`Tagesbetreuung ab ${SITE_DATA.pricing.dayCare.firstDog} €`)
     expect(offer).toContain(`Urlaubsbetreuung ab ${SITE_DATA.pricing.overnight.firstDog} €`)
-    expect(offer).toContain(`In Gevelsberg · ab ${MUZZLE_PRICING.consultation} €`)
+    expect(offer).toContain(`Individuelle Beratung ab ${MUZZLE_PRICING.consultation} €`)
     expect(offer).not.toMatch(travelFee)
     const about = sectionFromInitialHtml(html, 'about')
     expect(htmlToText(about)).toContain('bis zu drei Hunde gleichzeitig')

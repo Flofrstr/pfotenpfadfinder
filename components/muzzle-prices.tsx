@@ -8,7 +8,13 @@ export function MuzzlePrices() {
   const { consultation, muzzleFrom, adjustments } = MUZZLE_PRICING
   const { contact } = SITE_DATA
   return (
-    <PageSection id="preise" headingId="muzzle-prices" tone="sage" title={<span>Preise</span>}>
+    <PageSection
+      id="preise"
+      headingId="muzzle-prices"
+      tone="sage"
+      title={<span>Preise</span>}
+      intro="Zur Beratung und Anprobe treffen wir uns in Gevelsberg."
+    >
       <div className="grid items-start gap-(--block-gap) md:grid-cols-2 md:gap-x-[7%]">
         <dl className="text-base font-semibold sm:text-lg">
           <div className="flex items-center justify-between gap-4 border-b border-foreground/20 py-4">

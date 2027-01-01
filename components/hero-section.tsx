@@ -1,4 +1,4 @@
-import { ArrowDown, MapPin } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { CollageFilm } from '@/components/film-hero'
 import { DepthPortrait } from '@/components/depth-portrait'
 
@@ -16,9 +16,8 @@ export function HeroSection() {
         >
           Der familiäre <span className="pen-mark text-fern">Wohlfühlort</span> für deinen Hund
         </h1>
-        <p className="mt-4 flex items-center justify-center gap-1.5 text-[.8rem] font-semibold text-balance sm:text-base md:mt-6 md:text-[min(1.3vw,1.1rem)]">
-          <MapPin className="size-[1.32em] shrink-0 text-accent" aria-hidden="true" />
-          Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg
+        <p className="mt-4 text-[.8rem] font-semibold text-balance sm:text-base md:mt-6 md:text-[min(1.3vw,1.1rem)]">
+          Professionelle Hundebetreuung und Maulkorbberatung
         </p>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[.77rem] max-[365px]:gap-x-3 max-[365px]:text-[.7rem] sm:gap-x-6 sm:text-sm md:mt-8 lg:gap-x-8 lg:text-[.95rem]">
           <CollageFilm />

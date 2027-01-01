@@ -641,7 +641,7 @@ test('Maulkorbberatung zeigt das aktuelle Angebot und die einzelnen Preise', asy
   await expect(
     service.getByRole('heading', { name: 'Maulkorbberatung', exact: true }),
   ).toBeVisible()
-  await expect(service).toContainText('In Gevelsberg · ab 35 €')
+  await expect(service).toContainText('Individuelle Beratung ab 35 €')
   await service.getByRole('link', { name: 'Zur Maulkorbberatung' }).click()
   await expect(page).toHaveURL(/\/maulkorbberatung$/)
   // Next can briefly retain the previous head during client-side navigation.

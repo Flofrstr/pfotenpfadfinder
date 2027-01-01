@@ -18,8 +18,9 @@ test('alle Einstiege sind aus der Vorschauleiste und über Direktlinks erreichba
       'Der familiäre Wohlfühlort für deinen Hund',
     )
     await expect(page.locator('#hero')).toContainText(
-      'Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg',
+      'Professionelle Hundebetreuung und Maulkorbberatung',
     )
+    await expect(page.locator('#hero')).not.toContainText('Gevelsberg')
     await expect(page.locator('#hero a[href="#angebot"]')).toHaveText('Mein Angebot')
     await expect(page.locator('header nav .section-link')).toHaveText([
       'Startseite',
@@ -51,7 +52,7 @@ test('alle Einstiege sind aus der Vorschauleiste und über Direktlinks erreichba
 
 for (const { id, name } of variants.filter(variant => variant.id !== '0')) {
   test(
-    name + ' zeigt den Ort sofort und die Überschrift an der vorgesehenen Position',
+    name + ' zeigt beide Angebote und die Überschrift an der vorgesehenen Position',
     async ({ page }) => {
       await page.goto('/entwurf/' + id)
       await page.evaluate(() => document.fonts.ready)
@@ -65,7 +66,7 @@ for (const { id, name } of variants.filter(variant => variant.id !== '0')) {
         await page.setViewportSize({ width, height })
         await expect(page.locator('#hero-heading')).toBeInViewport({ ratio: 1 })
         await expect(
-          page.getByText('Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg', {
+          page.getByText('Professionelle Hundebetreuung und Maulkorbberatung', {
             exact: true,
           }),
         ).toBeInViewport({ ratio: 1 })

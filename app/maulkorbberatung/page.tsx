@@ -13,8 +13,8 @@ import { pageRobots } from '@/lib/deploy-preview'
 import { MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
 import { socialImage } from '@/lib/social-metadata'
 
-const title = 'Maulkorbberatung | Pfotenpfadfinder'
-const description = `Individuelle Maulkorbberatung in Gevelsberg ab ${MUZZLE_PRICING.consultation} €. Michelle passt deinen Maulkorb an und bietet neue Maulkörbe ab ${MUZZLE_PRICING.muzzleFrom} € an.`
+const title = 'Maulkorbberatung in Gevelsberg | Pfotenpfadfinder'
+const description = `Individuelle Maulkorbberatung ab ${MUZZLE_PRICING.consultation} €. Michelle passt deinen Maulkorb an und bietet neue Maulkörbe ab ${MUZZLE_PRICING.muzzleFrom} € an.`
 const url = SITE_DATA.url + '/maulkorbberatung'
 const images = [socialImage('muzzle')]
 export const metadata: Metadata = {

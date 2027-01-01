@@ -14,9 +14,9 @@ import { SITE_DATA } from '@/lib/site-data'
 import { socialImage } from '@/lib/social-metadata'
 import { FAQ_STRUCTURED_DATA, serializeStructuredData } from '@/lib/structured-data'
 
-const title = 'Hundebetreuung | Pfotenpfadfinder'
+const title = 'Hundebetreuung in Gevelsberg | Pfotenpfadfinder'
 const description =
-  'Tagesbetreuung und Urlaubsbetreuung bei Michelle in Gevelsberg. Erfahre, wie wir uns kennenlernen, und berechne den Preis für den Aufenthalt deines Hundes.'
+  'Tagesbetreuung und Urlaubsbetreuung bei Michelle. Erfahre, wie wir uns kennenlernen, und berechne den Preis für den Aufenthalt deines Hundes.'
 const url = SITE_DATA.url + '/hundebetreuung'
 const images = [socialImage('care')]
 

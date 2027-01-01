@@ -5,9 +5,9 @@ import { pageRobots } from '@/lib/deploy-preview'
 import { SITE_DATA } from '@/lib/site-data'
 import { socialImage } from '@/lib/social-metadata'
 
-const title = 'Pfotenpfadfinder | Hundebetreuung und Maulkorbberatung in Gevelsberg'
+const title = 'Hundebetreuung und Maulkorbberatung in Gevelsberg | Pfotenpfadfinder'
 const description =
-  'Hundebetreuung und Maulkorbberatung in Gevelsberg, nahe Schwelm, Ennepetal und Haßlinghausen. Liebevolle Tagesbetreuung und Urlaubsbetreuung für deinen Hund.'
+  'Michelle betreut bis zu drei Hunde bei sich zu Hause und passt Maulkörbe individuell an. Auch für Hundehalter aus Schwelm, Ennepetal und Haßlinghausen.'
 const images = [socialImage('home')]
 
 export const metadata: Metadata = {

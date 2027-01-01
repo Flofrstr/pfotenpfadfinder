@@ -44,7 +44,7 @@ ${availability.headline}. ${availability.detail}
 - An Feiertagen gilt der Faktor ${pricing.holidayMultiplier.toLocaleString('de-DE')}.
 - Die Nie-allein-Pauschale beträgt ${formatEuro(pricing.neverAlonePerBillingUnit)} je abrechenbarem Tag oder Nacht.
 
-## Maulkorbberatung in Gevelsberg
+## Maulkorbberatung und Preise
 
 - Individuelle Beratung: ab ${formatEuro(MUZZLE_PRICING.consultation)}
 - Maulkorb: ab ${formatEuro(MUZZLE_PRICING.muzzleFrom)}

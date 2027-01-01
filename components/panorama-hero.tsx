@@ -1,4 +1,4 @@
-import { ArrowDown, MapPin } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { PanoramaArt } from '@/components/panorama-art'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -19,12 +19,11 @@ export function HeroCopy({ composition }: { composition: Composition }) {
         className={cn(
           full
             ? 'panorama-lead'
-            : 'flex items-center gap-1.5 text-[.8rem] leading-snug font-semibold text-balance max-md:justify-center sm:gap-2 sm:text-base md:text-[clamp(.78rem,1.36vw,1.08rem)]',
+            : 'text-[.8rem] leading-snug font-semibold text-balance sm:text-base md:text-[clamp(.78rem,1.36vw,1.08rem)]',
           album && 'order-1 mt-5',
         )}
       >
-        {!full && <MapPin className="size-[1.3em] shrink-0 text-accent" aria-hidden="true" />}
-        Professionelle Hundebetreuung und Maulkorbberatung in Gevelsberg
+        Professionelle Hundebetreuung und Maulkorbberatung
       </p>
       <h1
         id="hero-heading"

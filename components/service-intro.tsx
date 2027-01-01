@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, MapPin } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import Image from 'next/image'
 import { SunRays } from '@/components/trail-art'
 import { TrailBadge } from '@/components/trail-badge'
@@ -35,10 +35,6 @@ export function ServiceIntro({
           </Link>
           <div className="grid items-center gap-y-4 pt-2 min-[24rem]:gap-y-6 min-[24rem]:pt-6 md:grid-cols-[1.2fr_1fr] md:gap-x-[7%] md:pt-10 lg:pt-14">
             <div className="@container min-w-0 self-end">
-              <p className="mb-4 flex items-center gap-2 text-base font-semibold text-fern">
-                <MapPin aria-hidden="true" className="size-[1.15em]" />
-                In Gevelsberg
-              </p>
               {badge === 'muzzle' ? (
                 <div className="flex items-center justify-between">
                   <h1

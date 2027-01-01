@@ -110,7 +110,7 @@ for (const mobile of [false, true]) {
       ).toHaveAccessibleDescription(/Tagesbetreuung ab\s35\s€(?: ·)? Urlaubsbetreuung ab\s40\s€/)
       await expect(
         offer.getByRole('link', { name: 'Zur Maulkorbberatung' }),
-      ).toHaveAccessibleDescription(/In Gevelsberg · ab\s35\s€/)
+      ).toHaveAccessibleDescription(/Individuelle Beratung ab\s35\s€/)
       await expect(offer.locator('img')).toHaveCount(2)
       for (const [path, name, subject] of [
         ['/hundebetreuung', 'Hundebetreuung', /Vier Hunde.*Wiese/],
