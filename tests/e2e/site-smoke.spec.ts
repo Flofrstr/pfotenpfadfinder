@@ -408,11 +408,14 @@ test.describe('Crawler- und Agenten-Routen', () => {
     })
 
     expect(urls).toEqual(canonicalPages.map(route => route.canonical))
-    expect(urlEntries.at(-1)).toContain('<lastmod>2026-12-20</lastmod>')
-    expect(urlEntries[0]).toContain('<lastmod>2026-12-28</lastmod>')
-    expect(urlEntries[1]).toContain('<lastmod>2026-12-28</lastmod>')
-    expect(urlEntries[2]).toContain('<lastmod>2026-12-28</lastmod>')
-    expect(body.match(/<lastmod>2026-12-19<\/lastmod>/g)).toHaveLength(2)
+    expect(urlEntries.map(entry => entry.match(/<lastmod>(.*?)<\/lastmod>/)?.[1])).toEqual([
+      '2027-01-01',
+      '2027-01-01',
+      '2027-01-01',
+      '2026-12-30',
+      '2027-01-01',
+      '2026-12-20',
+    ])
     expect(body).not.toMatch(/<(?:changefreq|priority)>/i)
 
     const homepageImages = [...urlEntries[0].matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(

@@ -7,7 +7,7 @@ import { socialImage } from '@/lib/social-metadata'
 
 const title = 'Pfotenpfadfinder | Hundebetreuung und Maulkorbberatung in Gevelsberg'
 const description =
-  'Hundebetreuung und Maulkorbberatung in Gevelsberg, Schwelm, Ennepetal und Hasslinghausen. Liebevolle Tagesbetreuung und Urlaubsbetreuung für deinen Hund.'
+  'Hundebetreuung und Maulkorbberatung in Gevelsberg, nahe Schwelm, Ennepetal und Haßlinghausen. Liebevolle Tagesbetreuung und Urlaubsbetreuung für deinen Hund.'
 const images = [socialImage('home')]
 
 export const metadata: Metadata = {

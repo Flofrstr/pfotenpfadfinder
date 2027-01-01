@@ -420,17 +420,13 @@ export default function Datenschutz() {
               5. Kontaktmöglichkeit über die Internetseite
             </h2>
             <p className="mb-12 text-foreground/90">
-              Die Internetseite der Pfotenpfadfinder enthält aufgrund von gesetzlichen Vorschriften
-              Angaben, die eine schnelle elektronische Kontaktaufnahme zu unserem Unternehmen sowie
-              eine unmittelbare Kommunikation mit uns ermöglichen, was ebenfalls eine allgemeine
-              Adresse der sogenannten elektronischen Post (E-Mail-Adresse) umfasst. Sofern eine
-              betroffene Person per E-Mail oder über ein Kontaktformular den Kontakt mit dem für die
-              Verarbeitung Verantwortlichen aufnimmt, werden die von der betroffenen Person
-              übermittelten personenbezogenen Daten automatisch gespeichert. Solche auf freiwilliger
-              Basis von einer betroffenen Person an den für die Verarbeitung Verantwortlichen
-              übermittelten personenbezogenen Daten werden für Zwecke der Bearbeitung oder der
-              Kontaktaufnahme zur betroffenen Person gespeichert. Es erfolgt keine Weitergabe dieser
-              personenbezogenen Daten an Dritte.
+              Wenn Sie uns per E-Mail oder über ein Kontaktformular schreiben, speichern wir Ihre
+              Angaben, um Ihre Anfrage zu bearbeiten und Ihnen zu antworten. Wie wir dabei Netlify
+              und Gmail einsetzen, erfahren Sie in{' '}
+              <a href="#abschnitt-8" className="text-accent underline underline-offset-4">
+                Abschnitt 8
+              </a>
+              .
             </p>
 
             <h2 id="abschnitt-6" className="scroll-mt-5">
@@ -810,25 +806,26 @@ export default function Datenschutz() {
             </p>
 
             <p className="mb-4 text-foreground/90">
-              Für statistische Auswertungen nutzen wir Netlify Analytics, welches ausschließlich
-              serverseitig arbeitet und keine Cookies oder clientseitiges Tracking verwendet. Die
-              Analyse erfolgt anonym auf Basis der Server-Logfiles.
+              Netlify Web Analytics wertet die Serverprotokolle aus, ohne dafür Cookies zu setzen
+              oder Tracking-Skripte im Browser zu laden. Um einzelne Besucher zu zählen,
+              unterscheidet Netlify die IP-Adressen im jeweiligen Zeitraum. Wir sehen
+              zusammengefasste Statistiken, etwa zu den am häufigsten aufgerufenen Seiten.
             </p>
 
             <h3 className="mb-3 text-xl font-bold text-foreground">
               Kontaktformular über Netlify Forms
             </h3>
             <p className="mb-4 text-foreground/90">
-              Für unser Kontaktformular nutzen wir Netlify Forms. Bei Nutzung des Kontaktformulars
-              werden die von Ihnen eingegebenen Daten (Name, E-Mail-Adresse, Telefonnummer,
-              Nachricht) an Netlify übermittelt und dort gespeichert. Diese Daten werden
-              ausschließlich zur Bearbeitung Ihrer Anfrage verwendet und nicht an Dritte
-              weitergegeben.
+              Wenn Sie ein Formular absenden, speichert Netlify Forms Ihren Namen, Ihre
+              E-Mail-Adresse, Ihre Nachricht und die Bestätigung, welche Hinweise Sie gelesen haben.
+              Ihre Telefonnummer können Sie freiwillig angeben. Bei der Hundebetreuung erfassen wir
+              außerdem, ob der Zeitraum noch offen ist oder wann Sie eine Betreuung wünschen.
             </p>
             <p className="mb-4 text-foreground/90">
               Für eine Anfrage über das Formular zur Maulkorbberatung sind vier Maße und drei Fotos
               Ihres Hundes erforderlich. Auch diese Angaben werden beim Absenden an Netlify
-              übermittelt. Bitte wählen Sie Fotos ohne erkennbare Personen aus.
+              übermittelt und dort gespeichert. Den Anlass der Beratung können Sie freiwillig
+              angeben. Bitte wählen Sie Fotos ohne erkennbare Personen aus.
             </p>
             <p className="mb-4 text-foreground/90">
               Über Gmail von Google erhalten wir eine Benachrichtigung mit Ihren Formularangaben und

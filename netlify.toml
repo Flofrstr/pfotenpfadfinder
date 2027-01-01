@@ -15,6 +15,13 @@ NEXT_PUBLIC_DEPLOY_PREVIEW = "true"
 included_files = ["app/globals.css", "netlify/mail/pfotenpost.png"]
 external_node_modules = ["nodemailer"]
 
+# Only the production alias should redirect. Keep deploy previews independent.
+[[redirects]]
+from = "https://pfotenpfadfinder.netlify.app/*"
+to = "https://pfotenpfadfinder-hundebetreuung.de/:splat"
+status = 301
+force = true
+
 [[headers]]
 for = "/*"
 [headers.values]

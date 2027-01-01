@@ -1,4 +1,4 @@
-type ServiceArea = 'Gevelsberg' | 'Schwelm' | 'Ennepetal' | 'Hasslinghausen'
+type ServiceArea = 'Gevelsberg' | 'Schwelm' | 'Ennepetal' | 'Haßlinghausen'
 
 export interface TieredPrice {
   firstDog: number
@@ -96,7 +96,7 @@ const SERVICE_AREAS = [
   'Gevelsberg',
   'Schwelm',
   'Ennepetal',
-  'Hasslinghausen',
+  'Haßlinghausen',
 ] as const satisfies readonly ServiceArea[]
 
 export const CARE_FIRST_MEETING =

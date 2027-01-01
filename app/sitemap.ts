@@ -26,26 +26,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: SITE_DATA.url,
-      lastModified: '2026-12-28',
+      lastModified: '2027-01-01',
       images: HOME_IMAGE_PATHS.map(path => new URL(path, SITE_DATA.url).href),
     },
     {
       url: `${SITE_DATA.url}/hundebetreuung`,
-      lastModified: '2026-12-28',
+      lastModified: '2027-01-01',
       images: CARE_IMAGES.map(name => `${SITE_DATA.url}/pfoten/${name}.webp`),
     },
     {
       url: `${SITE_DATA.url}/maulkorbberatung`,
-      lastModified: '2026-12-28',
+      lastModified: '2027-01-01',
       images: [`${SITE_DATA.url}/album/drahtmaulkorb.jpg`],
     },
     {
       url: `${SITE_DATA.url}/impressum`,
-      lastModified: '2026-12-19',
+      lastModified: '2026-12-30',
     },
     {
       url: `${SITE_DATA.url}/datenschutz`,
-      lastModified: '2026-12-19',
+      lastModified: '2027-01-01',
     },
     { url: `${SITE_DATA.url}/agb`, lastModified: '2026-12-20' },
   ]
