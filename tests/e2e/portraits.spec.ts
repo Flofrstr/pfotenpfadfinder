@@ -1,5 +1,49 @@
 import { expect, test } from './fixtures'
 
+test('Jedes Abzeichen sitzt mittig in seinem eigenen Rahmen', async ({ page }) => {
+  for (const route of ['/', '/hundebetreuung', '/maulkorbberatung']) {
+    await page.goto(route)
+    const offsets = await page.locator('[data-motif]').evaluateAll(elements => {
+      // Measure in the frame's own coordinates so page rotation and scale don't affect the result.
+      return elements.map(motif => {
+        const frame = motif.parentElement?.querySelector('circle, rect')
+        if (!(motif instanceof SVGGraphicsElement) || !(frame instanceof SVGGraphicsElement)) {
+          throw new Error('Motiv oder Rahmen fehlt')
+        }
+        const local = frame.getScreenCTM()!.inverse().multiply(motif.getScreenCTM()!)
+        const { x, y, width, height } = motif.getBBox()
+        const centre = new DOMPoint(x + width / 2, y + height / 2).matrixTransform(local)
+        const box = frame.getBBox()
+        const dx = centre.x - (box.x + box.width / 2)
+        const dy = centre.y - (box.y + box.height / 2)
+        return { name: motif.dataset.motif, offset: Math.hypot(dx, dy) }
+      })
+    })
+    if (route === '/') {
+      await expect(page.locator('#qualifikationen [data-motif]')).toHaveCount(6)
+      expect(offsets.map(item => item.name)).toEqual(
+        expect.arrayContaining([
+          'forest',
+          'paws',
+          'first-aid',
+          'mountains',
+          'muzzle',
+          'chat',
+          'care',
+          'camera',
+          'heart',
+          'letter',
+        ]),
+      )
+    } else {
+      expect(offsets.map(item => item.name)).toContain('question')
+    }
+    for (const { name, offset } of offsets) {
+      expect(offset, route + ' ' + name).toBeLessThan(0.1)
+    }
+  }
+})
+
 test('Angebot, Video und Maulkorbpreis zeigen denselben Aufnäher vom Rucksack', async ({
   page,
 }) => {
@@ -9,17 +53,7 @@ test('Angebot, Video und Maulkorbpreis zeigen denselben Aufnäher vom Rucksack',
   const motif = '[data-motif="muzzle"]'
   const original = page.locator('#qualifikationen').locator(motif)
   await expect(original).toBeVisible()
-  const { artwork, offsetX, offsetY } = await original.evaluate(element => {
-    const ring = element.parentElement!.getBoundingClientRect()
-    const drawing = element.getBoundingClientRect()
-    return {
-      artwork: element.outerHTML,
-      offsetX: (drawing.x + drawing.width / 2 - ring.x) / ring.width - 0.5,
-      offsetY: (drawing.y + drawing.height / 2 - ring.y) / ring.height - 0.5,
-    }
-  })
-  expect(Math.abs(offsetX)).toBeLessThan(0.03)
-  expect(Math.abs(offsetY)).toBeLessThan(0.03)
+  const artwork = await original.evaluate(element => element.outerHTML)
 
   const patch = `svg:has(${motif})`
   const offer = page.locator('#angebot article').filter({ hasText: 'Maulkorbberatung' })

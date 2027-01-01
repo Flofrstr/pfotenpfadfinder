@@ -1,5 +1,5 @@
 import { PageSection } from '@/components/page-section'
-import { BackpackBadges } from '@/components/backpack-badges'
+import { Backpack } from '@/components/backpack-badges'
 import { BookOpen, GraduationCap, HeartPulse, Award, ShieldCheck } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -184,27 +184,7 @@ export function QualificationsSection() {
           </ul>
         </div>
         <div className="relative px-5 py-7 max-md:mt-10 max-md:border-t max-md:border-dashed max-md:border-foreground/25 sm:px-9 sm:py-10 md:px-6 lg:px-12">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1254 1254"
-            className="pointer-events-none absolute -top-6 right-0 size-28 rotate-6 select-none sm:-top-10 sm:right-1 sm:size-36 md:-top-9 md:right-0 md:size-32 lg:-top-14 lg:-right-4 lg:size-44"
-          >
-            <defs>
-              <clipPath id="rucksack">
-                <path
-                  clipRule="evenodd"
-                  d="M303 324C210 257 262 103 388 105L467 106Q511 86 560 107L702 102Q749 74 793 94C923 70 970 220 893 301C945 344 967 430 913 474L939 616Q970 681 937 730Q951 828 940 933C1094 874 1200 1117 1045 1175Q976 1202 910 1165C851 1255 712 1234 678 1122L486 1134Q435 1141 398 1120Q240 1136 230 980C62 874 61 526 275 398Q275 345 303 324ZM251 550C193 640 181 759 232 833Z"
-                />
-              </clipPath>
-            </defs>
-            <image
-              href="/illustrationen/rucksack.webp"
-              width="1254"
-              height="1254"
-              clipPath="url(#rucksack)"
-            />
-            <BackpackBadges />
-          </svg>
+          <Backpack />
           <h3 className="subheading pr-24 text-balance text-fern sm:pr-28 md:pr-24 lg:pr-32">
             Seminare &amp; Workshops
           </h3>

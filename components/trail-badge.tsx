@@ -21,7 +21,7 @@ function Camera() {
 
 function Letter() {
   return (
-    <g transform="translate(5 8) scale(.9)">
+    <g transform="translate(5 7.8) scale(.9)">
       <path d="M21 43L49 22Q51 21 54 24L79 43V72H21Z" className="fill-coat-wheat" />
       <path d="M29 49V32H71V52L51 64Z" className="fill-paper" />
       <path d="M21 42L50 58L79 42V72H21Z" className="fill-sunshine" />
@@ -33,7 +33,7 @@ function Letter() {
 
 function Question() {
   return (
-    <g transform="translate(3 2) scale(.94)">
+    <g transform="translate(2.9 1.1) scale(.94)">
       <path d="M37 69C12 61 14 25 50 25C89 25 91 70 50 71L33 79Z" className="fill-paper" />
       <path d="M41 43C41 32 60 31 60 42C60 50 50 48 50 55" strokeWidth="5" fill="none" />
       <circle cx="50" cy="63" r="3" className="fill-ink" stroke="none" />
@@ -43,7 +43,7 @@ function Question() {
 
 function Heart() {
   return (
-    <g transform="translate(0 -1.5)">
+    <g transform="translate(0 -3)">
       <path
         d="M50 77C8 52 21 30 34 29Q44 28 50 40Q56 28 66 29C79 30 92 52 50 77Z"
         className="fill-tongue"
@@ -120,7 +120,7 @@ export function TrailBadge({ type, className }: TrailBadgeProps) {
         strokeWidth="2"
         className={cn('stroke-ink', green ? 'fill-coat-cream' : 'fill-petal')}
       />
-      <g className="text-ink">
+      <g className="text-ink" data-motif={type}>
         <Motif />
       </g>
     </svg>

@@ -16,7 +16,7 @@ export function muzzleDrawing(color: BadgeColor) {
   return (
     <g stroke={ink} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none">
       {patchRing(color('patch-olive'), ink)}
-      <g data-motif="muzzle" transform="translate(-1 -.5)">
+      <g data-motif="muzzle" transform="translate(.8 .1)">
         <path d="M-5 -2 C-10 -14 -18 -17 -22 -9 Q-25 -4 -18 -2 L-6 2" />
         <path d="M-9 -3 Q-15 -13 -18 -8 Q-20 -6 -16 -5 L-5 -2" />
         <path d="M-15 -4 L-16 -2 M-11 -3 L-12 0" />
@@ -36,7 +36,7 @@ export function muzzleDrawing(color: BadgeColor) {
 
 export function cabinDrawing(color: BadgeColor) {
   return (
-    <g transform="translate(6 9) scale(.88)">
+    <g transform="translate(6 3) scale(.88)">
       <circle cx="67" cy="27" r="8" fill={color('sunshine')} stroke="none" />
       <path d="M15 66Q30 57 53 62T85 66A39 39 0 0 1 15 66Z" fill={color('sage')} />
       <path d="M65 45V31H72V51M35 50L55 33L76 50V70H35Z" fill={color('color-coat-wheat')} />
