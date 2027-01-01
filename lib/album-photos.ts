@@ -88,15 +88,19 @@ export const moments: AlbumPhoto[] = [
     alt: 'Ein brauner Hund blinzelt mit ausgebreiteten Ohren in der Sonne.',
     position: 'object-[50%_41%]',
   },
-  { image: tag, alt: 'Ein Hund zwischen rosa Blüten.', position: 'object-[50%_40%]' },
+  {
+    image: tag,
+    alt: 'Ein weiß-brauner Hund mit hellblauen Augen schaut vor rosa Blüten nach oben.',
+    position: 'object-[50%_40%]',
+  },
   {
     image: sofalehne,
-    alt: 'Ein Retriever legt beide Vorderpfoten über die Sofalehne.',
+    alt: 'Ein goldbrauner Hund lässt beide Vorderpfoten über die Sofalehne hängen.',
     position: 'object-[50%_53%]',
   },
   {
     image: waldbach,
-    alt: 'Ein dunkler Hund mit bernsteinfarbenen Augen steht am Waldbach.',
+    alt: 'Ein dunkler Hund mit bernsteinfarbenen Augen und schwarzem Mantel blickt nach oben.',
     position: 'object-[50%_37%]',
   },
   {
@@ -106,7 +110,7 @@ export const moments: AlbumPhoto[] = [
   },
   {
     image: schnee,
-    alt: 'Ein paar Schneeflocken auf einer Hundenase.',
+    alt: 'Auf der Nase eines hellbraunen Hundes liegt ein Häufchen Schnee.',
     position: 'object-[50%_10%]',
   },
   {
@@ -117,12 +121,15 @@ export const moments: AlbumPhoto[] = [
     image: holzzaun,
     alt: 'Zwei Hunde schauen am Holzzaun in die Kamera.',
   },
-  { image: runde, alt: 'Zwei Hunde mit flauschigen Ohren sitzen auf dem Weg.' },
+  {
+    image: runde,
+    alt: 'Ein rot-weißer und ein dunkel gelockter Hund sitzen nebeneinander auf einem Waldweg.',
+  },
   { image: zuhause, alt: 'Ein heller Hund legt Kopf und Pfote auf einen Schoß.' },
 
   {
     image: neugier,
-    alt: 'Ein kleiner Rauhaardackel schaut vor rosa Blumen neugierig nach oben.',
+    alt: 'Ein kleiner schwarzer Hund mit braunem Bart schaut vor rosa Blüten nach oben.',
     position: 'object-[50%_62%]',
   },
   {
@@ -132,30 +139,36 @@ export const moments: AlbumPhoto[] = [
   },
   {
     image: garten,
-    alt: 'Drei Hunde ruhen hintereinander im sonnigen Gras.',
+    alt: 'Drei Hunde schauen auf der Wiese zur Kamera. Zwei liegen, der dritte sitzt dahinter.',
     position: 'object-[50%_14%]',
   },
   { image: bett, alt: 'Ein heller Hund schaut unter der Bettdecke hervor.' },
   {
     image: spaziergang,
-    alt: 'Ein heller Hund auf einem schattigen Waldweg.',
+    alt: 'Ein heller Hund mit blauer Leine sitzt auf einem schattigen Waldweg.',
     position: 'object-[50%_43%]',
   },
   {
     image: kissen,
-    alt: 'Ein kleiner braun-weißer Hund streckt im Körbchen alle vier Pfoten in die Luft.',
+    alt: 'Ein braun-weißer Hund liegt mit den Pfoten nach oben in seinem Körbchen.',
   },
   {
     image: wasserratte,
-    alt: 'Ein nasser Retriever sitzt mit heraushängender Zunge neben dem Wassernapf.',
+    alt: 'Ein nasser Hund mit geflecktem Fell sitzt mit heraushängender Zunge neben einem Wassernapf.',
     position: 'object-[50%_56%]',
   },
   {
     image: entdecker,
     alt: 'Ein kleiner Hund mit Stehohren und ein großer weißer Hund beim Spaziergang.',
   },
-  { image: lieblingsplatz, alt: 'Ein heller Retriever sitzt aufrecht im grünen Sessel.' },
-  { image: sommer, alt: 'Ein brauner Hund liegt mit ausgestreckten Pfoten im Gras.' },
+  {
+    image: lieblingsplatz,
+    alt: 'Ein heller Hund sitzt mit einer karierten Fliege auf einem grünen Sofa.',
+  },
+  {
+    image: sommer,
+    alt: 'Ein hellbrauner Hund liegt mit angewinkelten Vorderpfoten auf dem Rücken im Gras.',
+  },
   {
     image: halstuch,
     alt: 'Ein kleiner weißer Hund trägt ein rosafarbenes Halstuch.',
@@ -163,20 +176,20 @@ export const moments: AlbumPhoto[] = [
   },
   {
     image: beisammen,
-    alt: 'Ein Retriever lehnt sich an ein Bein, daneben liegt ein schwarzer Hund auf der Terrasse.',
+    alt: 'Ein goldbrauner Hund legt den Kopf auf ein Knie. Dahinter liegt ein schwarzer Hund auf der Terrasse.',
     position: 'object-contain',
   },
 
-  { image: regen, alt: 'Ein kleiner Hund im gelben Regenmantel.' },
+  { image: regen, alt: 'Ein kleiner Hund mit lockigem Fell trägt einen gelben Regenmantel.' },
   {
     image: doesen,
-    alt: 'Ein schwarz-brauner Hund döst mit geschlossenen Augen auf dem Sofa.',
+    alt: 'Ein schwarz-brauner Hund döst im Arm einer Person am Schreibtisch.',
     position: 'object-[50%_32%]',
   },
-  { image: wald, alt: 'Ein heller Retriever auf dem Waldweg.' },
+  { image: wald, alt: 'Ein cremefarbener Hund mit blauem Geschirr sitzt auf einem Waldweg.' },
   {
     image: blueten,
-    alt: 'Drei Hunde sitzen vor blühenden Hortensien.',
+    alt: 'Drei Hunde blicken vor hell blühenden Hortensien in die Kamera.',
     position: 'object-[50%_37%]',
   },
   {
@@ -186,26 +199,32 @@ export const moments: AlbumPhoto[] = [
   },
   {
     image: sonnenweg,
-    alt: 'Ein großer und ein kleiner Hund schauen auf dem sonnigen Gehweg zurück.',
+    alt: 'Ein kleiner weißer und ein größerer dreifarbiger Hund schauen auf dem Gehweg zurück.',
   },
-  { image: pfote, alt: 'Ein Hund liegt auf dem Rücken im Gras.' },
-  { image: urlaub, alt: 'Ein Hund lehnt sich an ein Bein, dahinter liegt ein Hund auf dem Sofa.' },
+  {
+    image: pfote,
+    alt: 'Ein schwarz-weißer Hund liegt auf dem Rücken im Gras und schaut zur Kamera.',
+  },
+  {
+    image: urlaub,
+    alt: 'Ein brauner Hund legt den Kopf auf ein Knie. Dahinter liegt ein weißer Hund auf dem Sofa.',
+  },
   {
     image: wiese,
-    alt: 'Vier Hunde liegen nebeneinander auf der Wiese.',
+    alt: 'Vier Hunde liegen nebeneinander auf einer Wiese und schauen nach oben.',
     position: 'object-contain',
   },
-  { image: fellnase, alt: 'Ein wuscheliger Hund schaut vom Schoß auf.' },
+  { image: fellnase, alt: 'Ein hellbrauner Hund mit zotteligem Fell legt den Kopf schief.' },
   {
     image: pause,
-    alt: 'Die beiden Hunde schlafen zusammen in einem Körbchen.',
+    alt: 'Ein brauner und ein weißer Hund teilen sich ein Körbchen. Davor liegt ein bunter Ball.',
     position: 'object-[50%_65%]',
   },
-  { image: sofa, alt: 'Zwei Hundenasen über dem Rand des Sofas.' },
+  { image: sofa, alt: 'Zwei Hunde lassen die Köpfe über den Sofarand hängen.' },
 
   {
     image: dackelpaar,
-    alt: 'Zwei Dackel schauen auf der sonnigen Terrasse nach oben.',
+    alt: 'Zwei kleine Hunde mit langen Ohren schauen auf der Terrasse nach oben.',
     position: 'object-[50%_44%]',
   },
   {
@@ -215,11 +234,11 @@ export const moments: AlbumPhoto[] = [
   },
   {
     image: waldtrio,
-    alt: 'Ein weißer Lockenkopf und zwei dunkle Hunde stehen auf einem schmalen Waldweg.',
+    alt: 'Ein weißer Hund mit lockigem Fell und zwei dunkle Hunde stehen auf einem schmalen Waldweg.',
   },
   {
     image: sonnenbad,
-    alt: 'Ein Hund mit blauem Geschirr blinzelt vor einer Hecke in die Sonne.',
+    alt: 'Ein Hund mit blauem Geschirr hält die Schnauze mit offenem Maul in die Sonne.',
     position: 'object-[50%_29%]',
   },
   {
@@ -229,7 +248,7 @@ export const moments: AlbumPhoto[] = [
   },
   {
     image: maulkorb,
-    alt: 'Ein schwarzer Hund mit Maulkorb sitzt neben einem hellen Hund in der Küche.',
+    alt: 'Ein schwarzer Hund mit Drahtmaulkorb sitzt neben einem hellbraunen Hund in der Küche.',
     position: 'object-[50%_25%]',
   },
   {
@@ -239,12 +258,12 @@ export const moments: AlbumPhoto[] = [
   },
   {
     image: bauchkraulen,
-    alt: 'Zwei Hunde liegen auf dem Rücken im Gras, der weiße wird am Bauch gekrault.',
+    alt: 'Zwei Hunde liegen auf dem Rücken im Gras. Der weiße wird am Bauch gekrault.',
     position: 'object-contain',
   },
   {
     image: lockenkopf,
-    alt: 'Ein kleiner weißer Lockenkopf und ein großer schwarzer Hund mit rotem Halsband schauen nach oben.',
+    alt: 'Ein kleiner weißer Hund mit Locken und ein großer schwarzer Hund mit rotem Halsband schauen nach oben.',
     position: 'object-[50%_32%]',
   },
   {
@@ -261,7 +280,7 @@ export const moments: AlbumPhoto[] = [
 
   {
     image: eingerollt,
-    alt: 'Zwei braune Hunde schlafen eng aneinandergekuschelt an der Terrassentür.',
+    alt: 'Ein goldbrauner Hund schläft zusammengerollt auf einer Matte an der Terrassentür.',
   },
   {
     image: rudel,
@@ -270,12 +289,12 @@ export const moments: AlbumPhoto[] = [
   },
   {
     image: abendlicht,
-    alt: 'Drei Hunde genießen das Abendlicht im Garten.',
+    alt: 'Drei Hunde schauen im Abendlicht von der Wiese nach oben.',
     position: 'object-[50%_38%]',
   },
   {
     image: schlaf,
-    alt: 'Ein lockiger Hund ruht mit dem Kopf auf den Pfoten.',
+    alt: 'Ein brauner Hund mit dichtem Lockenfell liegt am Boden und blickt zur Kamera.',
     position: 'object-[50%_60%]',
   },
   {
@@ -286,12 +305,12 @@ export const moments: AlbumPhoto[] = [
   { image: sofapause, alt: 'Ein dreifarbiger Hund döst auf einer Decke neben dem Sofa.' },
   {
     image: dackel,
-    alt: 'Ein kleiner Hund mit braunem Bart auf der Wiese.',
+    alt: 'Ein kleiner schwarzer Hund mit braunem Bart sitzt auf einem Stein vor einer Wiese.',
     position: 'object-[50%_62%]',
   },
   {
     image: sonnenfleck,
-    alt: 'Ein kleiner Hund schläft zusammengerollt in einem Sonnenfleck.',
+    alt: 'Ein kleiner Hund schläft zusammengerollt auf einer hellen Decke in der Sonne.',
     position: 'object-[50%_29%]',
   },
   {
@@ -312,7 +331,7 @@ export const moments: AlbumPhoto[] = [
   },
   {
     image: waldbank,
-    alt: 'Ein Hund mit langem weißem Brustfell und ein kleiner Dackel schauen an einer Waldbank nach oben.',
+    alt: 'Ein Hund mit blauen Augen und ein kleiner schwarzer Hund schauen an einer Waldbank nach oben.',
   },
   {
     image: trio,
@@ -335,7 +354,7 @@ export const moments: AlbumPhoto[] = [
   },
   {
     image: wohnzimmer,
-    alt: 'Ein gefleckter Hund liegt auf dem Teppich, dahinter sitzen ein Dackel und ein heller Hund.',
+    alt: 'Ein gefleckter Hund liegt am Teppichrand. Dahinter sitzen ein kleiner schwarzer und ein hellbrauner Hund.',
     position: 'object-contain',
   },
   {

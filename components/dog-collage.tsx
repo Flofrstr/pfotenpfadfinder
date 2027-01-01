@@ -12,7 +12,7 @@ const scoutContour =
 const pack = [
   {
     image: 'wald',
-    label: 'Retriever',
+    label: 'Hellen Hund mit Pfadfinderhut',
     sound: 'Wuff!',
     box: '148 116 190 300',
     cut:

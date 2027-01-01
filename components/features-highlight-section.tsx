@@ -9,17 +9,17 @@ import urlaub from '@/public/pfoten/urlaub.webp'
 const moments = [
   {
     photo: sofa,
-    alt: 'Zwei Hunde ruhen nebeneinander im Hundebett.',
+    alt: 'Zwei Hunde lassen die Köpfe über den Sofarand hängen.',
     position: 'object-[50%_57%]',
   },
   {
     photo: freunde,
-    alt: 'Zwei Hunde machen auf einem sonnigen Waldweg eine Pause.',
+    alt: 'Ein schwarzer und ein braun-weißer Hund sitzen nebeneinander im Wald.',
     position: 'object-center',
   },
   {
     photo: urlaub,
-    alt: 'Ein Hund legt den Kopf auf ein Knie, ein zweiter schläft auf dem Sofa.',
+    alt: 'Ein brauner Hund legt den Kopf auf ein Knie. Dahinter liegt ein weißer Hund auf dem Sofa.',
     position: 'object-[50%_66%]',
   },
 ]

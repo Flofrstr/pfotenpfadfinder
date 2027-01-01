@@ -29,13 +29,21 @@ test('das Album öffnet alle Fotos, reagiert auf Pfeiltasten und gibt den Fokus 
   await expect(album.getByRole('img')).toHaveAttribute('alt', /Baumstamm im Wald/)
   await page.keyboard.press('ArrowRight')
   const sources = new Set<string>()
+  const descriptions = new Set<string>()
   for (let i = 0; i < photoCount; i++) {
     const image = album.getByRole('img')
-    await image.evaluate((img: HTMLImageElement) => img.decode())
-    sources.add(await image.evaluate((img: HTMLImageElement) => img.currentSrc))
+    const { src, alt } = await image.evaluate(async (img: HTMLImageElement) => {
+      await img.decode()
+      return { src: img.currentSrc, alt: img.alt.trim() }
+    })
+    expect(alt).not.toBe('')
+    descriptions.add(alt)
+    if (process.env.CI) expect(src).toMatch(/\/bilder\/\d+-.+\.avif$/)
+    sources.add(src)
     await album.getByRole('button', { name: 'Nächstes Foto' }).click()
   }
   expect(sources.size).toBe(photoCount)
+  expect(descriptions.size).toBe(photoCount)
   await page.keyboard.press('Escape')
   await expect(album).toBeHidden()
   await expect(openButton).toBeFocused()
@@ -95,7 +103,7 @@ test('eine langsame Albumseite ersetzt die sichtbaren Fotos erst nach dem Laden'
   } finally {
     gate.resolve()
   }
-  await expect(first).toHaveAttribute('alt', /Rauhaardackel/)
+  await expect(first).toHaveAttribute('alt', /braunem Bart.*rosa Blüten/)
   expect(await loadedPhotos(grid)).toBe(12)
   await expect(grid).toHaveAttribute('aria-busy', 'false')
 })
@@ -117,21 +125,16 @@ test('Datensparmodus lädt nur angeforderte Seiten und ein Bildfehler blockiert 
   await next.click()
   await expect(page.getByText('Albumseite 2 / ' + sheetCount)).toBeVisible()
   await expect(grid.locator('img')).toHaveCount(11)
-  await expect(grid.locator('button').first()).toHaveAccessibleName(/Rauhaardackel/)
+  await expect(grid.locator('button').first()).toHaveAccessibleName(/braunem Bart.*rosa Blüten/)
   await next.click()
   await expect(page.getByText('Albumseite 3 / ' + sheetCount)).toBeVisible()
 })
 
-test('die Großansicht zeigt die passende Vorschau, während das Original lädt', async ({ page }) => {
+test('die Großansicht zeigt die passende Vorschau, während das große Foto lädt', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const gate = Promise.withResolvers<void>()
-  await page.route(
-    url => /\/freunde\./.test(url.pathname),
-    async route => {
-      await gate.promise
-      await route.continue()
-    },
-  )
   await page.goto('/#einblicke')
   const print = page.locator('#album-photos button').first()
   await print.scrollIntoViewIfNeeded()
@@ -140,6 +143,10 @@ test('die Großansicht zeigt die passende Vorschau, während das Original lädt'
     .poll(() => thumb.evaluate((image: HTMLImageElement) => image.naturalWidth))
     .toBeGreaterThan(0)
   const src = await thumb.evaluate((image: HTMLImageElement) => image.currentSrc)
+  await page.route(/freunde\./, async route => {
+    await gate.promise
+    await route.continue()
+  })
   const large = page.getByRole('dialog', { name: 'Fotoalbum' }).getByRole('img')
   try {
     await print.click()

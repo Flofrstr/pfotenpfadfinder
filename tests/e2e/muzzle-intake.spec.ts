@@ -21,7 +21,14 @@ test('Messanleitung zeigt alle vier Zeichnungen und akzeptiert positive Zentimet
     await expect(dialog).toBeVisible()
     await expect(dialog).toContainText(hint)
     await expect(dialog.locator('img')).toHaveAttribute('src', '/messanleitung/' + name + '.png')
-    await dialog.locator('img').evaluate((image: HTMLImageElement) => image.decode())
+    const source = await dialog.locator('img').evaluate(async (image: HTMLImageElement) => {
+      await image.decode()
+      return image.currentSrc
+    })
+    if (process.env.CI) {
+      expect(source).toContain('/bilder/864-' + name + '.')
+      expect(source).toMatch(/\.avif$/)
+    }
     await page.keyboard.press('ArrowRight')
   }
   await page.keyboard.press('Escape')

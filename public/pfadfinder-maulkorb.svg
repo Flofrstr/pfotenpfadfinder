@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 864" fill="none" stroke="#3a2a21" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" role="img">
-<title>Pfotenpfadfinder – Podenco mit Drahtmaulkorb im Profil</title>
+<title>Pfotenpfadfinder – Hund mit Stehohren und Drahtmaulkorb im Profil</title>
 <defs>
   <path id="profil" d="M288 289Q310 206 460 145L509 125L511 139Q558 130 584 139L552 147Q656 152 716 211Q764 225 763 280C764 309 791 317 862 329Q951 342 930 427Q920 474 895 494C875 553 789 524 731 560Q668 590 671 634C683 673 691 728 647 759L649 743Q602 792 519 785L537 799Q492 798 410 767L419 782Q369 775 311 738L321 754Q229 713 176 641L193 602L174 614Q205 558 214 529L185 546Q226 489 239 440L214 457C222 396 269 367 288 289Z"/>
   <clipPath id="fell"><use href="#profil"/></clipPath>

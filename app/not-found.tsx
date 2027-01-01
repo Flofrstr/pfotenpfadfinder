@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
-import dackel from '@/public/album/portraits/langhaar.webp'
+import portrait from '@/public/album/portraits/langhaar.webp'
 import { Button } from '@/components/ui/button'
 
 export const metadata: Metadata = { title: 'Seite nicht gefunden' }
@@ -14,8 +14,8 @@ export default function NotFound() {
       className="container flex min-h-[65svh] flex-col items-center justify-center gap-6 py-(--section-space) text-center"
     >
       <Image
-        src={dackel}
-        alt="Langhaardackel auf einer Bank"
+        src={portrait}
+        alt="Ein schwarz-brauner Hund mit langen Ohren schaut nach oben."
         sizes="160px"
         className="size-40 rounded-full border-4 border-paper shadow-md"
       />

@@ -2,7 +2,6 @@
 
 import { ChevronLeft, ChevronRight, Download, X, ZoomIn } from 'lucide-react'
 import { ResponsiveImage } from '@/components/responsive-image'
-import Image from 'next/image'
 import { useRef, useState } from 'react'
 
 import { useContactDraft } from '@/components/contact-drafts'
@@ -230,11 +229,11 @@ export function MuzzleMeasurements({ disabled }: MuzzleMeasurementsProps) {
           </Button>
         </div>
         <div className="grid place-items-center bg-paper short-landscape:col-start-1 short-landscape:row-span-2 short-landscape:row-start-1">
-          <Image
+          <ResponsiveImage
             src={'/messanleitung/' + current.name + '.png'}
             width={864}
             height={596}
-            unoptimized
+            fullSize
             alt=""
             key={current.name}
             style={{
@@ -242,9 +241,9 @@ export function MuzzleMeasurements({ disabled }: MuzzleMeasurementsProps) {
                 ? `url("${previews[current.name]}")`
                 : undefined,
             }}
-            onLoad={() => {
+            onLoad={({ currentTarget }) => {
               if (!last && dialog.current?.open)
-                prefetchPhoto('/messanleitung/' + measures[step + 1].name + '.png')
+                prefetchPhoto(currentTarget, '/messanleitung/' + measures[step + 1].name + '.png')
             }}
             className="max-h-[42dvh] w-full bg-contain bg-center bg-no-repeat object-contain mix-blend-multiply short-landscape:max-h-[88dvh]"
           />

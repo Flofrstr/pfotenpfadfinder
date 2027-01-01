@@ -29,7 +29,7 @@ function WalkPhotos() {
           },
           {
             image: gassirunde,
-            alt: 'Michelle mit zwei Hunden auf einem sonnigen Waldweg.',
+            alt: 'Michelle kniet zwischen zwei Hunden auf einem sonnigen Waldweg.',
             frame:
               'right-[1%] bottom-[4%] h-[40%] w-[39%] rotate-[3deg] rounded-sm [&_img]:rounded-xs',
           },

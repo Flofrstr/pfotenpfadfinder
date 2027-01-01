@@ -114,7 +114,7 @@ for (const mobile of [false, true]) {
       await expect(offer.locator('img')).toHaveCount(2)
       for (const [path, name, subject] of [
         ['/hundebetreuung', 'Hundebetreuung', /Vier Hunde.*Wiese/],
-        ['/maulkorbberatung', 'Maulkorbberatung', /Drahtmaulkorb mit roten Riemen/],
+        ['/maulkorbberatung', 'Maulkorbberatung', /Drahtmaulkorb mit leuchtend roten Riemen/],
       ] as const) {
         const link = offer.locator('a[href="' + path + '"]')
         await expect(link).toBeVisible()

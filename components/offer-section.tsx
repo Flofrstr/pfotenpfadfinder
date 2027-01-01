@@ -8,6 +8,7 @@ import type { StaticImageData } from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { MUZZLE_PRICING, PRICING } from '@/lib/site-data'
+import { cn } from '@/lib/utils'
 import wiese from '@/public/pfoten/wiese.webp'
 import maulkorb from '@/public/pfoten/maulkorb-beratung.webp'
 
@@ -34,7 +35,10 @@ function Offer({ badge, title, href, description, price, photo, alt }: OfferProp
               fill
               placeholder="blur"
               sizes="auto, (min-width: 1152px) 512px, (min-width: 640px) 44vw, (min-width: 560px) 512px, 90vw"
-              className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.025]"
+              className={cn(
+                'object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.025]',
+                badge === 'muzzle' && 'object-[50%_90%]',
+              )}
             />
           </div>
           <TrailBadge
@@ -99,7 +103,7 @@ export function OfferSection() {
           }
           description="Dein Hund verbringt den Tag bei mir oder bleibt während deines Urlaubs über Nacht. Ich passe Spaziergänge und Ruhepausen an seine Bedürfnisse an."
           photo={wiese}
-          alt="Vier Hunde nebeneinander auf einer Wiese."
+          alt="Vier Hunde liegen nebeneinander auf einer Wiese und schauen nach oben."
         />
         <Offer
           badge="muzzle"
@@ -112,7 +116,7 @@ export function OfferSection() {
           }
           description="Gemeinsam finden wir einen Maulkorb, der zu deinem Hund passt und angenehm sitzt. Anschließend gestalten wir ihn ganz nach eurem Geschmack. So entsteht ein Maulkorb, der nicht nur seinen Zweck erfüllt, sondern auch richtig schön aussieht!"
           photo={maulkorb}
-          alt="Drahtmaulkorb mit roten Riemen und dunkel gepolstertem Nasensteg."
+          alt="Drahtmaulkorb mit leuchtend roten Riemen und olivgrünem, gepolstertem Nasensteg."
         />
       </div>
       <OfferPrices />

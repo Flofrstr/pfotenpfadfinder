@@ -87,16 +87,22 @@ for (const width of [375, 1280]) {
       if (width === 375) await preview.tap()
       else await preview.press('Enter')
       const dialog = page.getByRole('dialog', { name: 'Messanleitung für den Maulkorb' })
+      const viewport = dialog.getByRole('region', { name: 'Messblatt mit vier Schritten' })
       const sheet = dialog.getByRole('img', { name: /Messblatt mit vier Zeichnungen/ })
       await expect(sheet).toBeVisible()
       await sheet.evaluate((img: HTMLImageElement) => img.decode())
+      if (process.env.CI) {
+        expect(await sheet.evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(
+          /-messblatt\..+\.avif$/,
+        )
+      }
       const initial = await sheet.evaluate(img => img.clientWidth)
       await dialog.getByRole('button', { name: 'Weiter vergrößern' }).click()
       await expect.poll(() => sheet.evaluate(img => img.clientWidth)).toBeGreaterThan(initial)
       // A whole column of the two-column sheet must fit even on small screens.
-      expect(
-        await sheet.evaluate(img => img.clientWidth / 2 - img.parentElement!.clientWidth),
-      ).toBeLessThan(1)
+      const columnWidth = await sheet.evaluate(img => img.clientWidth / 2)
+      const visibleWidth = await viewport.evaluate(el => el.clientWidth)
+      expect(Math.abs(columnWidth - visibleWidth)).toBeLessThan(1)
       await dialog.getByRole('button', { name: 'Auf Breite anpassen' }).click()
       await expect.poll(() => sheet.evaluate(img => img.clientWidth)).toBe(initial)
       if (width === 375) await dialog.getByRole('button', { name: 'Messanleitung schließen' }).tap()

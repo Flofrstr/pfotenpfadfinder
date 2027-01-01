@@ -2,7 +2,6 @@
 
 import { useRef, useState, type TouchEvent } from 'react'
 import { ResponsiveImage } from '@/components/responsive-image'
-import Image from 'next/image'
 import { ArrowLeft, ArrowRight, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { AlbumPhoto } from '@/lib/album-photos'
@@ -127,12 +126,12 @@ export function usePhotoViewer(photos: readonly AlbumPhoto[]) {
             className="relative min-h-0 w-full max-w-5xl flex-1 touch-pan-y touch-pinch-zoom"
             {...photoSwipe}
           >
-            <Image
+            <ResponsiveImage
               key={current.image.src}
               src={current.image}
               alt={current.alt}
               fill
-              unoptimized
+              fullSize
               placeholder={!selection.preview && current.image.blurDataURL ? 'blur' : 'empty'}
               style={{
                 objectFit: 'contain',
@@ -140,7 +139,9 @@ export function usePhotoViewer(photos: readonly AlbumPhoto[]) {
               }}
               className="bg-contain bg-center bg-no-repeat"
               loading="eager"
-              onLoad={() => prefetchPhoto(photos[(index + 1) % photos.length].image.src)}
+              onLoad={({ currentTarget }) => {
+                prefetchPhoto(currentTarget, photos[(index + 1) % photos.length].image.src)
+              }}
             />
           </div>
         )}

@@ -14,7 +14,7 @@ const photos = [
   },
   {
     image: sonne,
-    alt: 'Zwei Hunde genießen die Sonne auf der Terrasse.',
+    alt: 'Ein schwarzer und ein goldbrauner Hund liegen in der Sonne auf der Terrasse.',
     frame: 'right-[6%] top-[1%] h-[51%] w-[44%] rotate-3',
     position: 'object-[50%_53%]',
   },
@@ -26,7 +26,7 @@ const photos = [
   },
   {
     image: freunde,
-    alt: 'Ein weißer Lockenkopf und ein Hund mit Stehohren schauen von der Wiese in die Kamera.',
+    alt: 'Ein weißer Hund mit lockigem Fell und ein Hund mit Stehohren schauen von der Wiese aus nach oben.',
     frame: 'left-[35%] bottom-0 z-10 h-[55%] w-[29%] -rotate-3',
     position: 'object-center',
   },

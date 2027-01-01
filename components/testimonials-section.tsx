@@ -19,14 +19,14 @@ export function TestimonialsSection() {
         'Liebe Michelle, vielen Dank für deine tolle Betreuung über das letzte Wochenende! Besser kann es gar nicht laufen – vom lockeren und gleichzeitig professionellen Kennenlernen über die Checkliste vorab bis hin zum Wochenende selbst: Es war alles maximal toll! Kleine Updates zwischendurch per WhatsApp, dazu eine total flexible Bringzeit und obendrauf noch eine spontane Verlängerung um eine Nacht. Du hast alles möglich gemacht und mir meine freie Hunde-Zeit maximal sorglos gestaltet. Vielen Dank für deine tolle Art, deine super Betreuung und einfach für den entspannten und fröhlichen Umgang miteinander 🥰 Ich selbst war sehr beruhigt und hatte vollkommenes Vertrauen, dir meine Wilma zu überlassen. Alles war rundum perfekt. Wilma und ich vergeben 5/5 Knochen: 🦴🦴🦴🦴🦴 Liebe Grüße 😇',
       designation: 'Fabian',
       src: wilma,
-      alt: 'Heller Retriever sitzt im grünen Gras mit pinker Leine',
+      alt: 'Wilma sitzt mit pinker Leine im hohen Gras und schaut nach oben.',
     },
     {
       name: 'Pino',
       quote: 'Klappt alles super! Pino und ich sind super zufrieden - sehr zu empfehlen! ❤️',
       designation: 'Alexandra',
       src: pino,
-      alt: 'Gelber Labrador mit geöffnetem Maul schaut nach oben',
+      alt: 'Pino sitzt vor einem roten Holzzaun und schaut mit offenem Maul nach oben.',
     },
     {
       name: 'Filou',
@@ -34,7 +34,7 @@ export function TestimonialsSection() {
         'Liebevolle Betreuung. Vom ersten Moment haben wir gemerkt, dass die Hundis bei Michelle in guten Händen sind. Die Betreuung war herzlich, zuverlässig und professionell - man merkt sofort, dass hier echte Tierliebe dahintersteckt. Es ist ein gutes Gefühl, seine Vierbeiner in vertrauensvolle Hände zu geben. Absolut empfehlenswert!',
       designation: 'Franziska & Riccardo',
       src: filou,
-      alt: 'Schwarz-weißer Hund mit Stehohren blickt auf Waldweg nach oben',
+      alt: 'Filou blickt auf einem Waldweg mit aufgestellten Ohren nach oben.',
     },
     {
       name: 'Bea u. Günni',
@@ -42,7 +42,7 @@ export function TestimonialsSection() {
         "Wir sind total glücklich, unsere Hunde nun vertrauensvoll in Michelle's Hände geben zu können, wenn hier mal zeittechnisch Not am Mann ist. Unsere Hunde fühlen sich sichtlich wohl, Michelle ist zuverlässig; es klappt super! 5 von 5 Sternen 😄",
       designation: 'Sandra',
       src: beaUndGuenni,
-      alt: 'Zwei Hunde auf Waldweg - schwarzer Hund vorne, brauner Hund dahinter',
+      alt: 'Bea und Günni sitzen nebeneinander am Rand eines Waldwegs.',
     },
     {
       name: 'Orca',
@@ -50,7 +50,7 @@ export function TestimonialsSection() {
         'Michelle ist eine hochmotivierte Dogsitterin, die aber vielmehr mit ihrer ausgeglichenen, freundlichen und warmherzigen Art überzeugt. Neben der Betreuung war das Vertrauensverhältnis ein wichtiger Punkt für uns, der uns nach dem ersten Treffen für Michelle entscheiden ließ. Wir hoffen auf viele schöne Stunden für unseren Hund Orca und Michelle!',
       designation: 'Tina',
       src: orca,
-      alt: 'Braun-beiger Hund mit weißer Brust sitzt zwischen grünen Pflanzen',
+      alt: 'Orca sitzt zwischen hohen Gräsern und schaut in die Kamera.',
     },
     {
       name: 'Fiebi',
@@ -58,7 +58,7 @@ export function TestimonialsSection() {
         'Fiebi ist wirklich nicht leicht zu knacken, aber dich hat sie sofort ins Herz geschlossen. Man merkt sofort, wie liebevoll und kompetent du mit ihr umgehst – du machst einen ganz wunderbaren Job! Ich werde dich auf jeden Fall weiterempfehlen. ❤️',
       designation: 'Coco',
       src: fiebi,
-      alt: 'Kleiner schwarz-weißer Hund liegt auf heller Decke mit Plüschtier',
+      alt: 'Fiebi schläft zusammengerollt auf einer hellen Decke in der Sonne.',
     },
     {
       name: 'Frieda',
@@ -66,7 +66,7 @@ export function TestimonialsSection() {
         'Ganz herzlichen Dank für die liebevolle Betreuung von Frieda! ❤️ Die Friedi in so guten Händen zu wissen ist so schön, da konnte ich das Wochenende noch viel besser genießen!',
       designation: 'Angelika',
       src: frieda,
-      alt: 'Frieda, ein liebevoll betreuter Hund',
+      alt: 'Frieda steht mit heraushängender Zunge auf einem sonnigen Weg.',
     },
   ]
 

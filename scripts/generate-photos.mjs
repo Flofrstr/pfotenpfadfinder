@@ -4,7 +4,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { parse } from 'node:path'
 import sharp from 'sharp'
 
-// Keep original files for the lightbox. Only generate the sizes used in page layouts.
+// The lightbox gets a separate full-resolution AVIF, never selected by a thumbnail.
 const previews = [128, 208, 288, 320, 384, 480, 640, 828]
 const panorama = [208, 256, 320, 400, 480, 640, 750, 828, 960, 1080, 1200, 1440, 1638]
 const sources = {}
@@ -24,8 +24,15 @@ async function enqueue(folder, pattern, widths, quality) {
       .update(JSON.stringify([options, sharp.versions.sharp]))
       .digest('hex')
       .slice(0, 12)
-    sources[name] = { revision, sizes }
-    for (const width of sizes) {
+    const zoomable =
+      folder === 'messanleitung' ||
+      (folder === 'pfoten' && name !== 'maulkorb-beratung') ||
+      file === 'ueber_mich_michelle-plus-hunde.jpeg'
+    const fullWidth = zoomable ? autoOrient.width : undefined
+    sources[name] = { revision, sizes, fullWidth }
+    const outputs = new Set(sizes)
+    if (fullWidth) outputs.add(fullWidth)
+    for (const width of outputs) {
       const path = 'public/bilder/' + width + '-' + name + '.' + revision + '.avif'
       if (!existsSync(path)) jobs.push(() => image.clone().resize(width).avif(options).toFile(path))
     }

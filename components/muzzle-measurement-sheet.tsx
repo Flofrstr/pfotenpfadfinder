@@ -2,7 +2,6 @@
 
 import { useScrollable } from '@/components/use-scrollable'
 import { ResponsiveImage } from '@/components/responsive-image'
-import Image from 'next/image'
 import { X, ZoomIn, ZoomOut } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -86,10 +85,10 @@ export function MuzzleMeasurementSheet() {
           tabIndex={scrollTabIndex}
           className="max-h-[calc(94dvh-3.5rem)] overflow-auto overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
         >
-          <Image
+          <ResponsiveImage
             src={sheet}
             alt={description}
-            unoptimized
+            fullSize
             placeholder="blur"
             className={cn('max-w-none', zoomed ? 'w-[200%]' : 'w-full')}
           />

@@ -67,8 +67,8 @@ export function FAQSection({ questions, children }: FAQSectionProps) {
               src={questions ? neugier : fellnase}
               alt={
                 questions
-                  ? 'Ein Rauhaardackel schaut vor rosa Blüten nach oben.'
-                  : 'Ein heller Hund legt auf dem Sofa den Kopf schief.'
+                  ? 'Ein kleiner schwarzer Hund mit braunem Bart schaut vor rosa Blüten nach oben.'
+                  : 'Ein hellbrauner Hund mit zotteligem Fell legt den Kopf schief.'
               }
               sizes="auto, (min-width: 1152px) 342px, (min-width: 768px) 31vw, (min-width: 500px) 230px, 48vw"
               placeholder="blur"
