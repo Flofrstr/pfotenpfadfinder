@@ -87,6 +87,10 @@
 @layer base {
   :root {
     --ink: #3a2a21;
+    --patch-olive: #cac68f;
+    --patch-clay: #d88565;
+    --patch-rose: #de9791;
+    --patch-gold: #fcbb55;
     --depth-shadow: rgb(33 21 9 / 35%);
     --letter-shadow: rgb(0 0 0 / 65%);
     --forest-shadow: #111d16;

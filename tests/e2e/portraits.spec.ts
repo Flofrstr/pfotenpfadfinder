@@ -6,22 +6,37 @@ test('Angebot, Video und Maulkorbpreis zeigen denselben Aufnäher vom Rucksack',
   await page.goto('/')
   const backpack = await page.locator('#qualifikationen image').getAttribute('href')
   expect(backpack).toBe('/illustrationen/rucksack.webp')
-  const patch = `svg:has(> image[href="${backpack}"])`
+  const motif = '[data-motif="muzzle"]'
+  const original = page.locator('#qualifikationen').locator(motif)
+  await expect(original).toBeVisible()
+  const { artwork, offsetX, offsetY } = await original.evaluate(element => {
+    const ring = element.parentElement!.getBoundingClientRect()
+    const drawing = element.getBoundingClientRect()
+    return {
+      artwork: element.outerHTML,
+      offsetX: (drawing.x + drawing.width / 2 - ring.x) / ring.width - 0.5,
+      offsetY: (drawing.y + drawing.height / 2 - ring.y) / ring.height - 0.5,
+    }
+  })
+  expect(Math.abs(offsetX)).toBeLessThan(0.03)
+  expect(Math.abs(offsetY)).toBeLessThan(0.03)
+
+  const patch = `svg:has(${motif})`
   const offer = page.locator('#angebot article').filter({ hasText: 'Maulkorbberatung' })
   const badge = offer.locator(patch)
   await expect(badge).toBeVisible()
-  const crop = await badge.getAttribute('viewBox')
-  expect(crop).not.toEqual(
-    await page.locator('#qualifikationen svg:has(> image)').getAttribute('viewBox'),
-  )
+  await expect(badge).toHaveAttribute('viewBox', '-40 -40 80 80')
+  await expect(badge).toHaveAttribute('aria-hidden', 'true')
+  expect(await badge.locator(motif).evaluate(element => element.outerHTML)).toBe(artwork)
 
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/maulkorbberatung')
   for (const section of ['.service-intro', '#preise']) {
     const copy = page.locator(section).locator(patch)
     await expect(copy).toBeVisible()
-    await expect(copy).toHaveAttribute('viewBox', crop!)
+    await expect(copy).toHaveAttribute('viewBox', '-40 -40 80 80')
     await expect(copy).toHaveAttribute('aria-hidden', 'true')
+    expect(await copy.locator(motif).evaluate(element => element.outerHTML)).toBe(artwork)
   }
 })
 

@@ -1,13 +1,13 @@
-import { cabinDrawing, muzzlePatch } from '@/lib/badge-art'
+import { badgeColor, cabinDrawing, muzzleDrawing } from '@/lib/badge-art'
 import { cn } from '@/lib/utils'
 
 function Cabin() {
-  return cabinDrawing(name => `var(--${name})`)
+  return cabinDrawing(badgeColor)
 }
 
 function Camera() {
   return (
-    <>
+    <g transform="translate(2 3) scale(.96)">
       <path d="M37 34L41 26H58L63 34M26 35V30H34V35" className="fill-coat-wheat" />
       <rect x="20" y="34" width="60" height="38" rx="7" className="fill-coat-cream" />
       <path d="M20 46H80V61H20Z" className="fill-coat-chestnut" />
@@ -15,41 +15,41 @@ function Camera() {
       <circle cx="50" cy="53" r="10" className="fill-denim" />
       <path d="M45 51Q46 48 50 48" className="stroke-paper" fill="none" />
       <path d="M68 40H73" />
-    </>
+    </g>
   )
 }
 
 function Letter() {
   return (
-    <>
+    <g transform="translate(5 8) scale(.9)">
       <path d="M21 43L49 22Q51 21 54 24L79 43V72H21Z" className="fill-coat-wheat" />
       <path d="M29 49V32H71V52L51 64Z" className="fill-paper" />
       <path d="M21 42L50 58L79 42V72H21Z" className="fill-sunshine" />
       <path d="M21 72L43 54M79 72L57 54" fill="none" />
       <path d="M50 64C27 53 45 42 50 52C55 42 73 53 50 64Z" className="fill-tongue" />
-    </>
+    </g>
   )
 }
 
 function Question() {
   return (
-    <>
+    <g transform="translate(3 2) scale(.94)">
       <path d="M37 69C12 61 14 25 50 25C89 25 91 70 50 71L33 79Z" className="fill-paper" />
       <path d="M41 43C41 32 60 31 60 42C60 50 50 48 50 55" strokeWidth="5" fill="none" />
       <circle cx="50" cy="63" r="3" className="fill-ink" stroke="none" />
-    </>
+    </g>
   )
 }
 
 function Heart() {
   return (
-    <>
+    <g transform="translate(0 -1.5)">
       <path
         d="M50 77C8 52 21 30 34 29Q44 28 50 40Q56 28 66 29C79 30 92 52 50 77Z"
         className="fill-tongue"
       />
       <path d="M30 43Q31 37 37 37" fill="none" className="stroke-paper" />
-    </>
+    </g>
   )
 }
 
@@ -68,17 +68,16 @@ interface TrailBadgeProps {
 
 export function TrailBadge({ type, className }: TrailBadgeProps) {
   if (type === 'muzzle') {
-    const { x, y, radius, source } = muzzlePatch
     return (
       <svg
         aria-hidden="true"
-        viewBox={`${x - radius} ${y - radius} ${radius * 2} ${radius * 2}`}
+        viewBox="-40 -40 80 80"
         className={cn(
           'pointer-events-none absolute aspect-square rotate-6 overflow-hidden rounded-full border-[3px] border-paper drop-shadow-md',
           className,
         )}
       >
-        <image href={source} width="384" height="384" />
+        {muzzleDrawing(badgeColor)}
       </svg>
     )
   }

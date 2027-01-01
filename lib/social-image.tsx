@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { CSSProperties } from 'react'
 import sharp from 'sharp'
-import { cabinDrawing, muzzlePatch, sunRaysPath } from '@/lib/badge-art'
+import { cabinDrawing, muzzleDrawing, sunRaysPath } from '@/lib/badge-art'
 import { MUZZLE_PRICING, SITE_DATA } from '@/lib/site-data'
 import type { SocialCard } from '@/lib/social-metadata'
 
@@ -68,16 +68,7 @@ async function extras(card: SocialCard) {
   if (card === 'care')
     return { second: await photo(join(process.cwd(), 'public/pfoten/pause.webp'), 282, 181) }
   if (card === 'muzzle') {
-    const { x, y } = muzzlePatch
-    const radius = Math.round(muzzlePatch.radius)
-    const [dog, badge] = await Promise.all([
-      readFile(join(process.cwd(), 'public/pfadfinder-maulkorb.svg')),
-      sharp(join(process.cwd(), 'public/illustrationen/rucksack.webp'))
-        .extract({ left: x - radius, top: y - radius, width: 2 * radius, height: 2 * radius })
-        .png()
-        .toBuffer(),
-    ])
-    return { dog: svg(dog), badge: 'data:image/png;base64,' + badge.toString('base64') }
+    return { dog: svg(await readFile(join(process.cwd(), 'public/pfadfinder-maulkorb.svg'))) }
   }
   return {}
 }
@@ -245,9 +236,9 @@ export async function createSocialImage(card: SocialCard) {
               {cabinDrawing(color)}
             </svg>
           )}
-          {extra.badge && (
-            <Picture
-              src={extra.badge}
+          {card === 'muzzle' && (
+            <svg
+              viewBox="-40 -40 80 80"
               width={104}
               height={104}
               style={{
@@ -258,7 +249,9 @@ export async function createSocialImage(card: SocialCard) {
                 border: '4px solid ' + paper,
                 transform: 'rotate(6deg)',
               }}
-            />
+            >
+              {muzzleDrawing(color)}
+            </svg>
           )}
         </div>
       )}

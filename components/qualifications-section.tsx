@@ -1,4 +1,5 @@
 import { PageSection } from '@/components/page-section'
+import { BackpackBadges } from '@/components/backpack-badges'
 import { BookOpen, GraduationCap, HeartPulse, Award, ShieldCheck } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -202,6 +203,7 @@ export function QualificationsSection() {
               height="1254"
               clipPath="url(#rucksack)"
             />
+            <BackpackBadges />
           </svg>
           <h3 className="subheading pr-24 text-balance text-fern sm:pr-28 md:pr-24 lg:pr-32">
             Seminare &amp; Workshops
