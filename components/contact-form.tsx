@@ -10,6 +10,7 @@ import {
   type FormName,
 } from '@/components/contact-form-fields'
 import { useContactDraft } from '@/components/contact-drafts'
+import { useHydrated } from '@/components/use-hydrated'
 import { CARE_FIRST_MEETING, CONTACT_PHONE } from '@/lib/site-data'
 import { MuzzleMeasurements } from '@/components/muzzle-measurements'
 import { MuzzlePhotos } from '@/components/muzzle-photos'
@@ -39,6 +40,7 @@ function submitContact(form: HTMLFormElement, isMuzzleForm: boolean) {
 
 interface ContactFormProps {
   name: FormName
+  ready: boolean
 }
 
 function useContactSubmission(isMuzzleForm: boolean) {
@@ -109,13 +111,15 @@ function CareChoice({ field, disabled }: { field: ContactFormField; disabled: bo
   )
 }
 
-function ContactForm({ name }: ContactFormProps) {
+function ContactForm({ name, ready }: ContactFormProps) {
   const draft = useContactDraft(name)
   const [resetCount, setResetCount] = useState(0)
   const fields = contactFields(name)
   const isMuzzleForm = name === 'maulkorbberatung'
   const { status, handleSubmit, setStatus } = useContactSubmission(isMuzzleForm)
   const isSubmitting = status === 'submitting'
+  // A controlled field edited before hydration can lose its value when React takes over.
+  const disabled = !ready || isSubmitting
 
   return (
     <>
@@ -135,7 +139,7 @@ function ContactForm({ name }: ContactFormProps) {
         onInput={() => {
           if (status !== 'submitting') setStatus('idle')
         }}
-        aria-busy={isSubmitting}
+        aria-busy={disabled}
         className="grid gap-5 sm:grid-cols-2 sm:gap-y-6"
       >
         {!isDeployPreview && <input type="hidden" name="form-name" value={name} />}
@@ -159,7 +163,7 @@ function ContactForm({ name }: ContactFormProps) {
           .filter(field => !field.measurement && field.type !== 'file' && field.type !== 'checkbox')
           .map(field => {
             if (field.type === 'radio')
-              return <CareChoice key={field.name} field={field} disabled={isSubmitting} />
+              return <CareChoice key={field.name} field={field} disabled={disabled} />
             if (field.name === 'zeitraum' && draft.values.anfrageart !== 'zeitraum') return null
             return (
               <div
@@ -179,7 +183,7 @@ function ContactForm({ name }: ContactFormProps) {
                   <Textarea
                     aria-describedby={field.name === 'zeitraum' ? 'zeitraum-hinweis' : undefined}
                     rows={field.name === 'zeitraum' ? 4 : undefined}
-                    disabled={isSubmitting}
+                    disabled={disabled}
                     id={name + '-' + field.name}
                     name={field.name}
                     placeholder={
@@ -205,7 +209,7 @@ function ContactForm({ name }: ContactFormProps) {
                   />
                 ) : (
                   <Input
-                    disabled={isSubmitting}
+                    disabled={disabled}
                     id={name + '-' + field.name}
                     name={field.name}
                     type={field.type}
@@ -243,8 +247,8 @@ function ContactForm({ name }: ContactFormProps) {
 
         {isMuzzleForm && (
           <>
-            <MuzzleMeasurements key={'measures-' + resetCount} disabled={isSubmitting} />
-            <MuzzlePhotos key={'photos-' + resetCount} disabled={isSubmitting} />
+            <MuzzleMeasurements key={'measures-' + resetCount} disabled={disabled} />
+            <MuzzlePhotos key={'photos-' + resetCount} disabled={disabled} />
           </>
         )}
 
@@ -259,7 +263,7 @@ function ContactForm({ name }: ContactFormProps) {
                 value={field.value}
                 autoComplete={field.autoComplete}
                 required={field.required}
-                disabled={isSubmitting}
+                disabled={disabled}
                 className="size-6 shrink-0 cursor-pointer accent-fern focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-wait"
               />
               <label
@@ -290,7 +294,7 @@ function ContactForm({ name }: ContactFormProps) {
         )}
         <Button
           type="submit"
-          disabled={isSubmitting}
+          disabled={disabled}
           size="lg"
           variant="sunshine"
           className="w-full sm:col-span-2"
@@ -359,6 +363,7 @@ interface ContactFormsProps {
 }
 
 export function ContactForms({ initialForm, careNotice }: ContactFormsProps) {
+  const ready = useHydrated()
   const { suggest } = useContactDraft('contact')
   const [activeForm, setActiveForm] = useState(initialForm)
 
@@ -383,7 +388,10 @@ export function ContactForms({ initialForm, careNotice }: ContactFormsProps) {
 
   return (
     <>
-      <fieldset className="mb-4 flex min-w-0 flex-wrap justify-center gap-x-4 border-b border-border sm:gap-x-8">
+      <fieldset
+        disabled={!ready}
+        className="mb-4 flex min-w-0 flex-wrap justify-center gap-x-4 border-b border-border sm:gap-x-8"
+      >
         <legend className="sr-only">Worum geht es in deiner Anfrage?</legend>
         {formNames.map(name => (
           <label
@@ -439,7 +447,7 @@ export function ContactForms({ initialForm, careNotice }: ContactFormsProps) {
               </p>
             </div>
           )}
-          <ContactForm name={name} />
+          <ContactForm name={name} ready={ready} />
         </div>
       ))}
     </>

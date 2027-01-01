@@ -727,9 +727,23 @@ body:has(.preview-switch) {
     font-size: min(5.8cqw, 1.4rem);
   }
 }
-@container (24.375rem <= width < 26rem) {
+@container (24.375rem <= width < 27rem) {
   .site-header .nav-brand > span {
     font-size: min(5.2cqw, 1.35rem);
+  }
+}
+/* At tablet widths the viewport can reach sm before enlarged text fits the header. */
+@media (width >= 40rem) {
+  @container (24.375rem <= width < 34rem) {
+    .site-header .nav-brand > span {
+      font-size: 5.2cqw;
+    }
+    .site-header .header-contact {
+      padding-inline: 0.75rem;
+    }
+    .site-header .header-contact svg {
+      display: none;
+    }
   }
 }
 @container (63rem <= width < 70rem) {

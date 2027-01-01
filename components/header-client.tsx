@@ -145,7 +145,7 @@ export function HeaderClient({ children }: HeaderClientProps) {
           </SiteLink>
           <nav
             aria-label="Hauptnavigation"
-            className="hidden flex-1 text-[.9375rem] font-semibold xl:text-base @min-[63rem]:block"
+            className="hidden flex-1 text-[.9375rem] font-semibold xl:text-base lg:@min-[63rem]:block"
           >
             <SectionLinks active={active} />
           </nav>
@@ -167,7 +167,7 @@ export function HeaderClient({ children }: HeaderClientProps) {
             </Button>
             <button
               type="button"
-              className="-mr-2 grid size-11 shrink-0 place-items-center rounded-sm hover:bg-secondary @min-[63rem]:hidden"
+              className="-mr-2 grid size-11 shrink-0 place-items-center rounded-sm hover:bg-secondary lg:@min-[63rem]:hidden"
               onClick={event => setMenu(event.detail === 0 ? 'keyboard' : 'pointer')}
               aria-haspopup="dialog"
               aria-label={isMenuOpen ? 'Mobiles Menü schließen' : 'Mobiles Menü öffnen'}

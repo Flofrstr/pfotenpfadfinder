@@ -2,6 +2,28 @@ import { expect, test } from './fixtures'
 
 test.use({ reducedMotion: 'reduce' })
 
+test('Das Formular nimmt erst Eingaben an, wenn der Entwurf bereit ist', async ({ page }) => {
+  const scripts = Promise.withResolvers<void>()
+  await page.route('**/_next/static/**/*.js*', async route => {
+    await scripts.promise
+    await route.continue()
+  })
+  const form = page.getByRole('form', { name: 'Maulkorbberatung' })
+  const length = form.getByRole('textbox', { name: 'Schnauzenlänge' })
+  try {
+    await page.goto('/maulkorbberatung#masse', { waitUntil: 'commit' })
+    await expect(length).toBeDisabled()
+    await expect(form.locator('input[type=file]').first()).toBeDisabled()
+    await expect(form.getByLabel('Name', { exact: true })).toBeDisabled()
+    await expect(form.getByRole('button', { name: 'Nachricht senden' })).toBeDisabled()
+  } finally {
+    scripts.resolve()
+  }
+  await length.fill('8,5')
+  await form.getByLabel('Name', { exact: true }).fill('Muster')
+  await expect(length).toHaveValue('8,5')
+})
+
 test('Eine erste Anfrage zur Betreuung braucht keinen Zeitraum', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 })
   await page.goto('/hundebetreuung#kontakt')
@@ -143,10 +165,11 @@ test('Navi bleibt auch bei vergrößerter Grundschrift und Textabständen erreic
   for (const style of [
     'html {font-size:125%}',
     'html {font-size:150%}',
+    'html {font-size:200%}',
     'header * {letter-spacing:.12em!important;word-spacing:.16em!important;line-height:1.5!important}',
   ]) {
     const tag = await page.addStyleTag({ content: style })
-    for (const width of [320, 375, 390, 412, 1024]) {
+    for (const width of [320, 375, 390, 412, 416, 640, 768, 780, 832, 992, 1008, 1024]) {
       await page.setViewportSize({ width, height: 800 })
       const header = page.getByRole('banner')
       expect(

@@ -151,6 +151,15 @@ export function ContactSection({ initialForm = 'contact' }: ContactSectionProps)
             className="-top-7 -right-3 w-[clamp(3.5rem,15%,5.5rem)] sm:-top-9 sm:-right-6"
           />
           <CardContent className="p-5 pt-8 sm:p-9">
+            <noscript>
+              <p className="mb-4 text-sm">
+                Für das Formular brauchst du JavaScript. Schreib mir gerne direkt an{' '}
+                <a className="break-all underline" href={'mailto:' + contact.email}>
+                  {contact.email}
+                </a>
+                .
+              </p>
+            </noscript>
             <ContactForms
               initialForm={initialForm}
               careNotice={<CareAvailability className="mb-5" />}
